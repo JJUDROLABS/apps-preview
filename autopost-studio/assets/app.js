@@ -877,20 +877,34 @@
   }
 
   /* ---------- pricing ---------- */
+  function introPriceOf(key) {
+    if (state.billing !== "monthly") return null;
+    var pack = I18N[state.lang] || I18N.en;
+    return (pack.meta.intro && pack.meta.intro[key]) || null;
+  }
+
   function renderPlans() {
     var pack = I18N[state.lang] || I18N.en;
     var plans = t("pricing.plans") || [];
+    var banner = $("#introBanner");
+    if (banner) {
+      banner.innerHTML = state.billing === "monthly"
+        ? '<b>' + esc(t("pricing.introBadge")) + '</b><span>' + esc(fill(t("pricing.introNote"), { intro: (pack.meta.intro || {}).pro || "", regular: pack.meta.price.pro })) + '</span>'
+        : '<b>' + esc(t("pricing.annual")) + '</b><span>' + esc(t("pricing.introAnnualNote")) + '</span>';
+    }
     var html = "";
     plans.forEach(function (p, idx) {
       var key = ["starter", "pro", "agency"][idx];
       var price = state.billing === "annual" ? pack.meta.annual[key] : pack.meta.price[key];
+      var intro = introPriceOf(key);
       var usd = state.billing === "annual" ? USD_YEAR[key] : USD[key];
       var suffix = state.billing === "annual" ? t("pricing.perYear") : t("pricing.perMonth");
       var localLine = state.lang === "en" ? "USD · billed in USD" : "USD " + usd + " " + suffix;
       html += '<div class="plan' + (key === "pro" ? " featured" : "") + '">' +
         (key === "pro" ? '<span class="plan-badge">' + esc(t("pricing.popular")) + "</span>" : "") +
         "<div><h3>" + esc(p.name) + "</h3><div class=\"plan-tag\">" + esc(p.tag) + "</div></div>" +
-        '<div class="price"><strong>' + esc(price) + "</strong><span>" + esc(suffix) + "</span></div>" +
+        '<div class="price">' + (intro ? '<s class="price-was">' + esc(price) + '</s><strong>' + esc(intro) + '</strong>' : '<strong>' + esc(price) + '</strong>') + "<span>" + esc(suffix) + "</span></div>" +
+        (intro ? '<div class="price-intro">' + esc(fill(t("pricing.introNote"), { intro: intro, regular: price })) + '</div>' : "") +
         '<div class="price-local">' + esc(localLine) + "</div>" +
         "<ul>" + p.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
         '<button class="btn ' + (key === "pro" ? "btn-primary" : "btn-ghost") + ' btn-block" type="button" data-plan="' + key + '">' +
@@ -913,7 +927,13 @@
     $("#checkoutTitle").textContent = t("checkout.title");
     $("#checkoutBody").textContent = t("checkout.body");
     $("#coPlan").textContent = name;
-    $("#coPrice").textContent = priceOf(key);
+    var intro = introPriceOf(key);
+    $("#coPrice").textContent = intro || priceOf(key);
+    var coIntro = $("#coIntro");
+    if (coIntro) {
+      coIntro.hidden = !intro;
+      if (intro) coIntro.textContent = fill(t("pricing.introNote"), { intro: intro, regular: priceOf(key) });
+    }
     $("#coDone").hidden = true;
     $("#coSim").disabled = false;
     $("#coSim").dataset.plan = key;
@@ -929,7 +949,13 @@
     $("#checkoutTitle").textContent = t("limit.title");
     $("#checkoutBody").textContent = t("limit.body");
     $("#coPlan").textContent = (t("pricing.plans")[1] || {}).name || "Pro";
-    $("#coPrice").textContent = priceOf("pro");
+    var proIntro = introPriceOf("pro");
+    $("#coPrice").textContent = proIntro || priceOf("pro");
+    var proIntroEl = $("#coIntro");
+    if (proIntroEl) {
+      proIntroEl.hidden = !proIntro;
+      if (proIntro) proIntroEl.textContent = fill(t("pricing.introNote"), { intro: proIntro, regular: priceOf("pro") });
+    }
     $("#coDone").hidden = true;
     $("#coSim").dataset.plan = "pro";
     modal.hidden = false;

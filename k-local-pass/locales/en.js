@@ -482,4 +482,8 @@ I18N.add('en', {
   'rate.mine': 'Your rating: {n}★',
   'rate.thanks': 'Rating saved',
   'rate.aria': 'Rate {n}★',
+  'pass.introBadge': '🎉 25% off your first travel pass',
+  'pass.introBadgeMonthly': '🎉 First 2 months 25% off',
+  'pass.introBanner': '🎉 25% off your first travel pass — first purchase only · monthly plan: first 2 months',
+  'int.promptBtn': '🎯 Pick your tastes, get picks',
 });

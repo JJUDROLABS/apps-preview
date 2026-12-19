@@ -72,7 +72,7 @@ window.AP_I18N_A = {
       del: "삭제",
     },
     pricing: {
-      eyebrow: "요금제", title: "커피 두 잔 값으로 한 달 콘텐츠",
+      eyebrow: "요금제", title: "하루 커피 한 잔 값으로 한 달 콘텐츠",
       sub: "언제든 해지할 수 있고, 무료 체험은 카드 등록 없이 가능합니다. 결제는 Lemon Squeezy(글로벌) 또는 Stripe로 처리됩니다.",
       monthly: "월간", annual: "연간 · 2개월 무료",
       save: "20% 절약", popular: "가장 인기", perMonth: "/월", perYear: "/년", annualNote: "연간 결제 시",
@@ -198,7 +198,7 @@ window.AP_I18N_A = {
       del: "Delete",
     },
     pricing: {
-      eyebrow: "Pricing", title: "A month of content for two coffees",
+      eyebrow: "Pricing", title: "A month of content for the price of a daily coffee",
       sub: "Cancel anytime. The free trial needs no card. Payments run through Lemon Squeezy (global) or Stripe.",
       monthly: "Monthly", annual: "Annual · 2 months free",
       save: "Save 20%", popular: "Most popular", perMonth: "/mo", perYear: "/yr", annualNote: "billed yearly",
@@ -324,7 +324,7 @@ window.AP_I18N_A = {
       del: "削除",
     },
     pricing: {
-      eyebrow: "料金", title: "コーヒー2杯で1か月分のコンテンツ",
+      eyebrow: "料金", title: "毎日コーヒー1杯分で1か月のコンテンツ",
       sub: "いつでも解約可能。無料トライアルはカード登録不要です。決済はLemon Squeezy（グローバル）またはStripe。",
       monthly: "月払い", annual: "年払い · 2か月無料",
       save: "20%お得", popular: "一番人気", perMonth: "/月", perYear: "/年", annualNote: "年払いの場合",
@@ -450,7 +450,7 @@ window.AP_I18N_A = {
       del: "删除",
     },
     pricing: {
-      eyebrow: "价格", title: "两杯咖啡的价格，换一个月的内容",
+      eyebrow: "价格", title: "每天一杯咖啡的钱，换一个月的内容",
       sub: "随时可以取消，免费试用不需绑卡。付款由 Lemon Squeezy（全球）或 Stripe 处理。",
       monthly: "按月", annual: "按年 · 送2个月",
       save: "省20%", popular: "最受欢迎", perMonth: "/月", perYear: "/年", annualNote: "按年付费",
@@ -576,7 +576,7 @@ window.AP_I18N_A = {
       del: "刪除",
     },
     pricing: {
-      eyebrow: "價格", title: "兩杯咖啡的價格，換一個月的內容",
+      eyebrow: "價格", title: "每天一杯咖啡的錢，換一個月的內容",
       sub: "隨時可取消，免費試用不需綁卡。付款由 Lemon Squeezy（全球）或 Stripe 處理。",
       monthly: "月繳", annual: "年繳 · 送 2 個月",
       save: "省 20%", popular: "最受歡迎", perMonth: "/月", perYear: "/年", annualNote: "年繳方案",

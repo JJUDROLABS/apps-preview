@@ -152,5 +152,8 @@ I18N.add('es', {
   'test.planDesc': 'Cambia al instante entre Free y Pro sin pago para probar funciones bloqueadas y desbloqueadas',
   'test.planOn': 'Cambiado al modo de prueba Pro',
   'test.planOff': 'Cambiado al modo Free (gratis)',
-  'test.payBtn': 'Prueba: cambiar a Pro al instante'
+  'test.payBtn': 'Prueba: cambiar a Pro al instante',
+  'pay.introBadge': '🎉 Primeros 2 meses 30 % de descuento',
+  'pay.introNote': '{intro}/mes los 2 primeros meses; luego {regular}/mes · renovación automática',
+  'pay.ctaIntro': 'Empezar Pro · {price}/mes los 2 primeros meses',
 });

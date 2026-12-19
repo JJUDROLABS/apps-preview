@@ -196,5 +196,8 @@ I18N.add('ja', {
   'test.planDesc': '決済なしでFreeとProをすぐに切り替え、ロック/解除を体験できます',
   'test.planOn': 'Proテストモードに切り替えました',
   'test.planOff': 'Free（無料）モードに切り替えました',
-  'test.payBtn': 'テスト：Proにすぐ切替'
+  'test.payBtn': 'テスト：Proにすぐ切替',
+  'pay.introBadge': '🎉 初回2か月 30%オフ',
+  'pay.introNote': '最初の2か月は{intro}/月、その後は{regular}/月で自動更新',
+  'pay.ctaIntro': '最初の2か月 {price}/月でProを開始',
 });

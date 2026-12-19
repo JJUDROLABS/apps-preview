@@ -525,3 +525,22 @@ body.fc-open{overflow:hidden}
 .rank-row.top .rk-cat-tag{background:rgba(250,247,242,.16);color:#FAF7F2}
 .rk-lock{background:var(--indigo);color:#FAF7F2}
 .rank-note{margin:10px 2px 0;font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.45}
+
+/* ===== UX polish: first-visit prompt, intro offer, Korean wrapping, desktop frame ===== */
+html[lang="ko"] body{word-break:keep-all}
+.pass-offer{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:11px 14px;border-radius:16px;background:linear-gradient(120deg,#FFF1EC,#FFF8E8);border:1.5px solid #F3C9A6;color:#9A3412;font-size:12.5px;line-height:1.45}
+.pass-offer b{font-weight:800}
+.plan-intro{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#FDECE8;color:#B33624;border:1px solid rgba(217,78,59,.3);font-size:10.5px;font-weight:800;line-height:1.35}
+.plan-was{font-size:11.5px;font-weight:700;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:1.5px;line-height:1.3}
+.plan-price b{font-size:19px}
+.int-prompt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:12px 13px;border-radius:20px;background:linear-gradient(150deg,#FFF7F2,#FFFDF8);border:1.5px solid #F3D5CB;box-shadow:var(--shadow-s)}
+.int-prompt .ip-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--coral-l);font-size:19px;flex:none}
+.int-prompt .ip-txt{flex:1;min-width:150px;display:flex;flex-direction:column;gap:2px}
+.int-prompt .ip-txt b{font-family:var(--serif);font-size:15px;color:var(--indigo);line-height:1.3}
+.int-prompt .ip-txt span{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.45}
+.int-prompt .ip-acts{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.int-prompt .ip-acts .btn{flex:1;min-width:170px}
+.int-prompt .int-prompt-skip{flex:none}
+@media (min-width:640px){
+  .app-shell{background:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(27,42,74,.06), 0 26px 60px rgba(27,42,74,.12)}
+}

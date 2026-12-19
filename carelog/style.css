@@ -13,6 +13,15 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{font-family:var(--font);color:var(--ink);background:var(--bg);min-height:100vh;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+html[lang="ko"] body{word-break:keep-all}
+/* record form: keep the Save button reachable above the bottom nav while scrolling */
+.save-dock{position:sticky;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));z-index:20;margin:16px -18px -18px;padding:14px 18px 18px;border-radius:0 0 26px 26px;background:linear-gradient(180deg, rgba(255,255,255,0), #fff 34%)}
+.save-dock .btn.primary.big{width:100%;min-height:56px;margin-top:0;font-size:16px;box-shadow:0 10px 26px rgba(47,150,130,.38)}
+/* desktop: phone-width frame reads as an intentional app column */
+@media (min-width:640px){
+  body::before{background:linear-gradient(180deg,#FFFBF8 0%, #EAF7F3 100%)}
+  .app-shell{background:rgba(255,255,255,.42);box-shadow:0 0 0 1px rgba(47,191,159,.10), 0 24px 60px rgba(47,120,105,.10)}
+}
 body::before{content:"";position:fixed;inset:0;z-index:-1;
   background:
     radial-gradient(60% 40% at 88% 0%, rgba(255,180,150,.30), transparent 70%),
@@ -247,8 +256,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .toggle-opt.active{border-color:var(--mint);background:var(--mint-l);color:var(--mint-d)}
 .pay-hero{text-align:center;padding:8px 6px 4px}
 .pay-badge{display:inline-block;font-size:11px;font-weight:800;background:var(--mint-l);color:var(--mint-d);padding:4px 10px;border-radius:99px}
-.pay-price{font-size:32px;font-weight:800;margin-top:10px;letter-spacing:-.02em}
+.pay-price{font-size:32px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
 .pay-price span{font-size:13px;font-weight:800;color:var(--muted);margin-left:4px}
+.pay-price .pay-was{font-size:15px;font-weight:700;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--peach);text-decoration-thickness:2px;margin-right:8px;letter-spacing:0;vertical-align:middle;opacity:.85}
+.pay-intro-badge{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;color:#B4471F;background:linear-gradient(135deg,#FFE7D9,#FFF4EC);border:1px solid rgba(255,142,114,.5);padding:5px 12px;border-radius:99px;line-height:1.25}
+.pay-intro-note{font-size:12px;font-weight:700;color:var(--ink-2);margin-top:4px;line-height:1.45}
+.pro-offer{display:flex;flex-direction:column;gap:2px;margin:-6px 0 10px;padding:8px 10px;border-radius:12px;background:#FFF4EC;border:1px dashed rgba(255,142,114,.5);font-size:11.5px;color:var(--ink-2);font-weight:700;text-align:left}
+.pro-offer b{color:#B4471F;font-size:12px}
+.pro-card.is-pro .pro-offer{display:none}
 .pay-sub{font-size:13.5px;color:var(--ink-2);font-weight:700;margin:6px 0 0}
 .pay-list{list-style:none;padding:0;margin:14px 0 16px;display:flex;flex-direction:column;gap:8px}
 .pay-list li{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:800;color:var(--ink)}
@@ -311,6 +326,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .cmp-headrow .cmp-free,.cmp-headrow .cmp-pro{font-size:11px;background:var(--mint-l);border-radius:8px;padding:3px 4px}
 .cmp-headrow .cmp-free{background:#F1F5F6;color:var(--muted)}
 .seg-toggle{display:inline-flex;flex:0 0 auto;background:#EDF3F2;border-radius:12px;padding:3px;gap:2px}
-.seg-btn{min-height:40px;min-width:52px;border:none;background:transparent;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;padding:0 10px}
+.seg-btn{min-height:44px;min-width:52px;border:none;background:transparent;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;padding:0 10px}
 .seg-btn.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .seg-btn.pro.on{background:linear-gradient(135deg,#3FD0B0,#1FA98C);color:#fff}

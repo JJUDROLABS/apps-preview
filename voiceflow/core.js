@@ -162,6 +162,19 @@
     var p = APP.prices[I18N.lang] || APP.prices.en;
     return p.currency;
   };
+  /* Intro offer: first 2 months 30% off, then the regular monthly price.
+     Native billing: set this up as a Google Play "Introductory price" on the base plan. */
+  window.INTRO_OFFER = { discount: 0.30, months: 2 };
+  window.introPriceText = function () {
+    var p = APP.prices[I18N.lang] || APP.prices.en;
+    var raw = p.amount * (1 - window.INTRO_OFFER.discount);
+    var val;
+    if (p.currency === 'KRW' || p.currency === 'VND') val = Math.round(raw / 100) * 100;
+    else if (p.currency === 'JPY') val = Math.round(raw / 10) * 10;
+    else if (p.currency === 'CNY' || p.currency === 'TWD') val = Math.round(raw);
+    else val = Math.round(raw * 100) / 100;
+    return fmt.currency(val, p.currency);
+  };
 
   /* ---------------- storage ---------------- */
   var store = {
@@ -200,7 +213,7 @@
     },
     isNativeAvailable: function () { return !!this.native(); },
     getProduct: function () {
-      return { id: this.productId, title: I18N.t('meta.proName'), priceText: priceText() };
+      return { id: this.productId, title: I18N.t('meta.proName'), priceText: priceText(), introPriceText: introPriceText() };
     },
     purchase: function () {
       var self = this;

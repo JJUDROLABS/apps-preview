@@ -149,5 +149,8 @@ I18N.add('de', {
   'test.planOff': 'In den Free-Modus gewechselt',
   'test.payBtn': 'Test: sofort auf Pro umschalten',
   'sample.r_child_vac2': 'Hepatitis-B-Impfung, 2. Dosis',
-  'sample.r_pet_sym2': 'Kratzt oft an den Ohren, etwas Haarausfall'
+  'sample.r_pet_sym2': 'Kratzt oft an den Ohren, etwas Haarausfall',
+  'pay.introBadge': '🎉 Erste 2 Monate 30 % Rabatt',
+  'pay.introNote': 'Erste 2 Monate {intro}/Monat, danach {regular}/Monat · automatische Verlängerung',
+  'pay.ctaIntro': 'Pro starten · {price}/Monat für die ersten 2 Monate',
 });

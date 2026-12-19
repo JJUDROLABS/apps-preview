@@ -419,4 +419,8 @@ I18N.add('zh-TW', {
   'rate.mine': '我的評分：{n}★',
   'rate.thanks': '已儲存評分',
   'rate.aria': '評分 {n}★',
+  'pass.introBadge': '🎉 首個旅行通票立減25%',
+  'pass.introBadgeMonthly': '🎉 前2個月立減25%',
+  'pass.introBanner': '🎉 首個旅行通票立減25% — 僅限首次購買 · 月付前2個月同享',
+  'int.promptBtn': '🎯 選擇喜好，取得推薦',
 });

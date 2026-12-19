@@ -149,5 +149,8 @@ I18N.add('vi', {
   'test.planOff': 'Đã chuyển sang chế độ Free (miễn phí)',
   'test.payBtn': 'Thử: chuyển sang Pro ngay',
   'sample.r_child_vac2': 'Tiêm vắc-xin viêm gan B mũi 2',
-  'sample.r_pet_sym2': 'Hay cào tai nhiều và rụng lông'
+  'sample.r_pet_sym2': 'Hay cào tai nhiều và rụng lông',
+  'pay.introBadge': '🎉 2 tháng đầu giảm 30%',
+  'pay.introNote': '2 tháng đầu {intro}/tháng, sau đó {regular}/tháng · tự động gia hạn',
+  'pay.ctaIntro': 'Bắt đầu Pro · {price}/tháng cho 2 tháng đầu',
 });

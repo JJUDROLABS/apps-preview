@@ -152,5 +152,8 @@ I18N.add('en', {
   'test.planDesc': 'Switch between Free and Pro instantly, with no payment, to try locked and unlocked features',
   'test.planOn': 'Switched to Pro test mode',
   'test.planOff': 'Switched to Free mode',
-  'test.payBtn': 'Test: switch to Pro instantly'
+  'test.payBtn': 'Test: switch to Pro instantly',
+  'pay.introBadge': '🎉 First 2 months 30% off',
+  'pay.introNote': '{intro}/mo for the first 2 months, then {regular}/mo · renews automatically',
+  'pay.ctaIntro': 'Start Pro · {price}/mo for the first 2 months',
 });

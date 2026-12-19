@@ -11,10 +11,10 @@
     name: 'K-Local Pass',
     storageKey: 'klocalpass.v1',
     products: [
-      { id: 'kpass_3day', key: '3', days: 3, usd: 3.99, krw: 5500, type: 'pass' },
-      { id: 'kpass_7day', key: '7', days: 7, usd: 6.99, krw: 9500, type: 'pass' },
-      { id: 'kpass_14day', key: '14', days: 14, usd: 9.99, krw: 13500, type: 'pass' },
-      { id: 'kpass_monthly', key: 'm', days: 30, usd: 4.99, krw: 6900, type: 'sub' }
+      { id: 'kpass_3day', key: '3', days: 3, usd: 2.99, krw: 3900, type: 'pass' },
+      { id: 'kpass_7day', key: '7', days: 7, usd: 4.99, krw: 6900, type: 'pass' },
+      { id: 'kpass_14day', key: '14', days: 14, usd: 7.99, krw: 10900, type: 'pass' },
+      { id: 'kpass_monthly', key: 'm', days: 30, usd: 11.99, krw: 15900, type: 'sub' }
     ],
     affiliate: {
       klook: '#affiliate-klook',
@@ -127,7 +127,7 @@
     for (var i = 0; i < APP.products.length; i++) if (APP.products[i].id === id) return APP.products[i];
     return null;
   };
-  /* "₩5,500 ($3.99)" for Korean UI, "$3.99 (₩5,500)" otherwise; monthly adds /mo */
+  /* "₩6,900 ($4.99)" for Korean UI, "$4.99 (₩6,900)" otherwise; monthly adds /mo */
   window.priceFull = function (product, withPerMonth) {
     var usd = usdText(product.usd);
     var krw = krwText(product.krw);
@@ -145,6 +145,21 @@
   };
   window.priceSub = function (product) {
     var body = I18N.lang === 'ko' ? usdText(product.usd) : krwText(product.krw);
+    if (product.type === 'sub') body += '/' + I18N.t('pass.perUnit');
+    return body;
+  };
+  /* Intro offer: 25% off the first travel pass purchase (one time); 25% off the first 2 months on the monthly plan.
+     Native billing: set up as Google Play "Introductory price"/first-purchase offer for each product. */
+  window.INTRO_OFFER = { discount: 0.25, months: 2 };
+  window.introUsd = function (product) { return Math.round(product.usd * (1 - INTRO_OFFER.discount) * 100) / 100; };
+  window.introKrw = function (product) { return Math.round(product.krw * (1 - INTRO_OFFER.discount) / 100) * 100; };
+  window.introPriceMain = function (product) {
+    var body = I18N.lang === 'ko' ? krwText(introKrw(product)) : usdText(introUsd(product));
+    if (product.type === 'sub') body += '/' + I18N.t('pass.perUnit');
+    return body;
+  };
+  window.introPriceSub = function (product) {
+    var body = I18N.lang === 'ko' ? usdText(introUsd(product)) : krwText(introKrw(product));
     if (product.type === 'sub') body += '/' + I18N.t('pass.perUnit');
     return body;
   };

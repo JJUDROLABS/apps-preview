@@ -149,5 +149,8 @@ I18N.add('es', {
   'test.planOff': 'Cambiado al modo Free (gratis)',
   'test.payBtn': 'Prueba: cambiar a Pro al instante',
   'sample.r_child_vac2': 'Vacuna contra la hepatitis B, 2.ª dosis',
-  'sample.r_pet_sym2': 'Se rasca mucho las orejas y pierde pelo'
+  'sample.r_pet_sym2': 'Se rasca mucho las orejas y pierde pelo',
+  'pay.introBadge': '🎉 Primeros 2 meses 30 % de descuento',
+  'pay.introNote': '{intro}/mes los 2 primeros meses; luego {regular}/mes · renovación automática',
+  'pay.ctaIntro': 'Empezar Pro · {price}/mes los 2 primeros meses',
 });

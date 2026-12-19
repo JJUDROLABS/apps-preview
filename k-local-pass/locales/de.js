@@ -419,4 +419,8 @@ I18N.add('de', {
   'rate.mine': 'Deine Bewertung: {n}★',
   'rate.thanks': 'Bewertung gespeichert',
   'rate.aria': 'Mit {n}★ bewerten',
+  'pass.introBadge': '🎉 25 % Rabatt auf den ersten Reise-Pass',
+  'pass.introBadgeMonthly': '🎉 Erste 2 Monate 25 % Rabatt',
+  'pass.introBanner': '🎉 25 % Rabatt auf den ersten Reise-Pass — nur der erste Kauf · Monatsabo: erste 2 Monate',
+  'int.promptBtn': '🎯 Vorlieben wählen, Empfehlungen erhalten',
 });

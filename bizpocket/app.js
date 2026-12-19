@@ -456,13 +456,16 @@
     var note = test
       ? '<div class="note test">🧪 ' + esc(t('pay.testNote')) + '</div>'
       : '<div class="note">' + esc(t('pay.unavailable')) + '</div><button type="button" class="btn ghost" id="pwTest">' + esc(t('pay.enableTest')) + '</button>';
+    var intro = introPriceText(), reg = priceText();
     var html = '<div class="pay-hero">' +
         '<div class="pay-badge">✦ ' + esc(t('c.pro')) + ' · ' + esc(t('pay.monthly')) + '</div>' +
-        '<div class="pay-price">' + esc(priceText()) + '<span>' + esc(t('c.perMonth')) + '</span></div>' +
+        '<div class="pay-intro-badge">' + esc(t('pay.introBadge')) + '</div>' +
+        '<div class="pay-price"><s class="pay-was">' + esc(reg) + '</s>' + esc(intro) + '<span>' + esc(t('c.perMonth')) + '</span></div>' +
+        '<div class="pay-intro-note">' + esc(t('pay.introNote', { intro: intro, regular: reg })) + '</div>' +
         '<p class="pay-sub">' + esc(t('pay.subtitle')) + '</p></div>' +
       '<ul class="pay-list">' + feats + '</ul>' +
       compareTableHTML() +
-      '<button type="button" class="btn primary big" id="pwBuy">' + esc(t('pay.cta', { price: priceText() })) + '</button>' +
+      '<button type="button" class="btn primary big" id="pwBuy">' + esc(t('pay.ctaIntro', { price: intro })) + '</button>' +
       '<button type="button" class="btn ghost" id="pwTestToggle">🧪 ' + esc(t('test.payBtn')) + '</button>' +
       '<button type="button" class="btn ghost" id="pwRestore">' + esc(t('pay.restore')) + '</button>' + note +
       '<div class="pay-fine">' + esc(t('pay.cancelAnytime')) + '<br>' + esc(t('pay.freeIncludes')) + '</div>';
@@ -1010,7 +1013,8 @@
         '<div class="pro-title">' + esc(t('meta.proName')) + '</div>' +
         '<div class="pro-desc">' + esc(t(pro ? 'more.proCardDesc' : 'more.freeCardDesc')) + '</div>' +
         (pro ? '<div class="pro-actions"><button type="button" class="btn ghost" data-act="manageSub">' + esc(t('pay.manage')) + '</button></div>'
-             : '<button type="button" class="btn primary" data-act="openPaywall">' + esc(t('c.upgrade')) + ' · ' + esc(priceText()) + esc(t('c.perMonth')) + '</button>') +
+             : '<div class="pro-offer"><b>' + esc(t('pay.introBadge')) + '</b><span>' + esc(t('pay.introNote', { intro: introPriceText(), regular: priceText() })) + '</span></div>' +
+               '<button type="button" class="btn primary" data-act="openPaywall">' + esc(t('c.upgrade')) + ' · ' + esc(priceText()) + esc(t('c.perMonth')) + '</button>') +
       '</div>' +
       compareTableHTML() +
       '<h2 class="sec-title">' + esc(t('c.settings')) + '</h2>' +

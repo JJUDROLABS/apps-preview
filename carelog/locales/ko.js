@@ -149,5 +149,8 @@ I18N.add('ko', {
   'test.planOff': 'Free(무료) 모드로 전환했어요',
   'test.payBtn': '테스트: Pro로 바로 전환',
   'sample.r_child_vac2': 'B형간염 예방접종 2차',
-  'sample.r_pet_sym2': '귀를 자주 긁고 털이 빠져요'
+  'sample.r_pet_sym2': '귀를 자주 긁고 털이 빠져요',
+  'pay.introBadge': '🎉 첫 가입 2개월 30% 할인',
+  'pay.introNote': '첫 2개월 {intro}/월, 이후 {regular}/월로 자동 갱신',
+  'pay.ctaIntro': '첫 2개월 {price}/월로 Pro 시작하기',
 });

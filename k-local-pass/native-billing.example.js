@@ -13,10 +13,10 @@
 
    Products (configure in Google Play Console as in-app products /
    subscriptions):
-     kpass_3day     in-app product (consumable)  $3.99 / ₩5,500
-     kpass_7day     in-app product (consumable)  $6.99 / ₩9,500
-     kpass_14day    in-app product (consumable)  $9.99 / ₩13,500
-     kpass_monthly  subscription                 $4.99/mo / ₩6,900/mo
+     kpass_3day     in-app product (consumable)  $2.99 / ₩3,900  (intro: first purchase 25% off)
+     kpass_7day     in-app product (consumable)  $4.99 / ₩6,900  (intro: first purchase 25% off)
+     kpass_14day    in-app product (consumable)  $7.99 / ₩10,900 (intro: first purchase 25% off)
+     kpass_monthly  subscription                 $11.99/mo / ₩15,900/mo (intro: first 2 months 25% off)
 
    Recommended plugin: @capacitor-community/in-app-purchases
    (see BUILD_ANDROID.md §5). Method names differ slightly between

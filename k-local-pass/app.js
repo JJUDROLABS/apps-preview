@@ -851,12 +851,23 @@
 
     /* v1.2: interest bar + personalized Top 5 picks */
     var sel = prefs.interests || [];
-    h += '<div class="int-bar">' +
-      '<button type="button" class="chip int-edit-btn" data-act="openInterests">⚙️ ' + esc(t('int.btn')) + '</button>' +
-      '<div class="int-cur">' + (sel.length
-        ? sel.map(function (k) { return '<span class="tag int-cur-tag">' + interestIcon(k) + ' ' + esc(interestLabel(k)) + '</span>'; }).join('')
-        : '<span class="int-cur-none">' + esc(t('int.noneShort')) + '</span>') +
-      '</div></div>';
+    if (!sel.length && !state.prefs.interestsOnboarded) {
+      /* first visit: an inline prompt instead of a blocking modal, so the guide is visible right away */
+      h += '<div class="int-prompt" id="intPrompt">' +
+        '<div class="ip-ico" aria-hidden="true">✨</div>' +
+        '<div class="ip-txt"><b>' + esc(t('int.onboardTitle')) + '</b><span>' + esc(t('int.onboardSub')) + '</span></div>' +
+        '<div class="ip-acts">' +
+          '<button type="button" class="btn primary sm" data-act="openInterestsOnboard">' + esc(t('int.promptBtn')) + '</button>' +
+          '<button type="button" class="chip int-prompt-skip" data-act="intSkip">' + esc(t('int.skip')) + '</button>' +
+        '</div></div>';
+    } else {
+      h += '<div class="int-bar">' +
+        '<button type="button" class="chip int-edit-btn" data-act="openInterests">⚙️ ' + esc(t('int.btn')) + '</button>' +
+        '<div class="int-cur">' + (sel.length
+          ? sel.map(function (k) { return '<span class="tag int-cur-tag">' + interestIcon(k) + ' ' + esc(interestLabel(k)) + '</span>'; }).join('')
+          : '<span class="int-cur-none">' + esc(t('int.noneShort')) + '</span>') +
+        '</div></div>';
+    }
     if (sel.length) {
       var recs = recList();
       h += '<section class="rec-section" id="recSection">' +
@@ -1214,13 +1225,15 @@
     var active = passActive() && state.pass.productId === p.id;
     var popular = p.key === '7';
     var buying = ui.buying === p.id;
+    var introTag = p.type === 'sub' ? 'pass.introBadgeMonthly' : 'pass.introBadge';
     return '<div class="plan-card' + (popular ? ' popular' : '') + (active ? ' current' : '') + '" data-plan="' + p.id + '">' +
       (popular ? '<span class="plan-badge">' + esc(t('pass.popular')) + '</span>' : '') +
       '<div class="plan-info">' +
         '<div class="plan-name">' + esc(t('pass.plan' + p.key)) + '</div>' +
         '<div class="plan-period">' + esc(t('pass.period' + p.key)) + '</div>' +
+        '<span class="plan-intro">' + esc(t(introTag)) + '</span>' +
       '</div>' +
-      '<div class="plan-price"><b>' + esc(priceMain(p)) + '</b><span>' + esc(priceSub(p)) + '</span></div>' +
+      '<div class="plan-price"><s class="plan-was">' + esc(priceMain(p)) + '</s><b>' + esc(introPriceMain(p)) + '</b><span>' + esc(introPriceSub(p)) + '</span></div>' +
       '<button type="button" class="btn ' + (popular ? 'primary' : 'dark') + ' sm plan-buy" data-act="buy" data-plan="' + p.id + '"' + (buying ? ' disabled' : '') + '>' +
         (buying ? esc(t('pass.buying')) : (active ? '✓ ' + esc(t('pass.active')) : esc(t('pass.buy')))) +
       '</button>' +
@@ -1259,6 +1272,7 @@
       '</div>';
 
     h += '<h2 class="sec-title">' + esc(t('pass.heading')) + '</h2>' +
+      '<div class="pass-offer"><b>' + esc(t('pass.introBanner')) + '</b></div>' +
       '<div class="plan-list">' + APP.products.map(planCard).join('') + '</div>' +
       '<p class="fine-note">' + esc(t('pass.expiryNote')) + ' ' + esc(t('pass.renewNote')) + '</p>' +
       '<button type="button" class="btn ghost restore-btn" data-act="restore">↻ ' + esc(t('pass.restore')) + '</button>' +
@@ -1482,6 +1496,7 @@
       case 'homeMode': ui.homeMode = btn.getAttribute('data-mode') === 'rank' ? 'rank' : 'explore'; render(); break;
       case 'rankCat': ui.rankCat = btn.getAttribute('data-cat') || 'all'; render({ keepScroll: true }); break;
       case 'openInterests': openInterestsSheet(false); break;
+      case 'openInterestsOnboard': openInterestsSheet(true); break;
       case 'intToggle': {
         var ik = btn.getAttribute('data-k');
         var ix = tmpInterests.indexOf(ik);
@@ -1668,7 +1683,6 @@
     I18N.setLang(I18N.detect());
     render();
     registerSW();
-    if (!state.prefs.interestsOnboarded) openInterestsSheet(true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

@@ -149,5 +149,8 @@ I18N.add('zh-CN', {
   'test.planOff': '已切换到Free（免费）模式',
   'test.payBtn': '测试：立即切换到Pro',
   'sample.r_child_vac2': '乙肝疫苗第2针',
-  'sample.r_pet_sym2': '经常抓耳朵、掉毛'
+  'sample.r_pet_sym2': '经常抓耳朵、掉毛',
+  'pay.introBadge': '🎉 首次订阅前2个月7折',
+  'pay.introNote': '前2个月每月{intro}，之后每月{regular}自动续订',
+  'pay.ctaIntro': '首2个月每月{price}，开始Pro',
 });

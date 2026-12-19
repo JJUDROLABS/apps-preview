@@ -419,4 +419,8 @@ I18N.add('ja', {
   'rate.mine': 'あなたの評価：{n}★',
   'rate.thanks': '評価を保存しました',
   'rate.aria': '{n}★をつける',
+  'pass.introBadge': '🎉 初回旅行パス 25%オフ',
+  'pass.introBadgeMonthly': '🎉 最初の2か月 25%オフ',
+  'pass.introBanner': '🎉 初回旅行パス 25%オフ — 初回決済1回に適用・月額プランは最初の2か月',
+  'int.promptBtn': '🎯 好みを選んでおすすめを見る',
 });

@@ -558,4 +558,8 @@ I18N.add('ko', {
   'rate.mine': '내 별점 {n}점',
   'rate.thanks': '별점을 남겼어요',
   'rate.aria': '별점 {n}점',
+  'pass.introBadge': '🎉 첫 여행 패스 25% 할인',
+  'pass.introBadgeMonthly': '🎉 첫 2개월 25% 할인',
+  'pass.introBanner': '🎉 첫 여행 패스 25% 할인 — 첫 결제 1회에 적용 · 월간 구독은 첫 2개월',
+  'int.promptBtn': '🎯 취향 고르고 맞춤 추천 받기',
 });

@@ -149,5 +149,8 @@ I18N.add('ja', {
   'test.planOff': 'Free（無料）モードに切り替えました',
   'test.payBtn': 'テスト：Proにすぐ切替',
   'sample.r_child_vac2': 'B型肝炎ワクチン2回目',
-  'sample.r_pet_sym2': '耳をよくかき、抜け毛がある'
+  'sample.r_pet_sym2': '耳をよくかき、抜け毛がある',
+  'pay.introBadge': '🎉 初回2か月 30%オフ',
+  'pay.introNote': '最初の2か月は{intro}/月、その後は{regular}/月で自動更新',
+  'pay.ctaIntro': '最初の2か月 {price}/月でProを開始',
 });

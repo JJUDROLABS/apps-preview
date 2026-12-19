@@ -63,6 +63,14 @@
     padding: 6px 10px; border-radius: 999px;
   }
   main { max-width: 560px; margin: 0 auto; padding: 18px 16px 0; }
+  @media (min-width: 900px) {
+    .hero-inner { max-width: 1040px; }
+    main { max-width: 1040px; padding-top: 26px; }
+    main .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+    main .app { height: 100%; }
+    .note { max-width: 1040px; margin-left: auto; margin-right: auto; }
+    .site-foot { margin-bottom: 24px; }
+  }
   .apps { display: flex; flex-direction: column; gap: 14px; }
   .app {
     background: var(--card);
@@ -134,9 +142,9 @@
     <div class="hero-inner">
       <span class="eyebrow">● PREVIEW BUILD · 테스트 버전</span>
       <h1>앱 테스트 허브<span>App Preview Hub — 6 apps, one link</span></h1>
-      <p>출시를 준비 중인 앱 6종을 스마트폰에서 바로 열어 써볼 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
+      <p>출시를 준비 중인 앱 6종을 아이폰·안드로이드·PC 브라우저에서 바로 열어 써볼 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
       <div class="count-row">
-        <span class="chip">📱 아이폰·안드로이드 웹앱</span>
+        <span class="chip">📱 아이폰 · 안드로이드 · PC 웹앱</span>
         <span class="chip">🌐 10개국어 지원</span>
         <span class="chip">🔒 가입 없음 · 무료 체험</span>
       </div>
@@ -164,7 +172,7 @@
           <div class="price">
             <div class="price-label">PRICE</div>
             <div class="price-main">무료 체험 · Pro ₩6,900/월</div>
-            <div class="price-sub">$4.99 / month</div>
+            <div class="price-sub">$4.99 / month · 첫 가입 2개월 30% OFF → ₩4,800/월</div>
           </div>
           <a class="open" href="carelog/">테스트 열기 →</a>
         </div>
@@ -188,7 +196,7 @@
           <div class="price">
             <div class="price-label">PRICE</div>
             <div class="price-main">무료 체험 · Pro ₩7,900/월</div>
-            <div class="price-sub">$5.99 / month</div>
+            <div class="price-sub">$5.99 / month · 첫 가입 2개월 30% OFF → ₩5,500/월</div>
           </div>
           <a class="open" href="voiceflow/">테스트 열기 →</a>
         </div>
@@ -212,7 +220,7 @@
           <div class="price">
             <div class="price-label">PRICE</div>
             <div class="price-main">무료 체험 · Pro ₩9,900/월</div>
-            <div class="price-sub">$7.99 / month</div>
+            <div class="price-sub">$7.99 / month · 첫 가입 2개월 30% OFF → ₩6,900/월</div>
           </div>
           <a class="open" href="bizpocket/">테스트 열기 →</a>
         </div>
@@ -236,7 +244,7 @@
           <div class="price">
             <div class="price-label">PRICE</div>
             <div class="price-main">무료 체험 · PRO ₩3,900/월</div>
-            <div class="price-sub">첫 3개월 ₩2,900/월</div>
+            <div class="price-sub">첫 가입 3개월 25% OFF → ₩2,900/월</div>
           </div>
           <a class="open" href="tcg-packlog/">테스트 열기 →</a>
         </div>
@@ -262,7 +270,7 @@
           <div class="price">
             <div class="price-label">PRICE</div>
             <div class="price-main">Starter $19 · Pro $39</div>
-            <div class="price-sub">Agency $99 / month · 연 20% 할인</div>
+            <div class="price-sub">Agency $99 / month · 연 20% 할인 · 첫 가입 2개월 30% OFF</div>
           </div>
           <a class="open" href="autopost-studio/">테스트 열기 →</a>
         </div>
@@ -286,8 +294,8 @@
         <div class="foot">
           <div class="price">
             <div class="price-label">PASS</div>
-            <div class="price-main">3일 $3.99 · 7일 $6.99 · 14일 $9.99</div>
-            <div class="price-sub">무료 미리보기 · 월간 $4.99 (₩5,500~₩13,500)</div>
+            <div class="price-main">3일 $2.99 · 7일 $4.99 · 14일 $7.99</div>
+            <div class="price-sub">무료 미리보기 · 월간 $11.99 (₩3,900~₩15,900) · 첫 패스 25% OFF</div>
           </div>
           <a class="open" href="k-local-pass/">테스트 열기 →</a>
         </div>
@@ -300,8 +308,10 @@
       <ul>
         <li>이 주소는 <strong>테스트(미리보기) 버전</strong>입니다. 실제 결제는 일어나지 않으며, 결제 화면은 테스트 모드로 동작합니다.</li>
         <li>입력한 기록은 서버가 아니라 <strong>내 브라우저에만</strong> 저장됩니다.</li>
-        <li>아이폰 <strong>사파리 → 공유 → 홈 화면에 추가</strong>를 하면 일반 앱처럼 전체 화면으로 열립니다.</li>
+        <li><strong>홈 화면에 앱처럼 설치</strong> — 아이폰은 <strong>Safari → 공유 → 홈 화면에 추가</strong>, 안드로이드는 <strong>Chrome → ⋮ 메뉴 → 홈 화면에 추가(또는 앱 설치)</strong>를 누르면 일반 앱처럼 전체 화면으로 열립니다.</li>
+        <li><strong>PC·태블릿</strong>에서는 Chrome·Edge·Safari 등 어느 브라우저에서도 중앙 정렬된 앱 화면으로 보이며, Chrome·Edge 주소창의 <strong>설치 아이콘(또는 메뉴 → 앱 설치)</strong>으로 데스크톱 앱처럼 열 수도 있습니다.</li>
         <li>앱마다 무료 사용 한도가 있습니다. 각 앱의 <strong>더보기(또는 요금제) → Free / Pro 테스트 전환</strong>으로 무료 잠금과 Pro 해제를 바로 체험해 보세요.</li>
+        <li>유료 구독 5종은 <strong>첫 가입 2개월 30% 할인</strong>(TCG PackLog Pro는 첫 3개월 25% 할인), K-Local Pass는 <strong>첫 여행 패스 25% 할인</strong> 배지와 정가 취소선이 요금제 화면에 표시됩니다. 실제 결제 시 Google Play 도입 가격(Introductory price)으로 설정합니다.</li>
       </ul>
     </section>
 

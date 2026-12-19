@@ -419,4 +419,8 @@ I18N.add('pt', {
   'rate.mine': 'Sua avaliação: {n}★',
   'rate.thanks': 'Avaliação salva',
   'rate.aria': 'Avaliar {n}★',
+  'pass.introBadge': '🎉 25% off no primeiro passe de viagem',
+  'pass.introBadgeMonthly': '🎉 Primeiros 2 meses com 25% de desconto',
+  'pass.introBanner': '🎉 25% off no primeiro passe de viagem — só na primeira compra · plano mensal: 2 primeiros meses',
+  'int.promptBtn': '🎯 Escolha seus gostos e receba recomendações',
 });

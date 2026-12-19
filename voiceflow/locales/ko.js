@@ -152,5 +152,8 @@ I18N.add('ko', {
   'test.planDesc': '결제 없이 Free와 Pro 화면을 바로 바꿔 잠금·해제를 체험할 수 있어요',
   'test.planOn': 'Pro 테스트 모드로 전환했어요',
   'test.planOff': 'Free(무료) 모드로 전환했어요',
-  'test.payBtn': '테스트: Pro로 바로 전환'
+  'test.payBtn': '테스트: Pro로 바로 전환',
+  'pay.introBadge': '🎉 첫 가입 2개월 30% 할인',
+  'pay.introNote': '첫 2개월 {intro}/월, 이후 {regular}/월로 자동 갱신',
+  'pay.ctaIntro': '첫 2개월 {price}/월로 Pro 시작하기',
 });

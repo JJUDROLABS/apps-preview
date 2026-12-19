@@ -72,7 +72,7 @@ window.AP_I18N_B = {
       del: "Eliminar",
     },
     pricing: {
-      eyebrow: "Precios", title: "Un mes de contenido por dos cafés",
+      eyebrow: "Precios", title: "Un mes de contenido por el precio de un café al día",
       sub: "Cancela cuando quieras. La prueba gratis no pide tarjeta. Los pagos van por Lemon Squeezy (global) o Stripe.",
       monthly: "Mensual", annual: "Anual · 2 meses gratis",
       save: "Ahorra 20 %", popular: "Más popular", perMonth: "/mes", perYear: "/año", annualNote: "pago anual",
@@ -198,7 +198,7 @@ window.AP_I18N_B = {
       del: "Löschen",
     },
     pricing: {
-      eyebrow: "Preise", title: "Ein Monat Content für zwei Kaffee",
+      eyebrow: "Preise", title: "Ein Monat Content zum Preis eines täglichen Kaffees",
       sub: "Jederzeit kündbar. Die Testphase braucht keine Karte. Zahlung über Lemon Squeezy (global) oder Stripe.",
       monthly: "Monatlich", annual: "Jährlich · 2 Monate gratis",
       save: "20 % sparen", popular: "Beliebt", perMonth: "/Mon.", perYear: "/Jahr", annualNote: "jährliche Zahlung",
@@ -324,7 +324,7 @@ window.AP_I18N_B = {
       del: "Supprimer",
     },
     pricing: {
-      eyebrow: "Tarifs", title: "Un mois de contenu pour deux cafés",
+      eyebrow: "Tarifs", title: "Un mois de contenu pour le prix d'un café par jour",
       sub: "Annulable à tout moment. L'essai gratuit ne demande pas de carte. Paiement via Lemon Squeezy (global) ou Stripe.",
       monthly: "Mensuel", annual: "Annuel · 2 mois offerts",
       save: "20 % d'économie", popular: "Le plus choisi", perMonth: "/mois", perYear: "/an", annualNote: "paiement annuel",
@@ -450,7 +450,7 @@ window.AP_I18N_B = {
       del: "Excluir",
     },
     pricing: {
-      eyebrow: "Preços", title: "Um mês de conteúdo por dois cafés",
+      eyebrow: "Preços", title: "Um mês de conteúdo pelo preço de um café por dia",
       sub: "Cancele quando quiser. O teste grátis não pede cartão. Pagamentos via Lemon Squeezy (global) ou Stripe.",
       monthly: "Mensal", annual: "Anual · 2 meses grátis",
       save: "Economize 20%", popular: "Mais popular", perMonth: "/mês", perYear: "/ano", annualNote: "cobrança anual",
@@ -576,7 +576,7 @@ window.AP_I18N_B = {
       del: "Xóa",
     },
     pricing: {
-      eyebrow: "Bảng giá", title: "Một tháng nội dung bằng hai ly cà phê",
+      eyebrow: "Bảng giá", title: "Một tháng nội dung bằng giá một ly cà phê mỗi ngày",
       sub: "Hủy bất cứ lúc nào. Dùng thử miễn phí không cần thẻ. Thanh toán qua Lemon Squeezy (toàn cầu) hoặc Stripe.",
       monthly: "Hàng tháng", annual: "Hàng năm · tặng 2 tháng",
       save: "Tiết kiệm 20%", popular: "Phổ biến nhất", perMonth: "/tháng", perYear: "/năm", annualNote: "thanh toán năm",

@@ -196,5 +196,8 @@ I18N.add('zh-TW', {
   'test.planDesc': '無需付款，立即切換Free與Pro，體驗鎖定與解鎖效果',
   'test.planOn': '已切換到Pro測試模式',
   'test.planOff': '已切換到Free（免費）模式',
-  'test.payBtn': '測試：立即切換到Pro'
+  'test.payBtn': '測試：立即切換到Pro',
+  'pay.introBadge': '🎉 首次訂閱前2個月7折',
+  'pay.introNote': '前2個月每月{intro}，之後每月{regular}自動續訂',
+  'pay.ctaIntro': '首2個月每月{price}，開始Pro',
 });

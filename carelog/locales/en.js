@@ -149,5 +149,8 @@ I18N.add('en', {
   'test.planOff': 'Switched to Free mode',
   'test.payBtn': 'Test: switch to Pro instantly',
   'sample.r_child_vac2': 'Hepatitis B vaccination, 2nd dose',
-  'sample.r_pet_sym2': 'Scratching ears often and some fur loss'
+  'sample.r_pet_sym2': 'Scratching ears often and some fur loss',
+  'pay.introBadge': '🎉 First 2 months 30% off',
+  'pay.introNote': '{intro}/mo for the first 2 months, then {regular}/mo · renews automatically',
+  'pay.ctaIntro': 'Start Pro · {price}/mo for the first 2 months',
 });

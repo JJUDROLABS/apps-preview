@@ -419,4 +419,8 @@ I18N.add('zh-CN', {
   'rate.mine': '我的评分：{n}★',
   'rate.thanks': '已保存评分',
   'rate.aria': '评分 {n}★',
+  'pass.introBadge': '🎉 首个旅行通票立减25%',
+  'pass.introBadgeMonthly': '🎉 前2个月立减25%',
+  'pass.introBanner': '🎉 首个旅行通票立减25% — 仅限首次购买 · 月付前2个月同享',
+  'int.promptBtn': '🎯 选择喜好，获取推荐',
 });

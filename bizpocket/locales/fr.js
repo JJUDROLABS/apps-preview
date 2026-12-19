@@ -196,5 +196,8 @@ I18N.add('fr', {
   'test.planDesc': 'Passez instantanément de Free à Pro sans paiement pour essayer les fonctions verrouillées et débloquées',
   'test.planOn': 'Passé en mode test Pro',
   'test.planOff': 'Passé en mode Free (gratuit)',
-  'test.payBtn': 'Test : passer à Pro immédiatement'
+  'test.payBtn': 'Test : passer à Pro immédiatement',
+  'pay.introBadge': '🎉 2 premiers mois : -30 %',
+  'pay.introNote': '{intro}/mois les 2 premiers mois, puis {regular}/mois · renouvellement automatique',
+  'pay.ctaIntro': 'Commencer Pro · {price}/mois les 2 premiers mois',
 });

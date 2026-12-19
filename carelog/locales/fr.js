@@ -149,5 +149,8 @@ I18N.add('fr', {
   'test.planOff': 'Passé en mode Free (gratuit)',
   'test.payBtn': 'Test : passer à Pro immédiatement',
   'sample.r_child_vac2': 'Vaccination hépatite B, 2e dose',
-  'sample.r_pet_sym2': 'Se gratte souvent les oreilles, un peu de perte de poils'
+  'sample.r_pet_sym2': 'Se gratte souvent les oreilles, un peu de perte de poils',
+  'pay.introBadge': '🎉 2 premiers mois : -30 %',
+  'pay.introNote': '{intro}/mois les 2 premiers mois, puis {regular}/mois · renouvellement automatique',
+  'pay.ctaIntro': 'Commencer Pro · {price}/mois les 2 premiers mois',
 });

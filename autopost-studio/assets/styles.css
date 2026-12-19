@@ -407,3 +407,17 @@ ul { margin: 0; padding: 0; list-style: none; }
 .lock-s { font-size: 12.5px; color: var(--muted); line-height: 1.55; max-width: 320px; }
 .lock-overlay .btn { margin-top: 4px; }
 .is-locked .planner-form, .is-locked .planner-tools { opacity: .45; }
+
+/* ===== Intro offer (first 2 months 30% off) + multi-OS polish ===== */
+.hero h1 { text-wrap: balance; }
+html[lang="ko"] .hero h1 { word-break: keep-all; }
+.lang-select select { min-height: 44px; }
+@media (max-width: 719px) { .lang-select select { min-height: 44px; } }
+.intro-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 14px 0 16px; padding: 12px 16px; border-radius: 14px;
+  background: linear-gradient(120deg, rgba(251, 191, 36, .16), rgba(99, 102, 241, .20)); border: 1px solid rgba(251, 191, 36, .45);
+  color: #fde68a; font-size: 13.5px; font-weight: 700; line-height: 1.45; }
+.intro-banner b { font-weight: 800; color: #fff; }
+.intro-banner span { color: #fde68a; font-weight: 600; }
+.price .price-was { font-size: 16px; font-weight: 700; color: var(--dim); text-decoration: line-through; text-decoration-color: #f472b6; text-decoration-thickness: 2px; margin-right: 4px; letter-spacing: 0; }
+.price-intro { color: #fbbf24; font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+.note.intro-note { color: #fde68a; background: rgba(251, 191, 36, .14); border-color: rgba(251, 191, 36, .4); }

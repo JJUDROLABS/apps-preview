@@ -419,4 +419,8 @@ I18N.add('fr', {
   'rate.mine': 'Votre note : {n}★',
   'rate.thanks': 'Note enregistrée',
   'rate.aria': 'Noter {n}★',
+  'pass.introBadge': '🎉 -25 % sur votre premier pass voyage',
+  'pass.introBadgeMonthly': '🎉 2 premiers mois : -25 %',
+  'pass.introBanner': '🎉 -25 % sur votre premier pass voyage — premier achat uniquement · abonnement mensuel : 2 premiers mois',
+  'int.promptBtn': '🎯 Choisissez vos goûts, recevez des recommandations',
 });

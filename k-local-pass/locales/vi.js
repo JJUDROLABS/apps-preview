@@ -419,4 +419,8 @@ I18N.add('vi', {
   'rate.mine': 'Đánh giá của bạn: {n}★',
   'rate.thanks': 'Đã lưu đánh giá',
   'rate.aria': 'Cho {n}★',
+  'pass.introBadge': '🎉 Giảm 25% cho vé du lịch đầu tiên',
+  'pass.introBadgeMonthly': '🎉 2 tháng đầu giảm 25%',
+  'pass.introBanner': '🎉 Giảm 25% cho vé du lịch đầu tiên — chỉ lần mua đầu · gói tháng: 2 tháng đầu',
+  'int.promptBtn': '🎯 Chọn sở thích, nhận gợi ý',
 });

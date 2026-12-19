@@ -196,5 +196,8 @@ I18N.add('pt', {
   'test.planDesc': 'Alterne entre Free e Pro na hora, sem pagamento, para testar recursos bloqueados e liberados',
   'test.planOn': 'Alternado para o modo de teste Pro',
   'test.planOff': 'Alternado para o modo Free (grátis)',
-  'test.payBtn': 'Teste: mudar para Pro na hora'
+  'test.payBtn': 'Teste: mudar para Pro na hora',
+  'pay.introBadge': '🎉 Primeiros 2 meses com 30% de desconto',
+  'pay.introNote': '{intro}/mês nos 2 primeiros meses, depois {regular}/mês · renovação automática',
+  'pay.ctaIntro': 'Começar o Pro · {price}/mês nos 2 primeiros meses',
 });

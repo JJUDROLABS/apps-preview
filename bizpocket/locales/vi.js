@@ -196,5 +196,8 @@ I18N.add('vi', {
   'test.planDesc': 'Chuyển ngay giữa Free và Pro không cần thanh toán để thử tính năng khóa và mở khóa',
   'test.planOn': 'Đã chuyển sang chế độ thử Pro',
   'test.planOff': 'Đã chuyển sang chế độ Free (miễn phí)',
-  'test.payBtn': 'Thử: chuyển sang Pro ngay'
+  'test.payBtn': 'Thử: chuyển sang Pro ngay',
+  'pay.introBadge': '🎉 2 tháng đầu giảm 30%',
+  'pay.introNote': '2 tháng đầu {intro}/tháng, sau đó {regular}/tháng · tự động gia hạn',
+  'pay.ctaIntro': 'Bắt đầu Pro · {price}/tháng cho 2 tháng đầu',
 });
