@@ -1,0 +1,480 @@
+/* AutoPost Studio — localized script templates (part A)
+   ko, en, ja, zh-CN, zh-TW
+   Each niche: label, hooks[3], beats[5] {s: line, v: visual direction}, cta, tags[6], title
+   Placeholder {kw} is replaced with the user's keyword. */
+window.AP_TEMPLATES_A = {
+  ko: {
+    niches: {
+      food: {
+        label: "동네 맛집",
+        hooks: [
+          "이 동네에서 {kw} 모르면 진짜 손해예요.",
+          "{kw}, 줄 서기 전에 딱 하나만 확인하세요.",
+          "3년 단골도 몰랐던 {kw}의 비밀.",
+        ],
+        beats: [
+          { s: "오늘 소개할 곳은 {kw}. 간판은 평범한데 문을 열면 분위기가 다릅니다.", v: "입구 클로즈업 → 간판 → 문 열리는 컷 (3초)" },
+          { s: "첫 번째 포인트는 기본기. 국물 한 숟갈에 실력이 드러납니다.", v: "숟가락으로 국물 떠 올리는 슬로우 컷" },
+          { s: "가격 대비 양을 보세요. 이 조합이면 두 명도 배부릅니다.", v: "메뉴판 → 상 차려지는 컷 → 가격 자막" },
+          { s: "현지인은 이 시간대를 피합니다. 기다리지 않고 먹는 법은 따로 있어요.", v: "매장 안 손님 수와 시계 자막" },
+          { s: "주문 팁: {kw}에서 가장 실패 없는 조합은 이겁니다.", v: "메뉴를 손으로 가리키는 컷" },
+        ],
+        cta: "저장해 두고 이번 주말에 가 보세요. 다음 편은 숨은 메뉴입니다.",
+        tags: ["#동네맛집", "#숨은맛집", "#가성비맛집", "#{kw}", "#로컬맛집", "#먹스타그램"],
+        title: "{kw} 다녀왔습니다 — 가기 전에 꼭 알아야 할 3가지",
+      },
+      mystery: {
+        label: "미스터리",
+        hooks: [
+          "아무도 끝까지 설명하지 못한 사건이 있습니다.",
+          "{kw}, 공식 기록에는 세 줄만 남아 있습니다.",
+          "이 사건, 검색해도 나오지 않는 부분이 있습니다.",
+        ],
+        beats: [
+          { s: "지금부터 {kw} 사건을 시간 순서대로 정리합니다.", v: "낡은 신문·지도 클로즈업, 저조도 톤" },
+          { s: "첫 번째 이상한 점. 그날 밤, 기록된 시간과 목격자 진술이 40분 어긋납니다.", v: "시계 초침 → 타임라인 자막" },
+          { s: "경찰은 실종으로 적었지만, 가족은 끝까지 그 말을 믿지 않았습니다.", v: "문서 확대, 손글씨 메모" },
+          { s: "그리고 20년 뒤, 같은 장소에서 같은 내용의 신고가 다시 들어옵니다.", v: "지도 핀 두 개가 겹치는 화면" },
+          { s: "가장 설득력 있는 설명은 이렇습니다. 하지만 결정적인 한 가지가 빠져 있습니다.", v: "증거 사진 나열 → 물음표 자막" },
+        ],
+        cta: "다음 편에서 그 한 가지를 따라갑니다. 구독하고 알림을 켜 두세요.",
+        tags: ["#미스터리", "#실화", "#사건파일", "#{kw}", "#다큐", "#괴담"],
+        title: "설명되지 않는 {kw} — 기록에 남은 3가지 모순",
+      },
+      history: {
+        label: "역사",
+        hooks: [
+          "{kw}, 교과서에는 한 줄로 끝난 이야기입니다.",
+          "이 결정 하나가 지금 우리 생활을 바꿨습니다.",
+          "{kw}의 뒷이야기는 생각보다 훨씬 위험했습니다.",
+        ],
+        beats: [
+          { s: "오늘은 {kw}입니다. 사료에 남은 문장부터 보겠습니다.", v: "고문서·지도 클로즈업, 세피아 톤" },
+          { s: "당시 사람들이 실제로 걱정한 것은 전쟁이 아니라 밥과 세금이었습니다.", v: "시장·회계 장부 컷" },
+          { s: "기록에는 빠져 있지만, 이 사람의 편지에 결정적 장면이 남아 있습니다.", v: "편지 필체 확대, 낭독 자막" },
+          { s: "결과는 모두가 아는 그 사건으로 이어집니다. 다만 원인은 정반대로 기록됐습니다.", v: "연표 애니메이션" },
+          { s: "오늘 우리가 쓰는 말과 제도 중 세 가지가 여기서 시작됐습니다.", v: "현재 사진과 옛 그림 교차" },
+        ],
+        cta: "이런 뒷이야기가 더 궁금하면 팔로우해 주세요. 다음 편은 같은 시대의 다른 인물입니다.",
+        tags: ["#역사", "#역사이야기", "#교과서밖", "#{kw}", "#세계사", "#지식"],
+        title: "{kw}, 교과서가 생략한 장면",
+      },
+      money: {
+        label: "재테크",
+        hooks: [
+          "{kw}, 5분만 투자해서 확인하세요.",
+          "월급은 그대로인데 통장이 마르는 이유는 세 가지입니다.",
+          "{kw} 초보가 가장 먼저 하는 실수부터 말합니다.",
+        ],
+        beats: [
+          { s: "{kw} 이야기부터. 숫자 하나만 바꿔도 결과가 달라집니다.", v: "계산기 화면 → 숫자 자막" },
+          { s: "월 30만 원을 20년 넣으면 원금 7,200만 원, 이자가 붙으면 차이가 커집니다.", v: "표와 그래프, 실제 계산 예시" },
+          { s: "첫 단계는 자동이체, 두 번째는 수수료 확인, 세 번째는 1년에 한 번 점검입니다.", v: "체크리스트 3개 순차 표시" },
+          { s: "가장 흔한 실수는 수익률만 보고 수수료를 빼먹는 것입니다.", v: "수수료 0.5%가 미치는 영향 비교" },
+          { s: "오늘 할 일은 하나입니다. 지금 쓰는 계좌의 수수료를 확인하세요.", v: "앱 화면 따라가기" },
+        ],
+        cta: "저장해 두고 이번 주에 한 번만 확인해 보세요. 다음 편은 세금 편입니다.",
+        tags: ["#재테크", "#돈관리", "#적립식투자", "#{kw}", "#금융상식", "#월급관리"],
+        title: "{kw} — 초보가 먼저 확인할 3가지 숫자",
+      },
+      shop: {
+        label: "쇼핑몰",
+        hooks: [
+          "{kw}, 사기 전에 이 세 가지만 보세요.",
+          "광고만 믿고 샀다가 후회하는 이유가 있습니다.",
+          "{kw} 실제 후기, 장점과 단점을 다 말합니다.",
+        ],
+        beats: [
+          { s: "오늘은 {kw}를 직접 써 보고 정리했습니다.", v: "제품 언박싱, 손에 들고 시작" },
+          { s: "좋은 점부터. 이 부분은 가격대를 생각하면 확실히 낫습니다.", v: "디테일 클로즈업 3컷" },
+          { s: "아쉬운 점도 있습니다. 이건 사기 전에 꼭 알아야 합니다.", v: "단점 자막과 실제 사용 장면" },
+          { s: "이런 분에게 맞고, 이런 분에게는 권하지 않습니다.", v: "체크/엑스 아이콘 비교" },
+          { s: "가격은 지금 기준이고, 구성품은 이렇게 들어 있습니다.", v: "구성품 나열 + 가격 자막" },
+        ],
+        cta: "링크는 프로필에 있습니다. 필요 없는 분은 저장만 해 두세요.",
+        tags: ["#쇼핑", "#제품리뷰", "#언박싱", "#{kw}", "#가성비", "#추천템"],
+        title: "{kw} 2주 사용 후기 — 좋은 점과 아쉬운 점",
+      },
+    },
+  },
+
+  en: {
+    niches: {
+      food: {
+        label: "Local food",
+        hooks: [
+          "If you don't know {kw}, you're missing out.",
+          "Before you queue at {kw}, check this one thing.",
+          "The secret a three-year regular never noticed at {kw}.",
+        ],
+        beats: [
+          { s: "This is {kw}. The sign is plain, but step inside and it's a different place.", v: "Entrance close-up → sign → door opening (3s)" },
+          { s: "Point one is the basics. One spoon of the broth tells you everything.", v: "Slow-motion spoon lift" },
+          { s: "Look at portion versus price. This combo feeds two.", v: "Menu → table spread → price caption" },
+          { s: "Locals avoid this hour. Here's how to eat without waiting.", v: "Filled seats and a clock caption" },
+          { s: "Order tip: the safest combo at {kw} is this one.", v: "Hand pointing at dishes" },
+        ],
+        cta: "Save this and go this weekend. Next up: the hidden menu.",
+        tags: ["#foodie", "#hiddengems", "#localeats", "#{kw}", "#streetfood", "#foodreels"],
+        title: "We tried {kw} — 3 things to know before you go",
+      },
+      mystery: {
+        label: "Mystery",
+        hooks: [
+          "There is a case nobody has fully explained.",
+          "The official file on {kw} is only three lines long.",
+          "There is a part of this story you will not find online.",
+        ],
+        beats: [
+          { s: "Here is {kw}, in the order the records were made.", v: "Old newspaper and map, low light" },
+          { s: "First anomaly: that night, the logged time and the witnesses are 40 minutes apart.", v: "Clock hand → timeline caption" },
+          { s: "Police filed it as a disappearance. The family never accepted that word.", v: "Document zoom, handwritten note" },
+          { s: "Twenty years later, the same report comes in from the same place.", v: "Two map pins overlapping" },
+          { s: "The most convincing explanation is this. But one detail does not fit.", v: "Evidence photos → question mark" },
+        ],
+        cta: "Next episode follows that one detail. Subscribe and turn on alerts.",
+        tags: ["#mystery", "#truestory", "#coldcase", "#{kw}", "#documentary", "#unsolved"],
+        title: "The unexplained {kw} — three contradictions on record",
+      },
+      history: {
+        label: "History",
+        hooks: [
+          "{kw}: in the textbook, it is one line.",
+          "One decision from then still runs your daily life.",
+          "The backstory of {kw} was far more dangerous than it sounds.",
+        ],
+        beats: [
+          { s: "Today: {kw}. Start with the sentence left in the archive.", v: "Manuscript and map, sepia tone" },
+          { s: "What people actually worried about was not war. It was bread and taxes.", v: "Market and ledger shots" },
+          { s: "The official record skips it, but this letter keeps the decisive scene.", v: "Letter handwriting, read-aloud captions" },
+          { s: "It ends in the event everyone knows. Only the cause was recorded backwards.", v: "Animated timeline" },
+          { s: "Three words and rules we still use today started right here.", v: "Modern photo cuts against old painting" },
+        ],
+        cta: "Follow for more backstories. Next: another figure from the same era.",
+        tags: ["#history", "#historyfacts", "#beyondthetextbook", "#{kw}", "#worldhistory", "#didyouknow"],
+        title: "{kw}: the scene the textbook left out",
+      },
+      money: {
+        label: "Money",
+        hooks: [
+          "{kw}: five minutes now saves you a lot later.",
+          "Your salary did not change. Here is why the account still empties.",
+          "The first mistake every {kw} beginner makes.",
+        ],
+        beats: [
+          { s: "Start with {kw}. Change one number and the outcome moves.", v: "Calculator screen → number caption" },
+          { s: "Put aside $300 a month for 20 years and the interest does more than the deposits.", v: "Table and compounding graph" },
+          { s: "Step one is automation, step two is fees, step three is one yearly review.", v: "Three-item checklist" },
+          { s: "The common mistake is chasing returns and ignoring fees.", v: "0.5% fee impact comparison" },
+          { s: "Today, do one thing: check the fee on the account you already use.", v: "Screen walkthrough" },
+        ],
+        cta: "Save this and check once this week. Next episode: tax.",
+        tags: ["#personalfinance", "#moneytips", "#investing", "#{kw}", "#savings", "#financialliteracy"],
+        title: "{kw}: the three numbers beginners should check first",
+      },
+      shop: {
+        label: "E-commerce",
+        hooks: [
+          "Before you buy {kw}, look at these three things.",
+          "Here is why people regret buying from the ad alone.",
+          "An honest {kw} review: the good and the bad.",
+        ],
+        beats: [
+          { s: "We used {kw} ourselves and wrote down what happened.", v: "Unboxing, product in hand" },
+          { s: "The good first. For this price, this part is clearly better.", v: "Three detail close-ups" },
+          { s: "There is a downside. You should know it before you pay.", v: "Drawback caption over real use" },
+          { s: "It fits these people. I would not recommend it to those.", v: "Check and cross comparison" },
+          { s: "Here is today's price and exactly what is in the box.", v: "Contents laid out + price caption" },
+        ],
+        cta: "Link is in the profile. If you don't need it, just save it.",
+        tags: ["#productreview", "#unboxing", "#shopping", "#{kw}", "#honestreview", "#musthave"],
+        title: "{kw}: two weeks later — what works, what doesn't",
+      },
+    },
+  },
+
+  ja: {
+    niches: {
+      food: {
+        label: "地元グルメ",
+        hooks: [
+          "この街で{kw}を知らないと、かなり損します。",
+          "{kw}、並ぶ前にこれだけは確認して。",
+          "3年の常連も知らなかった{kw}の秘密。",
+        ],
+        beats: [
+          { s: "今日の舞台は{kw}。看板は普通なのに、扉を開けると空気が変わります。", v: "入口アップ→看板→扉が開く（3秒）" },
+          { s: "ポイントは基本。スープをひと口すくえば実力がわかります。", v: "スプーンですくうスロー映像" },
+          { s: "値段に対する量を見てください。この組み合わせなら2人でも足ります。", v: "メニュー→料理が並ぶカット→価格テロップ" },
+          { s: "地元の人はこの時間を避けます。待たずに食べるコツは別にあります。", v: "席の埋まり具合と時計テロップ" },
+          { s: "注文のコツ：{kw}で一番外さない組み合わせはこれ。", v: "料理を指差すカット" },
+        ],
+        cta: "保存して週末に行ってみてください。次回は裏メニュー編です。",
+        tags: ["#グルメ", "#穴場", "#コスパ最強", "#{kw}", "#食べ歩き", "#リール"],
+        title: "{kw}に行ってきた — 行く前に知るべき3つ",
+      },
+      mystery: {
+        label: "ミステリー",
+        hooks: [
+          "誰も最後まで説明できない事件があります。",
+          "{kw}、公式記録にはたった三行しか残っていません。",
+          "この事件、検索しても出てこない部分があります。",
+        ],
+        beats: [
+          { s: "これから{kw}事件を時系列で整理します。", v: "古い新聞と地図、低い照明" },
+          { s: "最初の違和感。あの夜、記録された時刻と目撃証言は40分ずれています。", v: "時計の針→タイムラインのテロップ" },
+          { s: "警察は失踪として処理しました。家族は最後までその言葉を信じませんでした。", v: "資料の拡大、手書きメモ" },
+          { s: "そして20年後、同じ場所から同じ内容の通報が再び入ります。", v: "重なる2つの地図ピン" },
+          { s: "最も説得力のある説明はこれです。ただ、決定的な一点が抜けています。", v: "証拠写真→疑問符テロップ" },
+        ],
+        cta: "次回はその一点を追います。登録と通知をお願いします。",
+        tags: ["#ミステリー", "#実話", "#未解決事件", "#{kw}", "#ドキュメンタリー", "#都市伝説"],
+        title: "説明できない{kw} — 記録に残った3つの矛盾",
+      },
+      history: {
+        label: "歴史",
+        hooks: [
+          "{kw}、教科書では一行で終わる話です。",
+          "あの決断ひとつが、今の暮らしを変えました。",
+          "{kw}の裏側は、思うよりずっと危険でした。",
+        ],
+        beats: [
+          { s: "今日は{kw}。史料に残った一文から見ていきます。", v: "古文書と地図、セピア調" },
+          { s: "当時の人が本当に心配していたのは戦争ではなく、米と税でした。", v: "市場と会計簿のカット" },
+          { s: "公式記録にはないのに、この人物の手紙に決定的な場面が残っています。", v: "手紙の筆跡アップ、朗読テロップ" },
+          { s: "結末は誰もが知るあの事件です。ただ原因は正反対に記録されました。", v: "年表アニメーション" },
+          { s: "今の私たちが使う言葉と制度のうち三つが、ここから始まりました。", v: "現在の写真と古い絵を交互に" },
+        ],
+        cta: "続きが気になる方はフォローを。次回は同じ時代の別の人物です。",
+        tags: ["#歴史", "#歴史解説", "#教科書の外", "#{kw}", "#世界史", "#雑学"],
+        title: "{kw}、教科書が省いた場面",
+      },
+      money: {
+        label: "お金",
+        hooks: [
+          "{kw}、5分だけ確認してみてください。",
+          "給料は変わらないのに口座が減る理由は三つあります。",
+          "{kw}初心者が最初にやる失敗から話します。",
+        ],
+        beats: [
+          { s: "{kw}の話から。数字をひとつ変えるだけで結果が変わります。", v: "電卓画面→数字テロップ" },
+          { s: "月3万円を20年なら元本720万円。利息が加わると差はもっと開きます。", v: "表と複利グラフ" },
+          { s: "第一歩は自動積立、二つ目は手数料の確認、三つ目は年に一度の点検です。", v: "チェックリスト3項目" },
+          { s: "一番よくある失敗は、利回りだけ見て手数料を忘れることです。", v: "手数料0.5%の影響比較" },
+          { s: "今日やることは一つ。今使っている口座の手数料を見てください。", v: "アプリ画面の操作" },
+        ],
+        cta: "保存して、今週一度だけ確認してみてください。次回は税金編です。",
+        tags: ["#資産形成", "#お金の勉強", "#積立投資", "#{kw}", "#節約", "#家計管理"],
+        title: "{kw} — 初心者がまず確認する3つの数字",
+      },
+      shop: {
+        label: "通販",
+        hooks: [
+          "{kw}、買う前にこの3つだけ見てください。",
+          "広告だけで買って後悔する理由があります。",
+          "{kw}の実際のレビュー、良い点も悪い点も話します。",
+        ],
+        beats: [
+          { s: "今日は{kw}を自分で使ってまとめました。", v: "開封、手に持ってスタート" },
+          { s: "良い点から。この部分は価格を考えると確かに強いです。", v: "ディテールのアップ3カット" },
+          { s: "残念な点もあります。買う前に知っておくべきです。", v: "短所テロップと実際の使用シーン" },
+          { s: "こういう人には合います。こういう人にはおすすめしません。", v: "チェックとバツの比較" },
+          { s: "価格は現在のもので、同梱物はこちらです。", v: "同梱物の並べ方＋価格テロップ" },
+        ],
+        cta: "リンクはプロフィールにあります。不要な方は保存だけどうぞ。",
+        tags: ["#商品レビュー", "#開封動画", "#通販", "#{kw}", "#コスパ", "#おすすめ"],
+        title: "{kw}を2週間使った感想 — 良い点と残念な点",
+      },
+    },
+  },
+
+  "zh-CN": {
+    niches: {
+      food: {
+        label: "本地美食",
+        hooks: [
+          "在这条街不知道{kw}，真的会吃亏。",
+          "{kw}排队之前，先确认这一件事。",
+          "三年老客都没发现的{kw}秘密。",
+        ],
+        beats: [
+          { s: "今天的主角是{kw}。招牌很普通，推门进去却完全不同。", v: "门口特写→招牌→推门镜头（3秒）" },
+          { s: "第一点是基本功。一勺汤就能看出实力。", v: "慢动作舀汤" },
+          { s: "看分量和价格。这个组合两个人也够。", v: "菜单→上菜→价格字幕" },
+          { s: "本地人会避开这个时段。不排队吃饭是有技巧的。", v: "座位和时钟字幕" },
+          { s: "点单建议：{kw}最不容易踩雷的组合。", v: "手指菜品的镜头" },
+        ],
+        cta: "收藏起来，周末去试试。下期讲隐藏菜单。",
+        tags: ["#美食", "#探店", "#性价比", "#{kw}", "#本地美食", "#短视频"],
+        title: "去了{kw} — 去之前必须知道的3件事",
+      },
+      mystery: {
+        label: "悬疑",
+        hooks: [
+          "有些案件，没有人能完整解释。",
+          "{kw}：官方档案只留下三行字。",
+          "这件事，有些部分在网上搜不到。",
+        ],
+        beats: [
+          { s: "我们把{kw}案件按时间顺序整理一遍。", v: "旧报纸与地图，暗调画面" },
+          { s: "第一个异常：当晚记录的时间与目击者说法相差40分钟。", v: "钟表指针→时间轴字幕" },
+          { s: "警方按失踪立案，家属始终不接受这个说法。", v: "文件放大、手写便条" },
+          { s: "20年后，同一地点又收到内容相同的报案。", v: "两个地图标记重叠" },
+          { s: "最有说服力的解释是这样。但有一个关键点对不上。", v: "证据照片→问号字幕" },
+        ],
+        cta: "下期追那一个关键点。订阅并打开提醒。",
+        tags: ["#悬疑", "#真实事件", "#未解之谜", "#{kw}", "#纪录片", "#案件"],
+        title: "无法解释的{kw} — 记录中的三个矛盾",
+      },
+      history: {
+        label: "历史",
+        hooks: [
+          "{kw}，在课本里只有一句话。",
+          "当年的一个决定，改变了我们今天的生活。",
+          "{kw}的背后，比听起来危险得多。",
+        ],
+        beats: [
+          { s: "今天讲{kw}。先从档案里留下的那句话说起。", v: "古籍与地图，棕褐色调" },
+          { s: "当时的人真正担心的不是战争，而是粮食和税。", v: "市场与账簿镜头" },
+          { s: "官方记录没有写，但这封信留下了决定性的画面。", v: "信件笔迹放大、朗读字幕" },
+          { s: "结局是大家都知道的那件事，只是原因被记反了。", v: "时间轴动画" },
+          { s: "我们今天使用的词语和制度，有三项从这里开始。", v: "现代照片与古画交替" },
+        ],
+        cta: "想看更多背后的故事就关注我。下期讲同一时代的另一个人。",
+        tags: ["#历史", "#历史故事", "#课本之外", "#{kw}", "#世界史", "#冷知识"],
+        title: "{kw}：课本省略的那一幕",
+      },
+      money: {
+        label: "理财",
+        hooks: [
+          "{kw}，花5分钟确认一下。",
+          "工资没变，账户却在缩水，原因有三个。",
+          "{kw}新手最常犯的第一个错误。",
+        ],
+        beats: [
+          { s: "先说{kw}。只改一个数字，结果就不同。", v: "计算器画面→数字字幕" },
+          { s: "每月存3000元存20年，本金72万，加上利息差距会更大。", v: "表格与复利曲线" },
+          { s: "第一步自动转入，第二步查手续费，第三步每年复盘一次。", v: "三项清单依次出现" },
+          { s: "最常见的错误是只看收益率，忘了手续费。", v: "0.5%手续费影响对比" },
+          { s: "今天只做一件事：查一下你现在账户的手续费。", v: "App操作演示" },
+        ],
+        cta: "收藏起来，这周自查一次。下期讲税。",
+        tags: ["#理财", "#存钱", "#基金定投", "#{kw}", "#财商", "#工资管理"],
+        title: "{kw}：新手先看的三个数字",
+      },
+      shop: {
+        label: "电商",
+        hooks: [
+          "{kw}，买之前先看这三点。",
+          "只看广告下单，后来后悔是有原因的。",
+          "{kw}真实测评，优点缺点都说。",
+        ],
+        beats: [
+          { s: "我们亲自用了{kw}，把过程记下来。", v: "开箱、手持产品开场" },
+          { s: "先说优点。这个价位里这部分确实更强。", v: "三个细节特写" },
+          { s: "也有缺点。下单前一定要知道。", v: "缺点字幕与真实使用画面" },
+          { s: "适合这些人，不适合那类人。", v: "对勾与叉号对比" },
+          { s: "价格以现在为准，包装里有这些。", v: "配件排列＋价格字幕" },
+        ],
+        cta: "链接在主页。不需要的话收藏就好。",
+        tags: ["#测评", "#开箱", "#电商", "#{kw}", "#性价比", "#好物推荐"],
+        title: "{kw}两周使用感受 — 好用与不足",
+      },
+    },
+  },
+
+  "zh-TW": {
+    niches: {
+      food: {
+        label: "在地美食",
+        hooks: [
+          "在這條街不知道{kw}，真的會吃虧。",
+          "{kw}排隊之前，先確認這一件事。",
+          "三年老客人也不知道的{kw}秘密。",
+        ],
+        beats: [
+          { s: "今天的主角是{kw}。招牌很普通，推門進去卻完全不同。", v: "門口特寫→招牌→推門鏡頭（3秒）" },
+          { s: "第一點是基本功。一匙湯就能看出實力。", v: "慢動作舀湯" },
+          { s: "看份量和價格。這個組合兩個人也夠。", v: "菜單→上菜→價格字幕" },
+          { s: "在地人會避開這個時段。不排隊吃飯是有方法的。", v: "座位與時鐘字幕" },
+          { s: "點餐建議：{kw}最不容易踩雷的組合。", v: "手指菜色的鏡頭" },
+        ],
+        cta: "收藏起來，週末去試試。下集講隱藏菜單。",
+        tags: ["#美食", "#探店", "#CP值", "#{kw}", "#在地美食", "#短影音"],
+        title: "去了{kw} — 去之前一定要知道的3件事",
+      },
+      mystery: {
+        label: "懸疑",
+        hooks: [
+          "有些案件，沒有人能完整解釋。",
+          "{kw}：官方檔案只留下三行字。",
+          "這件事，有些部分在網路上找不到。",
+        ],
+        beats: [
+          { s: "我們把{kw}案件按時間順序整理一遍。", v: "舊報紙與地圖，暗色調" },
+          { s: "第一個異常：當晚記錄的時間與目擊者說法相差40分鐘。", v: "鐘面指針→時間軸字幕" },
+          { s: "警方以失蹤立案，家屬始終不接受這個說法。", v: "文件放大、手寫便條" },
+          { s: "20年後，同一地點又接到內容相同的報案。", v: "兩個地圖標記重疊" },
+          { s: "最有說服力的解釋是這樣。但有一個關鍵點對不上。", v: "證據照片→問號字幕" },
+        ],
+        cta: "下集追那一個關鍵點。訂閱並開啟通知。",
+        tags: ["#懸疑", "#真實事件", "#未解之謎", "#{kw}", "#紀錄片", "#案件"],
+        title: "無法解釋的{kw} — 紀錄中的三個矛盾",
+      },
+      history: {
+        label: "歷史",
+        hooks: [
+          "{kw}，在課本裡只有一句話。",
+          "當年的一個決定，改變了我們今天的生活。",
+          "{kw}的背後，比聽起來危險得多。",
+        ],
+        beats: [
+          { s: "今天講{kw}。先從檔案裡留下的那句話說起。", v: "古籍與地圖，棕褐色調" },
+          { s: "當時的人真正擔心的不是戰爭，而是糧食和稅。", v: "市場與帳簿鏡頭" },
+          { s: "官方紀錄沒有寫，但這封信留下了決定性的畫面。", v: "信件筆跡放大、朗讀字幕" },
+          { s: "結局是大家都知道的那件事，只是原因被記反了。", v: "時間軸動畫" },
+          { s: "我們今天使用的詞語和制度，有三項從這裡開始。", v: "現代照片與古畫交替" },
+        ],
+        cta: "想看更多背後的故事就追蹤我。下集講同時代的另一個人。",
+        tags: ["#歷史", "#歷史故事", "#課本之外", "#{kw}", "#世界史", "#冷知識"],
+        title: "{kw}：課本省略的那一幕",
+      },
+      money: {
+        label: "理財",
+        hooks: [
+          "{kw}，花5分鐘確認一下。",
+          "薪水沒變，帳戶卻一直變少，原因有三個。",
+          "{kw}新手最常犯的第一個錯誤。",
+        ],
+        beats: [
+          { s: "先說{kw}。只改一個數字，結果就不同。", v: "計算機畫面→數字字幕" },
+          { s: "每月存3000元存20年，本金72萬，加上利息差距更大。", v: "表格與複利曲線" },
+          { s: "第一步自動轉入，第二步查手續費，第三步每年檢視一次。", v: "三項清單依序出現" },
+          { s: "最常見的錯誤是只看報酬率，忘了手續費。", v: "0.5%手續費影響比較" },
+          { s: "今天只做一件事：查一下你現在帳戶的手續費。", v: "App操作示範" },
+        ],
+        cta: "收藏起來，這週檢查一次。下集講稅。",
+        tags: ["#理財", "#存錢", "#定期定額", "#{kw}", "#財商", "#薪水管理"],
+        title: "{kw}：新手先看的三個數字",
+      },
+      shop: {
+        label: "電商",
+        hooks: [
+          "{kw}，買之前先看這三點。",
+          "只看廣告下單，後來後悔是有原因的。",
+          "{kw}真實評測，優點缺點都說。",
+        ],
+        beats: [
+          { s: "我們親自用了{kw}，把過程記錄下來。", v: "開箱、手持產品開場" },
+          { s: "先說優點。這個價位裡這部分確實更強。", v: "三個細節特寫" },
+          { s: "也有缺點。下單前一定要知道。", v: "缺點字幕與真實使用畫面" },
+          { s: "適合這些人，不適合那類人。", v: "勾與叉的比較" },
+          { s: "價格以現在為準，盒裝裡有這些。", v: "配件排列＋價格字幕" },
+        ],
+        cta: "連結在個人檔案。不需要的話收藏就好。",
+        tags: ["#評測", "#開箱", "#電商", "#{kw}", "#CP值", "#好物推薦"],
+        title: "{kw}兩週使用心得 — 好用與不足",
+      },
+    },
+  },
+};

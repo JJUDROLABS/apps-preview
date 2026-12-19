@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1026">
+<meta name="description" content="" id="metaDesc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>VoiceFlow</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-logo" src="./icons/icon-192.png" alt="VoiceFlow">
+      <div class="brand-txt">
+        <div class="brand-name">VoiceFlow</div>
+        <div class="brand-tag" data-i18n="app.tagline"></div>
+      </div>
+    </div>
+    <button type="button" class="lang-btn" data-act="openLang" data-i18n-aria="c.language">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>
+      <span id="langLabel">KO</span>
+    </button>
+  </header>
+
+  <main id="main" aria-live="polite"></main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-item" data-tab="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H10L9 22l8.5-11.5H12z"/></svg>
+      <span data-i18n="tab.today"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="capture">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3.5"/></svg>
+      <span data-i18n="tab.capture"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="schedule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+      <span data-i18n="tab.schedule"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="focus">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2"/><path d="M9.5 2.5h5"/></svg>
+      <span data-i18n="tab.focus"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="more">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      <span data-i18n="tab.more"></span>
+    </button>
+  </nav>
+</div>
+
+<script src="./core.js"></script>
+<script src="./locales/ko.js"></script>
+<script src="./locales/en.js"></script>
+<script src="./locales/ja.js"></script>
+<script src="./locales/zh-CN.js"></script>
+<script src="./locales/zh-TW.js"></script>
+<script src="./locales/es.js"></script>
+<script src="./locales/de.js"></script>
+<script src="./locales/fr.js"></script>
+<script src="./locales/pt.js"></script>
+<script src="./locales/vi.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

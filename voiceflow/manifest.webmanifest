@@ -1,0 +1,19 @@
+{
+  "name": "VoiceFlow — Voice AI Action Assistant & Focus Timer",
+  "short_name": "VoiceFlow",
+  "description": "Speak or paste messy notes and get your top 3 tasks plus a timetable. Includes a pomodoro focus timer and postponed-task replanning.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070B1E",
+  "theme_color": "#0B1026",
+  "lang": "ko",
+  "categories": ["productivity", "utilities", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

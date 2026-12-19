@@ -1,0 +1,19 @@
+{
+  "name": "CareLog — Baby & Pet Health Log",
+  "short_name": "CareLog",
+  "description": "Track symptoms, temperature, meals, medication and vaccinations for your child or pet, and generate a one-page clinic summary report.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9F5",
+  "theme_color": "#2FBF9F",
+  "lang": "ko",
+  "categories": ["health", "lifestyle", "medical"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

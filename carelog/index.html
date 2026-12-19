@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2FBF9F">
+<meta name="description" content="" id="metaDesc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>CareLog</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-logo" src="./icons/icon-192.png" alt="CareLog">
+      <div class="brand-txt">
+        <div class="brand-name">CareLog</div>
+        <div class="brand-tag" data-i18n="app.tagline"></div>
+      </div>
+    </div>
+    <button type="button" class="lang-btn" data-act="openLang" data-i18n-aria="c.language">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>
+      <span id="langLabel">KO</span>
+    </button>
+  </header>
+
+  <main id="main" aria-live="polite"></main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-item" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+      <span data-i18n="tab.home"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="record">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <span data-i18n="tab.record"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="timeline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span data-i18n="tab.timeline"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="report">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h4"/></svg>
+      <span data-i18n="tab.report"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="more">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      <span data-i18n="tab.more"></span>
+    </button>
+  </nav>
+</div>
+
+<script src="./core.js"></script>
+<script src="./locales/ko.js"></script>
+<script src="./locales/en.js"></script>
+<script src="./locales/ja.js"></script>
+<script src="./locales/zh-CN.js"></script>
+<script src="./locales/zh-TW.js"></script>
+<script src="./locales/es.js"></script>
+<script src="./locales/de.js"></script>
+<script src="./locales/fr.js"></script>
+<script src="./locales/pt.js"></script>
+<script src="./locales/vi.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

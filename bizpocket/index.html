@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="description" content="" id="metaDesc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BizPocket</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-logo" src="./icons/icon-192.png" alt="BizPocket">
+      <div class="brand-txt">
+        <div class="brand-name">BizPocket</div>
+        <div class="brand-tag" data-i18n="app.tagline"></div>
+      </div>
+    </div>
+    <button type="button" class="lang-btn" data-act="openLang" data-i18n-aria="c.language">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>
+      <span id="langLabel">KO</span>
+    </button>
+  </header>
+
+  <main id="main" aria-live="polite"></main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-item" data-tab="dash">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <span data-i18n="tab.dash"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="entry">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+      <span data-i18n="tab.entry"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="calendar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>
+      <span data-i18n="tab.calendar"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="review">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="m9 11.5 1.2 0M15 11.5h.01"/></svg>
+      <span data-i18n="tab.review"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="more">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      <span data-i18n="tab.more"></span>
+    </button>
+  </nav>
+</div>
+
+<script src="./core.js"></script>
+<script src="./locales/ko.js"></script>
+<script src="./locales/en.js"></script>
+<script src="./locales/ja.js"></script>
+<script src="./locales/zh-CN.js"></script>
+<script src="./locales/zh-TW.js"></script>
+<script src="./locales/es.js"></script>
+<script src="./locales/de.js"></script>
+<script src="./locales/fr.js"></script>
+<script src="./locales/pt.js"></script>
+<script src="./locales/vi.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
