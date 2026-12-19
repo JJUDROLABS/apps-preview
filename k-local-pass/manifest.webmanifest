@@ -1,0 +1,19 @@
+{
+  "name": "K-Local Pass — Korea Local Travel Guide & Pass",
+  "short_name": "K-Local Pass",
+  "description": "Local spots, regional specialties, K-content locations, show-to-local Korean cards, transit guide and day passes for Busan, Seoul, Jeju, Gyeongju and Jeonju — in 10 languages.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1B2A4A",
+  "lang": "ko",
+  "categories": ["travel", "navigation", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

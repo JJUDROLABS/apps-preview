@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="description" content="" id="metaDesc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>K-Local Pass</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-logo" src="./icons/icon-192.png" alt="K-Local Pass">
+      <div class="brand-txt">
+        <div class="brand-name">K-Local<span>Pass</span></div>
+        <div class="brand-tag" data-i18n="app.tagline"></div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="pass-pill" id="passPill" hidden></span>
+      <button type="button" class="lang-btn" data-act="openLang" data-i18n-aria="c.language">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>
+        <span id="langLabel">KO</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" aria-live="polite"></main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="nav-item" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <span data-i18n="tab.home"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h10M7 14h6"/></svg>
+      <span data-i18n="tab.card"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="tips">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg>
+      <span data-i18n="tab.tips"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="pass">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg>
+      <span data-i18n="tab.pass"></span>
+    </button>
+    <button type="button" class="nav-item" data-tab="guide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M9 21l3-3 3 3"/><circle cx="9" cy="7.5" r=".9" fill="currentColor"/><circle cx="15" cy="7.5" r=".9" fill="currentColor"/></svg>
+      <span data-i18n="tab.guide"></span>
+    </button>
+  </nav>
+</div>
+
+<script src="./core.js"></script>
+<script src="./locales/ko.js"></script>
+<script src="./locales/en.js"></script>
+<script src="./locales/ja.js"></script>
+<script src="./locales/zh-CN.js"></script>
+<script src="./locales/zh-TW.js"></script>
+<script src="./locales/es.js"></script>
+<script src="./locales/de.js"></script>
+<script src="./locales/fr.js"></script>
+<script src="./locales/pt.js"></script>
+<script src="./locales/vi.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

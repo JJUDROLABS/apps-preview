@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>앱 테스트 허브 — App Preview Hub</title>
-<meta name="description" content="출시 예정 앱 5종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio." />
+<meta name="description" content="출시 예정 앱 6종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio, K-Local Pass." />
 <meta name="theme-color" content="#0f172a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -113,6 +113,8 @@
   .app[data-accent="emerald"] .open { background: #047857; }
   .app[data-accent="pink"] .open { background: #be185d; }
   .app[data-accent="indigo"] .open { background: #4f46e5; }
+  .app[data-accent="navy"] .open { background: #1B2A4A; }
+  .app[data-accent="navy"] .badge { background: #fdece8; color: #b33624; }
   .note {
     margin: 20px 4px 0; padding: 14px 16px;
     background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
@@ -131,8 +133,8 @@
   <header class="hero">
     <div class="hero-inner">
       <span class="eyebrow">● PREVIEW BUILD · 테스트 버전</span>
-      <h1>앱 테스트 허브<span>App Preview Hub — 5 apps, one link</span></h1>
-      <p>출시를 준비 중인 앱 5종을 스마트폰에서 바로 열어 써볼 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
+      <h1>앱 테스트 허브<span>App Preview Hub — 6 apps, one link</span></h1>
+      <p>출시를 준비 중인 앱 6종을 스마트폰에서 바로 열어 써볼 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
       <div class="count-row">
         <span class="chip">📱 아이폰·안드로이드 웹앱</span>
         <span class="chip">🌐 10개국어 지원</span>
@@ -253,7 +255,7 @@
         </div>
         <div class="tags">
           <span class="tag">숏폼 대본 · 카드 이미지</span>
-          <span class="tag">주간 플래너</span>
+          <span class="tag">주간 플래너 (Pro)</span>
           <span class="tag">10개국어 · 무료 3회/일</span>
         </div>
         <div class="foot">
@@ -266,6 +268,31 @@
         </div>
       </article>
 
+      <article class="app" data-accent="navy">
+        <div class="app-head">
+          <div class="icon"><img src="k-local-pass/icons/icon-192.png" alt="K-Local Pass 앱 아이콘" width="56" height="56" /></div>
+          <div class="app-titles">
+            <h2 class="app-name">K-Local Pass <span class="badge">여행 패스</span></h2>
+            <div class="app-en">Korea Local Travel Guide &amp; Day Pass</div>
+            <p class="app-desc">외국인 방한 여행객과 국내여행객을 위한 K-로컬 명소·지역 특산품·K-콘텐츠 성지·교통 가이드. ‘보여 주기’ 한국어 카드와 3/7/14일 여행 패스까지 한 앱에.</p>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">K-로컬 명소·특산품 44곳</span>
+          <span class="tag">보여 주기 한국어 카드 36종</span>
+          <span class="tag">교통 가이드 · 커뮤니티</span>
+          <span class="tag">10개국어</span>
+        </div>
+        <div class="foot">
+          <div class="price">
+            <div class="price-label">PASS</div>
+            <div class="price-main">3일 $3.99 · 7일 $6.99 · 14일 $9.99</div>
+            <div class="price-sub">무료 미리보기 · 월간 $4.99 (₩5,500~₩13,500)</div>
+          </div>
+          <a class="open" href="k-local-pass/">테스트 열기 →</a>
+        </div>
+      </article>
+
     </section>
 
     <section class="note" aria-label="이용 안내">
@@ -274,11 +301,11 @@
         <li>이 주소는 <strong>테스트(미리보기) 버전</strong>입니다. 실제 결제는 일어나지 않으며, 결제 화면은 테스트 모드로 동작합니다.</li>
         <li>입력한 기록은 서버가 아니라 <strong>내 브라우저에만</strong> 저장됩니다.</li>
         <li>아이폰 <strong>사파리 → 공유 → 홈 화면에 추가</strong>를 하면 일반 앱처럼 전체 화면으로 열립니다.</li>
-        <li>앱마다 무료 사용 한도가 있고, Pro 구독 안내가 나오면 테스트 모드로 전체 기능을 미리 볼 수 있습니다.</li>
+        <li>앱마다 무료 사용 한도가 있습니다. 각 앱의 <strong>더보기(또는 요금제) → Free / Pro 테스트 전환</strong>으로 무료 잠금과 Pro 해제를 바로 체험해 보세요.</li>
       </ul>
     </section>
 
-    <p class="site-foot">5 apps preview · hosted on GitHub Pages · <a href="https://github.com/JJUDROLABS/apps-preview" rel="noopener">source</a></p>
+    <p class="site-foot">6 apps preview · hosted on GitHub Pages · <a href="https://github.com/JJUDROLABS/apps-preview" rel="noopener">source</a></p>
   </main>
 </body>
 </html>

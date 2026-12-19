@@ -7,19 +7,19 @@
   'use strict';
 
   var APP = window.APP_CONFIG;
-  var FREE_RECORD_LIMIT = 60;
-  var FREE_REVIEW_LIMIT = 3;
+  var FREE_PRODUCT_LIMIT = 3;
+  var FREE_REVIEW_LIMIT = 2;
   var FEE_PRESETS = [0, 6.8, 9.8, 12, 15, 20];
   var COST_PRESETS = [30, 35, 40, 45, 50];
   var TONES = ['polite', 'friendly', 'short', 'apology'];
   var KW = ['taste', 'amount', 'delivery', 'late', 'packaging', 'kind'];
 
   var state = {
-    entries: [], reviews: [], storeName: '', pro: false, seeded: false,
+    entries: [], reviews: [], products: [], storeName: '', pro: false, seeded: false,
     uses: { date: '', count: 0 }, vatInput: 0,
     settings: { apiEnabled: false, apiEndpoint: 'https://api.openai.com/v1/chat/completions', apiModel: 'gpt-4o-mini', apiKey: '' }
   };
-  var ui = { tab: 'dash', form: null, calMonth: null, review: { rating: 5, text: '', tone: 'polite', result: null } };
+  var ui = { tab: 'dash', form: null, calMonth: null, review: { rating: 5, text: '', tone: 'polite', customTone: '', result: null } };
 
   /* ---------------- date helpers ---------------- */
   function p2(n) { return (n < 10 ? '0' : '') + n; }
@@ -35,6 +35,7 @@
     if (s && Array.isArray(s.entries)) {
       state.entries = s.entries;
       state.reviews = Array.isArray(s.reviews) ? s.reviews : [];
+      state.products = Array.isArray(s.products) ? s.products : [];
       state.storeName = s.storeName || '';
       state.pro = !!s.pro;
       state.seeded = !!s.seeded;
@@ -49,7 +50,7 @@
   }
   function save() {
     store.set('state', {
-      entries: state.entries, reviews: state.reviews, storeName: state.storeName, pro: state.pro, seeded: state.seeded,
+      entries: state.entries, reviews: state.reviews, products: state.products, storeName: state.storeName, pro: state.pro, seeded: state.seeded,
       uses: state.uses, vatInput: state.vatInput, settings: state.settings
     });
     store.set('pro', !!state.pro);
@@ -101,10 +102,21 @@
       recs.push(mk(pm.getFullYear() + '-' + p2(pm.getMonth() + 1) + '-' + p2(day), rev, fee, cost, 34000 + (day % 5) * 2000, ''));
     }
     state.entries = state.entries.filter(function (e) { return !e.sample; }).concat(recs);
+    state.products = [
+      { id: 'sp1', name: '@sample.p1', price: 12000, feeRate: 9.8, costRate: 38, sample: true },
+      { id: 'sp2', name: '@sample.p2', price: 6000, feeRate: 9.8, costRate: 35, sample: true }
+    ];
     state.seeded = true;
     if (!state.storeName) state.storeName = '@sample.store';
     save();
   }
+
+  /* ---------------- menu / products ---------------- */
+  function ownProducts() { return state.products.filter(function (p) { return !p.sample; }); }
+  function calcProduct(p) {
+    return calc({ revenue: Number(p.price) || 0, feeRate: Number(p.feeRate) || 0, costRate: Number(p.costRate) || 0, other: 0 });
+  }
+  function productName(p) { return loc(p.name || ''); }
 
   /* ---------------- calculations ---------------- */
   function calc(e) {
@@ -164,7 +176,8 @@
     var lang = I18N.lang;
     var senti = opt.rating >= 4 ? 'pos' : (opt.rating === 3 ? 'mid' : 'neg');
     var store = (opt.store || '').trim() || APP.name;
-    var parts = [t('rg.open.' + opt.tone + '.' + senti, { store: store })];
+    var tone = opt.tone === 'custom' ? 'friendly' : opt.tone;
+    var parts = [t('rg.open.' + tone + '.' + senti, { store: store })];
     var kws = detectKeywords(opt.text);
     kws.slice(0, 2).forEach(function (k) {
       var sk = 'rg.sorry.' + k;
@@ -172,14 +185,16 @@
       if (opt.rating <= 3 && I18N.has(lang, sk)) parts.push(t(sk));
       else parts.push(t(lk));
     });
-    parts.push(t('rg.close.' + opt.tone));
+    if (opt.tone === 'custom' && String(opt.custom || '').trim()) parts.push(String(opt.custom).trim());
+    parts.push(t('rg.close.' + tone));
     parts.push(t('rg.sign', { store: store }));
     return { reply: parts.join(' '), keywords: kws };
   }
   function generateWithAI(opt) {
     var s = state.settings;
+    var toneTxt = opt.tone === 'custom' ? ('friendly, following this custom style/tone: ' + String(opt.custom || '').trim()) : opt.tone;
     var prompt = 'You are a helpful store owner replying to a customer review. Write ONLY the reply text, no quotes or commentary. ' +
-      'Language: ' + I18N.lang + '. Tone: ' + opt.tone + '. Store name: ' + (opt.store || APP.name) + '. Rating: ' + opt.rating + '/5. ' +
+      'Language: ' + I18N.lang + '. Tone: ' + toneTxt + '. Store name: ' + (opt.store || APP.name) + '. Rating: ' + opt.rating + '/5. ' +
       'Be specific to the review, apologise and offer a fix when the rating is 3 or lower, invite them back when 4 or higher. 2-4 short sentences.';
     return fetch(s.apiEndpoint, {
       method: 'POST',
@@ -199,8 +214,10 @@
     if (!text.length) { toast(t('review.empty')); return; }
     rollover();
     if (!state.pro && state.uses.count >= FREE_REVIEW_LIMIT) { openPaywall(); return; }
+    if (!state.pro && r.tone !== 'polite') { r.tone = 'polite'; openPaywall(); return; }
+    if (r.tone === 'custom' && !String(r.customTone || '').trim()) { toast(t('review.customNeed')); return; }
     state.uses.count += 1; save();
-    var opt = { rating: r.rating, text: text, tone: r.tone, store: state.storeName ? loc(state.storeName) : '' };
+    var opt = { rating: r.rating, text: text, tone: r.tone, custom: r.customTone || '', store: state.storeName ? loc(state.storeName) : '' };
     var s = state.settings;
     if (state.pro && s.apiEnabled && s.apiKey && s.apiEndpoint) {
       toast(t('review.organizing'));
@@ -221,7 +238,7 @@
   function saveReply() {
     var r = ui.review;
     if (!r.result) return;
-    state.reviews.unshift({ id: uid(), rating: r.rating, text: r.text, tone: r.tone, reply: r.result.reply, createdAt: Date.now() });
+    state.reviews.unshift({ id: uid(), rating: r.rating, text: r.text, tone: r.tone, customTone: r.tone === 'custom' ? r.customTone : '', reply: r.result.reply, createdAt: Date.now() });
     save(); toast(t('review.saved')); render({ keepScroll: true });
   }
 
@@ -246,9 +263,6 @@
     if (isNaN(rev) || rev <= 0) { toast(t('entry.needRevenue')); return; }
     var date = f.date || todayStr();
     var existing = entryByDate(date);
-    if (!f.editingId && !state.pro && state.entries.filter(function (e) { return !e.sample; }).length >= FREE_RECORD_LIMIT) {
-      openPaywall(); return;
-    }
     var data = {
       id: existing ? existing.id : uid(), date: date, revenue: rev,
       feeRate: Math.min(100, Math.max(0, parseFloat(f.feeRate) || 0)),
@@ -265,6 +279,99 @@
     render();
   }
 
+  /* ---------------- menu / product sheet ---------------- */
+  function openProductSheet(id) {
+    var editing = id ? state.products.filter(function (p) { return p.id === id; })[0] : null;
+    if (!editing && !state.pro && ownProducts().length >= FREE_PRODUCT_LIMIT) {
+      toast(t('product.limitFree', { n: FREE_PRODUCT_LIMIT })); openPaywall(); return;
+    }
+    var p = editing || { name: '', price: '', feeRate: 9.8, costRate: 38 };
+    var html = '<label class="field-label" for="pdName">' + esc(t('product.name')) + '</label>' +
+      '<input type="text" id="pdName" maxlength="30" placeholder="' + esc(t('product.namePh')) + '" value="' + esc(editing ? productName(editing) : '') + '">' +
+      '<label class="field-label" for="pdPrice">' + esc(t('product.price')) + '</label>' +
+      '<input type="number" id="pdPrice" inputmode="decimal" min="0" step="100" placeholder="' + esc(t('product.pricePh')) + '" value="' + esc(editing ? p.price : '') + '">' +
+      '<div class="field-label">' + esc(t('product.costRate')) + '</div>' +
+      '<div class="chips" id="pdCostChips">' + COST_PRESETS.map(function (v) {
+        return '<button type="button" class="chip' + (Number(p.costRate) === v ? ' active' : '') + '" data-pcost="' + v + '">' + v + '%</button>';
+      }).join('') + '</div>' +
+      '<div class="rate-row"><input type="number" id="pdCost" class="rate-input" inputmode="decimal" min="0" max="100" step="0.1" value="' + esc(p.costRate) + '"><span class="rate-pct">%</span></div>' +
+      '<div class="field-label">' + esc(t('product.feeRate')) + '</div>' +
+      '<div class="rate-row"><input type="number" id="pdFee" class="rate-input" inputmode="decimal" min="0" max="100" step="0.1" value="' + esc(p.feeRate) + '"><span class="rate-pct">%</span></div>' +
+      '<div class="live-card" id="pdLive" style="margin-top:12px"></div>' +
+      '<button type="button" class="btn primary big" id="pdSave">' + esc(t('c.save')) + '</button>' +
+      (editing ? '<button type="button" class="btn ghost danger-text" style="width:100%;margin-top:8px" id="pdDel">' + esc(t('c.delete')) + '</button>' : '');
+    openSheet({
+      title: t(editing ? 'product.edit' : 'product.add'), html: html,
+      onMount: function (body) {
+        function readForm() {
+          return {
+            price: parseFloat(String(body.querySelector('#pdPrice').value).replace(/[^0-9.]/g, '')) || 0,
+            costRate: parseFloat(body.querySelector('#pdCost').value) || 0,
+            feeRate: parseFloat(body.querySelector('#pdFee').value) || 0
+          };
+        }
+        function drawLive() {
+          var v = readForm();
+          var c = calc({ revenue: v.price, feeRate: v.feeRate, costRate: v.costRate, other: 0 });
+          body.querySelector('#pdLive').innerHTML = liveCardHTML(c);
+        }
+        ['#pdPrice', '#pdCost', '#pdFee'].forEach(function (sel) {
+          body.querySelector(sel).addEventListener('input', function () {
+            body.querySelectorAll('#pdCostChips .chip').forEach(function (b) { b.classList.toggle('active', Number(b.getAttribute('data-pcost')) === (parseFloat(body.querySelector('#pdCost').value) || 0)); });
+            drawLive();
+          });
+        });
+        body.querySelectorAll('#pdCostChips .chip').forEach(function (b) {
+          b.addEventListener('click', function () {
+            body.querySelector('#pdCost').value = b.getAttribute('data-pcost');
+            body.querySelectorAll('#pdCostChips .chip').forEach(function (x) { x.classList.toggle('active', x === b); });
+            drawLive();
+          });
+        });
+        drawLive();
+        body.querySelector('#pdSave').addEventListener('click', function () {
+          var name = body.querySelector('#pdName').value.trim();
+          var v = readForm();
+          if (!name) { toast(t('product.needName')); return; }
+          if (!(v.price > 0)) { toast(t('product.needPrice')); return; }
+          var item = { id: editing ? editing.id : uid(), name: name, price: v.price, feeRate: Math.min(100, Math.max(0, v.feeRate)), costRate: Math.min(100, Math.max(0, v.costRate)), sample: editing ? !!editing.sample : false };
+          if (editing) {
+            state.products = state.products.map(function (x) { return x.id === editing.id ? item : x; });
+          } else {
+            state.products.push(item);
+          }
+          save(); closeSheet(); toast(t('product.saved')); render({ keepScroll: true });
+        });
+        if (editing) {
+          body.querySelector('#pdDel').addEventListener('click', function () {
+            closeSheet();
+            confirmSheet({
+              title: t('c.delete'), message: t('product.deleteConfirm'), danger: true,
+              onConfirm: function () { state.products = state.products.filter(function (x) { return x.id !== editing.id; }); save(); toast(t('c.deleted')); render({ keepScroll: true }); }
+            });
+          });
+        }
+      }
+    });
+  }
+
+  function productsSectionHTML() {
+    var list = state.products;
+    var own = ownProducts().length;
+    var rows = list.length ? list.map(function (p) {
+      var c = calcProduct(p);
+      return '<button type="button" class="product-row" data-act="editProduct" data-id="' + p.id + '">' +
+        '<span class="pr-main"><span class="pr-name">' + esc(productName(p)) + (p.sample ? ' <span class="badge sample">' + esc(t('c.sample')) + '</span>' : '') + '</span>' +
+          '<span class="pr-meta">' + esc(cur(c.rev)) + ' · ' + esc(t('product.costRate')) + ' ' + esc(fmt.num(p.costRate, 1)) + '%</span></span>' +
+        '<span class="pr-net"><b class="' + (c.net < 0 ? 'neg' : '') + '">' + esc(cur(c.net)) + '</b><span>' + esc(fmt.pct(c.margin, 1)) + '</span></span>' +
+        '<span class="lr-chev">›</span></button>';
+    }).join('') : '<p class="muted" style="margin:8px 2px 4px">' + esc(t('product.empty')) + '</p>';
+    return '<h2 class="sec-title">🍽️ ' + esc(t('product.sectionTitle')) + ' <span class="limit-pill">' + esc(state.pro ? t('product.unlimited') : t('product.freeCount', { n: own, limit: FREE_PRODUCT_LIMIT })) + '</span></h2>' +
+      '<div class="card product-card">' + rows +
+        '<button type="button" class="btn ghost" style="width:100%;margin-top:10px" data-act="addProduct">＋ ' + esc(t('product.add')) + (!state.pro && own >= FREE_PRODUCT_LIMIT ? ' 🔒 Pro' : '') + '</button>' +
+      '</div>';
+  }
+
   /* ---------------- backup / csv ---------------- */
   function download(name, text, type) {
     try {
@@ -279,7 +386,7 @@
   }
   function doBackup() {
     if (!state.pro) { openPaywall(); return; }
-    var payload = { app: APP.id, version: 1, exportedAt: new Date().toISOString(), state: { entries: state.entries, reviews: state.reviews, storeName: state.storeName, uses: state.uses, vatInput: state.vatInput, settings: state.settings } };
+    var payload = { app: APP.id, version: 1, exportedAt: new Date().toISOString(), state: { entries: state.entries, reviews: state.reviews, products: state.products, storeName: state.storeName, uses: state.uses, vatInput: state.vatInput, settings: state.settings } };
     var d = new Date();
     if (download('bizpocket-backup-' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + '.json', JSON.stringify(payload, null, 2), 'application/json')) toast(t('c.backupDone'));
     else toast(t('c.importError'));
@@ -302,6 +409,7 @@
         if (!st || !Array.isArray(st.entries)) throw new Error('bad');
         state.entries = st.entries.map(function (x) { return Object.assign({}, x); });
         state.reviews = Array.isArray(st.reviews) ? st.reviews.map(function (x) { return Object.assign({}, x); }) : [];
+        if (Array.isArray(st.products)) state.products = st.products.map(function (x) { return Object.assign({}, x); });
         if (st.storeName) state.storeName = st.storeName;
         if (st.settings) state.settings = Object.assign(state.settings, st.settings);
         rollover();
@@ -310,6 +418,35 @@
     };
     reader.onerror = function () { toast(t('c.importError')); };
     reader.readAsText(file);
+  }
+
+  /* ---------------- free / pro compare ---------------- */
+  function compareTableHTML() {
+    var rows = [
+      ['cmp.h1', 'cmp.r1f', 'cmp.r1p'],
+      ['cmp.h2', 'cmp.r2f', 'cmp.r2p'],
+      ['cmp.h3', 'cmp.r3f', 'cmp.r3p'],
+      ['cmp.h4', 'cmp.r4f', 'cmp.r4p'],
+      ['cmp.h5', 'cmp.r5f', 'cmp.r5p']
+    ].map(function (r) {
+      return '<div class="cmp-row"><span class="cmp-h">' + esc(t(r[0])) + '</span>' +
+        '<span class="cmp-free">' + esc(t(r[1])) + '</span>' +
+        '<span class="cmp-pro">' + esc(t(r[2])) + '</span></div>';
+    }).join('');
+    return '<div class="cmp-card" id="planCompare">' +
+      '<div class="cmp-title">📊 ' + esc(t('cmp.title')) + '</div>' +
+      '<div class="cmp-row cmp-headrow"><span class="cmp-h">' + esc(t('cmp.feature')) + '</span><b class="cmp-free">' + esc(t('cmp.free')) + '</b><b class="cmp-pro">✦ Pro</b></div>' +
+      rows + '</div>';
+  }
+  function testPlanRow() {
+    return '<div class="list-row" style="cursor:default" id="testPlanRow">' +
+      '<span class="lr-ico">🧪</span>' +
+      '<span class="lr-txt"><span class="lr-t">' + esc(t('test.plan')) + ' <span class="badge sample">TEST</span></span>' +
+        '<span class="lr-s">' + esc(t('test.planDesc')) + '</span></span>' +
+      '<span class="seg-toggle" role="group" aria-label="' + esc(t('test.plan')) + '">' +
+        '<button type="button" class="seg-btn' + (!state.pro ? ' on' : '') + '" data-act="setPlanFree" aria-pressed="' + (!state.pro ? 'true' : 'false') + '">Free</button>' +
+        '<button type="button" class="seg-btn pro' + (state.pro ? ' on' : '') + '" data-act="setPlanPro" aria-pressed="' + (state.pro ? 'true' : 'false') + '">Pro</button>' +
+      '</span></div>';
   }
 
   /* ---------------- paywall & sheets ---------------- */
@@ -324,7 +461,9 @@
         '<div class="pay-price">' + esc(priceText()) + '<span>' + esc(t('c.perMonth')) + '</span></div>' +
         '<p class="pay-sub">' + esc(t('pay.subtitle')) + '</p></div>' +
       '<ul class="pay-list">' + feats + '</ul>' +
+      compareTableHTML() +
       '<button type="button" class="btn primary big" id="pwBuy">' + esc(t('pay.cta', { price: priceText() })) + '</button>' +
+      '<button type="button" class="btn ghost" id="pwTestToggle">🧪 ' + esc(t('test.payBtn')) + '</button>' +
       '<button type="button" class="btn ghost" id="pwRestore">' + esc(t('pay.restore')) + '</button>' + note +
       '<div class="pay-fine">' + esc(t('pay.cancelAnytime')) + '<br>' + esc(t('pay.freeIncludes')) + '</div>';
     openSheet({
@@ -346,6 +485,11 @@
             else if (res.ok) toast(t('pay.none'));
             else toast(t('pay.unavailable'));
           });
+        });
+        var tt = body.querySelector('#pwTestToggle');
+        if (tt) tt.addEventListener('click', function () {
+          var next = !state.pro;
+          closeSheet(); setPro(next); toast(t(next ? 'test.planOn' : 'test.planOff'));
         });
         var tb = body.querySelector('#pwTest');
         if (tb) tb.addEventListener('click', function () { Billing.setTestMode(true); closeSheet(); openPaywall(); });
@@ -369,6 +513,7 @@
   }
 
   function openVatSheet() {
+    if (!state.pro) { openPaywall(); return; }
     var ym = monthKey(new Date());
     var m = totalsFor(ym);
     var supply = m.rev / 1.1;
@@ -529,6 +674,7 @@
   }
 
   function viewDash() {
+    if (!state.pro) return viewDashFree();
     var now = new Date();
     var ym = monthKey(now);
     var m = totalsFor(ym);
@@ -577,6 +723,7 @@
         '</div>' +
       '</div>' +
       '<div class="insight">' + esc(insight) + '</div>' +
+      productsSectionHTML() +
       '<h2 class="sec-title">📊 ' + esc(t('dash.last7')) + '</h2>' +
       '<div class="card chart-card">' +
         '<div class="chart-total"><span>' + esc(t('dash.weekTotal')) + '</span><b>' + esc(cur(weekSum)) + '</b></div>' +
@@ -592,6 +739,63 @@
         '<div class="stat"><div class="stat-v">' + esc(fmt.num(m.margin, 1)) + '%</div><div class="stat-l">' + esc(t('dash.avgMargin')) + '</div></div>' +
         '<div class="stat"><div class="stat-v">' + esc(best ? fmt.monthDay(tsOf(best.date)) : '—') + '</div><div class="stat-l">' + esc(t('dash.bestDay')) + '</div></div>' +
         '<div class="stat"><div class="stat-v">' + esc(cur(best ? best.net : 0)) + '</div><div class="stat-l">' + esc(t('dash.bestNet')) + '</div></div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function viewDashFree() {
+    var now = new Date();
+    var ym = monthKey(now);
+    var m = totalsFor(ym);
+    var pm = totalsFor(monthKey(addMonths(firstOfMonth(now), -1)));
+    var todayE = entryByDate(todayStr());
+    var tc = todayE ? calc(todayE) : null;
+    var series = last7Series();
+    var hasSample = state.entries.some(function (e) { return e.sample; });
+    var vatDue = m.rev - m.rev / 1.1 - (Number(state.vatInput) || 0);
+    var deltaHTML;
+    if (pm.net !== 0) {
+      var dPct = (m.net - pm.net) / Math.abs(pm.net) * 100;
+      deltaHTML = '<span>' + esc(t('dash.vsPrev')) + ' ' + (dPct >= 0 ? '▲ ' : '▼ ') + esc(fmt.num(Math.abs(dPct), 1)) + '%</span>';
+    } else deltaHTML = '<span>' + esc(t('dash.vsPrev')) + ' —</span>';
+    var insight;
+    if (m.rev > 0) {
+      if (m.margin >= 20) insight = '✅ ' + t('dash.insightGood', { p: fmt.num(m.margin, 1) });
+      else insight = '💡 ' + t('dash.insightGap', { p: fmt.num(m.margin, 1), gap: fmt.num(Math.max(0, 20 - m.margin), 1) });
+    } else insight = '💡 ' + t('dash.noData');
+    var preview = '<div class="kpi-banner" style="margin:0">' +
+        '<div class="kpi-label">' + esc(t('dash.netProfit')) + '</div>' +
+        '<div class="kpi-net">' + esc(cur(m.net)) + '</div>' +
+        '<div class="kpi-chips">' + deltaHTML + '<span>' + esc(t('dash.margin')) + ' ' + esc(fmt.pct(m.margin, 1)) + '</span><span>' + esc(t('dash.dayCount')) + ' ' + m.days + '</span></div>' +
+        '<div class="kpi-grid">' +
+          '<div class="kpi-cell"><div class="kg-l">' + esc(t('dash.revenue')) + '</div><div class="kg-v">' + esc(cur(m.rev)) + '</div></div>' +
+          '<div class="kpi-cell"><div class="kg-l">' + esc(t('dash.cost')) + '</div><div class="kg-v">' + esc(cur(m.fee + m.cost + m.other)) + '</div></div>' +
+          '<div class="kpi-cell"><div class="kg-l">' + esc(t('dash.todayProfit')) + '</div><div class="kg-v em">' + esc(tc != null ? cur(tc.net) : '—') + '</div></div>' +
+        '</div></div>' +
+      '<div class="insight" style="margin:10px 0 0">' + esc(insight) + '</div>' +
+      '<div class="card chart-card" style="margin-top:10px"><div class="chart-total"><span>' + esc(t('dash.last7')) + '</span><b>' + esc(cur(series.reduce(function (a, s) { return a + s.net; }, 0))) + '</b></div>' + barChart(series) + '</div>' +
+      '<div class="card vat-mini" style="margin-top:10px"><span class="vm-ico">🧾</span><span><span class="vm-t" style="display:block">' + esc(t('dash.vat')) + '</span><span class="vm-s">' + esc(t('dash.vatDesc')) + '</span></span><span class="vm-v">' + esc(cur(Math.round(vatDue))) + '</span></div>';
+
+    return '<section class="view" id="view-dash">' +
+      '<h1 class="view-title">' + esc(t('dash.freeTitle')) + '</h1>' +
+      '<div class="month-line">📅 ' + esc(fmt.monthYear(now.getTime())) + '</div>' +
+      (hasSample ? '<div class="banner sample"><span class="badge sample">' + esc(t('c.sample')) + '</span><span style="flex:1">' + esc(t('dash.sampleNote')) + '</span>' +
+        '<button type="button" class="chip" style="min-height:44px;padding:0 10px;font-size:12px;border-color:#FDE68A" data-act="removeSample">' + esc(t('c.removeSample')) + '</button></div>' : '') +
+      '<div class="card today-card" id="todayCard" style="margin-top:12px">' +
+        '<div class="tc-head"><span class="sec-title" style="margin:0">🧮 ' + esc(t('dash.todayTitle')) + '</span><span class="tc-date">' + esc(fmt.date(now.getTime())) + '</span></div>' +
+        (tc ? '<div style="margin-top:8px">' + liveCardHTML(tc) + '</div>' : '<p class="muted" style="margin:6px 0 2px">' + esc(t('dash.todayEmpty')) + '</p>') +
+        '<button type="button" class="btn primary" style="width:100%;margin-top:10px" data-act="goEntry">＋ ' + esc(t('dash.quickAdd')) + '</button>' +
+      '</div>' +
+      productsSectionHTML() +
+      '<h2 class="sec-title">📊 ' + esc(t('dash.proTitle')) + ' <span class="badge pro">🔒 Pro</span></h2>' +
+      '<div class="lock-wrap dash-lock" id="dashLock">' +
+        '<div class="lock-blur" aria-hidden="true">' + preview + '</div>' +
+        '<div class="lock-overlay">' +
+          '<div class="lock-ico big">🔒</div>' +
+          '<div class="lock-t">' + esc(t('dash.proTitle')) + '</div>' +
+          '<div class="lock-s">' + esc(t('dash.lockBody')) + '</div>' +
+          '<button type="button" class="btn primary" data-act="openPaywall">' + esc(t('c.upgrade')) + ' · ' + esc(priceText()) + esc(t('c.perMonth')) + '</button>' +
+        '</div>' +
       '</div>' +
     '</section>';
   }
@@ -688,9 +892,7 @@
       cells += '<button type="button" class="' + cls + '" data-act="openDay" data-date="' + ds + '"><span class="cal-day">' + day + '</span>' + val + '</button>';
     }
 
-    return '<section class="view" id="view-calendar">' +
-      '<h1 class="view-title">' + esc(t('cal.title')) + '</h1>' +
-      '<div class="cal-head">' +
+    var inner = '<div class="cal-head">' +
         '<button type="button" class="cal-nav" data-act="calPrev" aria-label="' + esc(t('cal.prev')) + '">‹</button>' +
         '<div class="cal-title">' + esc(fmt.monthYear(m.getTime())) + '</div>' +
         '<button type="button" class="cal-nav" data-act="calNext" aria-label="' + esc(t('cal.next')) + '">›</button>' +
@@ -704,7 +906,24 @@
         '<span><i class="cal-sw" style="background:#10B981"></i>' + esc(t('cal.high')) + '</span>' +
         '<span><i class="cal-sw" style="background:#047857"></i>' + esc(t('cal.best')) + '</span>' +
       '</div>' +
-      '<p class="cal-hint">💡 ' + esc(t('cal.tapHint')) + '</p>' +
+      '<p class="cal-hint">💡 ' + esc(t('cal.tapHint')) + '</p>';
+    if (!state.pro) {
+      return '<section class="view" id="view-calendar">' +
+        '<h1 class="view-title">' + esc(t('cal.title')) + ' <span class="badge pro">🔒 Pro</span></h1>' +
+        '<div class="lock-wrap cal-lock" id="calLock">' +
+          '<div class="lock-blur" aria-hidden="true">' + inner + '</div>' +
+          '<div class="lock-overlay">' +
+            '<div class="lock-ico big">🔒</div>' +
+            '<div class="lock-t">' + esc(t('cal.proTitle')) + '</div>' +
+            '<div class="lock-s">' + esc(t('cal.lockBody')) + '</div>' +
+            '<button type="button" class="btn primary" data-act="openPaywall">' + esc(t('c.upgrade')) + ' · ' + esc(priceText()) + esc(t('c.perMonth')) + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+    }
+    return '<section class="view" id="view-calendar">' +
+      '<h1 class="view-title">' + esc(t('cal.title')) + '</h1>' +
+      inner +
     '</section>';
   }
 
@@ -716,8 +935,20 @@
       stars += '<button type="button" class="star-btn' + (s <= r.rating ? ' on' : '') + '" data-act="setStar" data-v="' + s + '" aria-label="' + esc(t('review.r' + s)) + '">★</button>';
     }
     var tones = TONES.map(function (tn) {
-      return '<button type="button" class="tone-chip' + (r.tone === tn ? ' active' : '') + '" data-act="setTone" data-v="' + tn + '">' + esc(t('review.tone.' + tn)) + '</button>';
+      var locked = !state.pro && tn !== 'polite';
+      return '<button type="button" class="tone-chip' + (r.tone === tn ? ' active' : '') + (locked ? ' locked' : '') + '" data-act="setTone" data-v="' + tn + '">' + esc(t('review.tone.' + tn)) + (locked ? ' 🔒' : '') + '</button>';
     }).join('');
+    var customLocked = !state.pro;
+    tones += '<button type="button" class="tone-chip' + (r.tone === 'custom' ? ' active' : '') + (customLocked ? ' locked' : '') + '" data-act="setTone" data-v="custom">' + esc(t('review.tone.custom')) + (customLocked ? ' 🔒 Pro' : '') + '</button>';
+    var customBox = '';
+    if (state.pro) {
+      customBox = '<div class="custom-tone" id="customToneBox">' +
+        '<label class="field-label" for="rvCustom">' + esc(t('review.customLabel')) + ' <span class="opt">(' + esc(t('c.optional')) + ')</span></label>' +
+        '<input type="text" id="rvCustom" maxlength="60" placeholder="' + esc(t('review.customPh')) + '" value="' + esc(r.customTone || '') + '">' +
+        '<p class="hint" style="font-size:11.5px;color:var(--muted);font-weight:600;margin:6px 2px 0">' + esc(t('review.customHint')) + '</p></div>';
+    } else {
+      customBox = '<div class="custom-tone locked" id="customToneBox"><span>🔒 ' + esc(t('review.customProOnly')) + '</span></div>';
+    }
     var resultHTML = '';
     if (r.result) {
       resultHTML = '<div class="reply-card">' +
@@ -734,7 +965,7 @@
     var hist = state.reviews.length ? state.reviews.map(function (h) {
       return '<div class="hist-item">' +
         '<div class="hist-top">' + '★'.repeat(h.rating) + '<span style="color:#CBD5E1">' + '★'.repeat(5 - h.rating) + '</span>' +
-          '<span class="hist-tone">' + esc(t('review.tone.' + h.tone)) + '</span></div>' +
+          '<span class="hist-tone">' + esc(t('review.tone.' + (h.tone || 'polite'))) + '</span></div>' +
         '<div class="hist-review">🗨 ' + esc(h.text) + '</div>' +
         '<div class="hist-reply">' + esc(h.reply) + '</div>' +
         '<div class="hist-actions">' +
@@ -751,8 +982,9 @@
         '<div class="star-row">' + stars + '<span class="rating-label">' + esc(t('review.r' + r.rating)) + '</span></div>' +
         '<label class="field-label" for="rvText">' + esc(t('review.text')) + '</label>' +
         '<textarea id="rvText" rows="3" maxlength="400" placeholder="' + esc(t('review.ph')) + '">' + esc(r.text) + '</textarea>' +
-        '<div class="field-label">' + esc(t('review.tone')) + '</div>' +
+        '<div class="field-label">' + esc(t('review.tone')) + (state.pro ? '' : ' <span class="badge pro">🔒 ' + esc(t('review.toneProNote')) + '</span>') + '</div>' +
         '<div class="tone-grid">' + tones + '</div>' +
+        customBox +
         '<label class="field-label" for="rvStore">' + esc(t('review.store')) + '</label>' +
         '<input type="text" id="rvStore" maxlength="30" placeholder="' + esc(t('review.storePh')) + '" value="' + esc(state.storeName ? loc(state.storeName) : '') + '">' +
         '<button type="button" class="btn primary big" data-act="generate">✨ ' + esc(t('review.generate')) + '</button>' +
@@ -768,8 +1000,8 @@
     var pro = state.pro;
     var test = Billing.isTestMode();
     var s = state.settings;
-    function row(act, icon, title, sub, cls) {
-      return '<button type="button" class="list-row' + (cls ? ' ' + cls : '') + '" data-act="' + act + '"><span class="lr-ico">' + icon + '</span><span class="lr-txt"><span class="lr-t">' + esc(title) + '</span>' + (sub ? '<span class="lr-s">' + esc(sub) + '</span>' : '') + '</span><span class="lr-chev">›</span></button>';
+    function row(act, icon, title, sub, cls, locked) {
+      return '<button type="button" class="list-row' + (cls ? ' ' + cls : '') + '" data-act="' + act + '"><span class="lr-ico">' + icon + '</span><span class="lr-txt"><span class="lr-t">' + esc(title) + (locked ? ' <span class="badge pro">🔒 Pro</span>' : '') + '</span>' + (sub ? '<span class="lr-s">' + esc(sub) + '</span>' : '') + '</span><span class="lr-chev">›</span></button>';
     }
     return '<section class="view" id="view-more">' +
       '<h1 class="view-title">' + esc(t('more.title')) + '</h1>' +
@@ -780,6 +1012,7 @@
         (pro ? '<div class="pro-actions"><button type="button" class="btn ghost" data-act="manageSub">' + esc(t('pay.manage')) + '</button></div>'
              : '<button type="button" class="btn primary" data-act="openPaywall">' + esc(t('c.upgrade')) + ' · ' + esc(priceText()) + esc(t('c.perMonth')) + '</button>') +
       '</div>' +
+      compareTableHTML() +
       '<h2 class="sec-title">' + esc(t('c.settings')) + '</h2>' +
       '<div class="list-card">' +
         '<button type="button" class="list-row" data-act="openLang"><span class="lr-ico">🌐</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.language')) + '</span></span><span class="lr-value">' + esc(t('lang.' + I18N.lang)) + '</span><span class="lr-chev">›</span></button>' +
@@ -789,15 +1022,16 @@
       '</div>' +
       '<h2 class="sec-title">' + esc(t('more.data')) + '</h2>' +
       '<div class="list-card">' +
-        row('csv', '📊', t('more.csv'), t('more.csvDesc')) +
-        row('backup', '⬇️', t('c.backup'), t('c.backupDesc')) +
-        row('restorePick', '⬆️', t('c.restore'), t('c.restoreDesc')) +
+        row('csv', '📊', t('more.csv'), t('more.csvDesc'), null, !pro) +
+        row('backup', '⬇️', t('c.backup'), t('c.backupDesc'), null, !pro) +
+        row('restorePick', '⬆️', t('c.restore'), t('c.restoreDesc'), null, !pro) +
         '<input type="file" id="restoreFile" accept="application/json,.json" hidden>' +
         row('restoreSample', '🔄', t('c.restoreSample')) +
         row('clearAll', '🗑️', t('c.clearAll'), '', 'danger') +
       '</div>' +
       '<h2 class="sec-title">' + esc(t('more.billing')) + '</h2>' +
       '<div class="list-card">' +
+        testPlanRow() +
         '<div class="list-row" style="cursor:default">' +
           '<span class="lr-ico">🧪</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.testMode')) + (test ? ' <span class="badge sample">' + esc(t('more.testBadge')) + '</span>' : '') + '</span><span class="lr-s">' + esc(t('c.testModeDesc')) + '</span></span>' +
           '<button type="button" class="switch' + (test ? ' on' : '') + '" role="switch" aria-checked="' + (test ? 'true' : 'false') + '" aria-label="' + esc(t('c.testMode')) + '" data-act="toggleTest"><span></span></button>' +
@@ -851,9 +1085,17 @@
       case 'calPrev': ui.calMonth = addMonths(ui.calMonth || firstOfMonth(new Date()), -1); render(); break;
       case 'calNext': ui.calMonth = addMonths(ui.calMonth || firstOfMonth(new Date()), 1); render(); break;
       case 'openDay': openDaySheet(btn.getAttribute('data-date')); break;
-      case 'openVat': openVatSheet(); break;
+      case 'openVat': if (!state.pro) { openPaywall(); break; } openVatSheet(); break;
       case 'setStar': ui.review.rating = parseInt(btn.getAttribute('data-v'), 10); render({ keepScroll: true }); break;
-      case 'setTone': ui.review.tone = btn.getAttribute('data-v'); render({ keepScroll: true }); break;
+      case 'setTone': {
+        var tv = btn.getAttribute('data-v');
+        if (!state.pro && tv !== 'polite') { openPaywall(); break; }
+        ui.review.tone = tv; render({ keepScroll: true }); break;
+      }
+      case 'addProduct': openProductSheet(null); break;
+      case 'editProduct': openProductSheet(btn.getAttribute('data-id')); break;
+      case 'setPlanPro': setPro(true); toast(t('test.planOn')); break;
+      case 'setPlanFree': setPro(false); toast(t('test.planOff')); break;
       case 'generate': doGenerate(); break;
       case 'regenerate': doGenerate(); break;
       case 'saveReply': saveReply(); break;
@@ -909,6 +1151,7 @@
       else if (el.id === 'eNote') ui.form.note = el.value;
     }
     if (el.id === 'rvText') ui.review.text = el.value;
+    if (el.id === 'rvCustom') ui.review.customTone = el.value;
     if (el.id === 'rvStore') state.storeName = el.value;
   }
   function onChange(e) {

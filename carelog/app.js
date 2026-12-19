@@ -19,7 +19,7 @@
   var TYPE_ORDER = ['symptom', 'temp', 'meal', 'poo', 'med', 'vaccine'];
   var SEVERITIES = ['mild', 'moderate', 'severe'];
   var TEMP_PRESETS = [36.5, 37.0, 37.5, 38.0, 38.5, 39.0];
-  var FREE_RECORD_LIMIT = 30;
+  var FREE_HISTORY_DAYS = 7;
 
   var state = { profiles: [], records: [], activeProfileId: null, pro: false, seeded: false, reportRange: '7d' };
   var ui = { tab: 'home', form: null, timelineFilter: 'all' };
@@ -49,7 +49,12 @@
     });
     store.set('pro', !!state.pro);
   }
-  function setPro(on) { state.pro = !!on; save(); render(); }
+  function setPro(on) {
+    state.pro = !!on;
+    if (!state.pro && state.reportRange !== '7d') state.reportRange = '7d';
+    save(); render();
+  }
+  function historyCutoff() { return state.pro ? 0 : startOfDay(Date.now()) - (FREE_HISTORY_DAYS - 1) * DAY; }
 
   function seedSamples() {
     var cid = 's_child', pid = 's_pet';
@@ -75,7 +80,9 @@
       mk(pid, 'symptom', daysAgo(1, 18, 0), ['sym.itch'], null, 'sample.r_pet_sym', 'mild'),
       mk(pid, 'med', daysAgo(1, 12, 0), ['med.antiparasitic'], null, 'sample.r_pet_med'),
       mk(pid, 'vaccine', daysAgo(5, 11, 0), ['vac.rabies'], null, 'sample.r_pet_vac'),
-      mk(pid, 'temp', daysAgo(6, 9, 30), [], 38.3, 'sample.r_pet_temp')
+      mk(pid, 'temp', daysAgo(6, 9, 30), [], 38.3, 'sample.r_pet_temp'),
+      mk(cid, 'vaccine', daysAgo(12, 10, 0), ['vac.hep'], null, 'sample.r_child_vac2'),
+      mk(pid, 'symptom', daysAgo(15, 17, 30), ['sym.itch'], null, 'sample.r_pet_sym2', 'mild')
     ];
     state.records = state.records.filter(function (r) { return !r.sample; }).concat(recs);
     state.seeded = true;
@@ -162,7 +169,8 @@
   function viewHome() {
     if (!state.profiles.length) return viewNoProfiles();
     var p = activeProfile();
-    var recs = state.records.filter(function (r) { return r.profileId === p.id; }).sort(function (a, b) { return b.ts - a.ts; });
+    var cutoff = historyCutoff();
+    var recs = state.records.filter(function (r) { return r.profileId === p.id && r.ts >= cutoff; }).sort(function (a, b) { return b.ts - a.ts; });
     var temps = recs.filter(function (r) { return r.type === 'temp' && r.value != null && !isNaN(r.value); });
     var days = {};
     recs.forEach(function (r) { days[startOfDay(r.ts)] = 1; });
@@ -175,7 +183,7 @@
         '<span class="pc-name">' + esc(profileName(pr)) + '</span>' +
         (pr.sample ? '<span class="dot-sample"></span>' : '') + '</button>';
     }).join('') +
-    '<button type="button" class="profile-chip add" data-act="openProfileSheet" data-id=""><span class="avatar add">＋</span><span class="pc-name">' + esc(t('profile.addCta')) + '</span></button>';
+    '<button type="button" class="profile-chip add" data-act="openProfileSheet" data-id=""><span class="avatar add">＋</span><span class="pc-name">' + esc(t('profile.addCta')) + (!state.pro && ownProfiles().length >= 1 ? ' 🔒' : '') + '</span></button>';
 
     var quick = TYPE_ORDER.map(function (tp) {
       var T = TYPES[tp];
@@ -283,9 +291,12 @@
     if (!state.profiles.length) return viewNoProfiles();
     var p = activeProfile();
     var filter = ui.timelineFilter;
-    var recs = state.records.filter(function (r) {
+    var cutoff = historyCutoff();
+    var allRecs = state.records.filter(function (r) {
       return r.profileId === p.id && (filter === 'all' || r.type === filter);
     }).sort(function (a, b) { return b.ts - a.ts; });
+    var recs = allRecs.filter(function (r) { return r.ts >= cutoff; });
+    var lockedCount = allRecs.length - recs.length;
 
     var chips = '<button type="button" class="chip filter' + (filter === 'all' ? ' active' : '') + '" data-act="setFilter" data-key="all">' + esc(t('timeline.all')) + '</button>' +
       TYPE_ORDER.map(function (tp) {
@@ -302,9 +313,17 @@
 
     return '<section class="view" id="view-timeline">' +
       '<h1 class="view-title">' + esc(t('timeline.title')) + ' <span class="count-pill">' + esc(t('c.count', { n: recs.length })) + '</span></h1>' +
+      (!state.pro ? '<div class="plan-pill">✦ ' + esc(t('c.freePlan')) + ' · ' + esc(t('timeline.freeWindow')) + '</div>' : '') +
       '<div class="profile-strip small">' + profileStripSmall() + '</div>' +
       '<div class="chip-scroll">' + chips + '</div>' +
       (recs.length ? list : '<div class="empty-card"><div class="empty-emoji">🗂️</div><p>' + esc(t('timeline.empty')) + '</p></div>') +
+      (state.pro ? '' :
+        '<div class="lock-panel" id="timelineLock">' +
+          '<div class="lock-ico">🔒</div>' +
+          '<div class="lock-main"><div class="lock-t">' + esc(t('timeline.lockTitle')) + ' <span class="badge pro">Pro</span></div>' +
+            '<div class="lock-s">' + esc(t(lockedCount > 0 ? 'timeline.lockBody' : 'timeline.lockBody0', { n: lockedCount })) + '</div></div>' +
+          '<button type="button" class="btn primary sm" data-act="openPaywall">' + esc(t('c.upgrade')) + '</button>' +
+        '</div>') +
     '</section>';
   }
 
@@ -460,6 +479,29 @@
       return '<button type="button" class="chip' + (range === r.k ? ' active' : '') + '" data-act="setRange" data-key="' + r.k + '">' + esc(r.label) + (r.lock ? ' 🔒' : '') + '</button>';
     }).join('');
 
+    if (!state.pro) {
+      return '<section class="view" id="view-report">' +
+        '<h1 class="view-title">' + esc(t('report.title')) + '</h1>' +
+        '<p class="report-sub">' + esc(t('report.subtitle')) + '</p>' +
+        '<div class="profile-strip small">' + profileStripSmall() + '</div>' +
+        '<div class="chip-scroll">' + ranges + '</div>' +
+        '<div class="lock-wrap report-lock">' +
+          '<div class="lock-blur" aria-hidden="true">' + reportCardHTML(d) + '</div>' +
+          '<div class="lock-overlay">' +
+            '<div class="lock-ico big">🔒</div>' +
+            '<div class="lock-t">' + esc(t('report.lockTitle')) + ' <span class="badge pro">Pro</span></div>' +
+            '<div class="lock-s">' + esc(t('report.lockBody')) + '</div>' +
+            '<button type="button" class="btn primary" data-act="openPaywall">' + esc(t('c.upgrade')) + ' · ' + esc(priceText()) + esc(t('c.perMonth')) + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn ghost" data-act="print">🖨️ ' + esc(t('report.print')) + ' 🔒</button>' +
+          '<button type="button" class="btn ghost" data-act="share">📤 ' + esc(t('report.share')) + ' 🔒</button>' +
+        '</div>' +
+        '<button type="button" class="btn ghost wide" style="margin-top:8px" data-act="shareText">📋 ' + esc(t('report.shareText')) + ' 🔒</button>' +
+      '</section>';
+    }
+
     return '<section class="view" id="view-report">' +
       '<h1 class="view-title">' + esc(t('report.title')) + '</h1>' +
       '<p class="report-sub">' + esc(t('report.subtitle')) + '</p>' +
@@ -467,18 +509,48 @@
       '<div class="chip-scroll">' + ranges + '</div>' +
       reportCardHTML(d) +
       '<div class="btn-row">' +
-        '<button type="button" class="btn primary" data-act="print">🖨️ ' + esc(t('report.print')) + (state.pro ? '' : ' 🔒') + '</button>' +
+        '<button type="button" class="btn primary" data-act="print">🖨️ ' + esc(t('report.print')) + '</button>' +
         '<button type="button" class="btn ghost" data-act="shareText">📋 ' + esc(t('report.shareText')) + '</button>' +
       '</div>' +
-      '<button type="button" class="btn ghost wide" style="margin-top:8px" data-act="share">📤 ' + esc(t('report.share')) + (state.pro ? '' : ' 🔒') + '</button>' +
+      '<button type="button" class="btn ghost wide" style="margin-top:8px" data-act="share">📤 ' + esc(t('report.share')) + '</button>' +
     '</section>';
   }
 
+  /* ---------------- free / pro compare ---------------- */
+  function compareTableHTML() {
+    var rows = [
+      ['cmp.h1', 'cmp.r1f', 'cmp.r1p'],
+      ['cmp.h2', 'cmp.r2f', 'cmp.r2p'],
+      ['cmp.h3', 'cmp.r3f', 'cmp.r3p'],
+      ['cmp.h4', 'cmp.r4f', 'cmp.r4p'],
+      ['cmp.h5', 'cmp.r5f', 'cmp.r5p']
+    ].map(function (r) {
+      return '<div class="cmp-row"><span class="cmp-h">' + esc(t(r[0])) + '</span>' +
+        '<span class="cmp-free">' + esc(t(r[1])) + '</span>' +
+        '<span class="cmp-pro">' + esc(t(r[2])) + '</span></div>';
+    }).join('');
+    return '<div class="cmp-card" id="planCompare">' +
+      '<div class="cmp-title">📊 ' + esc(t('cmp.title')) + '</div>' +
+      '<div class="cmp-row cmp-headrow"><span class="cmp-h">' + esc(t('cmp.feature')) + '</span><b class="cmp-free">' + esc(t('cmp.free')) + '</b><b class="cmp-pro">✦ Pro</b></div>' +
+      rows + '</div>';
+  }
+
+  function testPlanRow() {
+    return '<div class="list-row" style="cursor:default" id="testPlanRow">' +
+      '<span class="lr-ico">🧪</span>' +
+      '<span class="lr-txt"><span class="lr-t">' + esc(t('test.plan')) + ' <span class="badge sample">TEST</span></span>' +
+        '<span class="lr-s">' + esc(t('test.planDesc')) + '</span></span>' +
+      '<span class="seg-toggle" role="group" aria-label="' + esc(t('test.plan')) + '">' +
+        '<button type="button" class="seg-btn' + (!state.pro ? ' on' : '') + '" data-act="setPlanFree" aria-pressed="' + (!state.pro ? 'true' : 'false') + '">Free</button>' +
+        '<button type="button" class="seg-btn pro' + (state.pro ? ' on' : '') + '" data-act="setPlanPro" aria-pressed="' + (state.pro ? 'true' : 'false') + '">Pro</button>' +
+      '</span></div>';
+  }
+
   /* ---------------- MORE ---------------- */
-  function listRow(act, icon, title, sub, extra) {
+  function listRow(act, icon, title, sub, extra, locked) {
     return '<button type="button" class="list-row' + (extra === 'danger' ? ' danger' : '') + '" data-act="' + act + '">' +
       '<span class="lr-ico">' + icon + '</span>' +
-      '<span class="lr-txt"><span class="lr-t">' + esc(title) + '</span>' + (sub ? '<span class="lr-s">' + esc(sub) + '</span>' : '') + '</span>' +
+      '<span class="lr-txt"><span class="lr-t">' + esc(title) + (locked ? ' <span class="badge pro">🔒 Pro</span>' : '') + '</span>' + (sub ? '<span class="lr-s">' + esc(sub) + '</span>' : '') + '</span>' +
       '<span class="lr-chev">›</span></button>';
   }
 
@@ -496,6 +568,7 @@
           ? '<div class="pro-actions"><button type="button" class="btn ghost sm" data-act="manageSub">' + esc(t('pay.manage')) + '</button></div>'
           : '<button type="button" class="btn primary" data-act="openPaywall">' + esc(t('c.upgrade')) + ' · ' + esc(priceText()) + esc(t('c.perMonth')) + '</button>') +
       '</div>' +
+      compareTableHTML() +
       '<h2 class="sec-title">' + esc(t('c.settings')) + '</h2>' +
       '<div class="list-card">' +
         '<button type="button" class="list-row" data-act="openLang"><span class="lr-ico">🌐</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.language')) + '</span></span><span class="lr-value">' + esc(t('lang.' + I18N.lang)) + '</span><span class="lr-chev">›</span></button>' +
@@ -504,14 +577,15 @@
       '</div>' +
       '<h2 class="sec-title">' + esc(t('more.data')) + '</h2>' +
       '<div class="list-card">' +
-        listRow('backup', '⬇️', t('c.backup'), t('c.backupDesc')) +
-        listRow('restorePick', '⬆️', t('c.restore'), t('c.restoreDesc')) +
+        listRow('backup', '⬇️', t('c.backup'), t('c.backupDesc'), null, !pro) +
+        listRow('restorePick', '⬆️', t('c.restore'), t('c.restoreDesc'), null, !pro) +
         '<input type="file" id="restoreFile" accept="application/json,.json" hidden>' +
         listRow('restoreSample', '🔄', t('c.restoreSample')) +
         listRow('clearAll', '🗑️', t('c.clearAll'), '', 'danger') +
       '</div>' +
       '<h2 class="sec-title">' + esc(t('more.billing')) + '</h2>' +
       '<div class="list-card">' +
+        testPlanRow() +
         '<div class="list-row" style="cursor:default">' +
           '<span class="lr-ico">🧪</span>' +
           '<span class="lr-txt"><span class="lr-t">' + esc(t('c.testMode')) + (test ? ' <span class="badge sample">' + esc(t('more.testBadge')) + '</span>' : '') + '</span>' +
@@ -590,9 +664,6 @@
       var recVal = Math.round(v * 10) / 10;
     } else if (!f.tags.length) {
       toast(t('record.needValue')); return;
-    }
-    if (!f.editingId && !state.pro && state.records.filter(function (r) { return !r.sample; }).length >= FREE_RECORD_LIMIT) {
-      openPaywall(); return;
     }
     var data = {
       id: f.editingId || uid(), profileId: p.id, type: f.type, ts: f.ts || Date.now(),
@@ -786,6 +857,7 @@
     setTimeout(function () { document.body.classList.remove('printing'); }, 600);
   }
   function openShareText() {
+    if (!state.pro) { openPaywall(); return; }
     var d = reportData(state.reportRange === '7d' || state.pro ? state.reportRange : '7d');
     var txt = buildReportText(d);
     openSheet({
@@ -824,7 +896,9 @@
         '<div class="pay-price">' + esc(priceText()) + '<span>' + esc(t('c.perMonth')) + '</span></div>' +
         '<p class="pay-sub">' + esc(t('pay.subtitle')) + '</p></div>' +
       '<ul class="pay-list">' + feats + '</ul>' +
+      compareTableHTML() +
       '<button type="button" class="btn primary big" id="pwBuy">' + esc(t('pay.cta', { price: priceText() })) + '</button>' +
+      '<button type="button" class="btn ghost" id="pwTestToggle">🧪 ' + esc(t('test.payBtn')) + '</button>' +
       '<button type="button" class="btn ghost" id="pwRestore">' + esc(t('pay.restore')) + '</button>' +
       note +
       '<div class="pay-fine">' + esc(t('pay.cancelAnytime')) + '<br>' + esc(t('pay.freeIncludes')) + '</div>';
@@ -849,6 +923,11 @@
             else if (res.ok) { toast(t('pay.none')); }
             else { toast(t('pay.unavailable')); }
           });
+        });
+        var tt = body.querySelector('#pwTestToggle');
+        if (tt) tt.addEventListener('click', function () {
+          var next = !state.pro;
+          closeSheet(); setPro(next); toast(t(next ? 'test.planOn' : 'test.planOff'));
         });
         var tb = body.querySelector('#pwTest');
         if (tb) tb.addEventListener('click', function () {
@@ -946,6 +1025,8 @@
       case 'restoreSample': doRestoreSample(); break;
       case 'clearAll': doClearAll(); break;
       case 'toggleTest': Billing.setTestMode(!Billing.isTestMode()); render(); break;
+      case 'setPlanPro': setPro(true); toast(t('test.planOn')); break;
+      case 'setPlanFree': setPro(false); toast(t('test.planOff')); break;
       case 'manageSub': openManageSub(); break;
       case 'removeSample': removeSample(); break;
     }

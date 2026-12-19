@@ -138,6 +138,7 @@
             <div class="advanced-body">
               <h4 data-i18n="studio.apiTitle"></h4>
               <p class="note" data-i18n="studio.apiDesc"></p>
+              <p class="note lock-note" id="apiLockNote" hidden></p>
               <div class="field-inline">
                 <label class="label" for="apiProvider" data-i18n="studio.apiProvider"></label>
                 <select class="input input-sm" id="apiProvider">
@@ -266,6 +267,16 @@
           <span data-i18n="pricing.testMode"></span>
         </label>
       </div>
+
+      <div class="test-plan" id="testPlanRow">
+        <div class="tp-txt"><b data-i18n="gate.testPlan"></b><span data-i18n="gate.testPlanDesc"></span></div>
+        <div class="seg-toggle" role="group" id="planSeg" aria-label="Free / Pro test">
+          <button type="button" class="seg-btn on" data-plan-set="free" id="planFreeBtn">Free</button>
+          <button type="button" class="seg-btn pro" data-plan-set="pro" id="planProBtn">Pro</button>
+        </div>
+      </div>
+
+      <div class="cmp-card" id="planCompare"></div>
 
       <div class="plans" id="plans"></div>
       <p class="note center" data-i18n="pricing.testHint"></p>

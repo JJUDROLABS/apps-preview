@@ -10,15 +10,17 @@
   var FREE_ORGANIZE_LIMIT = 3;
   var REC_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', 'zh-CN': 'zh-CN', 'zh-TW': 'zh-TW', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', pt: 'pt-BR', vi: 'vi-VN' };
   var MODE_MIN = { focus: 25, short: 5, long: 15 };
+  var ROUTINE_MIN = { r1: 25, r2: 50, r3: 15 };
+  var ROUTINE_IDS = ['r1', 'r2', 'r3'];
 
   var state = {
-    items: [], pro: false, seeded: false,
+    items: [], pro: false, seeded: false, weekPlan: null,
     sessions: { date: '', count: 0, minutes: 0, totalMinutes: 0 },
     uses: { date: '', count: 0 },
     settings: { apiEnabled: false, apiEndpoint: 'https://api.openai.com/v1/chat/completions', apiModel: 'gpt-4o-mini', apiKey: '' }
   };
   var ui = { tab: 'today', capText: '', listening: false, recognition: null, timerTaskId: null };
-  var timer = { mode: 'focus', total: 25 * 60, remaining: 25 * 60, running: false, iv: null };
+  var timer = { mode: 'focus', total: 25 * 60, remaining: 25 * 60, running: false, iv: null, routine: null };
 
   /* ---------------- date helpers ---------------- */
   function dstr(d) {
@@ -40,6 +42,7 @@
       if (s.sessions) state.sessions = s.sessions;
       if (s.uses) state.uses = s.uses;
       if (s.settings) state.settings = Object.assign(state.settings, s.settings);
+      if (s.weekPlan) state.weekPlan = s.weekPlan;
     } else {
       seedSamples();
     }
@@ -48,7 +51,7 @@
   }
   function save() {
     store.set('state', {
-      items: state.items, pro: state.pro, seeded: state.seeded,
+      items: state.items, pro: state.pro, seeded: state.seeded, weekPlan: state.weekPlan,
       sessions: state.sessions, uses: state.uses, settings: state.settings
     });
     store.set('pro', !!state.pro);
@@ -59,6 +62,16 @@
     if (state.uses.date !== t) { state.uses = { date: t, count: 0 }; }
   }
   function setPro(on) { state.pro = !!on; save(); render(); }
+  function weekDates() {
+    var d = new Date();
+    var mon = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    var out = [];
+    for (var i = 0; i < 7; i++) { var x = new Date(mon); x.setDate(mon.getDate() + i); out.push(dstr(x)); }
+    return out;
+  }
+  function fmtHM(mins) { var h = Math.floor(mins / 60), m = mins % 60; return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
+  function shortDate(ds) { var p = ds.split('-'); return (+p[1]) + '/' + (+p[2]); }
 
   function seedSamples() {
     var t = today(), y = yesterdayStr();
@@ -384,9 +397,18 @@
   }
   function stopInterval() { if (timer.iv) { clearInterval(timer.iv); timer.iv = null; } }
   function timerSetMode(mode) {
-    stopInterval(); timer.running = false;
+    stopInterval(); timer.running = false; timer.routine = null;
     timer.mode = mode; timer.total = MODE_MIN[mode] * 60; timer.remaining = timer.total;
     render({ keepScroll: true });
+  }
+  function applyRoutine(id) {
+    if (!state.pro) { openPaywall(); return; }
+    if (!ROUTINE_MIN[id]) return;
+    stopInterval(); timer.running = false;
+    timer.mode = 'focus'; timer.routine = id;
+    timer.total = ROUTINE_MIN[id] * 60; timer.remaining = timer.total;
+    render({ keepScroll: true });
+    toast(t('focus.routineOn', { name: t('routine.' + id) }));
   }
   function timerToggle() {
     if (timer.running) {
@@ -428,7 +450,7 @@
     } catch (e) {}
   }
   function timerFinished() {
-    stopInterval(); timer.running = false;
+    stopInterval(); timer.running = false; timer.routine = null;
     chime();
     rolloverCounters();
     if (timer.mode === 'focus') {
@@ -510,6 +532,83 @@
     reader.readAsText(file);
   }
 
+  /* ---------------- week plan / export ---------------- */
+  function buildWeekPlan() {
+    var dates = weekDates();
+    var days = dates.map(function (ds) {
+      var list = sortByTime(state.items.filter(function (i) { return i.date === ds && !i.done; }));
+      var cursor = 9 * 60, blocks = [];
+      list.forEach(function (it) {
+        var start;
+        if (it.time) {
+          var p = it.time.split(':');
+          start = Math.min(23 * 60, (+p[0]) * 60 + (+p[1]));
+          if (start < cursor) start = cursor;
+        } else start = cursor;
+        var dur = it.durationMin || 30;
+        if (start + dur > 24 * 60) dur = Math.max(10, 24 * 60 - start);
+        blocks.push({ id: it.id, start: start, end: start + dur, dur: dur, title: titleOf(it), priority: it.priority || 0, sample: !!it.sample });
+        cursor = Math.min(23 * 60 + 30, start + dur + 10);
+      });
+      return { date: ds, blocks: blocks };
+    });
+    state.weekPlan = { generatedAt: Date.now(), days: days };
+    save();
+    toast(t('week.ready'));
+    render({ keepScroll: true });
+  }
+  function doExportCsv() {
+    if (!state.pro) { openPaywall(); return; }
+    var dates = weekDates();
+    var lines = ['date,time,duration_min,priority,title,done'];
+    dates.forEach(function (ds) {
+      sortByTime(state.items.filter(function (i) { return i.date === ds; })).forEach(function (it) {
+        var title = String(titleOf(it)).replace(/"/g, '""').replace(/\n/g, ' ');
+        lines.push([ds, it.time || '', it.durationMin || 30, it.priority || 0, '"' + title + '"', it.done ? 'yes' : 'no'].join(','));
+      });
+    });
+    try {
+      var blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a');
+      var url = URL.createObjectURL(blob);
+      var d = new Date();
+      function p(n) { return (n < 10 ? '0' : '') + n; }
+      a.href = url; a.download = 'voiceflow-timetable-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast(t('export.csvDone'));
+    } catch (e) { toast(t('c.importError')); }
+  }
+
+  /* ---------------- free / pro compare ---------------- */
+  function compareTableHTML() {
+    var rows = [
+      ['cmp.h1', 'cmp.r1f', 'cmp.r1p'],
+      ['cmp.h2', 'cmp.r2f', 'cmp.r2p'],
+      ['cmp.h3', 'cmp.r3f', 'cmp.r3p'],
+      ['cmp.h4', 'cmp.r4f', 'cmp.r4p'],
+      ['cmp.h5', 'cmp.r5f', 'cmp.r5p']
+    ].map(function (r) {
+      return '<div class="cmp-row"><span class="cmp-h">' + esc(t(r[0])) + '</span>' +
+        '<span class="cmp-free">' + esc(t(r[1])) + '</span>' +
+        '<span class="cmp-pro">' + esc(t(r[2])) + '</span></div>';
+    }).join('');
+    return '<div class="cmp-card" id="planCompare">' +
+      '<div class="cmp-title">📊 ' + esc(t('cmp.title')) + '</div>' +
+      '<div class="cmp-row cmp-headrow"><span class="cmp-h">' + esc(t('cmp.feature')) + '</span><b class="cmp-free">' + esc(t('cmp.free')) + '</b><b class="cmp-pro">✦ Pro</b></div>' +
+      rows + '</div>';
+  }
+  function testPlanRow() {
+    return '<div class="list-row" style="cursor:default" id="testPlanRow">' +
+      '<span class="lr-ico">🧪</span>' +
+      '<span class="lr-txt"><span class="lr-t">' + esc(t('test.plan')) + ' <span class="badge prio">TEST</span></span>' +
+        '<span class="lr-s">' + esc(t('test.planDesc')) + '</span></span>' +
+      '<span class="seg-toggle" role="group" aria-label="' + esc(t('test.plan')) + '">' +
+        '<button type="button" class="seg-btn' + (!state.pro ? ' on' : '') + '" data-act="setPlanFree" aria-pressed="' + (!state.pro ? 'true' : 'false') + '">Free</button>' +
+        '<button type="button" class="seg-btn pro' + (state.pro ? ' on' : '') + '" data-act="setPlanPro" aria-pressed="' + (state.pro ? 'true' : 'false') + '">Pro</button>' +
+      '</span></div>';
+  }
+
   /* ---------------- paywall ---------------- */
   function openPaywall() {
     var test = Billing.isTestMode();
@@ -522,7 +621,9 @@
         '<div class="pay-price">' + esc(priceText()) + '<span>' + esc(t('c.perMonth')) + '</span></div>' +
         '<p class="pay-sub">' + esc(t('pay.subtitle')) + '</p></div>' +
       '<ul class="pay-list">' + feats + '</ul>' +
+      compareTableHTML() +
       '<button type="button" class="btn primary big" id="pwBuy">' + esc(t('pay.cta', { price: priceText() })) + '</button>' +
+      '<button type="button" class="btn ghost" id="pwTestToggle">🧪 ' + esc(t('test.payBtn')) + '</button>' +
       '<button type="button" class="btn ghost" id="pwRestore">' + esc(t('pay.restore')) + '</button>' + note +
       '<div class="pay-fine">' + esc(t('pay.cancelAnytime')) + '<br>' + esc(t('pay.freeIncludes')) + '</div>';
     openSheet({
@@ -545,6 +646,11 @@
             else if (res.ok) toast(t('pay.none'));
             else toast(t('pay.unavailable'));
           });
+        });
+        var tt = body.querySelector('#pwTestToggle');
+        if (tt) tt.addEventListener('click', function () {
+          var next = !state.pro;
+          closeSheet(); setPro(next); toast(t(next ? 'test.planOn' : 'test.planOff'));
         });
         var tb = body.querySelector('#pwTest');
         if (tb) tb.addEventListener('click', function () { Billing.setTestMode(true); closeSheet(); openPaywall(); });
@@ -706,6 +812,57 @@
     '</section>';
   }
 
+  function routineSectionHTML() {
+    var cards = ROUTINE_IDS.map(function (id) {
+      var on = timer.routine === id;
+      return '<button type="button" class="routine-card' + (on ? ' on' : '') + (!state.pro ? ' locked' : '') + '" data-act="applyRoutine" data-id="' + id + '">' +
+        '<span class="rc-top"><b>' + esc(t('routine.' + id)) + '</b>' + (state.pro ? (on ? '<span class="rc-on">●</span>' : '') : ' <span class="badge prio">🔒 Pro</span>') + '</span>' +
+        '<span class="rc-min">' + ROUTINE_MIN[id] + ' min</span>' +
+        '<span class="rc-d">' + esc(t('routine.' + id + 'd')) + '</span></button>';
+    }).join('');
+    return '<h2 class="sec-title">⚡ ' + esc(t('routine.title')) + (state.pro ? '' : ' <span class="badge prio">🔒 Pro</span>') + '</h2>' +
+      '<div class="routine-grid">' + cards + '</div>';
+  }
+
+  function weekPlanHTML() {
+    var head = '<h2 class="sec-title">🗓️ ' + esc(t('week.title')) + (state.pro ? '' : ' <span class="badge prio">🔒 Pro</span>') + '</h2>';
+    if (!state.pro) {
+      var fake = weekDates().map(function (ds, i) {
+        var bars = [1, 2, 3].map(function (k) { return '<i style="width:' + (38 + ((i * 17 + k * 23) % 52)) + '%"></i>'; }).join('');
+        return '<div class="wk-day"><span class="wk-dn">' + esc(fmt.weekdayShort(new Date(ds + 'T12:00:00').getTime())) + '</span><div class="wk-bars">' + bars + '</div></div>';
+      }).join('');
+      return head +
+        '<div class="lock-wrap wk-lock">' +
+          '<div class="lock-blur" aria-hidden="true"><div class="wk-grid">' + fake + '</div></div>' +
+          '<div class="lock-overlay">' +
+            '<div class="lock-ico big">🔒</div>' +
+            '<div class="lock-t">' + esc(t('week.lockTitle')) + '</div>' +
+            '<div class="lock-s">' + esc(t('week.lockBody')) + '</div>' +
+            '<button type="button" class="btn primary" data-act="openPaywall">' + esc(t('c.upgrade')) + ' · ' + esc(priceText()) + esc(t('c.perMonth')) + '</button>' +
+          '</div>' +
+        '</div>';
+    }
+    var html = head + '<div class="glass wk-card">' +
+      '<button type="button" class="btn primary big" data-act="genWeekPlan" style="margin-top:0">✨ ' + esc(t(state.weekPlan ? 'week.regen' : 'week.generate')) + '</button>';
+    if (state.weekPlan && state.weekPlan.days) {
+      html += '<div class="wk-list">' + state.weekPlan.days.map(function (d) {
+        var ts = new Date(d.date + 'T12:00:00').getTime();
+        var isToday = d.date === today();
+        var blocks = d.blocks.length ? d.blocks.map(function (b) {
+          return '<div class="wk-block' + (b.priority >= 1 && b.priority <= 3 ? ' p' : '') + '">' +
+            '<span class="wk-time">' + fmtHM(b.start) + '–' + fmtHM(b.end) + '</span>' +
+            '<span class="wk-title">' + esc(b.title) + '</span>' +
+            '<span class="wk-dur">' + esc(t('schedule.durShort', { m: b.dur })) + '</span></div>';
+        }).join('') : '<div class="wk-empty">' + esc(t('week.free')) + '</div>';
+        return '<div class="wk-dayrow' + (isToday ? ' today' : '') + '">' +
+          '<div class="wk-date"><b>' + esc(fmt.weekdayShort(ts)) + '</b><span>' + shortDate(d.date) + '</span></div>' +
+          '<div class="wk-blocks">' + blocks + '</div></div>';
+      }).join('') + '</div>';
+    }
+    html += '<p class="hint" style="margin:10px 4px 0">' + esc(t('week.hint')) + '</p></div>';
+    return html;
+  }
+
   function viewSchedule() {
     var todays = todayItems();
     var timed = sortByTime(todays).filter(function (i) { return !!i.time; });
@@ -724,6 +881,7 @@
         (postponedItems().length ? '<button type="button" class="chip" data-act="replanPostponed">⏳ ' + esc(t('today.replan')) + ' (' + postponedItems().length + ')</button>' : '') +
       '</div>' +
       html +
+      weekPlanHTML() +
     '</section>';
   }
 
@@ -749,7 +907,7 @@
             '<circle class="timer-bg" cx="130" cy="130" r="112"/>' +
             '<circle id="timerFg" class="timer-fg" cx="130" cy="130" r="112" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '"/></svg>' +
           '<div class="timer-center"><div class="timer-time" id="timerTime">' + fmtClock(timer.remaining) + '</div>' +
-            '<div class="timer-mode">' + esc(timer.mode === 'focus' ? t('focus.modeFocusFull') : (timer.mode === 'short' ? t('focus.modeShortFull') : t('focus.modeLongFull'))) + '</div>' +
+            '<div class="timer-mode">' + esc(timer.routine ? t('routine.' + timer.routine) : (timer.mode === 'focus' ? t('focus.modeFocusFull') : (timer.mode === 'short' ? t('focus.modeShortFull') : t('focus.modeLongFull')))) + '</div>' +
             '<div class="timer-task">' + esc(task ? titleOf(task) : t('focus.noTask')) + '</div></div>' +
         '</div>' +
         '<div class="timer-controls">' +
@@ -759,6 +917,7 @@
       '</div>' +
       '<h2 class="sec-title">🎯 ' + esc(t('focus.selectTask')) + '</h2>' +
       '<div class="chips">' + taskChips + '</div>' +
+      routineSectionHTML() +
       '<div class="stat-row">' +
         '<div class="glass stat"><div class="stat-v">' + state.sessions.count + '</div><div class="stat-l">' + esc(t('focus.todayCount')) + '</div></div>' +
         '<div class="glass stat"><div class="stat-v">' + state.sessions.minutes + '<small style="font-size:12px;color:var(--muted)"> ' + esc(t('focus.minUnit')) + '</small></div><div class="stat-l">' + esc(t('focus.todayMinutes')) + '</div></div>' +
@@ -781,6 +940,7 @@
         (pro ? '<div class="pro-actions"><button type="button" class="btn ghost" data-act="manageSub">' + esc(t('pay.manage')) + '</button></div>'
              : '<button type="button" class="btn primary" data-act="openPaywall">' + esc(t('c.upgrade')) + ' · ' + esc(priceText()) + esc(t('c.perMonth')) + '</button>') +
       '</div>' +
+      compareTableHTML() +
       '<h2 class="sec-title">' + esc(t('c.settings')) + '</h2>' +
       '<div class="glass list-card">' +
         '<button type="button" class="list-row" data-act="openLang"><span class="lr-ico">🌐</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.language')) + '</span></span><span class="lr-value">' + esc(t('lang.' + I18N.lang)) + '</span><span class="lr-chev">›</span></button>' +
@@ -790,14 +950,16 @@
       '</div>' +
       '<h2 class="sec-title">' + esc(t('more.data')) + '</h2>' +
       '<div class="glass list-card">' +
-        '<button type="button" class="list-row" data-act="backup"><span class="lr-ico">⬇️</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.backup')) + '</span><span class="lr-s">' + esc(t('c.backupDesc')) + '</span></span><span class="lr-chev">›</span></button>' +
-        '<button type="button" class="list-row" data-act="restorePick"><span class="lr-ico">⬆️</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.restore')) + '</span><span class="lr-s">' + esc(t('c.restoreDesc')) + '</span></span><span class="lr-chev">›</span></button>' +
+        '<button type="button" class="list-row" data-act="exportCsv"><span class="lr-ico">📤</span><span class="lr-txt"><span class="lr-t">' + esc(t('export.csv')) + (pro ? '' : ' <span class="badge prio">🔒 Pro</span>') + '</span><span class="lr-s">' + esc(t('export.csvDesc')) + '</span></span><span class="lr-chev">›</span></button>' +
+        '<button type="button" class="list-row" data-act="backup"><span class="lr-ico">⬇️</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.backup')) + (pro ? '' : ' <span class="badge prio">🔒 Pro</span>') + '</span><span class="lr-s">' + esc(t('c.backupDesc')) + '</span></span><span class="lr-chev">›</span></button>' +
+        '<button type="button" class="list-row" data-act="restorePick"><span class="lr-ico">⬆️</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.restore')) + (pro ? '' : ' <span class="badge prio">🔒 Pro</span>') + '</span><span class="lr-s">' + esc(t('c.restoreDesc')) + '</span></span><span class="lr-chev">›</span></button>' +
         '<input type="file" id="restoreFile" accept="application/json,.json" hidden>' +
         '<button type="button" class="list-row" data-act="restoreSample"><span class="lr-ico">🔄</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.restoreSample')) + '</span></span><span class="lr-chev">›</span></button>' +
         '<button type="button" class="list-row danger" data-act="clearAll"><span class="lr-ico">🗑️</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.clearAll')) + '</span></span><span class="lr-chev">›</span></button>' +
       '</div>' +
       '<h2 class="sec-title">' + esc(t('more.billing')) + '</h2>' +
       '<div class="glass list-card">' +
+        testPlanRow() +
         '<div class="list-row" style="cursor:default">' +
           '<span class="lr-ico">🧪</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.testMode')) + (test ? ' <span class="badge prio">' + esc(t('more.testBadge')) + '</span>' : '') + '</span><span class="lr-s">' + esc(t('c.testModeDesc')) + '</span></span>' +
           '<button type="button" class="switch' + (test ? ' on' : '') + '" role="switch" aria-checked="' + (test ? 'true' : 'false') + '" aria-label="' + esc(t('c.testMode')) + '" data-act="toggleTest"><span></span></button>' +
@@ -863,6 +1025,11 @@
         break;
       }
       case 'timerMode': timerSetMode(btn.getAttribute('data-mode')); break;
+      case 'applyRoutine': applyRoutine(btn.getAttribute('data-id')); break;
+      case 'genWeekPlan': buildWeekPlan(); break;
+      case 'exportCsv': doExportCsv(); break;
+      case 'setPlanPro': setPro(true); toast(t('test.planOn')); break;
+      case 'setPlanFree': setPro(false); toast(t('test.planOff')); break;
       case 'timerToggle': timerToggle(); break;
       case 'timerReset': timerReset(); break;
       case 'pickTask': ui.timerTaskId = btn.getAttribute('data-id') || null; render({ keepScroll: true }); break;

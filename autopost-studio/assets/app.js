@@ -129,9 +129,10 @@
   }
 
   /* ---------- chips ---------- */
-  function chipHTML(value, label, group, checked) {
-    return '<button type="button" class="chip" role="radio" aria-checked="' + (checked ? "true" : "false") +
-      '" data-group="' + group + '" data-value="' + esc(value) + '">' + label + "</button>";
+  function chipHTML(value, label, group, checked, locked) {
+    return '<button type="button" class="chip' + (locked ? " locked" : "") + '" role="radio" aria-checked="' + (checked ? "true" : "false") +
+      '" data-group="' + group + '" data-value="' + esc(value) + '">' + label +
+      (locked ? ' <span class="chip-lock">🔒 Pro</span>' : "") + "</button>";
   }
   function renderChips() {
     var pack = tpl();
@@ -150,12 +151,12 @@
 
     $("#sizeChips").innerHTML =
       chipHTML("1080", esc(t("card.square")), "size", state.size === 1080) +
-      chipHTML("1920", esc(t("card.story")), "size", state.size === 1920);
+      chipHTML("1920", esc(t("card.story")), "size", state.size === 1920, !isPro());
 
     $("#themeChips").innerHTML =
       chipHTML("a", esc(t("card.themeA")), "theme", state.theme === "a") +
-      chipHTML("b", esc(t("card.themeB")), "theme", state.theme === "b") +
-      chipHTML("c", esc(t("card.themeC")), "theme", state.theme === "c");
+      chipHTML("b", esc(t("card.themeB")), "theme", state.theme === "b", !isPro()) +
+      chipHTML("c", esc(t("card.themeC")), "theme", state.theme === "c", !isPro());
   }
 
   function bindChipGroups() {
@@ -165,6 +166,8 @@
         if (!btn) return;
         var group = btn.getAttribute("data-group");
         var value = btn.getAttribute("data-value");
+        if (group === "size" && value === "1920" && !isPro()) { openLock("size"); return; }
+        if (group === "theme" && value !== "a" && !isPro()) { openLock("theme"); return; }
         $$(".chip", $(sel)).forEach(function (b) { b.setAttribute("aria-checked", "false"); });
         btn.setAttribute("aria-checked", "true");
         if (group === "niche") state.niche = value;
@@ -365,7 +368,7 @@
       $("#output").scrollIntoView({ behavior: "smooth", block: "nearest" });
     };
 
-    if (useApi !== false && cfg && cfg.key) {
+    if (useApi !== false && isPro() && cfg && cfg.key) {
       callAI(opts, cfg).then(function (ai) {
         finish(mergeAI(base, ai));
       }).catch(function () {
@@ -673,6 +676,64 @@
     toast(t("toast.downloaded"));
   }
 
+  /* ---------- free / pro gate ---------- */
+  function normalizePlanState() {
+    if (!isPro()) {
+      if (state.size === 1920) state.size = 1080;
+      if (state.theme !== "a") state.theme = "a";
+    }
+  }
+  function openLock(kind) {
+    var key = "gate.lock." + kind;
+    var modal = $("#checkoutModal");
+    $("#checkoutTitle").textContent = t(key + ".title");
+    $("#checkoutBody").textContent = t(key + ".body");
+    $("#coPlan").textContent = (t("pricing.plans")[1] || {}).name || "Pro";
+    $("#coPrice").textContent = priceOf("pro");
+    $("#coDone").hidden = true;
+    $("#coSim").disabled = false;
+    $("#coSim").dataset.plan = "pro";
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function renderGate() {
+    var rows = t("gate.rows") || [];
+    var pc = $("#planCompare");
+    if (pc) {
+      pc.innerHTML = '<div class="cmp-title">' + esc(t("gate.compareTitle")) + "</div>" +
+        '<div class="cmp-row cmp-headrow"><span class="cmp-h">' + esc(t("gate.feature")) + '</span><b class="cmp-free">Free</b><b class="cmp-pro">✦ Pro</b></div>' +
+        rows.map(function (r) {
+          return '<div class="cmp-row"><span class="cmp-h">' + esc(r[0]) + '</span><span class="cmp-free">' + esc(r[1]) + '</span><span class="cmp-pro">' + esc(r[2]) + "</span></div>";
+        }).join("");
+    }
+    $$("#planSeg .seg-btn").forEach(function (b) {
+      var on = (b.getAttribute("data-plan-set") === "pro") === isPro();
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var note = $("#apiLockNote");
+    if (note) {
+      note.hidden = isPro();
+      note.textContent = isPro() ? "" : "🔒 " + t("gate.lock.api.title") + " — " + t("gate.lock.api.body");
+    }
+    var sec = $("#planner");
+    if (sec) sec.classList.toggle("is-locked", !isPro());
+  }
+  function syncGateUI() {
+    normalizePlanState();
+    renderChips();
+    drawCard();
+    renderCalendar();
+    renderGate();
+    var fl = $("#freeLeft");
+    if (fl) fl.textContent = freeLabel();
+  }
+  function setTestPlan(pro) {
+    store(LS.pro, !!pro);
+    syncGateUI();
+    toast(t(pro ? "gate.testOn" : "gate.testOff"));
+  }
+
   /* ---------- calendar ---------- */
   function mondayOf(d) {
     var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -728,6 +789,12 @@
       });
       html += "</div>";
     }
+    if (!isPro()) {
+      $("#week").innerHTML = '<div class="lock-wrap planner-lock" style="grid-column:1/-1"><div class="lock-blur" aria-hidden="true"><div class="week week-inner">' + html + '</div></div><div class="lock-overlay"><div class="lock-ico">🔒</div><div class="lock-t">' + esc(t("gate.lock.planner.title")) + '</div><div class="lock-s">' + esc(t("gate.lock.planner.body")) + '</div><button class="btn btn-primary" type="button" data-open-lock="planner">' + esc(t("gate.upgrade")) + '</button></div></div>';
+      $("#calProgress").textContent = t("gate.freeLocked");
+      $("#calEmpty").hidden = true;
+      return;
+    }
     $("#week").innerHTML = html;
 
     var total = data.items.length;
@@ -756,6 +823,7 @@
 
   function addCalendarItem(e) {
     e.preventDefault();
+    if (!isPro()) { openLock("planner"); return; }
     var title = $("#calIdea").value.trim();
     var date = $("#calDate").value;
     if (!title || !date) { $("#calIdea").focus(); return; }
@@ -774,6 +842,7 @@
   }
 
   function exportCalendar() {
+    if (!isPro()) { openLock("planner"); return; }
     var data = getCalendar();
     var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     triggerDownload(URL.createObjectURL(blob), "autopost-calendar-" + todayKey() + ".json");
@@ -781,6 +850,7 @@
   }
 
   function importCalendar(file) {
+    if (!isPro()) { openLock("planner"); return; }
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -918,6 +988,7 @@
     renderChips();
     renderFAQ();
     renderPlans();
+    renderGate();
     renderCalendar();
     if (state.result) {
       state.result = buildScript({
@@ -956,6 +1027,7 @@
     });
 
     $("#apiSave").addEventListener("click", function () {
+      if (!isPro()) { openLock("api"); return; }
       var key = $("#apiKey").value.trim();
       if (!key) { $("#apiKey").focus(); return; }
       store(LS.api, { provider: $("#apiProvider").value, key: key });
@@ -987,6 +1059,7 @@
       e.target.value = "";
     });
     $("#calReset").addEventListener("click", function () {
+      if (!isPro()) { openLock("planner"); return; }
       if (!window.confirm(t("cal.resetConfirm"))) return;
       saveCalendar({ version: 1, items: seedCalendar() });
       renderCalendar();
@@ -1015,12 +1088,21 @@
       store(LS.pro, true);
       $("#coDone").hidden = false;
       $("#coSim").disabled = true;
-      $("#freeLeft").textContent = freeLabel();
-      $("#freeLeft").textContent = freeLabel();
+      syncGateUI();
       closeModals();
       toast(t("checkout.success"));
     });
 
+    $$("#planSeg .seg-btn").forEach(function (b) {
+      b.addEventListener("click", function () { setTestPlan(b.getAttribute("data-plan-set") === "pro"); });
+    });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-open-lock]");
+      if (b) openLock(b.getAttribute("data-open-lock"));
+    });
+
+    normalizePlanState();
+    renderGate();
     drawCard();
     var d = new Date();
     $("#calDate").value = iso(d);
