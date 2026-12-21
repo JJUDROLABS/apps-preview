@@ -1872,7 +1872,7 @@ button, input, select, textarea { font-family: inherit; }
     });
     if (!added) { showToast('샘플 항목은 이미 추가돼 있어요'); return; }
     saveProjects(projects);
-    state.tab = 'board'; state.cat = 'all'; state.status = 'all'; state.q = '';
+    state.tab = 'board'; state.cat = 'all'; state.status = 'all'; state.owner = 'all'; state.q = '';
     $('searchInput').value = '';
     saveSession();
     showToast('샘플 항목 ' + added + '개를 추가했어요');
@@ -2342,7 +2342,7 @@ button, input, select, textarea { font-family: inherit; }
     lsDel(KEYS.projects);
     lsDel(KEYS.feedbacks);
     lsDel(KEYS.pin);
-    state.tab = 'board'; state.cat = 'all'; state.status = 'all'; state.q = '';
+    state.tab = 'board'; state.cat = 'all'; state.status = 'all'; state.owner = 'all'; state.q = '';
     $('searchInput').value = '';
     saveSession();
     resetResetArm();
