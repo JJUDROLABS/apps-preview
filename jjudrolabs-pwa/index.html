@@ -206,6 +206,42 @@ button, input, select, textarea { font-family: inherit; }
 .chip.active { background: var(--key); color: var(--on-key); border-color: transparent; }
 .chip:active { transform: scale(0.96); }
 
+/* ---------- 담당 AI (owner) ---------- */
+.owner-filter { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.owner-filter-lbl { font-size: 12px; font-weight: 800; color: var(--quiet); flex-shrink: 0; padding-left: 4px; }
+.owner-filter .chips-wrap { flex: 1; min-width: 0; }
+.owner-badge {
+  font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+  white-space: nowrap; max-width: 160px; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+}
+.owner-badge.happiness { background: var(--key); color: var(--on-key); }
+.owner-badge.other_ai { background: var(--violet-bg); color: var(--violet); }
+.owner-badge.joint { background: var(--ok-bg); color: var(--ok); }
+.card-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+.owner-pills { grid-template-columns: repeat(3, 1fr); }
+.brief-out {
+  min-height: 140px; font-size: 12.5px; line-height: 1.5;
+  white-space: pre-wrap; user-select: text; -webkit-user-select: text;
+}
+.drive-banner {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); color: var(--text); text-decoration: none;
+  border: 1px solid var(--card-border); border-radius: var(--r-card);
+  box-shadow: var(--shadow-card); padding: 13px 15px; min-height: 60px;
+  transition: transform .12s ease;
+}
+.drive-banner:active { transform: scale(0.985); }
+.drive-ico {
+  width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+  background: var(--info-bg); color: var(--info);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.drive-ico .glyph { width: 20px; height: 20px; }
+.drive-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.drive-title { font-size: 14px; font-weight: 800; line-height: 1.25; }
+.drive-sub { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.3; }
+.drive-go { font-size: 12px; font-weight: 800; color: var(--key); white-space: nowrap; flex-shrink: 0; }
+
 /* ---------- project grid ---------- */
 .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
@@ -613,9 +649,21 @@ button, input, select, textarea { font-family: inherit; }
 
   <!-- ============ BOARD VIEW ============ -->
   <div id="viewBoard" class="controls">
+    <a class="drive-banner hidden" id="driveBanner" target="_blank" rel="noopener noreferrer">
+      <span class="drive-ico" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-link"></use></svg></span>
+      <span class="drive-txt">
+        <span class="drive-title">공용 파일함 열기</span>
+        <span class="drive-sub">이 기기에 저장한 공용 파일함 주소로 열립니다</span>
+      </span>
+      <span class="drive-go">열기 →</span>
+    </a>
     <div class="search-box">
       <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-search"></use></svg>
       <input type="search" class="search-input" id="searchInput" placeholder="프로젝트, 요약, 키워드 검색" autocomplete="off">
+    </div>
+    <div class="owner-filter">
+      <span class="owner-filter-lbl">담당 AI</span>
+      <div class="chips-wrap" id="ownerChips" aria-label="담당 AI 필터"></div>
     </div>
     <div class="chips-wrap" id="catChips" aria-label="분류 필터"></div>
     <div class="chips-wrap" id="statusChips" aria-label="상태 필터"></div>
@@ -668,6 +716,25 @@ button, input, select, textarea { font-family: inherit; }
     <div class="link-row" id="detailLinks"></div>
 
     <div class="field">
+      <div class="field-lbl">담당 AI</div>
+      <div class="status-pills owner-pills" id="detailOwnerPills">
+        <button type="button" class="sp" data-owner="happiness">행복이</button>
+        <button type="button" class="sp" data-owner="other_ai">다른 AI</button>
+        <button type="button" class="sp" data-owner="joint">공동</button>
+      </div>
+    </div>
+
+    <div class="field hidden" id="detailAiField">
+      <label class="field-lbl" for="detailAiName">외부 AI 이름 <span class="lbl-note">선택</span></label>
+      <input class="input" id="detailAiName" type="text" placeholder="예: ChatGPT, Claude, Gemini" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label class="field-lbl" for="detailSharedFile">공유 파일 메모/링크 <span class="lbl-note">선택</span></label>
+      <input class="input" id="detailSharedFile" type="text" placeholder="예: 02_다른AI_업로드/20261221_초안_v1.md" autocomplete="off">
+    </div>
+
+    <div class="field">
       <div class="field-lbl">상태</div>
       <div class="status-pills" id="detailStatusPills">
         <button type="button" class="sp" data-st="active">진행 중</button>
@@ -698,6 +765,15 @@ button, input, select, textarea { font-family: inherit; }
     <div class="btn-row">
       <button class="btn primary" type="button" id="btnSaveDetail">변경 저장</button>
       <button class="btn danger" type="button" id="btnDeleteItem">항목 삭제</button>
+    </div>
+
+    <div class="field hidden" id="detailBriefField">
+      <div class="field-lbl">다른 AI에게 전달</div>
+      <button class="btn soft" type="button" id="btnCopyBrief">
+        <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-copy"></use></svg>다른 AI 전달용 요약 복사
+      </button>
+      <textarea class="textarea brief-out hidden" id="detailBriefOut" readonly rows="7" aria-label="다른 AI 전달용 요약"></textarea>
+      <div class="hint">현재 요약·다음 작업·공유 파일 메모를 다른 AI 채팅에 붙여넣을 브리프로 만들어요. 이메일·전화번호·긴 번호는 자동으로 가려지고, 복사가 안 되면 아래 칸을 길게 눌러 전체 선택해 복사하세요.</div>
     </div>
 
     <hr class="sep">
@@ -755,6 +831,25 @@ button, input, select, textarea { font-family: inherit; }
         <option value="hold">보류</option>
         <option value="done">완료</option>
       </select>
+    </div>
+
+    <div class="field">
+      <label class="field-lbl" for="newOwner">담당 AI</label>
+      <select class="select" id="newOwner">
+        <option value="happiness">행복이 (기본)</option>
+        <option value="other_ai">다른 AI</option>
+        <option value="joint">공동</option>
+      </select>
+    </div>
+
+    <div class="field hidden" id="newAiField">
+      <label class="field-lbl" for="newAiName">외부 AI 이름 <span class="lbl-note">선택</span></label>
+      <input class="input" id="newAiName" type="text" placeholder="예: ChatGPT, Claude, Gemini" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label class="field-lbl" for="newSharedFile">공유 파일 메모/링크 <span class="lbl-note">선택</span></label>
+      <input class="input" id="newSharedFile" type="text" placeholder="예: 02_다른AI_업로드/20261221_초안_v1.md" autocomplete="off">
     </div>
 
     <div class="field">
@@ -835,6 +930,22 @@ button, input, select, textarea { font-family: inherit; }
       <button type="button" class="seg-btn" data-theme-pref="system">시스템</button>
       <button type="button" class="seg-btn" data-theme-pref="light">라이트</button>
       <button type="button" class="seg-btn" data-theme-pref="dark">다크</button>
+    </div>
+
+    <div class="setting-label">공용 파일함</div>
+    <div class="field">
+      <label class="field-lbl" for="driveUrlInput">공용 파일함 URL <span class="lbl-note">이 기기에만 저장</span></label>
+      <input class="input" id="driveUrlInput" type="url" placeholder="공용 파일함 폴더 주소를 붙여넣으세요" autocomplete="off">
+      <div class="btn-row">
+        <button class="btn soft small" type="button" id="btnSaveDriveUrl">URL 저장</button>
+        <button class="btn soft small hidden" type="button" id="btnClearDriveUrl">지우기</button>
+      </div>
+      <div class="hint" id="driveUrlStatus">공용 파일함 주소를 넣고 저장하면 보드 위에 [공용 파일함 열기] 버튼이 생겨요.</div>
+      <div class="btn-row">
+        <a class="btn primary hidden" id="btnOpenDriveFromSettings" target="_blank" rel="noopener noreferrer">
+          <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#g-link"></use></svg>공용 파일함 열기
+        </a>
+      </div>
     </div>
 
     <hr class="sep">
@@ -971,9 +1082,18 @@ button, input, select, textarea { font-family: inherit; }
     projects: 'jj_pwa_projects',
     feedbacks: 'jj_pwa_feedbacks',
     pin: 'jj_pwa_pin',
+    driveUrl: 'jj_pwa_drive_url',
   };
   const THEME_KEY = 'jj_pwa_theme';
   const COPY_TOAST = '복사했어요! 행복이 채팅에 붙여넣기 하세요';
+  const BRIEF_COPY_TOAST = '복사했어요! 다른 AI 채팅에 붙여넣기 하세요';
+
+  const OWNER_META = {
+    happiness: { label: '행복이' },
+    other_ai: { label: '다른 AI' },
+    joint: { label: '공동' },
+  };
+  const OWNER_IDS = ['all', 'happiness', 'other_ai', 'joint'];
 
   const CATS = [
     { id: 'all', name: '전체' },
@@ -1060,6 +1180,56 @@ button, input, select, textarea { font-family: inherit; }
     return '';
   }
 
+  function scrubPrivate(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[이메일 숨김]')
+      .replace(new RegExp('KAK' + 'AO-' + '[A-Za-z0-9-]+', 'g'), '[코드 숨김]')
+      .replace(/\b\d{8}-\d{6,}\b/g, '[접수번호 숨김]')
+      .replace(/\b\d{6}-\d{8,}\b/g, '[접수번호 숨김]')
+      .replace(new RegExp('\\b01' + '0-?' + '\\d{3,4}-?\\d{4}\\b', 'g'), '[전화번호 숨김]')
+      .replace(/\b\d{2,3}-\d{3,4}-\d{4}\b/g, '[전화번호 숨김]')
+      .replace(/\b\d{6}-?[1-4]\d{6}\b/g, '[주민번호 숨김]')
+      .replace(/\b\d{10,}\b/g, '[숫자 숨김]');
+  }
+  function ownerOf(p) {
+    return (p && OWNER_META[p.owner]) ? p.owner : 'happiness';
+  }
+  function ownerBadgeText(p) {
+    const o = ownerOf(p);
+    const ai = String((p && p.ownerAiName) || '').trim();
+    if (o === 'other_ai' && ai) return '다른 AI · ' + ai;
+    if (o === 'joint' && ai) return '공동 · ' + ai;
+    return OWNER_META[o].label;
+  }
+  function buildAiBrief(p) {
+    const o = ownerOf(p);
+    const ai = String((p && p.ownerAiName) || '').trim();
+    const ownerLine = o === 'other_ai'
+      ? ('다른 AI' + (ai ? ' · ' + ai : ''))
+      : o === 'joint'
+        ? ('공동' + (ai ? ' · ' + ai : ''))
+        : (ai ? '행복이 · ' + ai : '행복이');
+    const st = STATUS_META[p.status] || STATUS_META.active;
+    const lines = [];
+    lines.push('[JJUDROLABS 작업 브리프]');
+    lines.push('프로젝트: ' + scrubPrivate(p.name));
+    lines.push('담당: ' + scrubPrivate(ownerLine));
+    lines.push('상태: ' + st.label + ' · 진행률 ' + clampInt(p.progress, 0, 100) + '%');
+    if (p.summary) lines.push('현재 요약: ' + scrubPrivate(p.summary));
+    if (p.next) lines.push('다음 작업: ' + scrubPrivate(p.next));
+    if (p.sharedFile) lines.push('공유 파일: ' + scrubPrivate(p.sharedFile));
+    if (Array.isArray(p.links) && p.links.length) {
+      const links = p.links.filter((l) => l && typeof l.url === 'string' && l.url);
+      if (links.length) {
+        lines.push('관련 링크:');
+        links.forEach((l) => lines.push('- ' + scrubPrivate(l.label || '링크') + ': ' + scrubPrivate(l.url)));
+      }
+    }
+    lines.push('');
+    lines.push('위 내용을 확인해 주세요. 결과물은 공용 파일함의 02_다른AI_업로드 폴더에 YYYYMMDD_담당AI_프로젝트_버전 이름으로 올려 주세요.');
+    return lines.join('\n');
+  }
+
   /* ============================================================
      Storage
      ============================================================ */
@@ -1079,7 +1249,12 @@ button, input, select, textarea { font-family: inherit; }
 
   function loadProjects() {
     const arr = lsGet(KEYS.projects, []);
-    return Array.isArray(arr) ? arr.filter((p) => p && typeof p === 'object' && p.id && p.name) : [];
+    if (!Array.isArray(arr)) return [];
+    return arr.filter((p) => p && typeof p === 'object' && p.id && p.name).map((p) => Object.assign({}, p, {
+      owner: ownerOf(p),
+      ownerAiName: typeof p.ownerAiName === 'string' ? p.ownerAiName : '',
+      sharedFile: typeof p.sharedFile === 'string' ? p.sharedFile : '',
+    }));
   }
   function saveProjects(arr) { return lsSet(KEYS.projects, arr); }
   function loadAllFeedbacks() {
@@ -1101,16 +1276,18 @@ button, input, select, textarea { font-family: inherit; }
      UI State (device session only)
      ============================================================ */
   const state = {
-    tab: 'board', cat: 'all', status: 'all', q: '',
-    editingId: null, draftStatus: 'active',
+    tab: 'board', cat: 'all', status: 'all', owner: 'all', q: '',
+    editingId: null, draftStatus: 'active', draftOwner: 'happiness',
   };
   try {
     const t = sessionStorage.getItem('jj_pwa_tab');
     const c = sessionStorage.getItem('jj_pwa_cat');
     const s = sessionStorage.getItem('jj_pwa_status');
+    const ow = sessionStorage.getItem('jj_pwa_owner');
     if (t === 'board' || t === 'outbox') state.tab = t;
     if (c === 'all' || CAT_IDS.indexOf(c) >= 0) state.cat = c;
     if (s === 'all' || STATUS_META[s]) state.status = s;
+    if (ow === 'all' || OWNER_META[ow]) state.owner = ow;
   } catch (_) {}
 
   function saveSession() {
@@ -1118,6 +1295,7 @@ button, input, select, textarea { font-family: inherit; }
       sessionStorage.setItem('jj_pwa_tab', state.tab);
       sessionStorage.setItem('jj_pwa_cat', state.cat);
       sessionStorage.setItem('jj_pwa_status', state.status);
+      sessionStorage.setItem('jj_pwa_owner', state.owner);
     } catch (_) {}
   }
 
@@ -1190,7 +1368,10 @@ button, input, select, textarea { font-family: inherit; }
             '<div class="card-meta">' + escapeHtml(p.handle || p.schedule || '') + '</div>' +
           '</div>' +
         '</div>' +
-        '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+        '<div class="card-badges">' +
+          '<span class="owner-badge ' + ownerOf(p) + '">' + escapeHtml(ownerBadgeText(p)) + '</span>' +
+          '<span class="badge ' + st.cls + '">' + st.label + '</span>' +
+        '</div>' +
       '</div>' +
       '<div class="card-summary">' + escapeHtml(p.summary || '') + '</div>' +
       (p.next ? '<div class="card-next"><strong>다음</strong> · ' + escapeHtml(p.next) + '</div>' : '') +
@@ -1283,6 +1464,25 @@ button, input, select, textarea { font-family: inherit; }
     $('viewBoard').classList.toggle('hidden', state.tab !== 'board');
     $('viewOutbox').classList.toggle('hidden', state.tab !== 'outbox');
 
+    // owner (담당 AI) chips
+    const owWrap = $('ownerChips');
+    owWrap.innerHTML = '';
+    [
+      { id: 'all', name: '전체' },
+      { id: 'happiness', name: '행복이' },
+      { id: 'other_ai', name: '다른 AI' },
+      { id: 'joint', name: '공동' },
+    ].forEach((o) => {
+      const n = o.id === 'all' ? projects.length : projects.filter((p) => p.owner === o.id).length;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.owner === o.id ? ' active' : '');
+      b.dataset.owner = o.id;
+      b.innerHTML = escapeHtml(o.name) + ' <span class="chip-cnt">' + n + '</span>';
+      b.addEventListener('click', () => { state.owner = o.id; saveSession(); render(); });
+      owWrap.appendChild(b);
+    });
+
     // category chips
     const catWrap = $('catChips');
     catWrap.innerHTML = '';
@@ -1319,10 +1519,11 @@ button, input, select, textarea { font-family: inherit; }
     // filter
     const q = state.q.trim().toLowerCase();
     const filtered = projects.filter((p) => {
+      if (state.owner !== 'all' && p.owner !== state.owner) return false;
       if (state.cat !== 'all' && p.cat !== state.cat) return false;
       if (state.status !== 'all' && p.status !== state.status) return false;
       if (q) {
-        const hay = [p.name, p.handle, p.summary, p.next, p.schedule].join(' ').toLowerCase();
+        const hay = [p.name, p.handle, p.summary, p.next, p.schedule, p.ownerAiName, p.sharedFile].join(' ').toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -1364,6 +1565,7 @@ button, input, select, textarea { font-family: inherit; }
     if (!p) return;
     state.editingId = id;
     state.draftStatus = STATUS_META[p.status] ? p.status : 'active';
+    state.draftOwner = ownerOf(p);
 
     $('detailPicTile').dataset.cat = (CAT_IDS.indexOf(p.cat) >= 0 ? p.cat : 'product');
     $('detailPicUse').setAttribute('href', '#pic-' + picNameOf(p));
@@ -1373,6 +1575,10 @@ button, input, select, textarea { font-family: inherit; }
     $('detailNext').value = p.next || '';
     $('detailProgress').value = clampInt(p.progress, 0, 100);
     $('detailProgressVal').textContent = clampInt(p.progress, 0, 100) + '%';
+    $('detailAiName').value = p.ownerAiName || '';
+    $('detailSharedFile').value = p.sharedFile || '';
+    $('detailBriefOut').value = '';
+    $('detailBriefOut').classList.add('hidden');
     $('fbInput').value = '';
     resetDeleteArm();
 
@@ -1396,6 +1602,7 @@ button, input, select, textarea { font-family: inherit; }
     linksWrap.classList.toggle('hidden', !linksWrap.children.length);
 
     updateStatusPills();
+    updateOwnerUI();
     renderDetailFeedbacks(id);
     openBackdrop($('detailBackdrop'));
     const sheet = $('detailBackdrop').querySelector('.sheet');
@@ -1406,6 +1613,19 @@ button, input, select, textarea { font-family: inherit; }
     document.querySelectorAll('#detailStatusPills .sp').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.st === state.draftStatus);
     });
+  }
+
+  function updateOwnerUI() {
+    document.querySelectorAll('#detailOwnerPills .sp').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.owner === state.draftOwner);
+    });
+    const isHappy = state.draftOwner === 'happiness';
+    $('detailAiField').classList.toggle('hidden', isHappy);
+    $('detailBriefField').classList.toggle('hidden', isHappy);
+  }
+
+  function updateNewOwnerUI() {
+    $('newAiField').classList.toggle('hidden', $('newOwner').value === 'happiness');
   }
 
   function renderDetailFeedbacks(id) {
@@ -1462,6 +1682,9 @@ button, input, select, textarea { font-family: inherit; }
     p.progress = clampInt($('detailProgress').value, 0, 100);
     p.summary = $('detailSummary').value.trim();
     p.next = $('detailNext').value.trim();
+    p.owner = OWNER_META[state.draftOwner] ? state.draftOwner : 'happiness';
+    p.ownerAiName = p.owner === 'happiness' ? '' : $('detailAiName').value.trim().slice(0, 60);
+    p.sharedFile = $('detailSharedFile').value.trim().slice(0, 300);
     p.updatedAt = formatNow();
     projects[idx] = p;
     saveProjects(projects);
@@ -1504,6 +1727,28 @@ button, input, select, textarea { font-family: inherit; }
     const ok = await copyText(msg);
     if (ok) showToast(COPY_TOAST);
     else showToast('복사하지 못했어요. 내용을 길게 눌러 직접 복사해 주세요');
+  }
+
+  async function copyAiBrief() {
+    if (!state.editingId) return;
+    const p = loadProjects().find((x) => x.id === state.editingId);
+    if (!p) return;
+    const live = Object.assign({}, p, {
+      owner: OWNER_META[state.draftOwner] ? state.draftOwner : 'happiness',
+      ownerAiName: $('detailAiName').value.trim(),
+      sharedFile: $('detailSharedFile').value.trim(),
+      summary: $('detailSummary').value.trim(),
+      next: $('detailNext').value.trim(),
+      progress: clampInt($('detailProgress').value, 0, 100),
+      status: STATUS_META[state.draftStatus] ? state.draftStatus : p.status,
+    });
+    const brief = buildAiBrief(live);
+    const out = $('detailBriefOut');
+    out.value = brief;
+    out.classList.remove('hidden');
+    const ok = await copyText(brief);
+    if (ok) showToast(BRIEF_COPY_TOAST);
+    else showToast('복사하지 못했어요. 아래 칸을 길게 눌러 직접 복사해 주세요');
   }
 
   let deleteArmTimer = null;
@@ -1568,6 +1813,10 @@ button, input, select, textarea { font-family: inherit; }
     $('newUrl').value = '';
     $('newCat').value = 'channel';
     $('newStatus').value = 'active';
+    $('newOwner').value = 'happiness';
+    $('newAiName').value = '';
+    $('newSharedFile').value = '';
+    updateNewOwnerUI();
     openBackdrop($('addBackdrop'));
     setTimeout(() => { try { $('newName').focus(); } catch (_) {} }, 120);
   }
@@ -1576,6 +1825,7 @@ button, input, select, textarea { font-family: inherit; }
     if (!name) { showToast('항목 이름을 입력해 주세요'); return; }
     const cat = CAT_IDS.indexOf($('newCat').value) >= 0 ? $('newCat').value : 'product';
     const status = STATUS_META[$('newStatus').value] ? $('newStatus').value : 'active';
+    const owner = OWNER_META[$('newOwner').value] ? $('newOwner').value : 'happiness';
     const summary = $('newSummary').value.trim();
     const next = $('newNext').value.trim();
     const url = normalizeUrl($('newUrl').value.trim());
@@ -1586,6 +1836,9 @@ button, input, select, textarea { font-family: inherit; }
       handle: '내가 추가한 항목',
       cat: cat,
       pic: CAT_PIC[cat] || 'rocket',
+      owner: owner,
+      ownerAiName: owner === 'happiness' ? '' : $('newAiName').value.trim().slice(0, 60),
+      sharedFile: $('newSharedFile').value.trim().slice(0, 300),
       status: status,
       progress: status === 'done' ? 100 : 10,
       schedule: '수시 관리',
@@ -1599,7 +1852,7 @@ button, input, select, textarea { font-family: inherit; }
     projects.push(proj);
     saveProjects(projects);
     closeBackdrop($('addBackdrop'));
-    state.tab = 'board'; state.cat = 'all'; state.status = 'all'; state.q = '';
+    state.tab = 'board'; state.cat = 'all'; state.status = 'all'; state.owner = 'all'; state.q = '';
     $('searchInput').value = '';
     saveSession();
     showToast('새 항목을 추가했어요');
@@ -1703,6 +1956,9 @@ button, input, select, textarea { font-family: inherit; }
         handle: String(p.handle || ''),
         cat: cat,
         pic: pic,
+        owner: ownerOf(p),
+        ownerAiName: String(p.ownerAiName || '').slice(0, 60),
+        sharedFile: String(p.sharedFile || '').slice(0, 300),
         status: status,
         progress: clampInt(p.progress, 0, 100),
         schedule: String(p.schedule || '수시 관리'),
@@ -1754,7 +2010,7 @@ button, input, select, textarea { font-family: inherit; }
     if (!res.projects.length) { showToast('백업 파일에 불러올 프로젝트가 없어요'); return false; }
     mergeImport(res.projects);
     closeAllBackdrops();
-    state.tab = 'board'; state.cat = 'all'; state.status = 'all'; state.q = '';
+    state.tab = 'board'; state.cat = 'all'; state.status = 'all'; state.owner = 'all'; state.q = '';
     $('searchInput').value = '';
     saveSession();
     render();
@@ -1983,8 +2239,54 @@ button, input, select, textarea { font-family: inherit; }
   /* ============================================================
      Settings / guide / theme / reset
      ============================================================ */
+  /* ---- shared drive folder URL (this device only) ---- */
+  function getDriveUrl() {
+    const raw = lsGet(KEYS.driveUrl, '');
+    return typeof raw === 'string' ? normalizeUrl(raw) : '';
+  }
+  function renderDriveUrl() {
+    const url = getDriveUrl();
+    const banner = $('driveBanner');
+    const status = $('driveUrlStatus');
+    const openBtn = $('btnOpenDriveFromSettings');
+    const clearBtn = $('btnClearDriveUrl');
+    const input = $('driveUrlInput');
+    if (url) {
+      banner.href = url;
+      banner.classList.remove('hidden');
+      openBtn.href = url;
+      openBtn.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+      if (input) input.value = url;
+      status.textContent = '저장됨 · 보드 위 [공용 파일함 열기] 버튼으로 바로 열 수 있어요.';
+    } else {
+      banner.removeAttribute('href');
+      banner.classList.add('hidden');
+      openBtn.removeAttribute('href');
+      openBtn.classList.add('hidden');
+      clearBtn.classList.add('hidden');
+      if (input) input.value = '';
+      status.textContent = '공용 파일함 주소를 넣고 저장하면 보드 위에 [공용 파일함 열기] 버튼이 생겨요.';
+    }
+  }
+  function saveDriveUrl() {
+    const raw = $('driveUrlInput').value.trim();
+    if (!raw) { showToast('공용 파일함 URL을 입력해 주세요'); return; }
+    const url = normalizeUrl(raw);
+    if (!url) { showToast('https://로 시작하는 주소를 입력해 주세요'); return; }
+    lsSet(KEYS.driveUrl, url);
+    renderDriveUrl();
+    showToast('공용 파일함 URL을 저장했어요');
+  }
+  function clearDriveUrl() {
+    lsDel(KEYS.driveUrl);
+    renderDriveUrl();
+    showToast('공용 파일함 URL을 지웠어요');
+  }
+
   function renderSettingsState() {
     renderPinStatus();
+    renderDriveUrl();
     const projects = loadProjects();
     const allFb = loadAllFeedbacks();
     let fbCount = 0;
@@ -2115,6 +2417,9 @@ button, input, select, textarea { font-family: inherit; }
     document.querySelectorAll('#detailStatusPills .sp').forEach((btn) => {
       btn.addEventListener('click', () => { state.draftStatus = btn.dataset.st; updateStatusPills(); });
     });
+    document.querySelectorAll('#detailOwnerPills .sp').forEach((btn) => {
+      btn.addEventListener('click', () => { state.draftOwner = btn.dataset.owner; updateOwnerUI(); });
+    });
     $('detailProgress').addEventListener('input', (e) => {
       $('detailProgressVal').textContent = e.target.value + '%';
     });
@@ -2125,6 +2430,7 @@ button, input, select, textarea { font-family: inherit; }
       else showToast('지시·피드백을 저장했어요');
     });
     $('btnCopyFb').addEventListener('click', copyProjectInstruction);
+    $('btnCopyBrief').addEventListener('click', copyAiBrief);
     $('btnDeleteItem').addEventListener('click', handleDeleteClick);
     $('closeDetail').addEventListener('click', () => { resetDeleteArm(); closeBackdrop($('detailBackdrop')); });
 
@@ -2132,6 +2438,7 @@ button, input, select, textarea { font-family: inherit; }
     $('closeAdd').addEventListener('click', () => closeBackdrop($('addBackdrop')));
     $('cancelAdd').addEventListener('click', () => closeBackdrop($('addBackdrop')));
     $('confirmAdd').addEventListener('click', confirmAdd);
+    $('newOwner').addEventListener('change', updateNewOwnerUI);
 
     $('btnSettings').addEventListener('click', openSettings);
     $('closeSettings').addEventListener('click', () => closeBackdrop($('settingsBackdrop')));
@@ -2161,6 +2468,8 @@ button, input, select, textarea { font-family: inherit; }
       b.addEventListener('click', () => applyTheme(b.dataset.themePref));
     });
     $('btnResetAll').addEventListener('click', handleResetAll);
+    $('btnSaveDriveUrl').addEventListener('click', saveDriveUrl);
+    $('btnClearDriveUrl').addEventListener('click', clearDriveUrl);
 
     $('btnSample').addEventListener('click', addSamples);
     $('btnCopyAllFb').addEventListener('click', copyAllPending);
@@ -2220,6 +2529,7 @@ button, input, select, textarea { font-family: inherit; }
     renderHeroDate();
     bindEvents();
     renderPinStatus();
+    renderDriveUrl();
     render();
     updateInstallButton();
     if (loadPin()) showLockScreen();

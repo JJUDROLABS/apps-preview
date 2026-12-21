@@ -1,5 +1,5 @@
 /* JJUDROLABS PWA — offline-first app shell service worker (versioned cache). */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'jjudrolabs-pwa-' + VERSION;
 const SHELL = [
   './',
