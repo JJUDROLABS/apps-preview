@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>앱 테스트 허브 — App Preview Hub</title>
-<meta name="description" content="출시 예정 앱 6종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio, K-Local Pass." />
+<meta name="description" content="출시 예정 앱 6종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio, K-Local Pass. 결제 즉시 다운로드하는 Polar.sh 디지털 상품 스토어 4종 포함." />
 <meta name="theme-color" content="#0f172a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -123,6 +123,83 @@
   .app[data-accent="indigo"] .open { background: #4f46e5; }
   .app[data-accent="navy"] .open { background: #1B2A4A; }
   .app[data-accent="navy"] .badge { background: #fdece8; color: #b33624; }
+  .store { margin-top: 26px; }
+  .store-head { margin: 0 4px; }
+  .store-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 800; letter-spacing: .07em;
+    color: #a7f3e4; background: rgba(47, 191, 159, .14);
+    border: 1px solid rgba(47, 191, 159, .32);
+    padding: 5px 10px; border-radius: 999px;
+  }
+  .store-head h2 {
+    margin: 10px 0 0; font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -.02em;
+  }
+  .store-head p { margin: 6px 0 0; font-size: 12.5px; color: #94a3b8; max-width: 600px; }
+  .store-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+  @media (min-width: 900px) { .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } }
+  .product {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.035) 100%);
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 18px;
+    padding: 15px 15px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    scroll-margin-top: 16px;
+  }
+  .product::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(80% 70% at 100% 0%, rgba(47, 191, 159, .18), transparent 60%);
+  }
+  .product[data-tone="indigo"]::before { background: radial-gradient(80% 70% at 100% 0%, rgba(124, 92, 255, .2), transparent 60%); }
+  .product[data-tone="pink"]::before { background: radial-gradient(80% 70% at 100% 0%, rgba(244, 114, 182, .16), transparent 60%); }
+  .product[data-tone="amber"]::before { background: radial-gradient(80% 70% at 100% 0%, rgba(242, 179, 61, .17), transparent 60%); }
+  .product-top { display: flex; align-items: flex-start; gap: 11px; position: relative; }
+  .product-ico {
+    flex: 0 0 44px; width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 21px;
+    background: rgba(15, 23, 42, .55); border: 1px solid rgba(255,255,255,.12);
+  }
+  .product-name { margin: 0; font-size: 15.5px; font-weight: 800; color: #fff; letter-spacing: -.01em; line-height: 1.3; }
+  .product-sub { margin-top: 2px; font-size: 11px; font-weight: 600; color: #94a3b8; }
+  .product-desc { position: relative; margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.55; }
+  .product-desc strong { color: #e2e8f0; }
+  .product-tags { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ptag {
+    font-size: 11px; font-weight: 600; color: #cbd5e1;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.09);
+    border-radius: 8px; padding: 4px 8px;
+  }
+  .product-foot {
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-top: auto; padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,.09); flex-wrap: wrap;
+  }
+  .product-price { display: flex; flex-direction: column; line-height: 1.2; }
+  .price-usd { font-size: 19px; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+  .price-note { font-size: 10.5px; font-weight: 600; color: #94a3b8; margin-top: 2px; }
+  .buy {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    text-decoration: none; white-space: nowrap;
+    font-size: 13.5px; font-weight: 800;
+    padding: 11px 15px; border-radius: 12px;
+    background: linear-gradient(135deg, #2FBF9F 0%, #1d9c88 100%);
+    color: #06231d;
+    box-shadow: 0 8px 20px rgba(47, 191, 159, .22);
+    transition: transform .08s ease, opacity .15s ease;
+  }
+  .buy:active { transform: scale(.97); opacity: .9; }
+  .product[data-tone="indigo"] .buy { background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%); color: #0b1030; box-shadow: 0 8px 20px rgba(99, 102, 241, .25); }
+  .product[data-tone="pink"] .buy { background: linear-gradient(135deg, #f472b6 0%, #db2777 100%); color: #2b0518; box-shadow: 0 8px 20px rgba(219, 39, 119, .22); }
+  .product[data-tone="amber"] .buy { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #2b1a00; box-shadow: 0 8px 20px rgba(245, 158, 11, .22); }
+  .store-note { margin: 10px 4px 0; font-size: 11px; color: #64748b; }
+  .store-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding-top: 10px; border-top: 1px dashed var(--line);
+    text-decoration: none; font-size: 12px; font-weight: 700; color: var(--accent-ink);
+  }
   .note {
     margin: 20px 4px 0; padding: 14px 16px;
     background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09);
@@ -248,6 +325,7 @@
           </div>
           <a class="open" href="tcg-packlog/">테스트 열기 →</a>
         </div>
+        <a class="store-link" href="#product-tcg">🛒 별매: TCG 컬렉션 엑셀 트래커 $9.99 · Polar 스토어 ↓</a>
       </article>
 
       <article class="app" data-accent="indigo">
@@ -274,6 +352,7 @@
           </div>
           <a class="open" href="autopost-studio/">테스트 열기 →</a>
         </div>
+        <a class="store-link" href="#product-autopost">🛒 별매: 오프라인 평생판 $19.99 · Polar 스토어 ↓</a>
       </article>
 
       <article class="app" data-accent="navy">
@@ -303,10 +382,102 @@
 
     </section>
 
+    <section class="store" id="store" aria-label="디지털 상품 스토어 — Instant Downloads (Polar.sh)">
+      <div class="store-head">
+        <span class="store-eyebrow">⚡ INSTANT DOWNLOADS — POLAR.SH</span>
+        <h2>디지털 상품 스토어</h2>
+        <p>앱 구독과 별개로, 결제 즉시 내려받는 <strong>1회 결제 · USD</strong> 디지털 상품 4종입니다. 버튼을 누르면 Polar.sh 보안 결제 페이지가 새 창에서 열립니다.</p>
+      </div>
+      <div class="store-grid">
+
+        <article class="product" id="product-autopost" data-tone="indigo">
+          <div class="product-top">
+            <div class="product-ico" aria-hidden="true">🎬</div>
+            <div>
+              <h3 class="product-name">AutoPost Studio Offline</h3>
+              <div class="product-sub">Offline Social Content &amp; Card Generator</div>
+            </div>
+          </div>
+          <p class="product-desc">키워드 하나로 오프닝 훅 3종·타임코드 대본·해시태그·업로드 체크리스트와 1080px 카드 이미지, 주간 플래너까지 만드는 <strong>오프라인 HTML 앱</strong>. 설치·가입·구독 없이 브라우저에서 바로, 10개국어 지원.</p>
+          <div class="product-tags">
+            <span class="ptag">HTML 오프라인 앱 (ZIP)</span>
+            <span class="ptag">10개국어</span>
+            <span class="ptag">무제한 · 평생</span>
+          </div>
+          <div class="product-foot">
+            <div class="product-price"><span class="price-usd">$19.99</span><span class="price-note">USD · 1회 결제 · 즉시 다운로드</span></div>
+            <a class="buy" href="https://buy.polar.sh/polar_cl_cHX8MCvTDlXHfY07kMhOpH6cE7ghncBDUFeLs3fwnaP" target="_blank" rel="noopener noreferrer">Buy on Polar ($19.99)</a>
+          </div>
+        </article>
+
+        <article class="product" id="product-tcg" data-tone="pink">
+          <div class="product-top">
+            <div class="product-ico" aria-hidden="true">🃏</div>
+            <div>
+              <h3 class="product-name">TCG Collection Tracker PRO</h3>
+              <div class="product-sub">TCG Pack Pull &amp; Card Collection Tracker — 10-sheet Excel (USD)</div>
+            </div>
+          </div>
+          <p class="product-desc">포켓몬·원피스·유희왕·MTG 등 트레이딩 카드의 <strong>컬렉션 가치, 팩 개봉 손익, 거래 손익, 감정 제출, 위시리스트</strong>를 한눈에 보여주는 10시트 Excel 트래커. 샘플 데이터와 대시보드 포함.</p>
+          <div class="product-tags">
+            <span class="ptag">Excel 10시트 (ZIP)</span>
+            <span class="ptag">USD 자동 계산</span>
+            <span class="ptag">샘플 데이터 포함</span>
+          </div>
+          <div class="product-foot">
+            <div class="product-price"><span class="price-usd">$9.99</span><span class="price-note">USD · 1회 결제 · 즉시 다운로드</span></div>
+            <a class="buy" href="https://buy.polar.sh/polar_cl_rvEOxQzuT8sMAWzfOPZB5JH6bEJp3mxKNbDaR1RStCE" target="_blank" rel="noopener noreferrer">Buy on Polar ($9.99)</a>
+          </div>
+        </article>
+
+        <article class="product" id="product-ledger" data-tone="mint">
+          <div class="product-top">
+            <div class="product-ico" aria-hidden="true">📒</div>
+            <div>
+              <h3 class="product-name">Small Business &amp; Personal Budget Ledger 2026</h3>
+              <div class="product-sub">Excel template + 5-page PDF guide (USD)</div>
+            </div>
+          </div>
+          <p class="product-desc">사업 통장과 가계부를 한 곳에서 관리하고 <strong>세금 적립액까지 자동 계산</strong>하는 2026년 Excel 가계부(5시트) + 5페이지 PDF 가이드. 프리랜서·Etsy 셀러·1인 사업자용(미국 세금 기준).</p>
+          <div class="product-tags">
+            <span class="ptag">Excel 5시트 + PDF 가이드</span>
+            <span class="ptag">세금 적립 계산</span>
+            <span class="ptag">2026</span>
+          </div>
+          <div class="product-foot">
+            <div class="product-price"><span class="price-usd">$9.99</span><span class="price-note">USD · 1회 결제 · 즉시 다운로드</span></div>
+            <a class="buy" href="https://buy.polar.sh/polar_cl_GIzIk0JfGQvWRDiWo22PowDhGkW8nvWXTSGe74Ge4Jl" target="_blank" rel="noopener noreferrer">Buy on Polar ($9.99)</a>
+          </div>
+        </article>
+
+        <article class="product" id="product-kids" data-tone="amber">
+          <div class="product-top">
+            <div class="product-ico" aria-hidden="true">⭐</div>
+            <div>
+              <h3 class="product-name">Kids Daily Habit &amp; Routine GoodNotes PDF Planner</h3>
+              <div class="product-sub">14-page A4 landscape · GoodNotes &amp; printable</div>
+            </div>
+          </div>
+          <p class="product-desc">아이 이름만 적고 바로 쓰는 <strong>14페이지 A4 가로형</strong> 아침·저녁 루틴, 칭찬 스티커판, 공부·독서 기록 플래너. 굿노트·노타빌리티 등 PDF 필기 앱이나 종이 인쇄로 사용(5~9세).</p>
+          <div class="product-tags">
+            <span class="ptag">PDF 14페이지 · A4</span>
+            <span class="ptag">굿노트 · 인쇄</span>
+            <span class="ptag">5~9세</span>
+          </div>
+          <div class="product-foot">
+            <div class="product-price"><span class="price-usd">$7.99</span><span class="price-note">USD · 1회 결제 · 즉시 다운로드</span></div>
+            <a class="buy" href="https://buy.polar.sh/polar_cl_w7sRLcLpDKYW7C2DfuW0lcNb8Nt3U1zNeSxhv2Oard9" target="_blank" rel="noopener noreferrer">Buy on Polar ($7.99)</a>
+          </div>
+        </article>
+
+      </div>
+      <p class="store-note">※ 디지털 상품 특성상 다운로드 후 환불은 불가합니다. 영수증·재다운로드는 Polar.sh 고객 포털에서 확인할 수 있습니다.</p>
+    </section>
+
     <section class="note" aria-label="이용 안내">
       <strong>알아두세요</strong>
       <ul>
-        <li>이 주소는 <strong>테스트(미리보기) 버전</strong>입니다. 실제 결제는 일어나지 않으며, 결제 화면은 테스트 모드로 동작합니다.</li>
+        <li>이 주소는 <strong>테스트(미리보기) 버전</strong>입니다. 앱 안의 구독 결제 화면은 테스트 모드로 동작합니다. 위 <strong>디지털 상품 스토어(Polar.sh)</strong>의 1회 결제 상품만 실제 결제·즉시 다운로드로 진행됩니다.</li>
         <li>입력한 기록은 서버가 아니라 <strong>내 브라우저에만</strong> 저장됩니다.</li>
         <li><strong>홈 화면에 앱처럼 설치</strong> — 아이폰은 <strong>Safari → 공유 → 홈 화면에 추가</strong>, 안드로이드는 <strong>Chrome → ⋮ 메뉴 → 홈 화면에 추가(또는 앱 설치)</strong>를 누르면 일반 앱처럼 전체 화면으로 열립니다.</li>
         <li><strong>PC·태블릿</strong>에서는 Chrome·Edge·Safari 등 어느 브라우저에서도 중앙 정렬된 앱 화면으로 보이며, Chrome·Edge 주소창의 <strong>설치 아이콘(또는 메뉴 → 앱 설치)</strong>으로 데스크톱 앱처럼 열 수도 있습니다.</li>
