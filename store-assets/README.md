@@ -62,10 +62,10 @@ autopost-studio/config.js
 <script src="./config.js"></script>
 <script src="../store-assets/build-mode.js"></script>   <!-- 허브는 ./store-assets/build-mode.js -->
 ```
-> **Capacitor / Android 패키징 시** — 각 앱 `www/` 폴더만 따로 빌드하면 `../store-assets/build-mode.js` 가 빠집니다.
-> `store-assets/build-mode.js` 를 해당 `www/` 루트로 복사하고 `<script src="./build-mode.js"></script>` 로 바꾸거나,
-> 최소한 `config.js` 의 값을 `"production"` 으로 두세요. 앱 JS는 `window.JJUDRO_BUILD_MODE` 를 직접 확인하므로
-> `build-mode.js` 가 없어도 **production 설정이면 테스트 UI는 그대로 숨겨집니다.**
+> **Capacitor / Android 패키징 시** — 각 앱 `www/` 폴더만 따로 빌드하면 `../store-assets/build-mode.js` 가 없을 수 있습니다.
+> 그래서 각 `index.html` 의 `<head>` 에는 `build-mode.js` 가 없을 때(config.js / `?mode=` 만으로) 동일하게 동작하는 **인라인 fallback 스크립트**가 함께 들어 있습니다.
+> (그래도 깔끔하게 쓰려면 `store-assets/build-mode.js` 를 해당 `www/` 루트로 복사하고 `<script src="./build-mode.js"></script>` 로 바꾸면 됩니다.)
+> 앱 JS는 `window.JJUDRO_BUILD_MODE` 를 직접 확인하므로, `config.js` 가 `"production"` 이면 테스트 UI는 그대로 숨겨집니다.
 
 ### 스위치가 하는 일
 - `window.JJUDRO_BUILD_MODE = "preview" | "production"`
