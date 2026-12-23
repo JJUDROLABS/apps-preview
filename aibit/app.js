@@ -38,21 +38,33 @@
   var FILTERS = ['default', 'crt', 'lcd', 'bezel'];
   var SPEEDS_PRO = [0.5, 1, 1.5, 2, 3, 4, 8];
 
-  /* ---------- emulator supported consoles (v1.4: 9 consoles, auto-fit key layouts) ---------- */
+  /* ---------- emulator supported consoles (v1.5: 9 consoles — 5 FREE incl. GBA, 4 PRO — auto-fit key layouts, pad auto-registration) ---------- */
   var CONSOLE_IDS = ['gb', 'gbc', 'nes', 'md', 'gba', 'sfc', 'nds', 'n64', 'ps1'];
   var CONSOLES = {
     gb:  { id: 'gb',  short: 'GB',   nameKey: 'emu.console.gb',  extKey: 'emu.support.ext.gb',  keysKey: 'emu.support.keys.gb',  exts: ['gb'],       free: true,  shoulder: false, diamond: false, dual: false },
     gbc: { id: 'gbc', short: 'GBC',  nameKey: 'emu.console.gbc', extKey: 'emu.support.ext.gbc', keysKey: 'emu.support.keys.gbc', exts: ['gbc'],      free: true,  shoulder: false, diamond: false, dual: false },
     nes: { id: 'nes', short: 'NES',  nameKey: 'emu.console.nes', extKey: 'emu.support.ext.nes', keysKey: 'emu.support.keys.nes', exts: ['nes'],      free: true,  shoulder: false, diamond: false, dual: false },
     md:  { id: 'md',  short: 'MD',   nameKey: 'emu.console.md',  extKey: 'emu.support.ext.md',  keysKey: 'emu.support.keys.md',  exts: ['md', 'gen', 'smd'], free: true, shoulder: false, diamond: false, dual: false, six: true, noBios: true },
-    gba: { id: 'gba', short: 'GBA',  nameKey: 'emu.console.gba', extKey: 'emu.support.ext.gba', keysKey: 'emu.support.keys.gba', exts: ['gba'],      free: false, shoulder: true,  diamond: false, dual: false },
+    gba: { id: 'gba', short: 'GBA',  nameKey: 'emu.console.gba', extKey: 'emu.support.ext.gba', keysKey: 'emu.support.keys.gba', exts: ['gba'],      free: true,  shoulder: true,  diamond: false, dual: false },
     sfc: { id: 'sfc', short: 'SNES', nameKey: 'emu.console.sfc', extKey: 'emu.support.ext.sfc', keysKey: 'emu.support.keys.sfc', exts: ['sfc', 'smc'], free: false, shoulder: true,  diamond: true,  dual: false },
     nds: { id: 'nds', short: 'NDS',  nameKey: 'emu.console.nds', extKey: 'emu.support.ext.nds', keysKey: 'emu.support.keys.nds', exts: ['nds'],      free: false, shoulder: true,  diamond: true,  dual: true },
     n64: { id: 'n64', short: 'N64',  nameKey: 'emu.console.n64', extKey: 'emu.support.ext.n64', keysKey: 'emu.support.keys.n64', exts: ['n64', 'z64', 'v64'], free: false, shoulder: false, diamond: false, dual: false, analog: true, cpad: true, noBios: true },
     ps1: { id: 'ps1', short: 'PS1',  nameKey: 'emu.console.ps1', extKey: 'emu.support.ext.ps1', keysKey: 'emu.support.keys.ps1', exts: ['chd', 'cue', 'bin', 'iso'], free: false, shoulder: false, diamond: false, dual: false, dualShock: true, bios: true }
   };
   var EXT_TO_CONSOLE = { gb: 'gb', gbc: 'gbc', nes: 'nes', md: 'md', gen: 'md', smd: 'md', gba: 'gba', sfc: 'sfc', smc: 'sfc', nds: 'nds', n64: 'n64', z64: 'n64', v64: 'n64', chd: 'ps1', cue: 'ps1', bin: 'ps1', iso: 'ps1' };
-  function curEmuConsole() { var c = state.emuConsole; return CONSOLES[c] ? c : 'gb'; }
+  var SEL_KEY = 'selectedConsole';
+  function curEmuConsole() {
+    var c = state.selectedConsole || state.emuConsole;
+    if (typeof c !== 'string' || !CONSOLES[c]) { try { c = localStorage.getItem(SEL_KEY); } catch (e) { c = null; } }
+    return CONSOLES[c] ? c : 'gb';
+  }
+  /* v1.5: selecting a console registers it as selectedConsole (state + localStorage) so that console's dedicated pad always comes up first */
+  function setSelectedConsole(id) {
+    if (!CONSOLES[id]) return false;
+    state.selectedConsole = id; state.emuConsole = id; BT.save();
+    try { localStorage.setItem(SEL_KEY, id); } catch (e) { }
+    return true;
+  }
   function rpgLabels() {
     return {
       e_slime: t('rpg.enemy.slime'), e_bat: t('rpg.enemy.bat'), e_golem: t('rpg.enemy.golem'),
@@ -655,7 +667,7 @@
     var st = root.querySelector('#soundToggle');
     if (st) st.addEventListener('click', function () { state.sound = !state.sound; BT.save(); BT.sfx('click'); render(); });
     var pb = root.querySelector('#proBuyBtn'); if (pb) pb.addEventListener('click', function () { openProPurchaseModal('pro'); });
-    var pr = root.querySelector('#proRestoreBtn'); if (pr) pr.addEventListener('click', function () { window.PlayBillingBridge.restore().then(function () { BT.toast(t(isProdBuild() ? 'pro.restoredReal' : 'pro.restored')); }); });
+    var pr = root.querySelector('#proRestoreBtn'); if (pr) pr.addEventListener('click', function () { window.PlayBillingBridge.restore().then(function () { BT.toast(t('pro.restored')); }); });
     var cp = root.querySelector('#cancelPro'); if (cp) cp.addEventListener('click', function () { state.pro = false; BT.save(); BT.toast(t('pro.cancel')); render(); });
     var pt = root.querySelector('#proTestToggle');
     if (pt) pt.addEventListener('click', function () { state.pro = !state.pro; BT.save(); BT.sfx('unlock'); BT.toast(state.pro ? t('pro.statusPro') : t('pro.statusFree')); render(); });
@@ -1101,7 +1113,7 @@
         b.addEventListener('click', function () {
           var id = b.getAttribute('data-cconsole'); if (!CONSOLES[id]) return;
           curConsole = id; BT.sfx('click');
-          if (ctx.onConsole) ctx.onConsole(id);
+          if (ctx.onConsole) ctx.onConsole(id); else setSelectedConsole(id);
           refreshPreview();
         });
       });
@@ -1277,6 +1289,7 @@
       '<div class="notice notice-soft support-honest">⚖️ ' + esc(t('emu.support.honest')) + '</div>' +
       '<div class="support-preview" id="consolePreviewWrap">' +
       '<div class="support-preview-head"><span>🎛️ ' + esc(t('emu.support.selectTitle')) + '</span><b class="mini-badge" id="supportName">' + esc(cd.short) + '</b></div>' +
+      '<div class="support-padreg" id="padRegBadge" data-testid="padRegBadge">' + esc(t('emu.support.padReg', { name: cd.short })) + '</div>' +
       '<div class="chips row-scroll console-chips" id="consoleChips">' + chips + '</div>' +
       '<div class="support-preview-box" id="consolePreview">' + controlsMarkup('emu', state.controls, cur, { static: true, scale: 0.82 }) + '</div>' +
       '<div class="support-keys-line" id="supportKeys">⌨️ ' + esc(t(cd.keysKey)) + '</div>' +
@@ -1286,6 +1299,47 @@
       '<div class="console-grid">' + cards + '</div>' +
       '</section>';
   }
+  /* v1.5: best-effort peek inside a .zip (file names are stored in plain text) to detect the ROM extension → console */
+  function peekZipExt(file, cb) {
+    try {
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var bytes = new Uint8Array(fr.result || new ArrayBuffer(0)); var s = '';
+          for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+          var m = /([a-z0-9_\-]+)\.(gba|gbc|gb|nes|gen|smd|sfc|smc|nds|n64|z64|v64|chd|cue|bin|iso)/i.exec(s);
+          if (!m) {
+            /* .md is shared with markdown — accept it only when the base name is not a doc file (README.md etc.) */
+            var re = /([a-z0-9_\-]+)\.md/ig, mm, cand = null;
+            while ((mm = re.exec(s))) { if (!/^(readme|license|licence|info|notes)$/i.test(mm[1])) { cand = mm; break; } }
+            cb(cand ? 'md' : null);
+          } else { cb(m[2].toLowerCase()); }
+        } catch (e) { cb(null); }
+      };
+      fr.onerror = function () { cb(null); };
+      fr.readAsArrayBuffer(file.slice(0, 131072));
+    } catch (e) { cb(null); }
+  }
+  function addZipRom(f) {
+    var selCid = curEmuConsole();
+    var entry = { name: f.name, size: f.size, ext: 'zip', console: selCid, ts: Date.now() };
+    state.emuLib.push(entry);
+    setSelectedConsole(selCid);
+    BT.save(); BT.sfx('unlock');
+    BT.toast(t('emu.zipAdded', { name: CONSOLES[selCid].short }));
+    render();
+    peekZipExt(f, function (innerExt) {
+      var cid = innerExt ? EXT_TO_CONSOLE[innerExt] : null;
+      if (!cid || !CONSOLES[cid]) return;
+      if (!CONSOLES[cid].free && !state.pro) return;
+      if (state.emuLib.indexOf(entry) < 0) return; /* user deleted it meanwhile */
+      entry.console = cid; entry.inner = innerExt;
+      setSelectedConsole(cid);
+      BT.save();
+      BT.toast(t('emu.zipDetected', { ext: innerExt.toUpperCase(), name: CONSOLES[cid].short }));
+      if (ui.tab === 'emu' && !ES) render();
+    });
+  }
   function renderEmu(main) {
     var lib = state.emuLib || [];
     var html = '<div class="view-head"><div><h2>' + esc(t('emu.title')) + '</h2><p class="sub">' + esc(t('emu.sub')) + '</p></div></div>' +
@@ -1293,6 +1347,7 @@
       '<section class="card legal-card"><div class="legal-head"><span class="legal-badge">⛔ ' + esc(t('emu.legalTitle')) + '</span><span class="safe-badge">🛡 ' + esc(t('emu.safeBadge')) + '</span></div>' +
       '<p class="legal-body">' + esc(t('emu.legalBody')) + '</p></section>' +
       '<section class="card"><h3>📁 ' + esc(t('emu.library')) + '</h3>' +
+      '<div class="rom-apply-badge" id="romApplyBadge" data-testid="romApplyBadge">' + esc(t('emu.applyBadge', { name: CONSOLES[curEmuConsole()].short, exts: t(CONSOLES[curEmuConsole()].extKey) })) + '</div>' +
       '<label class="btn btn-primary btn-block file-btn">📂 ' + esc(t('emu.addFile')) + '<input type="file" id="romFile" hidden></label>' +
       '<div class="hint-line">' + esc(t('emu.addHint')) + ' · ' + esc(t('emu.localOnly')) + '</div>' +
       '<div class="hint-line emu-ios-tip">' + esc(t('emu.iosTip')) + '</div>';
@@ -1322,10 +1377,10 @@
       var f = fi.files && fi.files[0]; fi.value = '';
       if (!f) return;
       var ext = (f.name.split('.').pop() || '').toLowerCase();
-      var map = { gb: 'gb', gbc: 'gbc', nes: 'nes', md: 'md', gen: 'md', smd: 'md', gba: 'gba', sfc: 'sfc', smc: 'sfc', nds: 'nds', n64: 'n64', z64: 'n64', v64: 'n64', chd: 'ps1', cue: 'ps1', bin: 'ps1', iso: 'ps1', zip: 'unknown' };
-      if (!map[ext]) { BT.toast(t('friends.invalid')); return; }
-      var consoleKey = map[ext];
-      var freeExt = (ext === 'gb' || ext === 'gbc' || ext === 'nes' || ext === 'md' || ext === 'gen' || ext === 'smd');
+      if (ext === 'zip') { addZipRom(f); return; } /* v1.5: .zip is always accepted — linked to the selected console, inner ext auto-detected */
+      var consoleKey = EXT_TO_CONSOLE[ext];
+      if (!consoleKey) { BT.toast(t('friends.invalid')); return; }
+      var freeExt = !!CONSOLES[consoleKey].free; /* v1.5: GBA is free — free consoles = GB·GBC·NES·MD·GBA, PRO = SNES·NDS·N64·PS1 */
       if (!freeExt && !state.pro) {
         BT.modal({
           title: '👑 ' + t('emu.proExtTitle'), body: '<p>' + esc(t('emu.proExtBody', { ext: ext.toUpperCase() })) + '</p><p class="sub">' + esc(t('emu.addHint')) + '</p><div class="notice">⚠️ ' + esc(t('notice.emu.b')) + '</div>',
@@ -1334,8 +1389,8 @@
         return;
       }
       state.emuLib.push({ name: f.name, size: f.size, ext: ext, console: consoleKey, ts: Date.now() });
-      if (CONSOLES[consoleKey]) state.emuConsole = consoleKey;
-      BT.save(); BT.sfx('unlock');
+      setSelectedConsole(consoleKey);
+      BT.sfx('unlock');
       BT.toast(t('emu.added'));
       if (CONSOLES[consoleKey]) setTimeout(function () { BT.toast(t('emu.support.autoSwitched', { name: CONSOLES[consoleKey].short })); }, 150);
       render();
@@ -1353,7 +1408,7 @@
     main.querySelectorAll('[data-cart]').forEach(function (b) { b.addEventListener('click', function () { startEmu(b.getAttribute('data-cart'), curEmuConsole()); }); });
     function selectConsole(id) {
       if (!CONSOLES[id]) return;
-      state.emuConsole = id; BT.save(); BT.sfx('click');
+      setSelectedConsole(id); BT.sfx('click');
       main.querySelectorAll('#consoleChips [data-console]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-console') === id); });
       main.querySelectorAll('[data-console-card]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-console-card') === id); });
       var pv = main.querySelector('#consolePreview'); if (pv) pv.innerHTML = controlsMarkup('emu', state.controls, id, { static: true, scale: 0.82 });
@@ -1361,8 +1416,10 @@
       var bl = main.querySelector('#supportBios');
       if (bl) { var tmp = document.createElement('div'); tmp.innerHTML = emuBiosLineHtml(id); bl.parentNode.replaceChild(tmp.firstChild, bl); }
       var nm = main.querySelector('#supportName'); if (nm) nm.textContent = CONSOLES[id].short;
+      var pr = main.querySelector('#padRegBadge'); if (pr) pr.textContent = t('emu.support.padReg', { name: CONSOLES[id].short });
+      var rb = main.querySelector('#romApplyBadge'); if (rb) rb.textContent = t('emu.applyBadge', { name: CONSOLES[id].short, exts: t(CONSOLES[id].extKey) });
       var tr = main.querySelector('#emuTryBtn'); if (tr) tr.setAttribute('data-console', id);
-      BT.toast(t('emu.support.switched', { name: CONSOLES[id].short }));
+      BT.toast(t('emu.support.padRegistered', { name: CONSOLES[id].short }));
     }
     main.querySelectorAll('#consoleChips [data-console]').forEach(function (b) { b.addEventListener('click', function () { selectConsole(b.getAttribute('data-console')); }); });
     main.querySelectorAll('[data-console-card]').forEach(function (b) { b.addEventListener('click', function () { selectConsole(b.getAttribute('data-console-card')); }); });
@@ -1424,7 +1481,7 @@
     BT.sfx('click');
     var cid = CONSOLES[consoleId] ? consoleId : curEmuConsole();
     var cd = CONSOLES[cid];
-    state.emuConsole = cid; BT.save();
+    setSelectedConsole(cid);
     var el = document.createElement('div'); el.className = 'emu-screen'; el.id = 'emuScreen';
     var filter = state.emuFilter || 'default';
     if (!state.pro && filter !== 'default' && !(filter === 'crt' && state.emuTrial.crt)) filter = 'default';
@@ -1489,7 +1546,7 @@
     }
     function applyConsoleUI(newCid) {
       if (!CONSOLES[newCid]) return;
-      ES.console = newCid; state.emuConsole = newCid; BT.save();
+      ES.console = newCid; setSelectedConsole(newCid);
       var cd2 = CONSOLES[newCid];
       var sub = el.querySelector('#emuSub'); if (sub) sub.textContent = t(cd2.nameKey) + ' · ' + t(cd2.extKey) + ' · 160×144';
       var stage = el.querySelector('#emuStage'); if (stage) stage.classList.toggle('dual', !!cd2.dual);
@@ -1752,6 +1809,7 @@
   /* ---------- init ---------- */
   function init() {
     BT.i18n.set(BT.i18n.lang);
+    setSelectedConsole(curEmuConsole()); /* v1.5: normalise the registered console on every visit */
     var sel = document.getElementById('langSelect');
     sel.innerHTML = BT.LANGS.map(function (c) { return '<option value="' + c + '">' + esc(BT.LANG_LABELS[c]) + '</option>'; }).join('');
     sel.value = BT.i18n.lang;
@@ -1775,7 +1833,8 @@
     allDefs: allDefs, findDef: findDef, shareLimit: shareLimit, openControlsModal: openControlsModal,
     openProPurchaseModal: openProPurchaseModal, computeTier: computeTier, sanitizeGameSpec: G.sanitizeGameSpec,
     parsePrompt: G.parsePrompt, openCheatModal: openCheatModal, S: function () { return GS; }, E: function () { return ES; },
-    SEEDS: SEEDS, PROMPTS: PROMPTS, CONSOLES: CONSOLES, CONSOLE_IDS: CONSOLE_IDS, controlsMarkup: controlsMarkup
+    SEEDS: SEEDS, PROMPTS: PROMPTS, CONSOLES: CONSOLES, CONSOLE_IDS: CONSOLE_IDS, controlsMarkup: controlsMarkup,
+    selectedConsole: curEmuConsole, setSelectedConsole: setSelectedConsole
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

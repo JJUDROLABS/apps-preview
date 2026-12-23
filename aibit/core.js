@@ -42,7 +42,8 @@
       controls: sanitizeControls(null),
       emuLib: [], emuSaves: {}, emuCheats: {}, emuCheatPresets: [],
       emuTrial: { date: tk, speed: false, crt: false, cheat: false },
-      emuFilter: 'default', emuSpeed: 1, emuSlot: 1
+      emuFilter: 'default', emuSpeed: 1, emuSlot: 1,
+      emuConsole: null, selectedConsole: null
     };
   }
   function loadState() {
@@ -69,6 +70,9 @@
     if (!d.likes || typeof d.likes !== 'object') d.likes = {};
     if (!d.plays || typeof d.plays !== 'object') d.plays = {};
     d.controls = sanitizeControls(d.controls);
+    /* v1.5: selectedConsole (auto-registered console + dedicated pad) — migrate from the older emuConsole field */
+    if (typeof d.selectedConsole !== 'string' || !d.selectedConsole) d.selectedConsole = (typeof d.emuConsole === 'string' && d.emuConsole) ? d.emuConsole : null;
+    if (typeof d.emuConsole !== 'string' || !d.emuConsole) d.emuConsole = d.selectedConsole;
     d.coins = Math.max(0, Math.round(Number(d.coins) || 0));
     return d;
   }

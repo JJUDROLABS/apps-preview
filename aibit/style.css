@@ -558,3 +558,6 @@ h2,h3,h4{margin:0}
   .console-grid{gap:5px}
   .console-card .cc-keys{font-size:9px}
 }
+/* v1.5: selected-console pad auto-registration line + ROM applicable-extension badge */
+.support-padreg{font-size:10.5px;color:#bbf7d0;text-align:center;line-height:1.4;margin:2px 0 4px;font-family:var(--mono);word-break:keep-all;overflow-wrap:anywhere}
+.rom-apply-badge{font-size:11px;line-height:1.45;color:#a5f3fc;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);border-radius:10px;padding:6px 9px;margin:0 0 7px;font-family:var(--mono);word-break:keep-all;overflow-wrap:anywhere}
