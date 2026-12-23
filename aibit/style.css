@@ -493,6 +493,41 @@ h2,h3,h4{margin:0}
 .emu-faces.diamond .face-b{grid-column:2;grid-row:2}
 .emu-system{display:flex;justify-content:center;gap:10px;width:100%}
 .emu-system .sys-btn{width:calc(88px * var(--btn-scale));height:calc(44px * var(--btn-scale));border-radius:999px;font-size:calc(11px * var(--btn-scale));letter-spacing:.4px}
+/* v1.4: MD 6-button · N64 analog/C · PS1 DualShock layouts */
+.console-card .cc-bios{display:block;font-size:9.5px;color:#fca5a5;line-height:1.35;margin-top:2px}
+.support-bios-line{font-size:10.5px;color:#bbf7d0;text-align:center;line-height:1.4;margin:0 0 8px;font-family:var(--mono);word-break:keep-all;overflow-wrap:anywhere}
+.support-bios-line.bios-warn{color:#fecaca;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.45);border-radius:10px;padding:6px 8px}
+.support-bios-line[hidden]{display:none !important}
+.emu-faces.md6{grid-template-columns:repeat(3,auto);grid-template-rows:auto auto;gap:4px}
+.emu-faces.md6 .face-btn{width:calc(46px * var(--btn-scale));height:calc(44px * var(--btn-scale));border-radius:50%;font-size:calc(14px * var(--btn-scale));font-family:var(--mono)}
+.emu-faces.md6 .md-c{border-color:rgba(244,63,94,.75);color:#fecdd3}
+.emu-faces.md6 .md-z{border-color:rgba(251,191,36,.7);color:#fde68a}
+.emu-shoulders.n64-trig .shoulder-btn{width:calc(84px * var(--btn-scale))}
+.emu-shoulders.n64-trig .trig-btn{border-color:rgba(251,191,36,.8);color:#fde68a}
+.emu-main.n64-main{align-items:flex-start;gap:10px}
+.emu-n64-left{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
+.emu-n64-right{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto}
+.emu-n64-right .n64-ab{gap:6px}
+.emu-faces.cpad{grid-template-columns:repeat(3,auto);grid-template-rows:auto auto;gap:4px}
+.cpad .c-btn{width:calc(46px * var(--btn-scale));height:calc(44px * var(--btn-scale));border-radius:50%;font-size:calc(15px * var(--btn-scale));border-color:rgba(251,191,36,.85);color:#fde68a;background:rgba(66,48,8,.9)}
+.cpad .c-up{grid-column:2;grid-row:1}
+.cpad .c-left{grid-column:1;grid-row:2}
+.cpad .c-down{grid-column:2;grid-row:2}
+.cpad .c-right{grid-column:3;grid-row:2}
+.emu-stick{width:calc(92px * var(--btn-scale));height:calc(92px * var(--btn-scale));border-radius:50%;border:2px solid rgba(34,211,238,.55);background:radial-gradient(circle at 50% 45%,#16224a,#070b1a 75%);position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;opacity:var(--ctrl-op);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.emu-stick.active,.emu-stick.dir-up,.emu-stick.dir-down,.emu-stick.dir-left,.emu-stick.dir-right{border-color:var(--amber);box-shadow:0 0 12px rgba(251,191,36,.35)}
+.emu-stick-knob{width:calc(42px * var(--btn-scale));height:calc(42px * var(--btn-scale));border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dd3fc,#0e7490 72%);border:1.5px solid rgba(165,243,252,.85);box-shadow:0 3px 8px rgba(0,0,0,.55);pointer-events:none;transition:transform .05s linear}
+.emu-shoulders.ds{padding:0}
+.emu-shoulders.ds .sh-group{display:flex;gap:6px}
+.emu-shoulders.ds .shoulder-btn{width:calc(68px * var(--btn-scale))}
+.emu-faces.ps-faces .face-btn{font-size:calc(16px * var(--btn-scale))}
+.emu-faces.ps-faces .ps-tri{border-color:rgba(52,211,153,.8);color:#6ee7b7}
+.emu-faces.ps-faces .ps-cir{border-color:rgba(244,63,94,.8);color:#fda4af}
+.emu-faces.ps-faces .ps-cro{border-color:rgba(96,165,250,.8);color:#93c5fd}
+.emu-faces.ps-faces .ps-sq{border-color:rgba(232,121,249,.8);color:#f0abfc}
+.emu-analog-row{display:flex;justify-content:center;gap:18px;padding-top:2px}
+.emu-analog{width:calc(34px * var(--btn-scale));height:calc(34px * var(--btn-scale));border-radius:50%;border:1.5px solid rgba(34,211,238,.45);background:radial-gradient(circle at 50% 45%,#141e42,#070b1a 78%);display:inline-flex;align-items:center;justify-content:center;opacity:var(--ctrl-op)}
+.emu-analog i{width:calc(14px * var(--btn-scale));height:calc(14px * var(--btn-scale));border-radius:50%;background:radial-gradient(circle at 35% 30%,#7dd3fc,#0e7490 72%);border:1px solid rgba(165,243,252,.8)}
 /* NDS dual screen frame */
 .emu-stage .nds-touch{display:none}
 .emu-stage.dual{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:6px;gap:6px}
