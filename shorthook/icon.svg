@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11203a"/><stop offset="1" stop-color="#070e1c"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<rect x="143" y="98" width="160" height="252" rx="32" fill="#0f1e38" stroke="#22d3ee" stroke-width="9"/>
+<path d="M209 143 L209 186 L246 164 Z" fill="#fbbf24"/>
+<rect x="170" y="200" width="106" height="26" rx="13" fill="#e9f0fa"/>
+<rect x="170" y="243" width="80" height="26" rx="13" fill="#22d3ee"/>
+<rect x="170" y="286" width="65" height="26" rx="13" fill="#8ea3bf"/>
+<path d="M330 90 A 108 108 0 1 1 442 232 L442 282 L400 282 L400 232 A 66 66 0 1 0 330 196 Z" fill="#fbbf24"/>
+<text x="149" y="440" font-family="Georgia, serif" font-size="72" font-weight="700" fill="#e9f0fa">SH</text>
+<text x="268" y="440" font-family="Georgia, serif" font-size="72" font-weight="700" fill="#22d3ee">·</text>
+<text x="300" y="438" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="4" fill="#22d3ee">STUDIO</text>
+</svg>
