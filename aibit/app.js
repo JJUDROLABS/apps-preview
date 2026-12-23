@@ -38,17 +38,20 @@
   var FILTERS = ['default', 'crt', 'lcd', 'bezel'];
   var SPEEDS_PRO = [0.5, 1, 1.5, 2, 3, 4, 8];
 
-  /* ---------- emulator supported consoles (v1.1 auto-fit key layouts) ---------- */
-  var CONSOLE_IDS = ['gb', 'gbc', 'nes', 'gba', 'sfc', 'nds'];
+  /* ---------- emulator supported consoles (v1.4: 9 consoles, auto-fit key layouts) ---------- */
+  var CONSOLE_IDS = ['gb', 'gbc', 'nes', 'md', 'gba', 'sfc', 'nds', 'n64', 'ps1'];
   var CONSOLES = {
     gb:  { id: 'gb',  short: 'GB',   nameKey: 'emu.console.gb',  extKey: 'emu.support.ext.gb',  keysKey: 'emu.support.keys.gb',  exts: ['gb'],       free: true,  shoulder: false, diamond: false, dual: false },
     gbc: { id: 'gbc', short: 'GBC',  nameKey: 'emu.console.gbc', extKey: 'emu.support.ext.gbc', keysKey: 'emu.support.keys.gbc', exts: ['gbc'],      free: true,  shoulder: false, diamond: false, dual: false },
     nes: { id: 'nes', short: 'NES',  nameKey: 'emu.console.nes', extKey: 'emu.support.ext.nes', keysKey: 'emu.support.keys.nes', exts: ['nes'],      free: true,  shoulder: false, diamond: false, dual: false },
+    md:  { id: 'md',  short: 'MD',   nameKey: 'emu.console.md',  extKey: 'emu.support.ext.md',  keysKey: 'emu.support.keys.md',  exts: ['md', 'gen', 'smd'], free: true, shoulder: false, diamond: false, dual: false, six: true, noBios: true },
     gba: { id: 'gba', short: 'GBA',  nameKey: 'emu.console.gba', extKey: 'emu.support.ext.gba', keysKey: 'emu.support.keys.gba', exts: ['gba'],      free: false, shoulder: true,  diamond: false, dual: false },
     sfc: { id: 'sfc', short: 'SNES', nameKey: 'emu.console.sfc', extKey: 'emu.support.ext.sfc', keysKey: 'emu.support.keys.sfc', exts: ['sfc', 'smc'], free: false, shoulder: true,  diamond: true,  dual: false },
-    nds: { id: 'nds', short: 'NDS',  nameKey: 'emu.console.nds', extKey: 'emu.support.ext.nds', keysKey: 'emu.support.keys.nds', exts: ['nds'],      free: false, shoulder: true,  diamond: true,  dual: true }
+    nds: { id: 'nds', short: 'NDS',  nameKey: 'emu.console.nds', extKey: 'emu.support.ext.nds', keysKey: 'emu.support.keys.nds', exts: ['nds'],      free: false, shoulder: true,  diamond: true,  dual: true },
+    n64: { id: 'n64', short: 'N64',  nameKey: 'emu.console.n64', extKey: 'emu.support.ext.n64', keysKey: 'emu.support.keys.n64', exts: ['n64', 'z64', 'v64'], free: false, shoulder: false, diamond: false, dual: false, analog: true, cpad: true, noBios: true },
+    ps1: { id: 'ps1', short: 'PS1',  nameKey: 'emu.console.ps1', extKey: 'emu.support.ext.ps1', keysKey: 'emu.support.keys.ps1', exts: ['chd', 'cue', 'bin', 'iso'], free: false, shoulder: false, diamond: false, dual: false, dualShock: true, bios: true }
   };
-  var EXT_TO_CONSOLE = { gb: 'gb', gbc: 'gbc', nes: 'nes', gba: 'gba', sfc: 'sfc', smc: 'sfc', nds: 'nds' };
+  var EXT_TO_CONSOLE = { gb: 'gb', gbc: 'gbc', nes: 'nes', md: 'md', gen: 'md', smd: 'md', gba: 'gba', sfc: 'sfc', smc: 'sfc', nds: 'nds', n64: 'n64', z64: 'n64', v64: 'n64', chd: 'ps1', cue: 'ps1', bin: 'ps1', iso: 'ps1' };
   function curEmuConsole() { var c = state.emuConsole; return CONSOLES[c] ? c : 'gb'; }
   function rpgLabels() {
     return {
@@ -859,14 +862,66 @@
     if (kind === 'emu') {
       var cid = CONSOLES[extra] ? extra : 'gb';
       var cd = CONSOLES[cid];
+      if (cd.analog) {
+        /* v1.4: N64 is the tallest layout — cap its button scale so L/XL still fit without crushing the game stage */
+        var vw = (typeof window !== 'undefined' && window.innerWidth) || 390;
+        var cap = vw <= 375 ? 1.08 : vw <= 400 ? 1.15 : 1.3;
+        if (scale > cap) style = '--btn-scale:' + cap + ';--ctrl-op:' + (c.opacity / 100) + ';';
+      }
       var html = '<div class="' + cls + ' emu-ctrl console-' + cid + '" style="' + style + '" data-console="' + cid + '">';
+      var dpadHtml = '<div class="dpad emu-dpad">' +
+        btn('up', '▲', t('ctrl.up'), 'pad-btn pad-up') + btn('left', '◀', t('ctrl.left'), 'pad-btn pad-left') +
+        btn('down', '▼', t('ctrl.down'), 'pad-btn pad-down') + btn('right', '▶', t('ctrl.right'), 'pad-btn pad-right') + '</div>';
       if (cd.shoulder) {
         html += '<div class="emu-shoulders">' + btn('l', t('ctrl.l'), t('ctrl.l'), 'shoulder-btn') + btn('r', t('ctrl.r'), t('ctrl.r'), 'shoulder-btn') + '</div>';
       }
+      /* ---- MD / Genesis (v1.4): D-Pad + 6 buttons A·B·C / X·Y·Z + START ---- */
+      if (cd.six) {
+        html += '<div class="emu-main">' + dpadHtml +
+          '<div class="emu-faces md6">' +
+          btn('x', 'X', t('ctrl.x'), 'face-btn md-x') + btn('y', 'Y', t('ctrl.y'), 'face-btn md-y') + btn('z', 'Z', t('ctrl.z'), 'face-btn md-z') +
+          btn('a', 'A', t('ctrl.a'), 'face-btn md-a') + btn('b', 'B', t('ctrl.b'), 'face-btn md-b') + btn('c', 'C', t('ctrl.c'), 'face-btn md-c') +
+          '</div></div>';
+        html += '<div class="emu-system">' + btn('start', 'START', t('ctrl.start'), 'sys-btn') + '</div>';
+        html += '</div>';
+        return html;
+      }
+      /* ---- N64 (v1.4): analog stick (left) + D-Pad + L·Z·R + A·B + yellow C buttons + START ---- */
+      if (cd.analog) {
+        html += '<div class="emu-shoulders n64-trig">' +
+          btn('l', 'L', t('ctrl.l'), 'shoulder-btn') + btn('z', 'Z', t('ctrl.z'), 'shoulder-btn trig-btn') + btn('r', 'R', t('ctrl.r'), 'shoulder-btn') + '</div>';
+        html += '<div class="emu-main n64-main">';
+        html += '<div class="emu-n64-left">' +
+          '<div class="emu-stick" data-stick="n64" role="application" aria-label="' + esc(t('ctrl.analog')) + '"><span class="emu-stick-knob"></span></div>' +
+          dpadHtml + '</div>';
+        html += '<div class="emu-n64-right">' +
+          '<div class="emu-faces ab n64-ab">' + btn('b', 'B', t('ctrl.b'), 'face-btn') + btn('a', 'A', t('ctrl.a'), 'face-btn') + '</div>' +
+          '<div class="emu-faces cpad">' +
+          btn('c-up', '▲', t('ctrl.cup'), 'c-btn c-up') + btn('c-left', '◀', t('ctrl.cleft'), 'c-btn c-left') +
+          btn('c-right', '▶', t('ctrl.cright'), 'c-btn c-right') + btn('c-down', '▼', t('ctrl.cdown'), 'c-btn c-down') + '</div>';
+        html += '</div></div>';
+        html += '<div class="emu-system">' + btn('start', 'START', t('ctrl.start'), 'sys-btn') + '</div>';
+        html += '</div>';
+        return html;
+      }
+      /* ---- PS1 (v1.4): DualShock — L2/L1 · R1/R2 + D-Pad + △ ○ × □ + SELECT·START + bottom analog sticks ---- */
+      if (cd.dualShock) {
+        html += '<div class="emu-shoulders ds">' +
+          '<div class="sh-group sh-left">' + btn('l2', 'L2', t('ctrl.l2'), 'shoulder-btn ds-btn') + btn('l1', 'L1', t('ctrl.l1'), 'shoulder-btn ds-btn') + '</div>' +
+          '<div class="sh-group sh-right">' + btn('r1', 'R1', t('ctrl.r1'), 'shoulder-btn ds-btn') + btn('r2', 'R2', t('ctrl.r2'), 'shoulder-btn ds-btn') + '</div>' +
+          '</div>';
+        html += '<div class="emu-main">' + dpadHtml +
+          '<div class="emu-faces diamond ps-faces">' +
+          btn('tri', '△', t('ctrl.triangle'), 'face-btn ps-tri face-x') + btn('sq', '□', t('ctrl.square'), 'face-btn ps-sq face-y') +
+          btn('cir', '○', t('ctrl.circle'), 'face-btn ps-cir face-a') + btn('cro', '×', t('ctrl.cross'), 'face-btn ps-cro face-b') +
+          '</div></div>';
+        html += '<div class="emu-system">' + btn('select', 'SELECT', t('ctrl.select'), 'sys-btn') + btn('start', 'START', t('ctrl.start'), 'sys-btn') + '</div>';
+        html += '<div class="emu-analog-row" aria-hidden="true"><span class="emu-analog"><i></i></span><span class="emu-analog"><i></i></span></div>';
+        html += '</div>';
+        return html;
+      }
       html += '<div class="emu-main">';
-      html += '<div class="dpad emu-dpad">' +
-        btn('up', '▲', t('ctrl.up'), 'pad-btn pad-up') + btn('left', '◀', t('ctrl.left'), 'pad-btn pad-left') +
-        btn('down', '▼', t('ctrl.down'), 'pad-btn pad-down') + btn('right', '▶', t('ctrl.right'), 'pad-btn pad-right') + '</div>';
+      html += dpadHtml;
       html += '<div class="emu-faces ' + (cd.diamond ? 'diamond' : 'ab') + '">';
       if (cd.diamond) {
         html += btn('x', 'X', t('ctrl.x'), 'face-btn face-x') + btn('y', 'Y', t('ctrl.y'), 'face-btn face-y') +
@@ -941,6 +996,42 @@
       b.addEventListener('pointerleave', up);
       b.addEventListener('pointercancel', up);
       b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+    /* v1.4: N64 virtual analog stick — circular drag + direction reaction (left/right/up/down → jump) */
+    root.querySelectorAll('[data-stick]').forEach(function (st) {
+      var knob = st.querySelector('.emu-stick-knob');
+      var active = false;
+      var dirs = { left: false, right: false, up: false, down: false };
+      function setDir(d, on) {
+        if (dirs[d] === on) return;
+        dirs[d] = on; st.classList.toggle('dir-' + d, on); onKey(d, on);
+      }
+      function move(e) {
+        var r = st.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var max = r.width * 0.26;
+        var dx = e.clientX - cx, dy = e.clientY - cy;
+        var len = Math.sqrt(dx * dx + dy * dy) || 1;
+        var cl = Math.min(len, max);
+        dx = dx / len * cl; dy = dy / len * cl;
+        if (knob) knob.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+        var th = max * 0.32;
+        st.classList.toggle('active', len > th);
+        setDir('left', dx < -th); setDir('right', dx > th); setDir('up', dy < -th); setDir('down', dy > th);
+      }
+      function end(e) {
+        if (!active) return;
+        active = false;
+        if (knob) knob.style.transform = '';
+        st.classList.remove('active');
+        setDir('left', false); setDir('right', false); setDir('up', false); setDir('down', false);
+      }
+      st.addEventListener('pointerdown', function (e) { e.preventDefault(); active = true; try { st.setPointerCapture(e.pointerId); } catch (x) { } if (settings && settings.haptics !== false) haptic(8); move(e); });
+      st.addEventListener('pointermove', function (e) { if (active) { e.preventDefault(); move(e); } });
+      st.addEventListener('pointerup', end);
+      st.addEventListener('pointercancel', end);
+      st.addEventListener('lostpointercapture', end);
+      st.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     });
   }
 
@@ -1160,6 +1251,12 @@
   /* =========================================================
      EMULATOR TAB + SCREEN
      ========================================================= */
+  function emuBiosLineHtml(id) {
+    var d = CONSOLES[id] || CONSOLES.gb;
+    if (d.bios) return '<div class="support-bios-line bios-warn" id="supportBios">⚠️ ' + esc(t('emu.support.bios.ps1')) + '</div>';
+    if (d.noBios) return '<div class="support-bios-line" id="supportBios">✅ ' + esc(t('emu.support.bios.notRequired')) + '</div>';
+    return '<div class="support-bios-line" id="supportBios" hidden></div>';
+  }
   function emuSupportHtml() {
     var cur = curEmuConsole(), cd = CONSOLES[cur];
     var chips = CONSOLE_IDS.map(function (id) {
@@ -1171,6 +1268,7 @@
         '<span class="cc-top"><b class="cc-name">' + esc(t(d.nameKey)) + '</b><span class="mini-badge ' + (d.free ? 'trial' : 'pro') + '">' + esc(d.free ? t('emu.support.free') : '👑 ' + t('emu.support.pro')) + '</span></span>' +
         '<small class="cc-ext">' + esc(t(d.extKey)) + '</small>' +
         '<small class="cc-keys">' + esc(t(d.keysKey)) + '</small>' +
+        (d.bios ? '<small class="cc-bios">' + esc(t('emu.support.bios.badge')) + '</small>' : '') +
         '</button>';
     }).join('');
     return '<section class="card support-card" id="emuSupport">' +
@@ -1182,6 +1280,7 @@
       '<div class="chips row-scroll console-chips" id="consoleChips">' + chips + '</div>' +
       '<div class="support-preview-box" id="consolePreview">' + controlsMarkup('emu', state.controls, cur, { static: true, scale: 0.82 }) + '</div>' +
       '<div class="support-keys-line" id="supportKeys">⌨️ ' + esc(t(cd.keysKey)) + '</div>' +
+      emuBiosLineHtml(cur) +
       '<button type="button" class="btn btn-primary btn-block" id="emuTryBtn" data-console="' + cur + '">▶ ' + esc(t('emu.support.tryBtn')) + '</button>' +
       '</div>' +
       '<div class="console-grid">' + cards + '</div>' +
@@ -1223,10 +1322,10 @@
       var f = fi.files && fi.files[0]; fi.value = '';
       if (!f) return;
       var ext = (f.name.split('.').pop() || '').toLowerCase();
-      var map = { gb: 'gb', gbc: 'gbc', nes: 'nes', gba: 'gba', sfc: 'sfc', smc: 'sfc', nds: 'nds', zip: 'unknown' };
+      var map = { gb: 'gb', gbc: 'gbc', nes: 'nes', md: 'md', gen: 'md', smd: 'md', gba: 'gba', sfc: 'sfc', smc: 'sfc', nds: 'nds', n64: 'n64', z64: 'n64', v64: 'n64', chd: 'ps1', cue: 'ps1', bin: 'ps1', iso: 'ps1', zip: 'unknown' };
       if (!map[ext]) { BT.toast(t('friends.invalid')); return; }
       var consoleKey = map[ext];
-      var freeExt = (ext === 'gb' || ext === 'gbc' || ext === 'nes');
+      var freeExt = (ext === 'gb' || ext === 'gbc' || ext === 'nes' || ext === 'md' || ext === 'gen' || ext === 'smd');
       if (!freeExt && !state.pro) {
         BT.modal({
           title: '👑 ' + t('emu.proExtTitle'), body: '<p>' + esc(t('emu.proExtBody', { ext: ext.toUpperCase() })) + '</p><p class="sub">' + esc(t('emu.addHint')) + '</p><div class="notice">⚠️ ' + esc(t('notice.emu.b')) + '</div>',
@@ -1259,6 +1358,8 @@
       main.querySelectorAll('[data-console-card]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-console-card') === id); });
       var pv = main.querySelector('#consolePreview'); if (pv) pv.innerHTML = controlsMarkup('emu', state.controls, id, { static: true, scale: 0.82 });
       var kl = main.querySelector('#supportKeys'); if (kl) kl.textContent = '⌨️ ' + t(CONSOLES[id].keysKey);
+      var bl = main.querySelector('#supportBios');
+      if (bl) { var tmp = document.createElement('div'); tmp.innerHTML = emuBiosLineHtml(id); bl.parentNode.replaceChild(tmp.firstChild, bl); }
       var nm = main.querySelector('#supportName'); if (nm) nm.textContent = CONSOLES[id].short;
       var tr = main.querySelector('#emuTryBtn'); if (tr) tr.setAttribute('data-console', id);
       BT.toast(t('emu.support.switched', { name: CONSOLES[id].short }));
@@ -1365,14 +1466,15 @@
     function emuHandleKey(k, down) {
       if (!ES || !ES.runtime) return;
       var rt = ES.runtime;
-      if (k === 'left' || k === 'right') { rt.setKey(k, down); return; }
-      if (k === 'a' || k === 'b' || k === 'jump' || k === 'x' || k === 'y') { rt.setKey(k, down); return; }
+      if (k === 'left' || k === 'right' || k === 'up' || k === 'down') { rt.setKey(k, down); return; }
+      if (k === 'z' && ES.console === 'n64') { if (down) { BT.sfx('click'); BT.toast('Z', 700); } return; }
+      if (k === 'a' || k === 'b' || k === 'jump' || k === 'x' || k === 'y' || k === 'z' || k === 'c' || k === 'tri' || k === 'cir' || k === 'cro' || k === 'sq' || k === 'c-up' || k === 'c-down' || k === 'c-left' || k === 'c-right') { rt.setKey(k, down); return; }
       if (!down) return;
       if (k === 'start') {
         ES.paused = !ES.paused; rt.setPaused(ES.paused); BT.sfx('click');
         BT.toast(ES.paused ? '⏸ ' + t('emu.paused') : '▶ ' + t('emu.resumed'), 1100);
       } else if (k === 'select') { BT.sfx('click'); BT.toast('SELECT', 700); }
-      else if (k === 'l' || k === 'r') { BT.sfx('click'); BT.toast(k.toUpperCase(), 700); }
+      else if (k === 'l' || k === 'r' || k === 'l1' || k === 'l2' || k === 'r1' || k === 'r2') { BT.sfx('click'); BT.toast(k.toUpperCase(), 700); }
     }
     ES.handleKey = emuHandleKey;
     function updateCtrlBar() {
@@ -1382,7 +1484,8 @@
       var cidNow = ES ? ES.console : cid;
       ctrl.innerHTML = controlsMarkup('emu', c, cidNow);
       bindControls(ctrl, function (k, down) { emuHandleKey(k, down); }, c);
-      el.querySelector('#emuHint').textContent = '🎮 ' + t(CONSOLES[cidNow].nameKey) + ' · ' + t(CONSOLES[cidNow].keysKey);
+      var cdNow = CONSOLES[cidNow];
+      el.querySelector('#emuHint').textContent = '🎮 ' + t(cdNow.nameKey) + ' · ' + t(cdNow.keysKey) + (cdNow.bios ? ' · ⚠️ ' + t('emu.support.bios.ps1') : '');
     }
     function applyConsoleUI(newCid) {
       if (!CONSOLES[newCid]) return;
