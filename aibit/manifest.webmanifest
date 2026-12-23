@@ -1,0 +1,20 @@
+{
+  "name": "AIBIT — Retro AI Prompt Mini-Game Arcade",
+  "short_name": "AIBIT",
+  "description": "Retro AI prompt mini-game arcade: instant AIBIT SAFE SPEC games, BYO-ROM emulator demo cartridges, community prompt sharing, coin economy and PRO.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f1e",
+  "theme_color": "#0b0f1e",
+  "lang": "ko",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
