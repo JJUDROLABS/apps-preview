@@ -227,6 +227,12 @@
 </style>
 <script src="./config.js"></script>
 <script src="./store-assets/build-mode.js"></script>
+<script>/* build-mode fallback — store-assets/build-mode.js 를 불러오지 못한 패키징(Capacitor www 등) 환경용: config.js 한 줄/?mode= 만으로도 동작 */
+(function(){if(window.JJUDRO_BUILD)return;var q="";try{var m=/[?&]mode=([^&#]*)/.exec(location.search||"");q=m?decodeURIComponent(m[1]).toLowerCase():"";}catch(e){}
+var c=String(window.JJUDRO_BUILD_MODE||"").trim().toLowerCase();var mode=(q==="production"||q==="prod"||q==="release")?"production":(q==="preview"||q==="dev"||q==="test"||q==="beta")?"preview":(c==="production"?"production":"preview");
+window.JJUDRO_BUILD_MODE=mode;window.JJUDRO_BUILD={mode:mode,isProduction:function(){return mode==="production";},isPreview:function(){return mode!=="production";}};
+document.documentElement.setAttribute("data-build-mode",mode);var s=document.createElement("style");s.textContent='html[data-build-mode="production"] [data-build-preview-only]{display:none!important}html[data-build-mode="preview"] [data-build-production-only]{display:none!important}';document.head.appendChild(s);})();
+</script>
 </head>
 <body>
   <header class="hero">
