@@ -190,7 +190,7 @@
      When no native bridge exists, the in-app "Test mode" simulates the
      purchase flow so the paywall can be exercised end-to-end.            */
   var Billing = {
-    isTestMode: function () { return store.get('billingTest', false) === true; },
+    isTestMode: function () { return String(window.JJUDRO_BUILD_MODE || '').toLowerCase() !== 'production' && store.get('billingTest', false) === true; },
     setTestMode: function (on) { store.set('billingTest', !!on); },
     native: function () {
       try {

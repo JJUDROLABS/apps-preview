@@ -212,15 +212,30 @@
   .site-foot {
     text-align: center; color: #64748b; font-size: 11.5px; margin: 18px 0 0;
   }
+  .site-foot p { margin: 8px 0 0; }
   .site-foot a { color: #94a3b8; }
+  .legal-links {
+    display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+    font-size: 12.5px; font-weight: 700;
+  }
+  .legal-links a {
+    color: #cbd5e1; text-decoration: none; padding: 5px 2px;
+    border-bottom: 1px solid rgba(148, 163, 184, .35);
+  }
+  .legal-links a:active { opacity: .7; }
+  .legal-links span { color: #475569; }
 </style>
+<script src="./config.js"></script>
+<script src="./store-assets/build-mode.js"></script>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <span class="eyebrow">● PREVIEW BUILD · 테스트 버전</span>
-      <h1>앱 테스트 허브<span>App Preview Hub — 7 apps, one link</span></h1>
-      <p>출시를 준비 중인 앱 7종을 아이폰·안드로이드·PC 브라우저에서 바로 열어 써볼 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
+      <span class="eyebrow" data-build-preview-only>● PREVIEW BUILD · 테스트 버전</span>
+      <span class="eyebrow" data-build-production-only>● LIVE APPS · 정식 버전</span>
+      <h1><b data-build-preview-only>앱 테스트 허브</b><b data-build-production-only>JJUDROLABS 앱 허브</b><span>App Preview Hub — 7 apps, one link</span></h1>
+      <p data-build-preview-only>출시를 준비 중인 앱 7종을 아이폰·안드로이드·PC 브라우저에서 바로 열어 써볼 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
+      <p data-build-production-only>JJUDROLABS의 앱 7종을 아이폰·안드로이드·PC 브라우저에서 바로 열어 쓸 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
       <div class="count-row">
         <span class="chip">📱 아이폰 · 안드로이드 · PC 웹앱</span>
         <span class="chip">🌐 10개국어 지원</span>
@@ -400,7 +415,7 @@
           <div class="price">
             <div class="price-label">PRICE</div>
             <div class="price-main">무료 · PRO ₩4,900 / $3.99 월</div>
-            <div class="price-sub">첫 2개월 30% 할인 · PlayBillingBridge 테스트 모드</div>
+            <div class="price-sub">첫 2개월 30% 할인<span data-build-preview-only> · PlayBillingBridge 테스트 모드</span></div>
           </div>
           <a class="open" href="aibit/">열기 →</a>
         </div>
@@ -503,16 +518,40 @@
     <section class="note" aria-label="이용 안내">
       <strong>알아두세요</strong>
       <ul>
-        <li>이 주소는 <strong>테스트(미리보기) 버전</strong>입니다. 앱 안의 구독 결제 화면은 테스트 모드로 동작합니다. 위 <strong>디지털 상품 스토어(Polar.sh)</strong>의 1회 결제 상품만 실제 결제·즉시 다운로드로 진행됩니다.</li>
+        <li data-build-preview-only>이 주소는 <strong>테스트(미리보기) 버전</strong>입니다. 앱 안의 구독 결제 화면은 테스트 모드로 동작합니다. 위 <strong>디지털 상품 스토어(Polar.sh)</strong>의 1회 결제 상품만 실제 결제·즉시 다운로드로 진행됩니다.</li>
+        <li data-build-production-only>앱 안의 구독 결제는 <strong>Google Play 결제</strong>로 진행됩니다. 위 <strong>디지털 상품 스토어(Polar.sh)</strong>의 1회 결제 상품은 실제 결제·즉시 다운로드로 진행됩니다.</li>
         <li>입력한 기록은 서버가 아니라 <strong>내 브라우저에만</strong> 저장됩니다.</li>
         <li><strong>홈 화면에 앱처럼 설치</strong> — 아이폰은 <strong>Safari → 공유 → 홈 화면에 추가</strong>, 안드로이드는 <strong>Chrome → ⋮ 메뉴 → 홈 화면에 추가(또는 앱 설치)</strong>를 누르면 일반 앱처럼 전체 화면으로 열립니다.</li>
         <li><strong>PC·태블릿</strong>에서는 Chrome·Edge·Safari 등 어느 브라우저에서도 중앙 정렬된 앱 화면으로 보이며, Chrome·Edge 주소창의 <strong>설치 아이콘(또는 메뉴 → 앱 설치)</strong>으로 데스크톱 앱처럼 열 수도 있습니다.</li>
-        <li>앱마다 무료 사용 한도가 있습니다. 각 앱의 <strong>더보기(또는 요금제) → Free / Pro 테스트 전환</strong>으로 무료 잠금과 Pro 해제를 바로 체험해 보세요.</li>
+        <li data-build-preview-only>앱마다 무료 사용 한도가 있습니다. 각 앱의 <strong>더보기(또는 요금제) → Free / Pro 테스트 전환</strong>으로 무료 잠금과 Pro 해제를 바로 체험해 보세요.</li>
+        <li data-build-production-only>앱마다 무료 사용 한도가 있습니다. <strong>Pro 구독</strong>으로 잠금을 해제할 수 있습니다.</li>
         <li>유료 구독 5종은 <strong>첫 가입 2개월 30% 할인</strong>(TCG PackLog Pro는 첫 3개월 25% 할인), K-Local Pass는 <strong>첫 여행 패스 25% 할인</strong> 배지와 정가 취소선이 요금제 화면에 표시됩니다. 실제 결제 시 Google Play 도입 가격(Introductory price)으로 설정합니다.</li>
       </ul>
     </section>
 
-    <p class="site-foot">6 apps preview · hosted on GitHub Pages · <a href="https://github.com/JJUDROLABS/apps-preview" rel="noopener">source</a></p>
+    <footer class="site-foot">
+      <nav class="legal-links" aria-label="법적 고지">
+        <a href="legal/privacy.html">개인정보처리방침</a>
+        <span aria-hidden="true">·</span>
+        <a href="legal/delete-data.html">데이터 삭제 안내</a>
+        <span aria-hidden="true">·</span>
+        <a href="legal/terms.html">이용약관</a>
+      </nav>
+      <p>© 2026 JJUDROLABS · 7 apps · hosted on GitHub Pages · <a href="https://github.com/JJUDROLABS/apps-preview" rel="noopener">source</a></p>
+    </footer>
   </main>
+  <script>
+    /* production 모드(?mode=production 또는 config.js = "production")에서는
+       앱 링크에 ?mode=production 을 이어 붙이고 "테스트 열기" 문구를 "열기"로 바꿉니다. */
+    (function () {
+      if (window.JJUDRO_BUILD_MODE !== 'production') return;
+      document.title = 'JJUDROLABS 앱 허브 — Apps';
+      Array.prototype.forEach.call(document.querySelectorAll('a.open[href]'), function (a) {
+        var href = a.getAttribute('href');
+        a.setAttribute('href', href + (href.indexOf('?') >= 0 ? '&' : '?') + 'mode=production');
+        a.textContent = '열기 →';
+      });
+    })();
+  </script>
 </body>
 </html>
