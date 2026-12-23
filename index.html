@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>앱 테스트 허브 — App Preview Hub</title>
-<meta name="description" content="출시 예정 앱 7종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio, K-Local Pass, AIBIT. 결제 즉시 다운로드하는 Polar.sh 디지털 상품 스토어 4종 포함." />
+<meta name="description" content="출시 예정 앱 7종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio, K-Local Pass, AIBIT. 결제 즉시 다운로드하는 Polar.sh 디지털 상품 스토어 6종(AIBIT Prompt Vault · Creator Kit 포함) 포함." />
 <meta name="theme-color" content="#0f172a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -156,6 +156,7 @@
   .product[data-tone="indigo"]::before { background: radial-gradient(80% 70% at 100% 0%, rgba(124, 92, 255, .2), transparent 60%); }
   .product[data-tone="pink"]::before { background: radial-gradient(80% 70% at 100% 0%, rgba(244, 114, 182, .16), transparent 60%); }
   .product[data-tone="amber"]::before { background: radial-gradient(80% 70% at 100% 0%, rgba(242, 179, 61, .17), transparent 60%); }
+  .product[data-tone="cyan"]::before { background: radial-gradient(80% 70% at 100% 0%, rgba(34, 211, 238, .19), transparent 60%); }
   .product-top { display: flex; align-items: flex-start; gap: 11px; position: relative; }
   .product-ico {
     flex: 0 0 44px; width: 44px; height: 44px; border-radius: 12px;
@@ -166,6 +167,9 @@
   .product-sub { margin-top: 2px; font-size: 11px; font-weight: 600; color: #94a3b8; }
   .product-desc { position: relative; margin: 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.55; }
   .product-desc strong { color: #e2e8f0; }
+  .product-cover { position: relative; display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); }
+  .product-gallery { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .product-gallery img { display: block; width: 100%; height: auto; border-radius: 9px; border: 1px solid rgba(255,255,255,.12); background: #0b1220; }
   .product-tags { position: relative; display: flex; flex-wrap: wrap; gap: 6px; }
   .ptag {
     font-size: 11px; font-weight: 600; color: #cbd5e1;
@@ -195,7 +199,21 @@
   .product[data-tone="indigo"] .buy { background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%); color: #0b1030; box-shadow: 0 8px 20px rgba(99, 102, 241, .25); }
   .product[data-tone="pink"] .buy { background: linear-gradient(135deg, #f472b6 0%, #db2777 100%); color: #2b0518; box-shadow: 0 8px 20px rgba(219, 39, 119, .22); }
   .product[data-tone="amber"] .buy { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #2b1a00; box-shadow: 0 8px 20px rgba(245, 158, 11, .22); }
+  .product[data-tone="cyan"] .buy { background: linear-gradient(135deg, #22d3ee 0%, #0891b2 100%); color: #04212b; box-shadow: 0 8px 20px rgba(8, 145, 178, .25); }
+  .product-actions { position: relative; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .demo {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    text-decoration: none; white-space: nowrap;
+    font-size: 12px; font-weight: 800;
+    padding: 10px 11px; border-radius: 12px;
+    color: #e2e8f0; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+  }
+  .demo:active { transform: scale(.97); opacity: .9; }
   .store-note { margin: 10px 4px 0; font-size: 11px; color: #64748b; }
+  .store-note-aibit { margin-top: 6px; color: #94a3b8; line-height: 1.55; }
+  .store-note-aibit strong { color: #cbd5e1; }
   .store-link {
     display: inline-flex; align-items: center; gap: 5px;
     padding-top: 10px; border-top: 1px dashed var(--line);
@@ -425,6 +443,7 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
           </div>
           <a class="open" href="aibit/">열기 →</a>
         </div>
+        <a class="store-link" href="#product-prompt-vault">🛒 별매: AIBIT Prompt Vault $9.99 · Creator Kit $19.99 · Polar 스토어 ↓</a>
       </article>
 
     </section>
@@ -433,9 +452,73 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
       <div class="store-head">
         <span class="store-eyebrow">⚡ INSTANT DOWNLOADS — POLAR.SH</span>
         <h2>디지털 상품 스토어</h2>
-        <p>앱 구독과 별개로, 결제 즉시 내려받는 <strong>1회 결제 · USD</strong> 디지털 상품 4종입니다. 버튼을 누르면 Polar.sh 보안 결제 페이지가 새 창에서 열립니다.</p>
+        <p>앱 구독과 별개로, 결제 즉시 내려받는 <strong>1회 결제 · USD</strong> 디지털 상품 6종입니다. 버튼을 누르면 Polar.sh 보안 결제 페이지가 새 창에서 열립니다.</p>
       </div>
       <div class="store-grid">
+
+        <article class="product" id="product-prompt-vault" data-tone="cyan">
+          <div class="product-top">
+            <div class="product-ico" aria-hidden="true">👾</div>
+            <div>
+              <h3 class="product-name">AIBIT Prompt Vault</h3>
+              <div class="product-sub">50 SAFE SPEC Game Prompts for AI Builders · v1.0</div>
+            </div>
+          </div>
+          <img class="product-cover" src="store-assets/aibit/cover-prompt-vault.png" alt="AIBIT Prompt Vault — One prompt. Instant retro arcade." width="640" height="360" loading="lazy" />
+          <div class="product-gallery" aria-label="AIBIT 실제 구동 장면 (English UI)">
+            <img src="store-assets/aibit/shot-create-rpg-tip.png" alt="AIBIT AI Game Maker — 한 줄 프롬프트로 게임 제작 (English)" width="390" height="844" loading="lazy" />
+            <img src="store-assets/aibit/shot-create-rpg-result.png" alt="AIBIT 게임 생성 완료 — Retro Mini RPG (English)" width="390" height="844" loading="lazy" />
+            <img src="store-assets/aibit/shot-mini-rpg.png" alt="AIBIT 미니 RPG — Pixel Dungeon Slime (English)" width="390" height="844" loading="lazy" />
+            <img src="store-assets/aibit/shot-nds-pink.png" alt="AIBIT NDS 파스텔 핑크 스킨 (English)" width="390" height="844" loading="lazy" />
+          </div>
+          <p class="product-desc">AI 빌더에 붙여 넣으면 바로 레트로 아케이드 게임이 나오는 <strong>오리지널 게임 프롬프트 50종</strong>(6장르 · 9테마) + 검증된 <strong>SAFE SPEC v1 JSON</strong> + 오프라인 HTML 카탈로그 + <strong>8개국어 가이드</strong>. 로그인 0 · 100% 오프라인 · 단일 HTML5 파일.</p>
+          <div class="product-tags">
+            <span class="ptag">프롬프트 50종 · 6장르</span>
+            <span class="ptag">SAFE SPEC JSON</span>
+            <span class="ptag">오프라인 HTML 카탈로그</span>
+            <span class="ptag">8개국어</span>
+            <span class="ptag">v1.0 → v1.6+ 로드맵</span>
+          </div>
+          <div class="product-foot">
+            <div class="product-price"><span class="price-usd">$9.99</span><span class="price-note">USD · 1회 결제 · 즉시 다운로드</span></div>
+            <div class="product-actions">
+              <a class="demo" href="https://jjudrolabs.github.io/apps-preview/aibit/" target="_blank" rel="noopener">Try Free Demo</a>
+              <a class="buy" href="https://buy.polar.sh/polar_cl_qDDC1Fh4lu1P4cI7TUWwCsSdeEdtze1H0UWn32RP2PF" target="_blank" rel="noopener noreferrer">Buy on Polar ($9.99)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" id="product-creator-kit" data-tone="cyan">
+          <div class="product-top">
+            <div class="product-ico" aria-hidden="true">🎮</div>
+            <div>
+              <h3 class="product-name">AIBIT Creator Kit</h3>
+              <div class="product-sub">Offline Retro Game Engine (1-File Export) · v1.0</div>
+            </div>
+          </div>
+          <img class="product-cover" src="store-assets/aibit/cover-creator-kit.png" alt="AIBIT Creator Kit — Build it. Export one .html. Play forever — offline." width="640" height="360" loading="lazy" />
+          <div class="product-gallery" aria-label="AIBIT 실제 구동 장면 (English UI)">
+            <img src="store-assets/aibit/shot-create-rpg-tip.png" alt="AIBIT AI Game Maker — 한 줄 프롬프트로 게임 제작 (English)" width="390" height="844" loading="lazy" />
+            <img src="store-assets/aibit/shot-create-rpg-result.png" alt="AIBIT 게임 생성 완료 — Retro Mini RPG (English)" width="390" height="844" loading="lazy" />
+            <img src="store-assets/aibit/shot-nds-pink.png" alt="AIBIT NDS 파스텔 핑크 스킨 (English)" width="390" height="844" loading="lazy" />
+            <img src="store-assets/aibit/shot-light-emu.png" alt="AIBIT 라이트 모드 에뮬레이터 화면 (English)" width="390" height="844" loading="lazy" />
+          </div>
+          <p class="product-desc">브라우저에서 레트로 게임을 만들고 조정해 <strong>단일 .html 파일로 내보내는 오프라인 HTML5 게임 엔진 + 빌더</strong>. 4개 템플릿 엔진(슈터·점퍼·벽돌깨기·스네이크) · 커스텀 키 배치 · 8비트 WebAudio SFX 8종 · SAFE SPEC JSON 가져오기/내보내기 · 픽셀 아이콘 팩. 의존성 0 · 로그인 0 · 100% 오프라인.</p>
+          <div class="product-tags">
+            <span class="ptag">4개 템플릿 엔진</span>
+            <span class="ptag">단일 .html 내보내기</span>
+            <span class="ptag">8비트 SFX 8종</span>
+            <span class="ptag">8개국어</span>
+            <span class="ptag">v1.0 → v1.6+ 로드맵</span>
+          </div>
+          <div class="product-foot">
+            <div class="product-price"><span class="price-usd">$19.99</span><span class="price-note">USD · 1회 결제 · 즉시 다운로드</span></div>
+            <div class="product-actions">
+              <a class="demo" href="https://jjudrolabs.github.io/apps-preview/aibit/" target="_blank" rel="noopener">Try Free Demo</a>
+              <a class="buy" href="https://buy.polar.sh/polar_cl_WPnUAMzMEuWEk35OyvaG2qSo2rGDmpOz7LugK0Z7vf3" target="_blank" rel="noopener noreferrer">Buy on Polar ($19.99)</a>
+            </div>
+          </div>
+        </article>
 
         <article class="product" id="product-autopost" data-tone="indigo">
           <div class="product-top">
@@ -519,6 +602,7 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
 
       </div>
       <p class="store-note">※ 디지털 상품 특성상 다운로드 후 환불은 불가합니다. 영수증·재다운로드는 Polar.sh 고객 포털에서 확인할 수 있습니다.</p>
+      <p class="store-note store-note-aibit">⚠️ <strong>AIBIT 번들 2종 정직 고지</strong> — 정식 네이티브 모바일 앱(Google Play / App Store)은 <strong>2027년 1월 출시 예정(네이티브 에뮬레이터 코어 포함)</strong>이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
     </section>
 
     <section class="note" aria-label="이용 안내">
