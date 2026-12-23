@@ -4,13 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>JJUDRO LABS — 공식 브랜드 스토어 · 앱 · 디지털 키트 · 맞춤 제작</title>
-<meta name="description" content="JJUDRO LABS 공식 브랜드 스토어 — 아이폰·안드로이드·PC에서 바로 쓰는 무료 앱 8종, 결제 즉시 내려받는 디지털 키트 13종(Polar USD · 래피드 KRW), 1:1 맞춤 제작 서비스 2종, 유튜브 채널 6개." />
+<meta name="description" content="JJUDRO LABS 공식 브랜드 스토어 — 아이폰·안드로이드·PC에서 바로 쓰는 무료 앱 8종, 결제 즉시 내려받는 디지털 키트 13종(Polar USD · 래피드 KRW), 1:1 맞춤 제작 서비스 2종, 유튜브 채널 7개." />
 <meta name="theme-color" content="#04091A" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="JJUDRO LABS — Official Brand Store" />
-<meta property="og:description" content="8 free web apps · 13 instant-download digital kits · 2 custom build services · 6 YouTube channels" />
+<meta property="og:description" content="8 free web apps · 13 instant-download digital kits · 2 custom build services · 7 YouTube channels" />
 <meta property="og:url" content="https://jjudrolabs.github.io/apps-preview/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304091A'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%2325D9F2'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%237DEBFF'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23FFB547'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='%23FFD58A'/%3E%3C/svg%3E" />
 <style>
@@ -193,6 +193,13 @@ html[data-theme="light"] .channels{background:linear-gradient(180deg, rgba(8,145
 .channel-grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:26px}
 @media (min-width:620px){ .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (min-width:1040px){ .channel-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* odd channel count (7): make the lone last card a full-width horizontal feature so the grid stays balanced */
+@media (min-width:620px){
+  .channel-grid > .channel:last-child:nth-child(odd){grid-column:1/-1; flex-direction:row; align-items:center; gap:10px 22px; padding:16px 20px}
+  .channel-grid > .channel:last-child:nth-child(odd) .ch-head{flex:0 0 auto; min-width:210px}
+  .channel-grid > .channel:last-child:nth-child(odd) .ch-desc{flex:1 1 220px; min-width:0}
+  .channel-grid > .channel:last-child:nth-child(odd) .ch-go{margin-top:0; padding-top:0; flex:0 0 auto}
+}
 .channel{display:flex; flex-direction:column; gap:10px; padding:18px 18px 16px; border:1px solid var(--line); border-radius:16px; background:var(--panel); text-decoration:none; color:var(--text); transition:border-color .16s ease, transform .16s ease}
 .channel:hover{border-color:var(--card-hover); transform:translateY(-2px)}
 .ch-head{display:flex; align-items:center; gap:12px; min-width:0}
@@ -202,6 +209,9 @@ html[data-theme="light"] .channels{background:linear-gradient(180deg, rgba(8,145
 .channel[data-accent="green"] .ch-ico{background:rgba(52,211,153,.14)}
 .channel[data-accent="rose"] .ch-ico{background:rgba(251,113,133,.14)}
 .channel[data-accent="teal"] .ch-ico{background:rgba(45,212,191,.14)}
+.channel[data-accent="gold"] .ch-ico{background:rgba(250,204,21,.16)}
+.channel[data-accent="gold"]{border-color:rgba(250,204,21,.28); background:linear-gradient(135deg, rgba(250,204,21,.07), var(--panel) 58%)}
+.channel[data-accent="gold"]:hover{border-color:rgba(250,204,21,.6)}
 .ch-tt{min-width:0; display:flex; flex-direction:column; gap:2px}
 .ch-name{font-size:16px; font-weight:800; letter-spacing:-.01em; line-height:1.25}
 .ch-handle{font:600 11.5px/1.2 ui-monospace,"SF Mono",Menlo,monospace; color:var(--text-3)}
@@ -379,7 +389,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         <div class="stat"><b>8</b><span data-en="Free apps">무료 앱</span></div>
         <div class="stat"><b>13</b><span data-en="Digital kits">디지털 키트</span></div>
         <div class="stat"><b>2</b><span data-en="Custom builds">맞춤 제작</span></div>
-        <div class="stat"><b>6</b><span data-en="YouTube channels">유튜브 채널</span></div>
+        <div class="stat"><b>7</b><span data-en="YouTube channels">유튜브 채널</span></div>
       </div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#store" data-en="Browse the catalog ↓">카탈로그 보기 ↓</a>
@@ -998,7 +1008,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         <div class="sec-head">
           <span class="sec-kicker">CHANNELS</span>
           <h2 id="channelsTitle">📺 JJUDRO LABS YouTube Channels</h2>
-          <p data-en="Six YouTube channels — new stories and practical tips every week.">여섯 개의 유튜브 채널에서 매주 새로운 이야기와 실전 팁을 올립니다.</p>
+          <p data-en="Seven YouTube channels — new stories and practical tips every week.">일곱 개의 유튜브 채널에서 매주 새로운 이야기와 실전 팁을 올립니다.</p>
         </div>
         <div class="channel-grid">
         <a class="channel" data-accent="cyan" href="https://www.youtube.com/@jjudrolabs" target="_blank" rel="noopener" aria-label="JJUDRO LABS YouTube — @jjudrolabs">
@@ -1029,6 +1039,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         <a class="channel" data-accent="teal" href="https://www.youtube.com/@oddlytrue-lab" target="_blank" rel="noopener" aria-label="OddlyTrue Lab YouTube — @oddlytrue-lab">
           <span class="ch-head"><span class="ch-ico" aria-hidden="true">🧪</span><span class="ch-tt"><span class="ch-name">OddlyTrue Lab</span><span class="ch-handle">@oddlytrue-lab</span></span></span>
           <span class="ch-desc" data-en="An autonomous lab for oddly true-feeling stories.">기묘하게 진짜 같은 이야기를 실험하는 자율 채널.</span>
+          <span class="ch-go" data-en="Watch Channel →">채널 보러가기 →</span>
+        </a>
+        <a class="channel" data-accent="gold" href="https://www.youtube.com/@GetVelmora" target="_blank" rel="noopener" aria-label="Velmora YouTube — @GetVelmora">
+          <span class="ch-head"><span class="ch-ico" aria-hidden="true">👑</span><span class="ch-tt"><span class="ch-name">Velmora</span><span class="ch-handle">@GetVelmora</span></span></span>
+          <span class="ch-desc" data-en="Global vertical short dramas and full-length binge cuts — billionaire revenge &amp; secret identity.">배신당한 여성의 통쾌한 역전 — 글로벌 수직 숏드라마 &amp; 롱폼 몰아보기 채널.</span>
           <span class="ch-go" data-en="Watch Channel →">채널 보러가기 →</span>
         </a>
         </div>
