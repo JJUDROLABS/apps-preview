@@ -206,8 +206,9 @@
       setCheats: function (list) { flags = cheatFlags(list); },
       setKey: function (action, down) {
         if (over) return;
-        if (down && action === 'jump') jumpQueued = true;
-        if (action === 'left' || action === 'right' || action === 'jump') keys[action] = !!down;
+        var isFace = (action === 'a' || action === 'b' || action === 'x' || action === 'y');
+        if (down && (action === 'jump' || isFace)) jumpQueued = true;
+        if (action === 'left' || action === 'right' || action === 'jump' || isFace) keys[action === 'jump' || isFace ? 'jump' : action] = !!down;
         if (down && action === 'up') jumpQueued = true;
       },
       exportState: function () { return snapshot(); },

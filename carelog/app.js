@@ -9,7 +9,6 @@
   /* build-mode switch: config.js / ?mode=production 에서는 테스트 UI를 숨깁니다 */
   function isProdBuild() { return String(window.JJUDRO_BUILD_MODE || '').toLowerCase() === 'production'; }
 
-
   var APP = window.APP_CONFIG;
 
   var TYPES = {
@@ -27,6 +26,44 @@
 
   var state = { profiles: [], records: [], activeProfileId: null, pro: false, seeded: false, reportRange: '7d' };
   var ui = { tab: 'home', form: null, timelineFilter: 'all' };
+
+  /* ---------------- benefits (육아복지 혜택) state ---------------- */
+  var BENEFITS = window.CARELOG_BENEFITS || null;
+  var B_DEFAULT_COUNTRY = { ko: 'KR', ja: 'JP', de: 'DE', fr: 'FR' };
+  var bState = { country: 'KR', region: 'all', age: 'all', favOnly: false, fav: [], onboarded: false, dismissed: false };
+  function loadBenefits() {
+    if (!BENEFITS) return;
+    var savedCountry = store.get('benefitsCountry', null);
+    var fallback = B_DEFAULT_COUNTRY[I18N.lang] || 'US';
+    bState.country = (savedCountry && BENEFITS.data[savedCountry]) ? savedCountry : fallback;
+    var r = store.get('benefitsRegion', 'all');
+    bState.region = BENEFITS.krRegions.some(function (x) { return x.code === r; }) ? r : 'all';
+    var a = store.get('benefitsAge', 'all');
+    bState.age = (a === 'all' || BENEFITS.ages.indexOf(a) >= 0) ? a : 'all';
+    bState.favOnly = store.get('benefitsFavOnly', false) === true;
+    var f = store.get('benefitsFav', []);
+    bState.fav = Array.isArray(f) ? f : [];
+    bState.onboarded = store.get('benefitsOnboarded', false) === true;
+    bState.dismissed = store.get('benefitsDismissed', false) === true;
+  }
+  function saveBenefits() {
+    store.set('benefitsCountry', bState.country);
+    store.set('benefitsRegion', bState.region);
+    store.set('benefitsAge', bState.age);
+    store.set('benefitsFavOnly', bState.favOnly);
+    store.set('benefitsFav', bState.fav);
+    store.set('benefitsOnboarded', bState.onboarded);
+    store.set('benefitsDismissed', bState.dismissed);
+  }
+  function bTxt(o) { return o ? (o[I18N.lang] || o.en || o.ko || '') : ''; }
+  function bCountry(code) {
+    if (!BENEFITS) return null;
+    return BENEFITS.countries.filter(function (c) { return c.code === code; })[0] || BENEFITS.countries[0];
+  }
+  function bRegion(code) {
+    if (!BENEFITS) return null;
+    return BENEFITS.krRegions.filter(function (r) { return r.code === code; })[0] || BENEFITS.krRegions[0];
+  }
 
   /* ---------------- state ---------------- */
   function load() {
@@ -201,6 +238,7 @@
       '<div class="profile-strip" aria-label="' + esc(t('home.profileSelect')) + '">' + profileChips + '</div>' +
       (hasSample ? '<div class="sample-banner"><span class="badge sample">' + esc(t('c.sample')) + '</span><span style="flex:1">' + esc(t('home.sampleNote')) + '</span>' +
         '<button type="button" class="chip" style="min-height:44px;padding:0 12px;font-size:12px" data-act="removeSample">' + esc(t('c.removeSample')) + '</button></div>' : '') +
+      benefitsBannerHTML() +
       '<div class="hero-card">' +
         '<div class="hero-top">' +
           '<div class="hero-avatar ' + p.type + '">' + profileEmoji(p) + '</div>' +
@@ -603,6 +641,116 @@
     '</section>';
   }
 
+  /* ---------------- BENEFITS (육아복지 혜택) ---------------- */
+  function benefitAgeBadges(it) {
+    return (it.ages || []).map(function (a) {
+      return '<span class="b-age">' + esc(t('benefits.age.' + a)) + '</span>';
+    }).join('');
+  }
+
+  function benefitCardHTML(it) {
+    var fav = bState.fav.indexOf(it.id) >= 0;
+    return '<article class="benefit-card' + (fav ? ' is-fav' : '') + '" data-benefit="' + esc(it.id) + '">' +
+      '<div class="bc-top">' +
+        '<div class="bc-badges">' + benefitAgeBadges(it) +
+          (it.area ? '<span class="b-area">' + esc(bTxt(it.area)) + '</span>' : '') +
+          (it.check ? '<span class="b-check">' + esc(t('benefits.checkBadge')) + '</span>' : '') +
+        '</div>' +
+        '<button type="button" class="fav-btn' + (fav ? ' on' : '') + '" data-act="toggleBenefitFav" data-id="' + esc(it.id) + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + esc(t('benefits.fav')) + '">' + (fav ? '★' : '☆') + '</button>' +
+      '</div>' +
+      '<h3 class="bc-title">' + esc(bTxt(it.title)) + '</h3>' +
+      '<div class="bc-amount">' + esc(bTxt(it.amount)) + '</div>' +
+      '<p class="bc-desc">' + esc(bTxt(it.desc)) + '</p>' +
+      '<div class="bc-foot">' +
+        '<span class="bc-source">' + esc(t('benefits.source')) + ': ' + esc(bTxt(it.source)) + '</span>' +
+        '<a class="bc-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">↗ ' + esc(t('benefits.official')) + '</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function benefitPass(it) {
+    if (bState.age !== 'all' && it.ages.indexOf(bState.age) < 0) return false;
+    if (bState.favOnly && bState.fav.indexOf(it.id) < 0) return false;
+    return true;
+  }
+
+  function benefitsBannerHTML() {
+    if (!BENEFITS || bState.onboarded || bState.dismissed) return '';
+    var chips = BENEFITS.countries.map(function (c) {
+      return '<button type="button" class="chip b-country" data-act="pickBenefitCountry" data-code="' + c.code + '">' + c.flag + ' ' + esc(bTxt(c.name)) + '</button>';
+    }).join('');
+    return '<section class="benefit-banner" id="benefitsBanner" aria-label="' + esc(t('benefits.bannerTitle')) + '">' +
+      '<button type="button" class="banner-close" data-act="dismissBenefitsBanner" aria-label="' + esc(t('benefits.bannerAria')) + '">✕</button>' +
+      '<div class="bb-title">🌍 ' + esc(t('benefits.bannerTitle')) + '</div>' +
+      '<div class="bb-sub">' + esc(t('benefits.bannerSub')) + '</div>' +
+      '<div class="chip-scroll bb-chips">' + chips + '</div>' +
+      '<div class="bb-hint">' + esc(t('benefits.bannerPick')) + '</div>' +
+    '</section>';
+  }
+
+  function viewBenefits() {
+    if (!BENEFITS) return '<section class="view" id="view-benefits"></section>';
+    var c = bCountry(bState.country);
+    var countryChips = BENEFITS.countries.map(function (x) {
+      var on = x.code === bState.country;
+      return '<button type="button" class="chip b-country' + (on ? ' active' : '') + '" data-act="setBenefitCountry" data-code="' + x.code + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + x.flag + ' ' + esc(bTxt(x.name)) + '</button>';
+    }).join('');
+
+    var regionBlock = '';
+    if (bState.country === 'KR') {
+      regionBlock = '<div class="field-label">' + esc(t('benefits.regionLabel')) + '</div>' +
+        '<div class="chip-scroll" id="bRegionRow">' + BENEFITS.krRegions.map(function (r) {
+          var on = r.code === bState.region;
+          return '<button type="button" class="chip b-region' + (on ? ' active' : '') + '" data-act="setBenefitRegion" data-code="' + r.code + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(bTxt(r.name)) + '</button>';
+        }).join('') + '</div>';
+    }
+
+    var ageChips = '<button type="button" class="chip b-age-chip' + (bState.age === 'all' ? ' active' : '') + '" data-act="setBenefitAge" data-code="all" aria-pressed="' + (bState.age === 'all' ? 'true' : 'false') + '">' + esc(t('benefits.age.all')) + '</button>' +
+      BENEFITS.ages.map(function (a) {
+        var on = bState.age === a;
+        return '<button type="button" class="chip b-age-chip' + (on ? ' active' : '') + '" data-act="setBenefitAge" data-code="' + a + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t('benefits.age.' + a)) + '</button>';
+      }).join('') +
+      '<button type="button" class="chip b-fav-chip' + (bState.favOnly ? ' active' : '') + '" data-act="toggleBenefitFavOnly" aria-pressed="' + (bState.favOnly ? 'true' : 'false') + '">' + esc(t('benefits.favOnly')) + '</button>';
+
+    var groups = [];
+    if (bState.country === 'KR') {
+      if (bState.region !== 'all') {
+        var regItems = (BENEFITS.data.KR.regions[bState.region] || []).filter(benefitPass);
+        if (regItems.length) groups.push({ title: t('benefits.regional') + ' · ' + bTxt(bRegion(bState.region).name), items: regItems });
+      }
+      groups.push({ title: t('benefits.central'), items: BENEFITS.data.KR.central.filter(benefitPass) });
+    } else {
+      groups.push({ title: t('benefits.central'), items: (BENEFITS.data[bState.country].items || []).filter(benefitPass) });
+    }
+    var total = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
+
+    var listHTML = total === 0
+      ? '<div class="empty-card"><div class="empty-emoji">🔎</div><p>' + esc(t('benefits.empty')) + '</p></div>'
+      : groups.filter(function (g) { return g.items.length; }).map(function (g) {
+          return '<h2 class="sec-title b-group-title">' + esc(g.title) + ' <span class="count-pill">' + g.items.length + '</span></h2>' +
+            '<div class="b-list">' + g.items.map(benefitCardHTML).join('') + '</div>';
+        }).join('');
+
+    return '<section class="view" id="view-benefits">' +
+      '<h1 class="view-title">🌍 ' + esc(t('benefits.title')) + ' <span class="count-pill">' + esc(t('benefits.count', { n: total })) + '</span></h1>' +
+      '<p class="report-sub">' + esc(t('benefits.subtitle')) + '</p>' +
+      '<div class="field-label">' + esc(t('benefits.countryLabel')) + '</div>' +
+      '<div class="chip-scroll" id="bCountryRow">' + countryChips + '</div>' +
+      regionBlock +
+      '<div class="field-label">' + esc(t('benefits.ageLabel')) + '</div>' +
+      '<div class="chip-scroll" id="bAgeRow">' + ageChips + '</div>' +
+      '<div class="benefit-notice" role="note">' +
+        '<span class="bn-ico">ⓘ</span>' +
+        '<div class="bn-main"><div class="bn-text">' + esc(t('benefits.disclaimer')) + '</div>' +
+          '<div class="bn-meta"><span class="badge sample">' + esc(t('benefits.basisDate')) + '</span></div>' +
+          '<a class="bc-link bn-portal" href="' + esc(c.portal.url) + '" target="_blank" rel="noopener noreferrer">↗ ' + esc(t('benefits.portal')) + ': ' + esc(bTxt(c.portal.name)) + '</a>' +
+        '</div>' +
+      '</div>' +
+      listHTML +
+      '<div class="benefit-foot">' + esc(t('benefits.disclaimer')) + '<br>' + esc(t('benefits.basisDate')) + '</div>' +
+    '</section>';
+  }
+
   /* ---------------- render ---------------- */
   function render(opts) {
     opts = opts || {};
@@ -614,6 +762,7 @@
     else if (ui.tab === 'record') v = viewRecord();
     else if (ui.tab === 'timeline') v = viewTimeline();
     else if (ui.tab === 'report') v = viewReport();
+    else if (ui.tab === 'benefits') v = viewBenefits();
     else v = viewMore();
     main.innerHTML = v;
     document.querySelectorAll('.nav-item').forEach(function (b) {
@@ -1040,6 +1189,40 @@
       case 'setPlanFree': setPro(false); toast(t('test.planOff')); break;
       case 'manageSub': openManageSub(); break;
       case 'removeSample': removeSample(); break;
+      /* ---- benefits ---- */
+      case 'pickBenefitCountry': {
+        var pc = btn.getAttribute('data-code');
+        if (!BENEFITS || !BENEFITS.data[pc]) break;
+        bState.country = pc; bState.onboarded = true; saveBenefits();
+        ui.tab = 'benefits'; render(); toast(t('benefits.pickToast', { country: bTxt(bCountry(pc).name) }));
+        break;
+      }
+      case 'dismissBenefitsBanner':
+        bState.dismissed = true; saveBenefits(); render({ keepScroll: true });
+        break;
+      case 'setBenefitCountry': {
+        var sc = btn.getAttribute('data-code');
+        if (!BENEFITS || !BENEFITS.data[sc]) break;
+        bState.country = sc; bState.onboarded = true; saveBenefits(); render();
+        break;
+      }
+      case 'setBenefitRegion':
+        bState.region = btn.getAttribute('data-code'); saveBenefits(); render({ keepScroll: true });
+        break;
+      case 'setBenefitAge':
+        bState.age = btn.getAttribute('data-code'); saveBenefits(); render({ keepScroll: true });
+        break;
+      case 'toggleBenefitFavOnly':
+        bState.favOnly = !bState.favOnly; saveBenefits(); render({ keepScroll: true });
+        break;
+      case 'toggleBenefitFav': {
+        var fid = btn.getAttribute('data-id');
+        var fi = bState.fav.indexOf(fid);
+        if (fi >= 0) { bState.fav.splice(fi, 1); toast(t('benefits.favOff')); }
+        else { bState.fav.push(fid); toast(t('benefits.favOn')); }
+        saveBenefits(); render({ keepScroll: true });
+        break;
+      }
     }
   }
 
@@ -1068,6 +1251,7 @@
     document.addEventListener('change', onChange);
     I18N.listeners.push(function () { render({ keepScroll: true }); });
     I18N.setLang(I18N.detect());
+    loadBenefits();
     render();
     registerSW();
   }

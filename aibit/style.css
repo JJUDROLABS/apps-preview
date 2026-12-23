@@ -455,3 +455,71 @@ h2,h3,h4{margin:0}
 @media (max-width:375px){
   .offline-badge{font-size:7px;letter-spacing:0}
 }
+
+/* ---- v1.1: new engines (RPG / sidescroller) + console guide + auto-fit console keys ---- */
+.over-title.clear{color:var(--emerald);text-shadow:0 0 14px rgba(52,211,153,.6)}
+/* emulator console support card */
+.support-card{border-color:rgba(34,211,238,.35);background:linear-gradient(180deg,rgba(34,211,238,.07),rgba(19,26,56,.96))}
+.support-honest{font-size:10.5px;line-height:1.45}
+.support-preview{margin-top:8px;background:#0a1028;border:1px solid rgba(34,211,238,.28);border-radius:14px;padding:8px 8px 10px}
+.support-preview-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-bottom:2px}
+.support-preview-box{overflow:hidden;padding:4px 0 2px;display:flex;justify-content:center;min-height:70px;align-items:center}
+.support-keys-line{font-size:10.5px;color:#a5f3fc;text-align:center;line-height:1.4;margin:2px 0 8px;font-family:var(--mono);word-break:keep-all;overflow-wrap:anywhere}
+.console-chips{padding:4px 0 6px !important}
+.console-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.console-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;background:#0d1530;border:1px solid rgba(34,211,238,.2);border-radius:12px;padding:7px 8px;color:var(--ink);min-height:44px;min-width:0;width:100%}
+.console-card.active{border-color:var(--cyan);background:rgba(34,211,238,.13);box-shadow:0 0 10px rgba(34,211,238,.25)}
+.console-card .cc-top{display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%}
+.console-card .cc-name{font-family:var(--mono);font-size:11px;color:#fff;line-height:1.25;overflow-wrap:anywhere}
+.console-card .cc-ext{display:block;font-size:9.5px;color:var(--amber);font-family:var(--mono);line-height:1.3;margin-top:2px}
+.console-card .cc-keys{display:block;font-size:9.5px;color:#a5f3fc;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.mini-badge.free{background:rgba(52,211,153,.18);color:var(--emerald)}
+/* auto-fit emulator controller */
+.ctrls.emu-ctrl{flex-direction:column;gap:6px;width:100%;max-width:420px}
+.emu-shoulders{display:flex;justify-content:space-between;width:100%;padding:0 2px;gap:8px}
+.hand-left .emu-shoulders{flex-direction:row-reverse}
+.emu-shoulders .shoulder-btn{width:calc(96px * var(--btn-scale));height:calc(44px * var(--btn-scale));border-radius:12px 12px 20px 20px;font-size:calc(13px * var(--btn-scale))}
+.emu-main{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;flex-wrap:wrap}
+.hand-left .emu-main{flex-direction:row-reverse}
+.emu-dpad{flex:0 0 auto}
+.emu-dpad .pad-btn{width:calc(46px * var(--btn-scale));height:calc(44px * var(--btn-scale));font-size:calc(17px * var(--btn-scale));border-radius:14px}
+.emu-faces{display:grid;gap:4px;justify-items:center;align-items:center;flex:0 0 auto}
+.emu-faces.ab{grid-template-columns:repeat(2,auto)}
+.emu-faces.diamond{grid-template-columns:repeat(3,auto);grid-template-rows:auto auto}
+.emu-faces .face-btn{width:calc(46px * var(--btn-scale));height:calc(44px * var(--btn-scale));border-radius:50%;font-size:calc(14px * var(--btn-scale));font-family:var(--mono)}
+.emu-faces.diamond .face-x{grid-column:2;grid-row:1}
+.emu-faces.diamond .face-y{grid-column:1;grid-row:2}
+.emu-faces.diamond .face-a{grid-column:3;grid-row:2}
+.emu-faces.diamond .face-b{grid-column:2;grid-row:2}
+.emu-system{display:flex;justify-content:center;gap:10px;width:100%}
+.emu-system .sys-btn{width:calc(88px * var(--btn-scale));height:calc(44px * var(--btn-scale));border-radius:999px;font-size:calc(11px * var(--btn-scale));letter-spacing:.4px}
+/* NDS dual screen frame */
+.emu-stage .nds-touch{display:none}
+.emu-stage.dual{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:6px;gap:6px}
+.emu-stage.dual .emu-bezel{flex:1 1 auto;min-height:0;width:100%}
+.emu-stage.dual .nds-touch{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:0 0 34%;min-height:92px;border:1px solid rgba(34,211,238,.4);border-radius:10px;background:radial-gradient(circle at 50% 45%,#12224a,#081226 80%);position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.nds-touch[hidden]{display:none !important}
+.nds-label{font-family:var(--mono);font-size:9px;letter-spacing:.5px;color:var(--muted)}
+.nds-top-label{position:absolute;top:6px;left:8px;z-index:3;color:var(--cyan);background:rgba(5,8,20,.65);border-radius:6px;padding:1px 5px}
+.nds-top-label[hidden]{display:none !important}
+.nds-touch-hint{font-size:10.5px;color:#a5f3fc;font-family:var(--mono)}
+.nds-ripple{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:2px solid var(--cyan);background:rgba(34,211,238,.25);pointer-events:none;animation:ndsRipple .5s ease-out forwards}
+@keyframes ndsRipple{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.9);opacity:0}}
+/* RPG + sidescroller controls */
+.rpg-battle-ctrls{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:380px;margin:0 auto}
+.rpg-cmd{height:calc(52px * var(--btn-scale));min-height:44px;font-size:calc(13px * var(--btn-scale));border-radius:14px}
+.rpg-cmd.cmd-attack{border-color:rgba(244,63,94,.65)}
+.rpg-cmd.cmd-defend{border-color:rgba(34,211,238,.65)}
+.rpg-cmd.cmd-heal{border-color:rgba(52,211,153,.65)}
+.rpg-cmd.cmd-flee{border-color:rgba(251,191,36,.65)}
+.sc-ctrls{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;flex-wrap:wrap}
+.hand-left .sc-ctrls{flex-direction:row-reverse}
+.sc-move,.sc-actions{display:flex;gap:8px}
+.sc-btn{width:calc(74px * var(--btn-scale));height:calc(58px * var(--btn-scale));font-size:calc(13.5px * var(--btn-scale));border-radius:16px}
+.sc-btn.sc-jump{border-color:rgba(52,211,153,.6)}
+.sc-btn.sc-attack{border-color:rgba(251,191,36,.6)}
+.ctrl-preview-box.emu-preview{min-height:130px}
+@media (max-width:375px){
+  .console-grid{gap:5px}
+  .console-card .cc-keys{font-size:9px}
+}

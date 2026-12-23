@@ -20,7 +20,11 @@
     { id: 's9', engine: 'snake', theme: 'cyber', speed: 1.0, objMul: 1.0, difficulty: 2, reward: 6, pattern: 'classic', nameKey: 'game.seed4.name', descKey: 'game.seed4.desc', promptKey: 'game.seed4.prompt', creator: 'PixelFox', base: { day: [1210, 95], week: [7200, 498], month: [27900, 1830] } },
     { id: 's10', engine: 'dodge', theme: 'lava', genre: 'survival', speed: 1.2, objMul: 1.15, difficulty: 3, reward: 7, pattern: 'rain', nameKey: 'game.seed11.name', descKey: 'game.seed11.desc', promptKey: 'game.seed11.prompt', creator: 'BitSmith', base: { day: [690, 58], week: [4100, 301], month: [15200, 990] } },
     { id: 's11', engine: 'catcher', theme: 'gold', speed: 1.0, objMul: 0.9, difficulty: 1, reward: 5, pattern: 'classic', nameKey: 'game.seed6.name', descKey: 'game.seed6.desc', promptKey: 'game.seed6.prompt', creator: 'RetroWolf', base: { day: [1500, 130], week: [8700, 690], month: [32600, 2410] } },
-    { id: 's12', engine: 'catcher', theme: 'ocean', speed: 1.15, objMul: 1.0, difficulty: 2, reward: 6, pattern: 'gust', nameKey: 'game.seed12.name', descKey: 'game.seed12.desc', promptKey: 'game.seed12.prompt', creator: 'ArcadeOwl', base: { day: [880, 72], week: [5300, 372], month: [20100, 1330] } }
+    { id: 's12', engine: 'catcher', theme: 'ocean', speed: 1.15, objMul: 1.0, difficulty: 2, reward: 6, pattern: 'gust', nameKey: 'game.seed12.name', descKey: 'game.seed12.desc', promptKey: 'game.seed12.prompt', creator: 'ArcadeOwl', base: { day: [880, 72], week: [5300, 372], month: [20100, 1330] } },
+    { id: 's13', engine: 'rpg', theme: 'retro', speed: 1.0, objMul: 1.0, difficulty: 2, reward: 7, pattern: 'dungeon', nameKey: 'game.seed13.name', descKey: 'game.seed13.desc', promptKey: 'game.seed13.prompt', creator: 'PixelFox', base: { day: [1180, 102], week: [6900, 530], month: [26400, 1920] } },
+    { id: 's14', engine: 'rpg', theme: 'space', speed: 1.1, objMul: 1.05, difficulty: 3, reward: 8, pattern: 'space', nameKey: 'game.seed14.name', descKey: 'game.seed14.desc', promptKey: 'game.seed14.prompt', creator: 'NeonMoth', base: { day: [940, 86], week: [5700, 448], month: [21800, 1610] } },
+    { id: 's15', engine: 'sidescroller', theme: 'cyber', speed: 1.05, objMul: 1.0, difficulty: 2, reward: 7, pattern: 'street', nameKey: 'game.seed15.name', descKey: 'game.seed15.desc', promptKey: 'game.seed15.prompt', creator: 'ArcadeOwl', base: { day: [1260, 110], week: [7400, 566], month: [28700, 2040] } },
+    { id: 's16', engine: 'sidescroller', theme: 'retro', speed: 1.0, objMul: 0.95, difficulty: 1, reward: 6, pattern: 'castle', nameKey: 'game.seed16.name', descKey: 'game.seed16.desc', promptKey: 'game.seed16.prompt', creator: 'RetroWolf', base: { day: [1520, 128], week: [8800, 672], month: [33100, 2470] } }
   ];
   var PROMPTS = [
     { id: 'p1', cost: 15, uses: 1240, creator: 'NeonMoth', spec: { engine: 'dodge', theme: 'cyber', speed: 1.1, objMul: 1.05, difficulty: 2, reward: 6, pattern: 'wave' } },
@@ -33,6 +37,29 @@
   var TIER_KEY = { LITE: 'lite', STANDARD: 'std', ULTRA: 'ultra' };
   var FILTERS = ['default', 'crt', 'lcd', 'bezel'];
   var SPEEDS_PRO = [0.5, 1, 1.5, 2, 3, 4, 8];
+
+  /* ---------- emulator supported consoles (v1.1 auto-fit key layouts) ---------- */
+  var CONSOLE_IDS = ['gb', 'gbc', 'nes', 'gba', 'sfc', 'nds'];
+  var CONSOLES = {
+    gb:  { id: 'gb',  short: 'GB',   nameKey: 'emu.console.gb',  extKey: 'emu.support.ext.gb',  keysKey: 'emu.support.keys.gb',  exts: ['gb'],       free: true,  shoulder: false, diamond: false, dual: false },
+    gbc: { id: 'gbc', short: 'GBC',  nameKey: 'emu.console.gbc', extKey: 'emu.support.ext.gbc', keysKey: 'emu.support.keys.gbc', exts: ['gbc'],      free: true,  shoulder: false, diamond: false, dual: false },
+    nes: { id: 'nes', short: 'NES',  nameKey: 'emu.console.nes', extKey: 'emu.support.ext.nes', keysKey: 'emu.support.keys.nes', exts: ['nes'],      free: true,  shoulder: false, diamond: false, dual: false },
+    gba: { id: 'gba', short: 'GBA',  nameKey: 'emu.console.gba', extKey: 'emu.support.ext.gba', keysKey: 'emu.support.keys.gba', exts: ['gba'],      free: false, shoulder: true,  diamond: false, dual: false },
+    sfc: { id: 'sfc', short: 'SNES', nameKey: 'emu.console.sfc', extKey: 'emu.support.ext.sfc', keysKey: 'emu.support.keys.sfc', exts: ['sfc', 'smc'], free: false, shoulder: true,  diamond: true,  dual: false },
+    nds: { id: 'nds', short: 'NDS',  nameKey: 'emu.console.nds', extKey: 'emu.support.ext.nds', keysKey: 'emu.support.keys.nds', exts: ['nds'],      free: false, shoulder: true,  diamond: true,  dual: true }
+  };
+  var EXT_TO_CONSOLE = { gb: 'gb', gbc: 'gbc', nes: 'nes', gba: 'gba', sfc: 'sfc', smc: 'sfc', nds: 'nds' };
+  function curEmuConsole() { var c = state.emuConsole; return CONSOLES[c] ? c : 'gb'; }
+  function rpgLabels() {
+    return {
+      e_slime: t('rpg.enemy.slime'), e_bat: t('rpg.enemy.bat'), e_golem: t('rpg.enemy.golem'),
+      enc: t('rpg.msg.enc'), hit: t('rpg.msg.hit'), defend: t('rpg.msg.defend'), heal: t('rpg.msg.heal'), noMp: t('rpg.msg.noMp'),
+      ehit: t('rpg.msg.ehit'), ko: t('rpg.msg.ko'), lvup: t('rpg.msg.lvup'), flee: t('rpg.msg.flee'), fleeFail: t('rpg.msg.fleeFail'),
+      chest: t('rpg.msg.chest'), exitLocked: t('rpg.msg.exitLocked'), over: t('rpg.msg.over'), turn: t('rpg.msg.turn'), eturn: t('rpg.msg.eturn'),
+      battleTitle: t('rpg.battle.title'), hp: t('hud.hp'), mp: t('hud.mp'), lv: t('hud.level'), exp: t('hud.exp'), gold: t('hud.gold'),
+      bAttack: t('rpg.battle.attack'), bDefend: t('rpg.battle.defend'), bHeal: t('rpg.battle.heal'), bFlee: t('rpg.battle.flee')
+    };
+  }
 
   var ui = { tab: 'play', feedFilter: 'all', createGenre: 'shoot', commView: 'prompts', rankPeriod: 'day', moreView: 'friends', lastGen: null, createDraft: '', remixCredit: null };
   var GS = null; // running mini-game screen
@@ -153,7 +180,7 @@
 
   function renderPlay(main) {
     var defs = feedDefs(), limit = shareLimit();
-    var filters = ['all', 'shoot', 'jump', 'brick', 'survival', 'coin'];
+    var filters = ['all', 'shoot', 'jump', 'brick', 'survival', 'coin', 'rpg', 'action'];
     var html = '<div class="play-top">' +
       '<div class="view-head"><div><h2>' + esc(t('feed.title')) + '</h2><p class="sub hero-sub">' + esc(t('hero.copy')) + '</p></div>' +
       '<span class="share-left" id="shareLeft">' + esc(t('feed.left', { n: Math.max(0, limit - state.shares.count) })) + '</span></div>' +
@@ -289,7 +316,7 @@
       '<section class="card prompt-card">' +
       '<label class="field-label" for="promptInput">' + esc(t('feed.prompt')) + '</label>' +
       '<textarea id="promptInput" class="prompt-input" rows="2" maxlength="120" placeholder="' + esc(t('create.ph')) + '">' + esc(ui.createDraft) + '</textarea>' +
-      '<div class="preset-row">' + [1, 2, 3, 4].map(function (n) {
+      '<div class="preset-row">' + [1, 2, 3, 4, 5, 6].map(function (n) {
         var ex = t('create.preset' + n);
         return '<button type="button" class="chip fill-chip" data-fill="' + esc(ex) + '">✨ ' + esc(ex) + '</button>';
       }).join('') + '</div>' +
@@ -298,7 +325,7 @@
       '</section>' +
       '<section class="card genre-tips">' +
       '<h3>🧭 ' + esc(t('create.genreTitle')) + '</h3>' +
-      '<div class="chips row-scroll genre-tabs">' + ['shoot', 'jump', 'brick', 'survival', 'coin'].map(function (x) {
+      '<div class="chips row-scroll genre-tabs">' + ['shoot', 'jump', 'brick', 'survival', 'coin', 'rpg', 'action'].map(function (x) {
         return '<button type="button" class="chip' + (g === x ? ' active' : '') + '" data-genre="' + x + '">' + esc(t('genre.' + x)) + '</button>';
       }).join('') + '</div>' +
       '<div class="tip-box"><div class="tip-formula">💡 ' + esc(t('create.formula')) + '</div><p class="tip-text">' + esc(t('create.tip.' + g)) + '</p>' +
@@ -699,17 +726,23 @@
       'var cv=document.getElementById("cv"), runner=null, coins=0, best=0;',
       'function tone(kind){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!tone.a)tone.a=new C();var a=tone.a;if(a.state==="suspended")a.resume();var f={coin:[880,1320],jump:[330,660],hit:[180,90],over:[330,110],clear:[523,1047],click:[520,620],laser:[900,500]}[kind]||[520,620];var t0=a.currentTime;var o=a.createOscillator(),g=a.createGain();o.type="square";o.frequency.setValueAtTime(f[0],t0);o.frequency.exponentialRampToValueAtTime(f[1],t0+0.12);g.gain.setValueAtTime(0.06,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.13);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+0.15);}catch(e){}}',
       'var over=document.getElementById("over");',
-      'function newRun(){ if(runner){try{runner.stop();}catch(e){}} over.hidden=true; coins=0; document.getElementById("c").textContent="0"; runner=AIBIT_GAMES.createGame(cv,spec,{tier:"STANDARD",sfx:tone,haptic:function(){if(navigator.vibrate)navigator.vibrate(8);},onScore:function(s){document.getElementById("s").textContent=s;},onLives:function(n){document.getElementById("l").textContent=n;},onCoin:function(n){coins+=n;document.getElementById("c").textContent=coins;tone("coin");},onClear:function(){tone("clear");},onOver:function(res){if(res.score>best){best=res.score;document.getElementById("b").textContent=best;}document.getElementById("fs").textContent=res.score;document.getElementById("fc").textContent=coins;over.hidden=false;tone("over");}}); runner.start(); }',
+      'function setTxt(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}',
+      'function renderCtrl(ph){var ctrl=document.getElementById("ctrl");var h="";function B(k,t){return "<button data-key=\\\""+k+"\\\">"+t+"</button>";}',
+      ' if(spec.engine==="rpg"){ if(ph==="battle"){ h=B("attack","⚔ "+L.bAttack)+B("defend","🛡 "+L.bDefend)+B("heal","✨ "+L.bHeal)+B("flee","🏃 "+L.bFlee); } else { h=B("up","▲")+B("left","◀")+B("down","▼")+B("right","▶"); } }',
+      ' else if(spec.engine==="sidescroller"){ h=B("left","◀")+B("right","▶")+B("jump","⤒ "+L.jump)+B("attack","⚔ "+L.attack); }',
+      ' else if(spec.engine==="jumper"){ h=B("jump","⤒ "+L.jump); }',
+      ' else { h=B("left","◀")+B("right","▶"); }',
+      ' ctrl.innerHTML=h; Array.prototype.forEach.call(ctrl.querySelectorAll("[data-key]"),function(b){var k=b.getAttribute("data-key");function d(e){e.preventDefault();b.classList.add("pressed");runner.setKey(k,true);}function u(e){b.classList.remove("pressed");runner.setKey(k,false);}b.addEventListener("pointerdown",d);b.addEventListener("pointerup",u);b.addEventListener("pointerleave",u);b.addEventListener("pointercancel",u);});}',
+      'function onStats(st){ if(spec.engine==="rpg"){ setTxt("s",st.hp+"/"+st.maxHp); setTxt("b",st.lv); setTxt("l",st.mp+"/"+st.maxMp); setTxt("c",st.gold); } }',
+      'function onPhase(ph){ renderCtrl(ph); }',
+      'function newRun(){ if(runner){try{runner.stop();}catch(e){}} over.hidden=true; coins=0; document.getElementById("c").textContent="0"; if(spec.engine!=="rpg"){ document.getElementById("s").textContent="0"; } runner=AIBIT_GAMES.createGame(cv,spec,{tier:"STANDARD",sfx:tone,haptic:function(){if(navigator.vibrate)navigator.vibrate(8);},L:L,onStats:onStats,onPhase:onPhase,onScore:function(s){if(spec.engine!=="rpg")document.getElementById("s").textContent=s;},onLives:function(n){if(spec.engine!=="rpg")document.getElementById("l").textContent=n;},onCoin:function(n){coins+=n;if(spec.engine!=="rpg")document.getElementById("c").textContent=coins;tone("coin");},onClear:function(){tone("clear");},onOver:function(res){if(res.score>best){best=res.score;if(spec.engine!=="rpg")document.getElementById("b").textContent=best;}document.getElementById("fs").textContent=res.score;document.getElementById("fc").textContent=coins;var ot=document.querySelector(".ot");if(ot&&res.cleared)ot.textContent=L.clear;over.hidden=false;tone("over");}}); runner.start(); renderCtrl(spec.engine==="rpg"?"map":"play"); }',
       'document.getElementById("again").addEventListener("click",newRun);',
-      'var ctrl=document.getElementById("ctrl"); var single=(spec.engine==="jumper");',
-      'if(single){ctrl.innerHTML="<button data-key=jump>\u2b52 "+L.jump+"</button>";}else{ctrl.innerHTML="<button data-key=left>\u25c0</button><button data-key=right>\u25b6</button>";}',
-      'Array.prototype.forEach.call(ctrl.querySelectorAll("[data-key]"),function(b){var k=b.getAttribute("data-key");function d(e){e.preventDefault();runner.setKey(k,true);}function u(e){runner.setKey(k,false);}b.addEventListener("pointerdown",d);b.addEventListener("pointerup",u);b.addEventListener("pointerleave",u);b.addEventListener("pointercancel",u);});',
       'var active=false; function pos(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}',
       'cv.addEventListener("pointerdown",function(e){active=true;var p=pos(e);runner.setPointer(p.x,p.y,"down");});',
       'cv.addEventListener("pointermove",function(e){if(!active)return;var p=pos(e);runner.setPointer(p.x,p.y,"move");});',
       'function up(){if(!active)return;active=false;runner.setPointer(0,0,"up");}',
       'cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);',
-      'document.addEventListener("keydown",function(e){var k=e.key;var a=(k==="ArrowLeft"||k==="a"||k==="A")?"left":(k==="ArrowRight"||k==="d"||k==="D")?"right":(k==="ArrowUp"||k==="w"||k==="W")?"up":(k==="ArrowDown"||k==="s"||k==="S")?"down":(k===" "||k==="Spacebar")?"jump":null;if(a){e.preventDefault();runner.setKey(a,true);}});',
+      'document.addEventListener("keydown",function(e){var k=e.key;var a=(k==="ArrowLeft"||k==="a"||k==="A")?"left":(k==="ArrowRight"||k==="d"||k==="D")?"right":(k==="ArrowUp"||k==="w"||k==="W")?"up":(k==="ArrowDown"||k==="s"||k==="S")?"down":(k===" "||k==="Spacebar")?"jump":(k==="z"||k==="Z"||k==="j")?"attack":(k==="x"||k==="X"||k==="k")?"defend":(k==="c"||k==="C"||k==="l")?"heal":(k==="v"||k==="V")?"flee":null;if(a){e.preventDefault();runner.setKey(a,true);}});',
       'document.addEventListener("keyup",function(e){var k=e.key;var a=(k==="ArrowLeft"||k==="a"||k==="A")?"left":(k==="ArrowRight"||k==="d"||k==="D")?"right":(k==="ArrowUp"||k==="w"||k==="W")?"up":(k==="ArrowDown"||k==="s"||k==="S")?"down":(k===" "||k==="Spacebar")?"jump":null;if(a){runner.setKey(a,false);}});',
       'newRun();',
       '})();'
@@ -719,10 +752,11 @@
   function buildStandaloneHtml(def, gamesSource) {
     var specObj = G.sanitizeGameSpec(def.spec).spec;
     var L = {
-      score: t('hud.score'), best: t('hud.best'), lives: t('hud.lives'), over: t('game.over'), final: t('game.finalScore'),
+      score: t('hud.score'), best: t('hud.best'), lives: t('hud.lives'), over: t('game.over'), clear: t('game.clear'), final: t('game.finalScore'),
       again: t('common.again'), coinTotal: t('game.coinTotal').replace(/\{n\}/g, '').trim(), ctrl: t('game.ctrl.' + specObj.engine),
-      left: t('ctrl.left'), right: t('ctrl.right'), jump: t('ctrl.jump'), badge: t('offline.badge')
+      left: t('ctrl.left'), right: t('ctrl.right'), jump: t('ctrl.jump'), attack: t('ctrl.attack'), up: t('ctrl.up'), down: t('ctrl.down'), badge: t('offline.badge')
     };
+    if (specObj.engine === 'rpg') { var rl = rpgLabels(); for (var rk in rl) if (Object.prototype.hasOwnProperty.call(rl, rk)) L[rk] = rl[rk]; }
     var src = String(gamesSource || '').replace(/<\/script/gi, '<\\/script');
     var boot = standaloneBoot(specObj, L).replace(/<\/script/gi, '<\\/script');
     var css = [
@@ -735,14 +769,18 @@
       '#over{position:absolute;inset:0;background:rgba(5,8,20,.85);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px}#over[hidden]{display:none}',
       '.ot{font-family:ui-monospace,Menlo,monospace;font-size:24px;font-weight:800;color:#f43f5e;margin-bottom:8px}.os b{font-family:ui-monospace,Menlo,monospace;font-size:26px;color:#fbbf24}',
       '.oc{color:#fbbf24;margin:6px 0 12px;font-size:13px}',
-      'button{font-family:inherit;cursor:pointer;border-radius:14px;border:1px solid rgba(34,211,238,.4);background:#182048;color:#e8f1ff;font-weight:800;min-height:50px;padding:0 18px;font-size:15px}',
+      'button{font-family:inherit;cursor:pointer;border-radius:14px;border:1px solid rgba(34,211,238,.4);background:#182048;color:#e8f1ff;font-weight:800;min-height:50px;padding:0 14px;font-size:15px}',
       '.primary{background:linear-gradient(135deg,#22d3ee,#0ea5e9);color:#04121c;border:0}',
-      '#ctrl{display:flex;justify-content:center;gap:16px;padding:10px 4px 4px}#ctrl button{width:110px;height:68px;font-size:24px;font-family:ui-monospace,Menlo,monospace;touch-action:none;user-select:none}',
+      '#ctrl{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:10px 4px 4px}#ctrl button{flex:1 1 0;min-width:64px;max-width:120px;height:60px;font-size:18px;font-family:ui-monospace,Menlo,monospace;touch-action:none;user-select:none;padding:0 6px}',
+      '#ctrl button.pressed{background:rgba(34,211,238,.3)}',
       '#hint{text-align:center;font-size:11px;color:#93a4c8;padding:2px 6px 8px;line-height:1.4}'
     ].join('\n');
+    var hudHtml = specObj.engine === 'rpg'
+      ? '<span>' + esc(L.hp) + ' <b id="s">20/20</b></span><span>' + esc(L.lv) + ' <b id="b">1</b></span><span>' + esc(L.mp) + ' <b id="l">8/8</b></span><span class="coin">🪙 <b id="c">0</b></span>'
+      : '<span>' + esc(L.score) + ' <b id="s">0</b></span><span>' + esc(L.best) + ' <b id="b">0</b></span><span>' + esc(L.lives) + ' <b id="l">3</b></span><span class="coin">🪙 <b id="c">0</b></span>';
     return '<!DOCTYPE html>\n<html lang="' + BT.i18n.lang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
       '<title>AIBIT · ' + esc(gameName(def)) + '</title>\n<style>\n' + css + '\n</style>\n</head>\n<body>\n<div id="wrap">\n' +
-      '<div id="hud"><span>' + esc(L.score) + ' <b id="s">0</b></span><span>' + esc(L.best) + ' <b id="b">0</b></span><span>' + esc(L.lives) + ' <b id="l">3</b></span><span class="coin">🪙 <b id="c">0</b></span></div>\n' +
+      '<div id="hud">' + hudHtml + '</div>\n' +
       '<div id="stage"><canvas id="cv"></canvas><div id="over" hidden><div><div class="ot">' + esc(L.over) + '</div><div class="os">' + esc(L.final) + ' <b id="fs">0</b></div><div class="oc">' + esc(L.coinTotal) + ' <span id="fc">0</span></div><button class="primary" id="again">' + esc(L.again) + '</button></div></div></div>\n' +
       '<div id="ctrl"></div>\n<div id="hint">' + esc(L.ctrl) + '</div>\n</div>\n' +
       '<script>\nwindow.BT={state:{controls:' + JSON.stringify(BT.sanitizeControls(state.controls)) + '},sanitizeControls:function(){return {mode:"bigbtn",hand:"right",size:"M",opacity:100,bottom:"normal",haptics:true};}};\n<\/script>\n' +
@@ -807,31 +845,90 @@
   /* =========================================================
      CONTROLS (key layout customization) — shared by mini-game & emulator
      ========================================================= */
-  function controlsMarkup(kind, c) {
+  function controlsMarkup(kind, c, extra, mopts) {
     c = BT.sanitizeControls(c);
-    var cls = 'ctrls mode-' + c.mode + ' hand-' + c.hand;
-    var style = '--btn-scale:' + (BT.SIZE_PCT[c.size] / 100) + ';--ctrl-op:' + (c.opacity / 100) + ';';
+    mopts = mopts || {};
+    var isStatic = !!mopts.static;
+    var ctag = isStatic ? 'span' : 'button';
+    var cls = 'ctrls mode-' + c.mode + ' hand-' + c.hand + ' kind-' + kind;
+    var scale = BT.SIZE_PCT[c.size] / 100 * (mopts.scale || 1);
+    var style = '--btn-scale:' + scale + ';--ctrl-op:' + (c.opacity / 100) + ';';
+    function btn(key, text, aria, extraCls) {
+      return '<' + ctag + (isStatic ? '' : ' type="button"') + ' class="ctrl-btn ' + (extraCls || '') + '" data-key="' + key + '" aria-label="' + esc(aria || text) + '">' + esc(text) + '</' + ctag + '>';
+    }
+    if (kind === 'emu') {
+      var cid = CONSOLES[extra] ? extra : 'gb';
+      var cd = CONSOLES[cid];
+      var html = '<div class="' + cls + ' emu-ctrl console-' + cid + '" style="' + style + '" data-console="' + cid + '">';
+      if (cd.shoulder) {
+        html += '<div class="emu-shoulders">' + btn('l', t('ctrl.l'), t('ctrl.l'), 'shoulder-btn') + btn('r', t('ctrl.r'), t('ctrl.r'), 'shoulder-btn') + '</div>';
+      }
+      html += '<div class="emu-main">';
+      html += '<div class="dpad emu-dpad">' +
+        btn('up', '▲', t('ctrl.up'), 'pad-btn pad-up') + btn('left', '◀', t('ctrl.left'), 'pad-btn pad-left') +
+        btn('down', '▼', t('ctrl.down'), 'pad-btn pad-down') + btn('right', '▶', t('ctrl.right'), 'pad-btn pad-right') + '</div>';
+      html += '<div class="emu-faces ' + (cd.diamond ? 'diamond' : 'ab') + '">';
+      if (cd.diamond) {
+        html += btn('x', 'X', t('ctrl.x'), 'face-btn face-x') + btn('y', 'Y', t('ctrl.y'), 'face-btn face-y') +
+          btn('a', 'A', t('ctrl.a'), 'face-btn face-a') + btn('b', 'B', t('ctrl.b'), 'face-btn face-b');
+      } else {
+        html += btn('b', 'B', t('ctrl.b'), 'face-btn') + btn('a', 'A', t('ctrl.a'), 'face-btn');
+      }
+      html += '</div></div>';
+      html += '<div class="emu-system">' + btn('select', 'SELECT', t('ctrl.select'), 'sys-btn') + btn('start', 'START', t('ctrl.start'), 'sys-btn') + '</div>';
+      html += '</div>';
+      return html;
+    }
+    if (kind === 'rpg') {
+      var phase = extra || 'map';
+      if (phase === 'battle') {
+        return '<div class="' + cls + ' rpg-battle-ctrls" style="' + style + '">' +
+          btn('attack', '⚔ ' + t('rpg.battle.attack'), t('rpg.battle.attack'), 'rpg-cmd cmd-attack') +
+          btn('defend', '🛡 ' + t('rpg.battle.defend'), t('rpg.battle.defend'), 'rpg-cmd cmd-defend') +
+          btn('heal', '✨ ' + t('rpg.battle.heal'), t('rpg.battle.heal'), 'rpg-cmd cmd-heal') +
+          btn('flee', '🏃 ' + t('rpg.battle.flee'), t('rpg.battle.flee'), 'rpg-cmd cmd-flee') +
+          '</div>';
+      }
+      return '<div class="' + cls + '" style="' + style + '"><div class="dpad">' +
+        btn('up', '▲', t('ctrl.up'), 'pad-btn pad-up') + btn('left', '◀', t('ctrl.left'), 'pad-btn pad-left') +
+        btn('down', '▼', t('ctrl.down'), 'pad-btn pad-down') + btn('right', '▶', t('ctrl.right'), 'pad-btn pad-right') +
+        '</div></div>';
+    }
+    if (kind === 'sidescroller') {
+      var aBtn = btn('attack', '⚔ ' + t('ctrl.attack'), t('ctrl.attack'), 'sc-btn sc-attack');
+      var jBtn = btn('jump', '⤒ ' + t('ctrl.jump'), t('ctrl.jump'), 'sc-btn sc-jump');
+      if (c.mode === 'dpad') {
+        return '<div class="' + cls + ' sc-ctrls" style="' + style + '"><div class="dpad">' +
+          btn('up', '▲', t('ctrl.jump'), 'pad-btn pad-up') + btn('left', '◀', t('ctrl.left'), 'pad-btn pad-left') +
+          btn('down', '▼', t('ctrl.down'), 'pad-btn pad-down') + btn('right', '▶', t('ctrl.right'), 'pad-btn pad-right') +
+          '</div><div class="sc-actions">' + aBtn + '</div></div>';
+      }
+      if (c.mode === 'swipe') {
+        return '<div class="' + cls + ' sc-ctrls" style="' + style + '"><div class="sc-actions">' + jBtn + aBtn + '</div>' +
+          '<div class="ctrl-swipe-hint">👆 ' + esc(t('ctrl.swipeHint')) + '</div></div>';
+      }
+      return '<div class="' + cls + ' sc-ctrls" style="' + style + '">' +
+        '<div class="sc-move">' + btn('left', '◀', t('ctrl.left'), 'sc-btn') + btn('right', '▶', t('ctrl.right'), 'sc-btn') + '</div>' +
+        '<div class="sc-actions">' + jBtn + aBtn + '</div></div>';
+    }
     if (c.mode === 'swipe') {
       return '<div class="' + cls + '" style="' + style + '"><div class="ctrl-swipe-hint">👆 ' + esc(t('ctrl.swipeHint')) + '</div></div>';
     }
     var single = (kind === 'jumper' || kind === 'emujump');
     if (c.mode === 'bigbtn' && !single && kind !== 'snake') {
       return '<div class="' + cls + ' bigbtn-row" style="' + style + '">' +
-        '<button type="button" class="ctrl-btn pad-btn" data-key="left" aria-label="' + esc(t('ctrl.left')) + '">◀</button>' +
-        '<button type="button" class="ctrl-btn pad-btn" data-key="right" aria-label="' + esc(t('ctrl.right')) + '">▶</button>' +
+        btn('left', '◀', t('ctrl.left'), 'pad-btn') + btn('right', '▶', t('ctrl.right'), 'pad-btn') +
         '</div>';
     }
     if (c.mode === 'bigbtn' && single) {
       return '<div class="' + cls + ' bigbtn-row" style="' + style + '">' +
-        '<button type="button" class="ctrl-btn pad-btn jump-btn" data-key="jump">⤒ ' + esc(t('ctrl.jump')) + '</button>' +
+        btn('jump', '⤒ ' + t('ctrl.jump'), t('ctrl.jump'), 'pad-btn jump-btn') +
         '</div>';
     }
     // D-Pad (or snake bigbtn = 4 big direction buttons)
     return '<div class="' + cls + '" style="' + style + '"><div class="dpad">' +
-      '<button type="button" class="ctrl-btn pad-btn pad-up" data-key="up" aria-label="' + esc(t('ctrl.up')) + '">▲</button>' +
-      '<button type="button" class="ctrl-btn pad-btn pad-left" data-key="left" aria-label="' + esc(t('ctrl.left')) + '">◀</button>' +
-      (single ? '' : '<button type="button" class="ctrl-btn pad-btn pad-down" data-key="down" aria-label="' + esc(t('ctrl.down')) + '">▼</button>') +
-      '<button type="button" class="ctrl-btn pad-btn pad-right" data-key="right" aria-label="' + esc(t('ctrl.right')) + '">▶</button>' +
+      btn('up', '▲', t('ctrl.up'), 'pad-btn pad-up') + btn('left', '◀', t('ctrl.left'), 'pad-btn pad-left') +
+      (single ? '' : btn('down', '▼', t('ctrl.down'), 'pad-btn pad-down')) + btn('right', '▶', t('ctrl.right'), 'pad-btn pad-right') +
       '</div></div>';
   }
   function bindControls(root, onKey, settings) {
@@ -847,14 +944,32 @@
     });
   }
 
-  function openControlsModal(onChange, titleKey) {
+  function openControlsModal(onChange, ctx) {
+    ctx = ctx || {};
     var cur = BT.sanitizeControls(state.controls);
-    function previewInner(c) { return '<div class="ctrl-preview-label">' + esc(t('ctrl.preview')) + '</div><div class="ctrl-preview-box">' + controlsMarkup('dodge', c) + '</div>'; }
+    var curConsole = ctx.kind === 'emu' ? (CONSOLES[ctx.console] ? ctx.console : curEmuConsole()) : null;
+    function previewTarget() {
+      if (ctx.kind === 'emu') return { kind: 'emu', extra: curConsole, scale: 0.82 };
+      if (ctx.kind === 'game' && ctx.engine) return { kind: ctx.engine, extra: ctx.getPhase ? ctx.getPhase() : (ctx.phase || 'map'), scale: 0.86 };
+      return { kind: 'dodge', extra: null, scale: 0.9 };
+    }
+    function previewInner(c) {
+      var pt = previewTarget();
+      return '<div class="ctrl-preview-label">' + esc(t('ctrl.preview')) + '</div><div class="ctrl-preview-box' + (ctx.kind === 'emu' ? ' emu-preview' : '') + '">' + controlsMarkup(pt.kind, c, pt.extra, { static: true, scale: pt.scale }) + '</div>';
+    }
+    function consoleRowHtml() {
+      if (ctx.kind !== 'emu') return '';
+      return '<div class="ctrl-field"><div class="ctrl-label">' + esc(t('emu.support.selectTitle')) + '</div><div class="chips console-chips" id="ctrlConsoles">' +
+        CONSOLE_IDS.map(function (id) {
+          return '<button type="button" class="chip' + (curConsole === id ? ' active' : '') + '" data-cconsole="' + id + '">' + esc(CONSOLES[id].short) + '</button>';
+        }).join('') + '</div></div>';
+    }
     function seg(attr, val, label, active, testid) {
       return '<button type="button" class="seg' + (active ? ' active' : '') + '" data-' + attr + '="' + val + '"' + (testid ? ' data-testid="' + testid + '"' : '') + '>' + esc(label) + '</button>';
     }
     function bodyInner(c) {
       return '<div class="ctrl-preview" id="ctrlPreview">' + previewInner(c) + '</div>' +
+        consoleRowHtml() +
         '<div class="ctrl-field"><div class="ctrl-label">' + esc(t('ctrl.mode')) + '</div><div class="seg-tabs wrap" id="ctrlModes">' +
         seg('mode', 'dpad', t('ctrl.mode.dpad'), c.mode === 'dpad', 'ctrlModeDpad') + seg('mode', 'bigbtn', t('ctrl.mode.bigbtn'), c.mode === 'bigbtn', 'ctrlModeBig') + seg('mode', 'swipe', t('ctrl.mode.swipe'), c.mode === 'swipe', 'ctrlModeSwipe') + '</div></div>' +
         '<div class="ctrl-field"><div class="ctrl-label">' + esc(t('ctrl.hand')) + '</div><div class="seg-tabs" id="ctrlHands">' +
@@ -887,9 +1002,18 @@
       m.card.querySelectorAll('[data-hand]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-hand') === cur.hand); });
       m.card.querySelectorAll('[data-size]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-size') === cur.size); });
       m.card.querySelectorAll('[data-bottom]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-bottom') === cur.bottom); });
+      m.card.querySelectorAll('[data-cconsole]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-cconsole') === curConsole); });
       var hb = m.card.querySelector('#ctrlHaptics'); if (hb) { hb.classList.toggle('on', cur.haptics); hb.textContent = cur.haptics ? t('ctrl.on') : t('ctrl.off'); hb.setAttribute('aria-checked', cur.haptics); }
     }
     function bind() {
+      m.card.querySelectorAll('[data-cconsole]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-cconsole'); if (!CONSOLES[id]) return;
+          curConsole = id; BT.sfx('click');
+          if (ctx.onConsole) ctx.onConsole(id);
+          refreshPreview();
+        });
+      });
       m.card.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { cur.mode = b.getAttribute('data-mode'); commit(); refreshPreview(); }); });
       m.card.querySelectorAll('[data-hand]').forEach(function (b) { b.addEventListener('click', function () { cur.hand = b.getAttribute('data-hand'); commit(); refreshPreview(); }); });
       m.card.querySelectorAll('[data-size]').forEach(function (b) { b.addEventListener('click', function () { cur.size = b.getAttribute('data-size'); commit(); refreshPreview(); }); });
@@ -924,10 +1048,18 @@
 
     var el = document.createElement('div'); el.className = 'game-screen'; el.id = 'gameScreen';
     var best0 = state.high[id] || 0;
+    var eng0 = def.spec.engine;
+    var hudHtml;
+    if (eng0 === 'rpg') {
+      hudHtml = '<span>' + esc(t('hud.hp')) + ' <b id="gsHp">20/20</b></span><span>' + esc(t('hud.mp')) + ' <b id="gsMp">8/8</b></span><span>' + esc(t('hud.level')) + ' <b id="gsLv">1</b></span><span>EXP <b id="gsExp">0/10</b></span><span class="gs-coin" id="gsCoin">🪙 0</span>';
+    } else {
+      hudHtml = '<span>' + esc(t('hud.score')) + ' <b id="gsScore">0</b></span><span>' + esc(t('hud.best')) + ' <b id="gsBest">' + best0 + '</b></span><span>' + esc(t('hud.lives')) + ' <b id="gsLives">' + (def.spec.difficulty >= 3 ? 2 : 3) + '</b></span>' +
+        (eng0 === 'sidescroller' ? '<span>🏁 <b id="gsProg">0%</b></span>' : '') + '<span class="gs-coin" id="gsCoin">🪙 0</span>';
+    }
     el.innerHTML = '<div class="gs-top"><button type="button" class="icon-btn" id="gsBack" aria-label="' + esc(t('common.exit')) + '">✕</button>' +
       '<div class="gs-title"><b>' + esc(gameName(def)) + '</b><small>' + esc(t('genre.' + def.spec.genre)) + ' · ' + esc(t('theme.' + def.spec.theme)) + '</small></div>' +
       '<button type="button" class="icon-btn" id="gsKeys" aria-label="' + esc(t('ctrl.open')) + '">⚙️</button></div>' +
-      '<div class="gs-hud"><span>' + esc(t('hud.score')) + ' <b id="gsScore">0</b></span><span>' + esc(t('hud.best')) + ' <b id="gsBest">' + best0 + '</b></span><span>' + esc(t('hud.lives')) + ' <b id="gsLives">' + (def.spec.difficulty >= 3 ? 2 : 3) + '</b></span><span class="gs-coin" id="gsCoin">🪙 0</span></div>' +
+      '<div class="gs-hud">' + hudHtml + '</div>' +
       '<div class="gs-stage"><canvas id="gameCanvas"></canvas><div class="gs-over" id="gsOver" hidden></div><div class="gs-flash" id="gsFlash" hidden></div></div>' +
       '<div class="gs-ctrl-wrap" id="gsCtrlWrap"><div class="gs-ctrl" id="gsCtrl"></div></div>' +
       '<div class="gs-hint" id="gsHint"></div>';
@@ -942,10 +1074,14 @@
       if (!def.seed) { for (var i = 0; i < state.created.length; i++) if (state.created[i].id === id) state.created[i].spec.controls = c; BT.save(); }
       var wrap = el.querySelector('#gsCtrlWrap'); wrap.className = 'gs-ctrl-wrap bottom-' + c.bottom;
       var ctrl = el.querySelector('#gsCtrl');
-      ctrl.innerHTML = controlsMarkup(spec.engine, c);
+      var dbg = (runner && runner.debug) ? runner.debug() : null;
+      var phase = dbg && dbg.phase ? dbg.phase : 'map';
+      ctrl.innerHTML = controlsMarkup(spec.engine, c, phase);
       bindControls(ctrl, function (k, down) { if (runner && !runner.isOver()) runner.setKey(k, down); }, c);
       var hint = el.querySelector('#gsHint');
-      hint.textContent = c.mode === 'swipe' ? '👆 ' + t('ctrl.swipeHint') : t('game.ctrl.' + spec.engine);
+      if (spec.engine === 'rpg') hint.textContent = phase === 'battle' ? t('rpg.hint.battle') : t('rpg.hint.map');
+      else if (spec.engine === 'sidescroller') hint.textContent = t('game.ctrl.sidescroller');
+      else hint.textContent = c.mode === 'swipe' ? '👆 ' + t('ctrl.swipeHint') : t('game.ctrl.' + spec.engine);
     }
     function flash(msg) {
       var f = el.querySelector('#gsFlash'); if (!f) return;
@@ -956,13 +1092,25 @@
       if (runner) { try { runner.stop(); } catch (e) { } }
       runCoins = 0;
       el.querySelector('#gsOver').hidden = true;
-      el.querySelector('#gsScore').textContent = '0';
+      var sc0 = el.querySelector('#gsScore'); if (sc0) sc0.textContent = '0';
       el.querySelector('#gsCoin').textContent = '🪙 0';
       var localSpec = JSON.parse(JSON.stringify(spec));
       runner = G.createGame(canvas, localSpec, {
         tier: currentTier(), sfx: BT.sfx, haptic: haptic,
+        L: spec.engine === 'rpg' ? rpgLabels() : null,
         onScore: function (s) { var e = el.querySelector('#gsScore'); if (e) e.textContent = s; },
         onLives: function (n) { var e = el.querySelector('#gsLives'); if (e) e.textContent = n; },
+        onStats: function (stt) {
+          if (spec.engine === 'rpg') {
+            var hp = el.querySelector('#gsHp'); if (hp) hp.textContent = stt.hp + '/' + stt.maxHp;
+            var mp = el.querySelector('#gsMp'); if (mp) mp.textContent = stt.mp + '/' + stt.maxMp;
+            var lv = el.querySelector('#gsLv'); if (lv) lv.textContent = stt.lv;
+            var ex = el.querySelector('#gsExp'); if (ex) ex.textContent = stt.exp + '/' + stt.expNext;
+          } else if (spec.engine === 'sidescroller') {
+            var pr = el.querySelector('#gsProg'); if (pr) pr.textContent = (stt.progress || 0) + '%';
+          }
+        },
+        onPhase: function () { updateCtrlBar(); },
         onCoin: function (n) { runCoins += n; BT.addCoins(n); var e = el.querySelector('#gsCoin'); if (e) e.textContent = '🪙 ' + runCoins; BT.sfx('coin'); flash('+' + n + ' 🪙'); },
         onClear: function () {
           var first = !state.clears[id]; state.clears[id] = true; var bonus = first ? spec.reward : 2; BT.save(); BT.addCoins(bonus); BT.sfx('clear'); flash(t('game.clearBonus', { n: bonus }));
@@ -976,10 +1124,10 @@
     function onOver(res) {
       var prev = state.high[id] || 0, isNew = res.score > prev;
       if (isNew) { state.high[id] = res.score; }
-      BT.save(); BT.sfx('over');
-      el.querySelector('#gsBest').textContent = state.high[id] || 0;
+      BT.save(); if (!res.cleared) BT.sfx('over');
+      var bEl = el.querySelector('#gsBest'); if (bEl) bEl.textContent = state.high[id] || 0;
       var ov = el.querySelector('#gsOver'); ov.hidden = false;
-      ov.innerHTML = '<div class="over-card"><div class="over-title">' + esc(t('game.over')) + '</div>' +
+      ov.innerHTML = '<div class="over-card"><div class="over-title' + (res.cleared ? ' clear' : '') + '">' + esc(res.cleared ? t('game.clear') : t('game.over')) + '</div>' +
         '<div class="over-score">' + esc(t('game.finalScore')) + ' <b>' + res.score + '</b>' + (isNew ? ' <span class="new-best">' + esc(t('game.newBest')) + '</span>' : '') + '</div>' +
         '<div class="over-coins">' + esc(t('game.coinTotal', { n: runCoins })) + '</div>' +
         '<div class="over-actions"><button type="button" class="btn btn-primary btn-lg" id="gsRetry">' + esc(t('common.again')) + '</button>' +
@@ -998,7 +1146,10 @@
 
     el.querySelector('#gsBack').addEventListener('click', function () { closeGame(); });
     el.querySelector('#gsKeys').addEventListener('click', function () {
-      openControlsModal(function () { updateCtrlBar(); });
+      openControlsModal(function () { updateCtrlBar(); }, {
+        kind: 'game', engine: spec.engine,
+        getPhase: function () { try { var d = runner && runner.debug(); return d && d.phase ? d.phase : 'map'; } catch (e) { return 'map'; } }
+      });
     });
 
     GS = { id: id, def: def, el: el, spec: spec, runner: null, startRunner: startRunner, close: closeGame };
@@ -1009,13 +1160,41 @@
   /* =========================================================
      EMULATOR TAB + SCREEN
      ========================================================= */
+  function emuSupportHtml() {
+    var cur = curEmuConsole(), cd = CONSOLES[cur];
+    var chips = CONSOLE_IDS.map(function (id) {
+      return '<button type="button" class="chip' + (cur === id ? ' active' : '') + '" data-console="' + id + '" data-testid="consoleChip-' + id + '">' + esc(CONSOLES[id].short) + '</button>';
+    }).join('');
+    var cards = CONSOLE_IDS.map(function (id) {
+      var d = CONSOLES[id], on = cur === id;
+      return '<button type="button" class="console-card' + (on ? ' active' : '') + '" data-console-card="' + id + '" data-testid="consoleCard-' + id + '">' +
+        '<span class="cc-top"><b class="cc-name">' + esc(t(d.nameKey)) + '</b><span class="mini-badge ' + (d.free ? 'trial' : 'pro') + '">' + esc(d.free ? t('emu.support.free') : '👑 ' + t('emu.support.pro')) + '</span></span>' +
+        '<small class="cc-ext">' + esc(t(d.extKey)) + '</small>' +
+        '<small class="cc-keys">' + esc(t(d.keysKey)) + '</small>' +
+        '</button>';
+    }).join('');
+    return '<section class="card support-card" id="emuSupport">' +
+      '<h3>🎮 ' + esc(t('emu.support.title')) + '</h3>' +
+      '<p class="sub">' + esc(t('emu.support.sub')) + '</p>' +
+      '<div class="notice notice-soft support-honest">⚖️ ' + esc(t('emu.support.honest')) + '</div>' +
+      '<div class="support-preview" id="consolePreviewWrap">' +
+      '<div class="support-preview-head"><span>🎛️ ' + esc(t('emu.support.selectTitle')) + '</span><b class="mini-badge" id="supportName">' + esc(cd.short) + '</b></div>' +
+      '<div class="chips row-scroll console-chips" id="consoleChips">' + chips + '</div>' +
+      '<div class="support-preview-box" id="consolePreview">' + controlsMarkup('emu', state.controls, cur, { static: true, scale: 0.82 }) + '</div>' +
+      '<div class="support-keys-line" id="supportKeys">⌨️ ' + esc(t(cd.keysKey)) + '</div>' +
+      '<button type="button" class="btn btn-primary btn-block" id="emuTryBtn" data-console="' + cur + '">▶ ' + esc(t('emu.support.tryBtn')) + '</button>' +
+      '</div>' +
+      '<div class="console-grid">' + cards + '</div>' +
+      '</section>';
+  }
   function renderEmu(main) {
     var lib = state.emuLib || [];
     var html = '<div class="view-head"><div><h2>' + esc(t('emu.title')) + '</h2><p class="sub">' + esc(t('emu.sub')) + '</p></div></div>' +
+      emuSupportHtml() +
       '<section class="card legal-card"><div class="legal-head"><span class="legal-badge">⛔ ' + esc(t('emu.legalTitle')) + '</span><span class="safe-badge">🛡 ' + esc(t('emu.safeBadge')) + '</span></div>' +
       '<p class="legal-body">' + esc(t('emu.legalBody')) + '</p></section>' +
       '<section class="card"><h3>📁 ' + esc(t('emu.library')) + '</h3>' +
-      '<label class="btn btn-primary btn-block file-btn">📂 ' + esc(t('emu.addFile')) + '<input type="file" id="romFile" accept=".gb,.gbc,.nes,.gba,.sfc,.smc,.zip" hidden></label>' +
+      '<label class="btn btn-primary btn-block file-btn">📂 ' + esc(t('emu.addFile')) + '<input type="file" id="romFile" accept=".gb,.gbc,.nes,.gba,.sfc,.smc,.nds,.zip" hidden></label>' +
       '<div class="hint-line">' + esc(t('emu.addHint')) + ' · ' + esc(t('emu.localOnly')) + '</div>';
     if (lib.length) {
       html += '<ul class="rom-list">' + lib.map(function (r, i) {
@@ -1043,7 +1222,7 @@
       var f = fi.files && fi.files[0]; fi.value = '';
       if (!f) return;
       var ext = (f.name.split('.').pop() || '').toLowerCase();
-      var map = { gb: 'gb', gbc: 'gb', nes: 'nes', gba: 'gba', sfc: 'sfc', smc: 'sfc', zip: 'unknown' };
+      var map = { gb: 'gb', gbc: 'gbc', nes: 'nes', gba: 'gba', sfc: 'sfc', smc: 'sfc', nds: 'nds', zip: 'unknown' };
       if (!map[ext]) { BT.toast(t('friends.invalid')); return; }
       var consoleKey = map[ext];
       var freeExt = (ext === 'gb' || ext === 'gbc' || ext === 'nes');
@@ -1055,7 +1234,11 @@
         return;
       }
       state.emuLib.push({ name: f.name, size: f.size, ext: ext, console: consoleKey, ts: Date.now() });
-      BT.save(); BT.sfx('unlock'); BT.toast(t('emu.added')); render();
+      if (CONSOLES[consoleKey]) state.emuConsole = consoleKey;
+      BT.save(); BT.sfx('unlock');
+      BT.toast(t('emu.added'));
+      if (CONSOLES[consoleKey]) setTimeout(function () { BT.toast(t('emu.support.autoSwitched', { name: CONSOLES[consoleKey].short })); }, 150);
+      render();
     });
     main.querySelectorAll('[data-romdel]').forEach(function (b) { b.addEventListener('click', function () { state.emuLib.splice(Number(b.getAttribute('data-romdel')), 1); BT.save(); BT.toast(t('emu.removed')); render(); }); });
     main.querySelectorAll('[data-romplay]').forEach(function (b) {
@@ -1063,11 +1246,26 @@
         var r = state.emuLib[Number(b.getAttribute('data-romplay'))]; if (!r) return;
         BT.modal({
           title: '🛡 ' + t('emu.sandbox'), body: '<div class="rom-meta"><b>' + esc(r.name) + '</b><br><small>' + esc(t('emu.console.' + r.console)) + ' · ' + esc(r.ext.toUpperCase()) + ' · ' + esc(fmtBytes(r.size)) + ' · ' + esc(t('emu.localOnly')) + ' (0 B sent)</small></div><p>' + esc(t('emu.sandboxNote')) + '</p><div class="notice">⚠️ ' + esc(t('notice.emu.b')) + '</div>',
-          buttons: [{ label: '▶ ' + t('emu.demoTitle'), kind: 'primary', onClick: function (c) { c(); startEmu('bytebrick'); } }, { label: t('common.close'), kind: 'ghost' }]
+          buttons: [{ label: '▶ ' + t('emu.demoTitle'), kind: 'primary', onClick: function (c) { c(); startEmu('bytebrick', CONSOLES[r.console] ? r.console : curEmuConsole()); } }, { label: t('common.close'), kind: 'ghost' }]
         });
       });
     });
-    main.querySelectorAll('[data-cart]').forEach(function (b) { b.addEventListener('click', function () { startEmu(b.getAttribute('data-cart')); }); });
+    main.querySelectorAll('[data-cart]').forEach(function (b) { b.addEventListener('click', function () { startEmu(b.getAttribute('data-cart'), curEmuConsole()); }); });
+    function selectConsole(id) {
+      if (!CONSOLES[id]) return;
+      state.emuConsole = id; BT.save(); BT.sfx('click');
+      main.querySelectorAll('#consoleChips [data-console]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-console') === id); });
+      main.querySelectorAll('[data-console-card]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-console-card') === id); });
+      var pv = main.querySelector('#consolePreview'); if (pv) pv.innerHTML = controlsMarkup('emu', state.controls, id, { static: true, scale: 0.82 });
+      var kl = main.querySelector('#supportKeys'); if (kl) kl.textContent = '⌨️ ' + t(CONSOLES[id].keysKey);
+      var nm = main.querySelector('#supportName'); if (nm) nm.textContent = CONSOLES[id].short;
+      var tr = main.querySelector('#emuTryBtn'); if (tr) tr.setAttribute('data-console', id);
+      BT.toast(t('emu.support.switched', { name: CONSOLES[id].short }));
+    }
+    main.querySelectorAll('#consoleChips [data-console]').forEach(function (b) { b.addEventListener('click', function () { selectConsole(b.getAttribute('data-console')); }); });
+    main.querySelectorAll('[data-console-card]').forEach(function (b) { b.addEventListener('click', function () { selectConsole(b.getAttribute('data-console-card')); }); });
+    var tryBtn = main.querySelector('#emuTryBtn');
+    if (tryBtn) tryBtn.addEventListener('click', function () { startEmu('bytebrick', tryBtn.getAttribute('data-console') || curEmuConsole()); });
   }
 
   function closeEmu() {
@@ -1112,23 +1310,31 @@
     if (!ES) return;
     ES.filter = f; state.emuFilter = f; BT.save();
     var stage = ES.el.querySelector('.emu-stage');
-    stage.className = 'emu-stage filter-' + f;
+    var dual = CONSOLES[ES.console] && CONSOLES[ES.console].dual;
+    stage.className = 'emu-stage filter-' + f + (dual ? ' dual' : '');
     ES.el.querySelectorAll('[data-tool="filter"]').forEach(function (b) { b.innerHTML = '<span>📺</span><small>' + esc(t('emu.filter.' + f)) + '</small>'; });
     setTimeout(fitEmuCanvas, 30);
     updateEmuStatus();
   }
-  function startEmu(cartId) {
+  function startEmu(cartId, consoleId) {
     var cart = E.CARTS[cartId]; if (!cart) return;
     if (ES) closeEmu();
     BT.sfx('click');
+    var cid = CONSOLES[consoleId] ? consoleId : curEmuConsole();
+    var cd = CONSOLES[cid];
+    state.emuConsole = cid; BT.save();
     var el = document.createElement('div'); el.className = 'emu-screen'; el.id = 'emuScreen';
     var filter = state.emuFilter || 'default';
     if (!state.pro && filter !== 'default' && !(filter === 'crt' && state.emuTrial.crt)) filter = 'default';
     el.innerHTML = '<div class="gs-top"><button type="button" class="icon-btn" id="emuBack" aria-label="' + esc(t('common.exit')) + '">✕</button>' +
-      '<div class="gs-title"><b>' + esc(t(cart.nameKey)) + '</b><small>' + esc(t('emu.demoTag')) + ' · GB 160×144</small></div>' +
+      '<div class="gs-title"><b id="emuTitle">' + esc(t(cart.nameKey)) + '</b><small id="emuSub">' + esc(t(cd.nameKey)) + ' · ' + esc(t(cd.extKey)) + ' · 160×144</small></div>' +
       '<button type="button" class="icon-btn" id="emuKeys" aria-label="' + esc(t('ctrl.open')) + '">⚙️</button></div>' +
       '<div class="emu-status"><span class="st-chip" id="stSlot">💾 1</span><span class="st-chip" id="stSpeed">⏩ 1×</span><span class="st-chip" id="stFilter">📺</span><span class="st-chip" id="stCheat">🧪 0</span><span class="st-chip st-score" id="stScore">🏆 0</span></div>' +
-      '<div class="emu-stage filter-' + filter + '"><div class="emu-bezel"><canvas id="emuCanvas" width="160" height="144"></canvas></div><div class="gs-over" id="emuOver" hidden></div></div>' +
+      '<div class="emu-stage filter-' + filter + (cd.dual ? ' dual' : '') + '" id="emuStage">' +
+      '<span class="nds-label nds-top-label" id="ndsTopLabel"' + (cd.dual ? '' : ' hidden') + '>' + esc(t('emu.nds.top')) + '</span>' +
+      '<div class="emu-bezel"><canvas id="emuCanvas" width="160" height="144"></canvas></div>' +
+      '<div class="nds-touch" id="ndsTouch"' + (cd.dual ? '' : ' hidden') + '><span class="nds-label">' + esc(t('emu.nds.bottom')) + '</span><span class="nds-touch-hint" id="ndsTouchHint">' + esc(t('emu.nds.touch')) + '</span></div>' +
+      '<div class="gs-over" id="emuOver" hidden></div></div>' +
       '<div class="emu-tools">' +
       '<button type="button" data-tool="saves" data-testid="emuToolSaves"><span>💾</span><small>' + esc(t('emu.screen.saves')) + '</small></button>' +
       '<button type="button" data-tool="speed" data-testid="emuToolSpeed"><span>⏩</span><small>1×</small></button>' +
@@ -1150,19 +1356,55 @@
         var ov = ES.el.querySelector('#emuOver'); ov.hidden = false;
         ov.innerHTML = '<div class="over-card"><div class="over-title">GAME OVER</div><div class="over-score">' + esc(t('emu.score')) + ' <b>' + st.score + '</b> · ' + esc(t('emu.coins')) + ' ' + st.coins + '</div>' +
           '<div class="over-actions"><button type="button" class="btn btn-primary btn-lg" id="emuRetry">' + esc(t('common.again')) + '</button><button type="button" class="btn btn-ghost" id="emuExit2">' + esc(t('common.exit')) + '</button></div></div>';
-        ov.querySelector('#emuRetry').addEventListener('click', function () { closeEmu(); startEmu(cartId); });
+        ov.querySelector('#emuRetry').addEventListener('click', function () { var cc = ES ? ES.console : cid; closeEmu(); startEmu(cartId, cc); });
         ov.querySelector('#emuExit2').addEventListener('click', function () { closeEmu(); });
       }
     });
-    ES = { cartId: cartId, el: el, runtime: runtime, speed: 1, filter: filter, slot: state.emuSlot || 1, hasJump: hasJump };
+    ES = { cartId: cartId, el: el, runtime: runtime, speed: 1, filter: filter, slot: state.emuSlot || 1, hasJump: hasJump, console: cid, touches: 0, paused: false };
+    function emuHandleKey(k, down) {
+      if (!ES || !ES.runtime) return;
+      var rt = ES.runtime;
+      if (k === 'left' || k === 'right') { rt.setKey(k, down); return; }
+      if (k === 'a' || k === 'b' || k === 'jump' || k === 'x' || k === 'y') { rt.setKey(k, down); return; }
+      if (!down) return;
+      if (k === 'start') {
+        ES.paused = !ES.paused; rt.setPaused(ES.paused); BT.sfx('click');
+        BT.toast(ES.paused ? '⏸ ' + t('emu.paused') : '▶ ' + t('emu.resumed'), 1100);
+      } else if (k === 'select') { BT.sfx('click'); BT.toast('SELECT', 700); }
+      else if (k === 'l' || k === 'r') { BT.sfx('click'); BT.toast(k.toUpperCase(), 700); }
+    }
+    ES.handleKey = emuHandleKey;
     function updateCtrlBar() {
       var c = BT.sanitizeControls(state.controls);
       var wrap = el.querySelector('#emuCtrlWrap'); wrap.className = 'gs-ctrl-wrap bottom-' + c.bottom;
       var ctrl = el.querySelector('#emuCtrl');
-      ctrl.innerHTML = controlsMarkup(hasJump ? 'emujump' : 'emupaddle', c);
-      bindControls(ctrl, function (k, down) { if (ES && ES.runtime) ES.runtime.setKey(k, down); }, c);
-      el.querySelector('#emuHint').textContent = c.mode === 'swipe' ? '👆 ' + t('ctrl.swipeHint') : (hasJump ? t('game.ctrl.' + 'jumper') : t('game.ctrl.' + 'breakout'));
+      var cidNow = ES ? ES.console : cid;
+      ctrl.innerHTML = controlsMarkup('emu', c, cidNow);
+      bindControls(ctrl, function (k, down) { emuHandleKey(k, down); }, c);
+      el.querySelector('#emuHint').textContent = '🎮 ' + t(CONSOLES[cidNow].nameKey) + ' · ' + t(CONSOLES[cidNow].keysKey);
     }
+    function applyConsoleUI(newCid) {
+      if (!CONSOLES[newCid]) return;
+      ES.console = newCid; state.emuConsole = newCid; BT.save();
+      var cd2 = CONSOLES[newCid];
+      var sub = el.querySelector('#emuSub'); if (sub) sub.textContent = t(cd2.nameKey) + ' · ' + t(cd2.extKey) + ' · 160×144';
+      var stage = el.querySelector('#emuStage'); if (stage) stage.classList.toggle('dual', !!cd2.dual);
+      var dt = el.querySelector('#ndsTouch'); if (dt) dt.hidden = !cd2.dual;
+      var tl = el.querySelector('#ndsTopLabel'); if (tl) tl.hidden = !cd2.dual;
+      updateCtrlBar();
+      requestAnimationFrame(fitEmuCanvas); setTimeout(fitEmuCanvas, 40);
+    }
+    ES.applyConsoleUI = applyConsoleUI;
+    var ndsTouch = el.querySelector('#ndsTouch');
+    ndsTouch.addEventListener('pointerdown', function (e) {
+      if (!ES) return;
+      var r = ndsTouch.getBoundingClientRect();
+      var dot = document.createElement('span'); dot.className = 'nds-ripple';
+      dot.style.left = (e.clientX - r.left) + 'px'; dot.style.top = (e.clientY - r.top) + 'px';
+      ndsTouch.appendChild(dot); setTimeout(function () { try { dot.remove(); } catch (x) { } }, 520);
+      ES.touches++; haptic(8); BT.sfx('click');
+      var hint = el.querySelector('#ndsTouchHint'); if (hint) hint.textContent = t('emu.nds.touch') + ' ×' + ES.touches;
+    });
     updateCtrlBar();
     // canvas pointer
     var activePtr = false;
@@ -1179,7 +1421,10 @@
 
     el.querySelector('#emuBack').addEventListener('click', function () { closeEmu(); });
     el.querySelector('#emuKeys').addEventListener('click', function () {
-      openControlsModal(function () { if (ES) updateCtrlBar(); });
+      openControlsModal(function () { if (ES) updateCtrlBar(); }, {
+        kind: 'emu', console: ES.console,
+        onConsole: function (id) { if (ES) applyConsoleUI(id); }
+      });
     });
     el.querySelectorAll('.emu-tools [data-tool]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1378,13 +1623,21 @@
     if (k === 'ArrowUp' || k === 'w' || k === 'W') return 'up';
     if (k === 'ArrowDown' || k === 's' || k === 'S') return 'down';
     if (k === ' ' || k === 'Spacebar') return 'jump';
+    if (k === 'z' || k === 'Z' || k === 'j') return 'attack';
+    if (k === 'x' || k === 'X' || k === 'k') return 'defend';
+    if (k === 'c' || k === 'C' || k === 'l') return 'heal';
+    if (k === 'v' || k === 'V') return 'flee';
     return null;
   }
   function onKeyDown(e) {
     if (document.querySelector('.modal-backdrop, .ad-backdrop')) return;
     var a = mapKey(e.key); if (!a) return;
     if (GS && GS.runner) { e.preventDefault(); if (!GS.runner.isOver()) GS.runner.setKey(a, true); }
-    else if (ES && ES.runtime) { e.preventDefault(); ES.runtime.setKey(a, true); }
+    else if (ES && ES.runtime) {
+      e.preventDefault();
+      if (ES.handleKey) ES.handleKey(a === 'jump' || a === 'attack' ? 'a' : a === 'defend' ? 'b' : a, true);
+      else ES.runtime.setKey(a, true);
+    }
   }
   function onKeyUp(e) {
     var a = mapKey(e.key); if (!a) return;
@@ -1418,7 +1671,7 @@
     allDefs: allDefs, findDef: findDef, shareLimit: shareLimit, openControlsModal: openControlsModal,
     openProPurchaseModal: openProPurchaseModal, computeTier: computeTier, sanitizeGameSpec: G.sanitizeGameSpec,
     parsePrompt: G.parsePrompt, openCheatModal: openCheatModal, S: function () { return GS; }, E: function () { return ES; },
-    SEEDS: SEEDS, PROMPTS: PROMPTS
+    SEEDS: SEEDS, PROMPTS: PROMPTS, CONSOLES: CONSOLES, CONSOLE_IDS: CONSOLE_IDS, controlsMarkup: controlsMarkup
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
