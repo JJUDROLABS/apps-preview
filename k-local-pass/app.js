@@ -226,7 +226,25 @@
 
   /* ---------------- state ---------------- */
   function defaultState() {
-    return { pass: null, tips: [], meta: {}, friends: [], myRatings: {}, prefs: { city: 'busan', theme: 'all', autoTranslate: true, interests: [], interestsOnboarded: false } };
+    return { pass: null, tips: [], meta: {}, friends: [], myRatings: {}, prefs: { city: 'busan', theme: 'all', prov: 'busan', sub: 'all', autoTranslate: true, interests: [], interestsOnboarded: false } };
+  }
+  /* old saves only had prefs.city — map it onto the new province / sub-region selection */
+  function regionFromCity(city) {
+    if (city === 'gyeongju') return { prov: 'gyeongbuk', sub: 'gyeongbuk_gyeongju' };
+    if (city === 'jeonju') return { prov: 'jeonbuk', sub: 'jeonbuk_jeonju' };
+    var ok = city === 'all' || CITIES.some(function (c) { return c.id === city; });
+    if (!ok) city = 'busan';
+    if (city === 'all') return { prov: 'all', sub: 'all' };
+    return { prov: city, sub: 'all' };
+  }
+  function normalizeRegionPrefs(prefs, migrateFromCity) {
+    if (migrateFromCity) {
+      var rf = regionFromCity(prefs.city);
+      prefs.prov = rf.prov; prefs.sub = rf.sub;
+    }
+    if (!(prefs.prov === 'all' || PROV_BY_K[prefs.prov])) prefs.prov = 'all';
+    if (prefs.prov === 'all') prefs.sub = 'all';
+    if (prefs.sub !== 'all' && !(SUB_BY_K[prefs.sub] && SUB_BY_K[prefs.sub].prov === prefs.prov)) prefs.sub = 'all';
   }
   var state = defaultState();
   var ui = { tab: 'home', q: '', tipFilter: 'all', langFilter: 'all', bookOnly: false, friendsOnly: false, tipOpen: false, formCity: 'busan', formStatus: 'normal', buying: null, homeMode: 'explore', rankCat: 'all' };
@@ -255,16 +273,23 @@
       if (s.meta && typeof s.meta === 'object') state.meta = s.meta;
       if (Array.isArray(s.friends)) state.friends = s.friends.filter(function (x) { return typeof x === 'string'; });
       state.myRatings = cleanRatings(s.myRatings);
+      var hasProv = false;
       if (s.prefs && typeof s.prefs === 'object') {
         if (s.prefs.city) state.prefs.city = s.prefs.city;
         if (s.prefs.theme) state.prefs.theme = s.prefs.theme;
+        if (s.prefs.prov !== undefined) { state.prefs.prov = s.prefs.prov; hasProv = true; }
+        if (s.prefs.sub !== undefined) state.prefs.sub = s.prefs.sub;
         if (s.prefs.autoTranslate === false) state.prefs.autoTranslate = false;
         state.prefs.interests = cleanInterests(s.prefs.interests);
         if (s.prefs.interestsOnboarded === true) state.prefs.interestsOnboarded = true;
       }
+      normalizeRegionPrefs(state.prefs, !hasProv);
+    } else {
+      normalizeRegionPrefs(state.prefs, false);
     }
-    if (!(state.prefs.city === 'all' || CITIES.some(function (c) { return c.id === state.prefs.city; }))) state.prefs.city = 'busan';
+    if (!(state.prefs.city === 'all' || CITIES.some(function (c) { return c.id === state.prefs.city; }))) state.prefs.city = 'all';
     if (THEMES.indexOf(state.prefs.theme) < 0) state.prefs.theme = 'all';
+    syncCityFromRegion();
     ui.formCity = state.prefs.city;
   }
   function save() { store.set('state', state); }
@@ -438,20 +463,90 @@
     { c: '11', g: 'capital', d: 'M95 119.2l3.1 -3.9l3.8 2.2l2.1 -0.3l2.2 -1.3l0.9 -3.9l2.9 -1.2l2.3 2.2l3.4 -5.6l6.6 1l-0.2 3.1l1.3 0.5l0.8 3.2l-1.4 3.6l6.1 -1.6l0.7 1.5l-3.5 4.2l1.7 0.7l-1.2 1.9l-7.9 3.8l-1.3 -2.2l-2.7 -0.9l-3.4 2.1l-3.1 -0.6l-1.9 1.2l-3 -4.8l-3.8 1.4l0 -5.2l-4.5 -1.1Z' }
   ];
 
-  /* Region label anchors (lon, lat) — 제주 is labelled by its city pin */
-  var KR_REGION_LABELS = [
-    { g: 'capital', lon: 127.25, lat: 37.93 },
-    { g: 'gangwon', lon: 128.30, lat: 37.74 },
-    { g: 'chungbuk', lon: 127.86, lat: 36.80 },
-    { g: 'chungnam', lon: 126.66, lat: 36.52 },
-    { g: 'jeonbuk', lon: 126.86, lat: 35.54 },
-    { g: 'jeonnam', lon: 127.05, lat: 34.80 },
-    { g: 'gyeongbuk', lon: 128.55, lat: 36.48 },
-    { g: 'gyeongnam', lon: 128.20, lat: 35.28 }
-  ];
+  /* v1.3 — 17 시·도 region pins + sub-regions (2-level picker) -----------
+     px/py : province anchor dot in the 360x500 map viewBox
+     lx/ly : callout label centre (labels are spread out so they never overlap)
+     openCity : open content city of the province (null = coming soon)
+     subs  : sub-region chips — { city } open city / { ids } open spot subset / none = soon */
+  var PROV_CODE = {
+    '11': 'seoul', '21': 'busan', '22': 'daegu', '23': 'incheon', '24': 'gwangju', '25': 'daejeon', '26': 'ulsan',
+    '29': 'sejong', '31': 'gyeonggi', '32': 'gangwon', '33': 'chungbuk', '34': 'chungnam', '35': 'jeonbuk',
+    '36': 'jeonnam', '37': 'gyeongbuk', '38': 'gyeongnam', '39': 'jeju'
+  };
 
-  /* Tapping a province jumps to its representative city; the rest are coming soon */
-  var KR_REGION_CITY = { capital: 'seoul', jeonbuk: 'jeonju', gyeongbuk: 'gyeongju', gyeongnam: 'busan', jeju: 'jeju' };
+  var PROVINCES = [
+    { k: 'seoul', c: '11', grp: 'capital', openCity: 'seoul', px: 112, py: 118, lx: 112, ly: 70, subs: [
+      { k: 'seoul_seongsu', ids: ['seongsu', 'seoulforest'] },
+      { k: 'seoul_euljiro', ids: ['euljiro', 'ddp'] },
+      { k: 'seoul_bukchon', ids: ['bukchon', 'insadong', 'gwangjang'] },
+      { k: 'seoul_hongdae', ids: ['hongdae'] },
+      { k: 'seoul_namsan', ids: ['namsan'] }
+    ] },
+    { k: 'gyeonggi', c: '31', grp: 'capital', openCity: null, px: 135, py: 112, lx: 178, ly: 96, subs: [
+      { k: 'gyeonggi_suwon' }, { k: 'gyeonggi_paju' }, { k: 'gyeonggi_gapyeong' }, { k: 'gyeonggi_yongin' }
+    ] },
+    { k: 'incheon', c: '23', grp: 'capital', openCity: null, px: 89, py: 127, lx: 46, ly: 142, subs: [
+      { k: 'incheon_songdo' }, { k: 'incheon_chinatown' }, { k: 'incheon_yeongjong' }
+    ] },
+    { k: 'gangwon', c: '32', grp: 'gangwon', openCity: null, px: 217, py: 100, lx: 252, ly: 58, subs: [
+      { k: 'gangwon_gangneung' }, { k: 'gangwon_sokcho' }, { k: 'gangwon_chuncheon' }, { k: 'gangwon_pyeongchang' }
+    ] },
+    { k: 'chungbuk', c: '33', grp: 'chungbuk', openCity: null, px: 195, py: 193, lx: 232, ly: 196, subs: [
+      { k: 'chungbuk_cheongju' }, { k: 'chungbuk_danyang' }, { k: 'chungbuk_chungju' }
+    ] },
+    { k: 'chungnam', c: '34', grp: 'chungnam', openCity: null, px: 110, py: 205, lx: 76, ly: 194, subs: [
+      { k: 'chungnam_gongju' }, { k: 'chungnam_buyeo' }, { k: 'chungnam_boryeong' }, { k: 'chungnam_taean' }
+    ] },
+    { k: 'daejeon', c: '25', grp: 'chungnam', openCity: null, px: 146, py: 216, lx: 184, ly: 232, subs: [
+      { k: 'daejeon_yuseong' }, { k: 'daejeon_hanbat' }, { k: 'daejeon_station' }
+    ] },
+    { k: 'sejong', c: '29', grp: 'chungnam', openCity: null, px: 138, py: 206, lx: 126, ly: 166, subs: [
+      { k: 'sejong_hosu' }, { k: 'sejong_jochiwon' }, { k: 'sejong_supmok' }
+    ] },
+    { k: 'jeonbuk', c: '35', grp: 'jeonbuk', openCity: 'jeonju', px: 128, py: 266, lx: 62, ly: 256, subs: [
+      { k: 'jeonbuk_jeonju', city: 'jeonju' }, { k: 'jeonbuk_gunsan' }, { k: 'jeonbuk_namwon' }, { k: 'jeonbuk_buan' }
+    ] },
+    { k: 'jeonnam', c: '36', grp: 'jeonnam', openCity: null, px: 120, py: 335, lx: 118, ly: 374, subs: [
+      { k: 'jeonnam_yeosu' }, { k: 'jeonnam_suncheon' }, { k: 'jeonnam_damyang' }, { k: 'jeonnam_mokpo' }
+    ] },
+    { k: 'gwangju', c: '24', grp: 'jeonnam', openCity: null, px: 101, py: 312, lx: 46, ly: 322, subs: [
+      { k: 'gwangju_chungjangno' }, { k: 'gwangju_yangnim' }, { k: 'gwangju_mudeungsan' }
+    ] },
+    { k: 'gyeongbuk', c: '37', grp: 'gyeongbuk', openCity: 'gyeongju', px: 255, py: 220, lx: 296, ly: 164, subs: [
+      { k: 'gyeongbuk_gyeongju', city: 'gyeongju' }, { k: 'gyeongbuk_andong' }, { k: 'gyeongbuk_pohang' }, { k: 'gyeongbuk_ulleung' }
+    ] },
+    { k: 'daegu', c: '22', grp: 'gyeongbuk', openCity: null, px: 247, py: 257, lx: 200, ly: 288, subs: [
+      { k: 'daegu_dongseongno' }, { k: 'daegu_suseongmot' }, { k: 'daegu_palgongsan' }
+    ] },
+    { k: 'gyeongnam', c: '38', grp: 'gyeongnam', openCity: null, px: 240, py: 300, lx: 198, ly: 344, subs: [
+      { k: 'gyeongnam_tongyeong' }, { k: 'gyeongnam_geoje' }, { k: 'gyeongnam_jinju' }, { k: 'gyeongnam_namhae' }
+    ] },
+    { k: 'busan', c: '21', grp: 'gyeongnam', openCity: 'busan', px: 287, py: 310, lx: 324, ly: 334, subs: [
+      { k: 'busan_yeongdo', ids: ['huinnyeoul', 'taejongdae', 'samjin'] },
+      { k: 'busan_gamcheon', ids: ['gamcheon'] },
+      { k: 'busan_nampo', ids: ['jagalchi', 'biff'] },
+      { k: 'busan_gwangalli', ids: ['gwangalli', 'jeonpo'] },
+      { k: 'busan_gijang', ids: ['gijang'] }
+    ] },
+    { k: 'ulsan', c: '26', grp: 'gyeongnam', openCity: null, px: 307, py: 281, lx: 322, ly: 258, subs: [
+      { k: 'ulsan_taehwagang' }, { k: 'ulsan_ganjeolgot' }, { k: 'ulsan_bangudae' }
+    ] },
+    { k: 'jeju', c: '39', grp: 'jeju', openCity: 'jeju', px: 75, py: 445, lx: 122, ly: 462, subs: [
+      { k: 'jeju_city', ids: ['dongmun', 'gamgyul'] },
+      { k: 'jeju_seogwipo', ids: ['osulloc', 'sinchang'] },
+      { k: 'jeju_seongsan', ids: ['seongsan', 'udo', 'gimnyeong'] },
+      { k: 'jeju_aewol', ids: ['aewol'] }
+    ] }
+  ];
+  var PROV_BY_K = {}, SUB_BY_K = {};
+  PROVINCES.forEach(function (p) {
+    PROV_BY_K[p.k] = p;
+    p.subs.forEach(function (s) { s.prov = p.k; SUB_BY_K[s.k] = s; });
+  });
+  var QUICK_OPEN = [
+    { prov: 'seoul' }, { prov: 'busan' }, { prov: 'jeju' },
+    { prov: 'gyeongbuk', sub: 'gyeongbuk_gyeongju' }, { prov: 'jeonbuk', sub: 'jeonbuk_jeonju' }
+  ];
 
   function mapLL(lon, lat) {
     return {
@@ -459,20 +554,125 @@
       y: KR_MAP.y0 + (KR_MAP.latMax - lat) * KR_MAP.ky
     };
   }
-  function mapXY(id) {
-    var g = CITY_GEO[id];
-    return mapLL(g.lon, g.lat);
-  }
   function regionName(g) { return t('map.rg.' + g); }
+  function provName(k) { return (k && k !== 'all' && PROV_BY_K[k]) ? t('map.pv.' + k) : t('map.allProv'); }
+  function subName(k) { return t('map.sb.' + k); }
+  function subIsOpen(s) { return !!(s && (s.city || (s.ids && s.ids.length))); }
+  function subCity(s) {
+    if (!s) return null;
+    if (s.city) return s.city;
+    if (s.ids && s.ids.length) { var it = ITEM_BY_ID[s.ids[0]]; return it ? it.city : null; }
+    return null;
+  }
 
-  function koreaMap(selected) {
-    var selRegion = (selected !== 'all' && CITY_GEO[selected]) ? CITY_GEO[selected].region : '';
+  function scopeOf(provK, subK) {
+    if (!provK || provK === 'all' || !PROV_BY_K[provK]) return { kind: 'all', open: true };
+    var p = PROV_BY_K[provK];
+    if (subK && subK !== 'all' && SUB_BY_K[subK] && SUB_BY_K[subK].prov === provK) {
+      var s = SUB_BY_K[subK];
+      if (subIsOpen(s)) return { kind: 'sub', prov: p, sub: s, open: true, city: s.city || null, ids: s.ids || null };
+      return { kind: 'sub', prov: p, sub: s, open: false };
+    }
+    if (p.openCity) return { kind: 'prov', prov: p, sub: null, open: true, city: p.openCity, ids: null };
+    return { kind: 'prov', prov: p, sub: null, open: false };
+  }
+  function scopeCity(sc) {
+    if (!sc || sc.kind === 'all') return 'all';
+    if (sc.kind === 'sub') return sc.city || subCity(sc.sub) || sc.prov.openCity || 'all';
+    return sc.city || sc.prov.openCity || 'all';
+  }
+  function syncCityFromRegion() {
+    var sc = scopeOf(state.prefs.prov, state.prefs.sub);
+    state.prefs.city = sc.open ? (scopeCity(sc) || 'all') : 'all';
+  }
+  function scopeCrumb(sc) {
+    if (!sc || sc.kind === 'all') return provName('all');
+    if (sc.kind === 'sub') return provName(sc.prov.k) + ' › ' + subName(sc.sub.k);
+    return provName(sc.prov.k);
+  }
+  function openQuickNames() {
+    return QUICK_OPEN.map(function (q) {
+      return q.sub ? subName(q.sub) : cityName(q.prov);
+    }).join(' · ');
+  }
+
+  function regionPickerHtml(sc) {
+    var prefs = state.prefs;
+    var h = '<div class="region-picker" id="regionPicker">';
+    h += '<div class="rp-crumb"><span class="rp-crumb-ico" aria-hidden="true">📍</span>' + esc(t('map.pickProv')) +
+      ' <b>' + esc(scopeCrumb(sc)) + '</b></div>';
+    h += '<div class="chip-row prov-row" id="provRow" role="tablist" aria-label="' + esc(t('map.pickProv')) + '">';
+    h += '<button type="button" class="chip prov-chip all' + (prefs.prov === 'all' ? ' active' : '') + '" data-act="setProv" data-prov="all" aria-pressed="' + (prefs.prov === 'all') + '">✦ ' + esc(t('map.allProv')) + '</button>';
+    PROVINCES.forEach(function (p) {
+      var active = prefs.prov === p.k;
+      var open = !!p.openCity;
+      h += '<button type="button" class="chip prov-chip ' + (open ? 'op' : 'soon') + (active ? ' active' : '') + '" data-act="setProv" data-prov="' + p.k + '" aria-pressed="' + active + '">' +
+        (open ? '<i class="pc-dot" aria-hidden="true"></i>' : '') + esc(provName(p.k)) + '</button>';
+    });
+    h += '</div>';
+
+    h += '<div class="chip-row sub-row" id="subRow" role="tablist" aria-label="' + esc(t('map.pickSub')) + '">';
+    if (prefs.prov === 'all') {
+      h += '<span class="sub-hint">' + esc(t('map.quickOpen')) + '</span>';
+      QUICK_OPEN.forEach(function (q) {
+        var nm = q.sub ? subName(q.sub) : cityName(q.prov);
+        h += '<button type="button" class="chip sub-chip op" data-act="setProv" data-prov="' + q.prov + '"' + (q.sub ? ' data-sub="' + q.sub + '"' : '') + '>' +
+          '<i class="pc-dot" aria-hidden="true"></i>' + esc(nm) + '</button>';
+      });
+    } else {
+      var p2 = PROV_BY_K[prefs.prov];
+      if (p2) {
+        h += '<button type="button" class="chip sub-chip' + (prefs.sub === 'all' ? ' active' : '') + '" data-act="setSub" data-sub="all" aria-pressed="' + (prefs.sub === 'all') + '">✦ ' + esc(t('map.allProv')) + '</button>';
+        p2.subs.forEach(function (s) {
+          var open = subIsOpen(s);
+          var active = prefs.sub === s.k;
+          h += '<button type="button" class="chip sub-chip ' + (open ? 'op' : 'soon') + (active ? ' active' : '') + '" data-act="setSub" data-sub="' + s.k + '" aria-pressed="' + active + '">' +
+            (open ? '<i class="pc-dot" aria-hidden="true"></i>' : '') + esc(subName(s.k)) + '</button>';
+        });
+      }
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  /* keep the active province / sub-region chip centred in its horizontal scroll row */
+  function centerActiveChip(id) {
+    var row = document.getElementById(id);
+    if (!row) return;
+    var act = row.querySelector('.chip.active');
+    if (!act) return;
+    var rr = row.getBoundingClientRect(), ar = act.getBoundingClientRect();
+    var target = row.scrollLeft + (ar.left - rr.left) - (rr.width - ar.width) / 2;
+    row.scrollLeft = Math.max(0, target);
+  }
+  function afterRegionChange() {
+    centerActiveChip('provRow'); centerActiveChip('subRow');
+  }
+
+  function soonCardHtml(sc) {
+    var nm = sc.kind === 'sub' ? subName(sc.sub.k) : provName(sc.prov.k);
+    var nm2 = sc.kind === 'sub' ? (provName(sc.prov.k) + ' ' + subName(sc.sub.k)) : provName(sc.prov.k);
+    return '<div class="soon-card" id="soonCard">' +
+      '<div class="soon-ico" aria-hidden="true">🗺</div>' +
+      '<span class="soon-badge">⏳ ' + esc(t('map.soonSub')) + '</span>' +
+      '<h2 class="soon-name">' + esc(t('map.soonTitle', { r: nm })) + '</h2>' +
+      '<p class="soon-desc">' + esc(t('map.soonBody', { r: nm2 })) + '</p>' +
+      '<div class="soon-open"><b>' + esc(t('map.openNow')) + '</b><span>' + esc(openQuickNames()) + '</span></div>' +
+      '<button type="button" class="btn primary sm" data-act="setProv" data-prov="all">' + esc(t('map.soonBtn')) + '</button>' +
+      '</div>';
+  }
+
+  function koreaMap() {
+    var selProv = state.prefs.prov || 'all';
 
     var provs = '';
     KR_PROVINCES.forEach(function (p) {
-      var on = p.g === selRegion;
-      provs += '<path class="rp rp-' + p.g + (on ? ' on' : '') + '" d="' + p.d + '" data-act="mapRegion" data-region="' + p.g +
-        '" role="button" tabindex="0" aria-label="' + esc(regionName(p.g)) + '"/>';
+      var k = PROV_CODE[p.c] || '';
+      var meta = PROV_BY_K[k] || {};
+      var on = k === selProv;
+      var open = !!meta.openCity;
+      provs += '<path class="rp rp-' + p.g + ' ' + (open ? 'op' : 'soon') + (on ? ' on' : '') + '" d="' + p.d + '" data-act="setProv" data-prov="' + k +
+        '" data-region="' + p.g + '" role="button" tabindex="0" aria-label="' + esc(provName(k)) + '"/>';
     });
 
     var grat = '';
@@ -487,21 +687,17 @@
       ticks += '<text x="' + (mapLL(lon, 36).x + 2.5).toFixed(1) + '" y="494" font-size="5.6" font-weight="700" fill="#7E95AB" opacity=".8">' + lon + '°E</text>';
     });
 
-    var rls = '';
-    KR_REGION_LABELS.forEach(function (r) {
-      var pt = mapLL(r.lon, r.lat);
-      rls += '<text class="rl' + (r.g === selRegion ? ' on' : '') + '" x="' + pt.x.toFixed(1) + '" y="' + pt.y.toFixed(1) + '" text-anchor="middle">' + esc(regionName(r.g)) + '</text>';
-    });
-
-    var pins = '';
-    CITIES.forEach(function (c) {
-      var p = mapXY(c.id);
-      var on = selected === c.id;
-      pins += '<button type="button" class="map-pin' + (on ? ' on' : '') + '" data-act="setCity" data-city="' + c.id + '" data-pos="' + CITY_GEO[c.id].pos + '" ' +
-        'style="left:' + (p.x / KR_MAP.w * 100).toFixed(2) + '%;top:' + (p.y / KR_MAP.h * 100).toFixed(2) + '%" ' +
-        'aria-label="' + esc(cityName(c.id)) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        '<span class="pin-dot" aria-hidden="true"></span>' +
-        '<span class="pin-label">' + esc(cityName(c.id)) + '</span></button>';
+    var leads = '', dots = '', pins = '';
+    PROVINCES.forEach(function (p) {
+      var on = p.k === selProv;
+      var open = !!p.openCity;
+      var cls = (open ? 'op' : 'soon') + (on ? ' on' : '');
+      leads += '<line class="pv-lead ' + cls + '" x1="' + p.px + '" y1="' + p.py + '" x2="' + p.lx + '" y2="' + p.ly + '"/>';
+      dots += '<circle class="pv-dot ' + cls + '" cx="' + p.px + '" cy="' + p.py + '" r="' + (open ? 4.8 : 3.4) + '"/>';
+      var extra = '';
+      pins += '<button type="button" class="pv-pin ' + cls + '" data-act="setProv" data-prov="' + p.k + '" aria-label="' + esc(provName(p.k)) + '" aria-pressed="' + (on ? 'true' : 'false') + '" ' +
+        'style="left:' + (p.lx / KR_MAP.w * 100).toFixed(2) + '%;top:' + (p.ly / KR_MAP.h * 100).toFixed(2) + '%">' +
+        '<span class="pv-pill">' + esc(provName(p.k)) + '<i class="pv-badge" aria-hidden="true"></i>' + extra + '</span></button>';
     });
 
     return '<div class="map-card">' +
@@ -525,8 +721,9 @@
         '<g transform="translate(334 25)" aria-hidden="true"><circle r="10.2" fill="#FFFDF9" fill-opacity=".78" stroke="#B9C7D6" stroke-width=".8"/><path d="M0 -6.8L2.3 1.8L0 .8L-2.3 1.8Z" fill="#D94E3B"/><path d="M0 6.8L2.3 -1.8L0 -.8L-2.3 -1.8Z" fill="#A9BACE"/></g>' +
         '<text x="334" y="10" text-anchor="middle" font-size="6" font-weight="800" fill="#5C7891" aria-hidden="true">N</text>' +
         '<g filter="url(#krLandShadow)">' + provs + '</g>' +
+        '<g class="pv-leads" pointer-events="none">' + leads + '</g>' +
         '<rect width="360" height="500" fill="url(#krGrain)" pointer-events="none"/>' +
-        '<g pointer-events="none" aria-hidden="true">' + rls + '</g>' +
+        '<g class="pv-dots" pointer-events="none">' + dots + '</g>' +
       '</svg>' +
       pins +
       '</div>' +
@@ -820,9 +1017,14 @@
   /* ---------------- views ---------------- */
   function viewHome() {
     var prefs = state.prefs;
+    var sc = scopeOf(prefs.prov, prefs.sub);
     var q = (ui.q || '').trim().toLowerCase();
     var items = ITEMS.filter(function (it) {
-      if (prefs.city !== 'all' && it.city !== prefs.city) return false;
+      if (sc.kind !== 'all') {
+        if (!sc.open) return false;
+        if (sc.ids) { if (sc.ids.indexOf(it.id) < 0) return false; }
+        else if (sc.city && it.city !== sc.city) return false;
+      }
       if (prefs.theme !== 'all' && it.th.indexOf(prefs.theme) < 0) return false;
       if (q) {
         var hay = (t('it.' + it.id + '.n') + ' ' + t('it.' + it.id + '.d') + ' ' + koT('it.' + it.id + '.n') + ' ' + t('city.' + it.city)).toLowerCase();
@@ -895,70 +1097,75 @@
       '<input type="search" id="q" class="search-input" value="' + esc(ui.q) + '" placeholder="' + esc(t('home.searchPh')) + '" aria-label="' + esc(t('home.searchPh')) + '" autocomplete="off">' +
       '</div>';
 
-    h += '<div class="chip-row city-row" role="tablist">';
-    h += '<button type="button" class="chip city-chip' + (prefs.city === 'all' ? ' active' : '') + '" data-act="setCity" data-city="all">✦ ' + esc(t('city.all')) + '</button>';
-    CITIES.forEach(function (c) {
-      h += '<button type="button" class="chip city-chip' + (c.id === prefs.city ? ' active' : '') + '" data-act="setCity" data-city="' + c.id + '">' + esc(cityName(c.id)) + '</button>';
-    });
-    h += '</div>';
+    h += regionPickerHtml(sc);
+    h += koreaMap();
 
-    h += koreaMap(prefs.city);
-
-    var cur = CITIES.filter(function (c) { return c.id === prefs.city; })[0] || null;
-    var acc = cur ? cur.accent : '#D94E3B';
-    var cnum = cur ? ('0' + (CITIES.indexOf(cur) + 1)) : '00';
-    var cbArt = cur
-      ? '<div class="cb-art" style="background-image:url(\'' + cityImg(cur.id) + '\')"></div>'
-      : '<div class="cb-art cb-all">' + CITIES.map(function (c) { return '<span style="background-image:url(\'' + cityImg(c.id) + '\')"></span>'; }).join('') + '</div>';
-    h += '<div class="city-banner' + (cur ? '' : ' all') + '" style="--acc:' + acc + '">' +
-      '<div class="cb-cover">' + cbArt + '</div>' +
-      '<div class="cb-body">' +
-      '<div class="cb-top"><span class="cb-num">' + cnum + '</span><span class="cb-sub">' + esc(t('city.' + (cur ? cur.id : 'all') + '.sub')) + '</span></div>' +
-      '<h2 class="cb-name">' + esc(t('city.' + (cur ? cur.id : 'all'))) + '</h2>' +
-      '<p class="cb-desc">' + esc(t('city.' + (cur ? cur.id : 'all') + '.d')) + '</p>' +
-      '</div></div>';
-
-    h += '<div class="chip-row theme-row">';
-    THEMES.forEach(function (th) {
-      h += '<button type="button" class="chip theme-chip' + (th === prefs.theme ? ' active' : '') + '" data-act="setTheme" data-theme="' + th + '">' +
-        (th === 'all' ? '✦ ' : (THEME_ICON[th] + ' ')) + esc(t('th.' + th)) + '</button>';
-    });
-    h += '</div>';
-
-    h += '<div class="result-line"><span>' + esc(t('home.result', { n: items.length })) + '</span>' +
-      (passActive() ? '<span class="res-pass">✓ ' + esc(t('pass.active')) + '</span>' : '') + '</div>';
-
-    if (!items.length) {
-      h += '<div class="empty-card">' + esc(t('home.searchEmpty')) + '</div>';
+    var scOpen = sc.kind === 'all' || sc.open;
+    if (!scOpen) {
+      h += soonCardHtml(sc);
     } else {
-      h += '<div class="spot-list">';
-      items.forEach(function (it) {
-        var open = canOpenItem(it);
-        if (open) {
-          h += '<button type="button" class="spot-card' + (it.free ? ' free' : '') + '" data-act="openItem" data-id="' + it.id + '">' +
-            '<span class="spot-tags">' + (prefs.city === 'all' ? '<span class="tag city-tag">' + esc(cityName(it.city)) + '</span>' : '') + themeTags(it.th) + (it.free ? '<span class="tag free">' + esc(t('home.freeBadge')) + '</span>' : '') + '</span>' +
-            '<span class="spot-name">' + esc(t('it.' + it.id + '.n')) + '</span>' +
-            '<span class="spot-desc">' + esc(t('it.' + it.id + '.d')) + '</span>' +
-            '<span class="spot-go"><b>' + esc(t('home.howto')) + '</b> ' + esc(t('it.' + it.id + '.g')) + '</span>' +
-            '<span class="spot-more">' + esc(t('home.tapCard')) + ' ›</span>' +
-            '</button>';
-        } else {
-          h += '<button type="button" class="spot-card locked" data-act="lockedItem" data-id="' + it.id + '">' +
-            '<span class="spot-tags">' + (prefs.city === 'all' ? '<span class="tag city-tag">' + esc(cityName(it.city)) + '</span>' : '') + themeTags(it.th) + '<span class="tag pass">🔒 ' + esc(t('home.passBadge')) + '</span></span>' +
-            '<span class="spot-name">' + esc(t('it.' + it.id + '.n')) + '</span>' +
-            '<span class="spot-desc blur">' + esc(t('it.' + it.id + '.d')) + '</span>' +
-            '<span class="lock-row"><span class="lock-pill">🔒 ' + esc(t('home.locked')) + '</span></span>' +
-            '</button>';
-        }
+      var cur = sc.kind === 'all' ? null : (CITIES.filter(function (c) { return c.id === scopeCity(sc); })[0] || null);
+      var acc = cur ? cur.accent : '#D94E3B';
+      var cnum = cur ? ('0' + (CITIES.indexOf(cur) + 1)) : '00';
+      var cbArt = cur
+        ? '<div class="cb-art" style="background-image:url(\'' + cityImg(cur.id) + '\')"></div>'
+        : '<div class="cb-art cb-all">' + CITIES.map(function (c) { return '<span style="background-image:url(\'' + cityImg(c.id) + '\')"></span>'; }).join('') + '</div>';
+      var crumb = sc.kind === 'all' ? '' : '<span class="cb-crumb">' + esc(scopeCrumb(sc)) + '</span>';
+      h += '<div class="city-banner' + (cur ? '' : ' all') + '" style="--acc:' + acc + '">' +
+        '<div class="cb-cover">' + cbArt + '</div>' +
+        '<div class="cb-body">' +
+        '<div class="cb-top"><span class="cb-num">' + cnum + '</span>' + crumb + '<span class="cb-sub">' + esc(t('city.' + (cur ? cur.id : 'all') + '.sub')) + '</span></div>' +
+        '<h2 class="cb-name">' + esc(t('city.' + (cur ? cur.id : 'all'))) + '</h2>' +
+        '<p class="cb-desc">' + esc(t('city.' + (cur ? cur.id : 'all') + '.d')) + '</p>' +
+        '</div></div>';
+    }
+
+    if (scOpen) {
+      h += '<div class="chip-row theme-row">';
+      THEMES.forEach(function (th) {
+        h += '<button type="button" class="chip theme-chip' + (th === prefs.theme ? ' active' : '') + '" data-act="setTheme" data-theme="' + th + '">' +
+          (th === 'all' ? '✦ ' : (THEME_ICON[th] + ' ')) + esc(t('th.' + th)) + '</button>';
       });
       h += '</div>';
     }
 
-    if (!passActive()) {
-      h += '<div class="promo-card">' +
-        '<div class="promo-txt"><b>' + esc(t('home.locked')) + '</b><span>' + esc(t('home.lockedDesc')) + '</span></div>' +
-        '<button type="button" class="btn primary sm" data-act="goPass">' + esc(t('home.lockedBtn')) + '</button>' +
-        '</div>';
+    if (scOpen) {
+      h += '<div class="result-line"><span>' + esc(t('home.result', { n: items.length })) + '</span>' +
+        (passActive() ? '<span class="res-pass">✓ ' + esc(t('pass.active')) + '</span>' : '') + '</div>';
+
+      if (!items.length) {
+        h += '<div class="empty-card">' + esc(t('home.searchEmpty')) + '</div>';
+      } else {
+        h += '<div class="spot-list">';
+        items.forEach(function (it) {
+          var open = canOpenItem(it);
+          var showCityTag = sc.kind === 'all' || (sc.kind === 'prov' && !!sc.prov.openCity);
+          if (open) {
+            h += '<button type="button" class="spot-card' + (it.free ? ' free' : '') + '" data-act="openItem" data-id="' + it.id + '">' +
+              '<span class="spot-tags">' + (showCityTag ? '<span class="tag city-tag">' + esc(cityName(it.city)) + '</span>' : '') + themeTags(it.th) + (it.free ? '<span class="tag free">' + esc(t('home.freeBadge')) + '</span>' : '') + '</span>' +
+              '<span class="spot-name">' + esc(t('it.' + it.id + '.n')) + '</span>' +
+              '<span class="spot-desc">' + esc(t('it.' + it.id + '.d')) + '</span>' +
+              '<span class="spot-go"><b>' + esc(t('home.howto')) + '</b> ' + esc(t('it.' + it.id + '.g')) + '</span>' +
+              '<span class="spot-more">' + esc(t('home.tapCard')) + ' ›</span>' +
+              '</button>';
+          } else {
+            h += '<button type="button" class="spot-card locked" data-act="lockedItem" data-id="' + it.id + '">' +
+              '<span class="spot-tags">' + (showCityTag ? '<span class="tag city-tag">' + esc(cityName(it.city)) + '</span>' : '') + themeTags(it.th) + '<span class="tag pass">🔒 ' + esc(t('home.passBadge')) + '</span></span>' +
+              '<span class="spot-name">' + esc(t('it.' + it.id + '.n')) + '</span>' +
+              '<span class="spot-desc blur">' + esc(t('it.' + it.id + '.d')) + '</span>' +
+              '<span class="lock-row"><span class="lock-pill">🔒 ' + esc(t('home.locked')) + '</span></span>' +
+              '</button>';
+          }
+        });
+        h += '</div>';
+      }
+
+      if (!passActive()) {
+        h += '<div class="promo-card">' +
+          '<div class="promo-txt"><b>' + esc(t('home.locked')) + '</b><span>' + esc(t('home.lockedDesc')) + '</span></div>' +
+          '<button type="button" class="btn primary sm" data-act="goPass">' + esc(t('home.lockedBtn')) + '</button>' +
+          '</div>';
+      }
     }
 
     h += affiliateBlock();
@@ -1445,7 +1652,11 @@
           if (s.prefs.autoTranslate === false) state.prefs.autoTranslate = false;
           state.prefs.interests = cleanInterests(s.prefs.interests);
           if (s.prefs.interestsOnboarded === true) state.prefs.interestsOnboarded = true;
+          if (s.prefs.prov !== undefined) { state.prefs.prov = s.prefs.prov; state.prefs.sub = s.prefs.sub !== undefined ? s.prefs.sub : 'all'; }
+          else { var rfr = regionFromCity(state.prefs.city); state.prefs.prov = rfr.prov; state.prefs.sub = rfr.sub; }
         }
+        normalizeRegionPrefs(state.prefs, false);
+        syncCityFromRegion();
         ui.formCity = state.prefs.city;
         save();
         toast(t('data.restored'));
@@ -1523,13 +1734,32 @@
         toast(t('rate.thanks'));
         break;
       }
-      case 'setCity':
-        state.prefs.city = btn.getAttribute('data-city'); ui.formCity = state.prefs.city; save(); render(); break;
+      case 'setProv': {
+        var pk = btn.getAttribute('data-prov') || 'all';
+        if (pk !== 'all' && PROV_BY_K[pk]) {
+          state.prefs.prov = pk;
+          var sk0 = btn.getAttribute('data-sub');
+          state.prefs.sub = (sk0 && SUB_BY_K[sk0] && SUB_BY_K[sk0].prov === pk) ? sk0 : 'all';
+        } else {
+          state.prefs.prov = 'all'; state.prefs.sub = 'all';
+        }
+        syncCityFromRegion(); ui.formCity = state.prefs.city; save(); render(); afterRegionChange(); break;
+      }
+      case 'setSub': {
+        var sk = btn.getAttribute('data-sub') || 'all';
+        if (sk !== 'all' && !(SUB_BY_K[sk] && SUB_BY_K[sk].prov === state.prefs.prov)) sk = 'all';
+        state.prefs.sub = sk;
+        syncCityFromRegion(); ui.formCity = state.prefs.city; save(); render(); afterRegionChange(); break;
+      }
+      case 'setCity': {
+        var cty = btn.getAttribute('data-city');
+        var rf = regionFromCity(cty);
+        state.prefs.prov = rf.prov; state.prefs.sub = rf.sub;
+        syncCityFromRegion(); ui.formCity = state.prefs.city; save(); render(); afterRegionChange(); break;
+      }
       case 'mapRegion': {
-        var rg = btn.getAttribute('data-region');
-        var target = KR_REGION_CITY[rg];
-        if (target) { state.prefs.city = target; ui.formCity = target; save(); render(); }
-        else { toast(t('map.soon', { r: regionName(rg) })); }
+        var rgk = btn.getAttribute('data-prov');
+        if (rgk && PROV_BY_K[rgk]) { state.prefs.prov = rgk; state.prefs.sub = 'all'; syncCityFromRegion(); ui.formCity = state.prefs.city; save(); render(); afterRegionChange(); }
         break;
       }
       case 'setTheme':
