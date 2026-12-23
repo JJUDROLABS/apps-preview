@@ -423,6 +423,7 @@ window.AIBIT_LOCALES["zh-CN"] = {
  "emu.addFile": "导入 ROM 文件",
  "emu.addHint": "支持扩展名：GB · GBC · NES（免费）/ GBA · SFC · SMC · NDS（PRO）",
  "emu.localOnly": "仅限本地",
+ "emu.iosTip": "iOS：请在「文件」App 中先下载 iCloud（☁️）文件，再选择。",
  "emu.empty": "尚未导入 ROM。请选择您合法拥有的 ROM 文件。",
  "emu.added": "已将 ROM 元数据加入本地库 (上传 0 字节)",
  "emu.proExtTitle": "PRO 专属扩展名",

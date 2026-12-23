@@ -423,6 +423,7 @@ window.AIBIT_LOCALES["es"] = {
  "emu.addFile": "Cargar archivo ROM",
  "emu.addHint": "Extensiones: GB · GBC · NES (gratis) / GBA · SFC · SMC · NDS (PRO)",
  "emu.localOnly": "Solo local",
+ "emu.iosTip": "iOS: En la app Archivos, descarga primero los archivos de iCloud (☁️) y luego selecciónalos.",
  "emu.empty": "Aún no hay ROMs. Elige un archivo ROM propio y legal.",
  "emu.added": "Metadatos del ROM añadidos a la biblioteca local (0 bytes enviados)",
  "emu.proExtTitle": "Formato solo PRO",

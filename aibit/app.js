@@ -1194,8 +1194,9 @@
       '<section class="card legal-card"><div class="legal-head"><span class="legal-badge">⛔ ' + esc(t('emu.legalTitle')) + '</span><span class="safe-badge">🛡 ' + esc(t('emu.safeBadge')) + '</span></div>' +
       '<p class="legal-body">' + esc(t('emu.legalBody')) + '</p></section>' +
       '<section class="card"><h3>📁 ' + esc(t('emu.library')) + '</h3>' +
-      '<label class="btn btn-primary btn-block file-btn">📂 ' + esc(t('emu.addFile')) + '<input type="file" id="romFile" accept=".gb,.gbc,.nes,.gba,.sfc,.smc,.nds,.zip" hidden></label>' +
-      '<div class="hint-line">' + esc(t('emu.addHint')) + ' · ' + esc(t('emu.localOnly')) + '</div>';
+      '<label class="btn btn-primary btn-block file-btn">📂 ' + esc(t('emu.addFile')) + '<input type="file" id="romFile" hidden></label>' +
+      '<div class="hint-line">' + esc(t('emu.addHint')) + ' · ' + esc(t('emu.localOnly')) + '</div>' +
+      '<div class="hint-line emu-ios-tip">' + esc(t('emu.iosTip')) + '</div>';
     if (lib.length) {
       html += '<ul class="rom-list">' + lib.map(function (r, i) {
         return '<li class="rom-item"><div class="rom-info"><b>' + esc(r.name) + '</b><small>' + esc(t('emu.console.' + r.console)) + ' · ' + esc(String(r.ext).toUpperCase()) + ' · ' + esc(fmtBytes(r.size)) + ' · <span class="local-badge">' + esc(t('emu.localOnly')) + '</span></small></div>' +

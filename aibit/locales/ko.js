@@ -423,6 +423,7 @@ window.AIBIT_LOCALES["ko"] = {
  "emu.addFile": "ROM 파일 불러오기",
  "emu.addHint": "지원 확장자: GB · GBC · NES (무료) / GBA · SFC · SMC · NDS (PRO)",
  "emu.localOnly": "로컬 전용",
+ "emu.iosTip": "iOS: 파일 앱에서 iCloud(☁️) 파일은 먼저 내려받아 선택하세요.",
  "emu.empty": "아직 불러온 ROM이 없어요. 본인 소유의 합법 ROM 파일을 선택해 보세요.",
  "emu.added": "ROM 메타데이터를 로컬 라이브러리에 추가했어요 (서버 전송 0)",
  "emu.proExtTitle": "PRO 전용 확장자",

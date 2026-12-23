@@ -423,6 +423,7 @@ window.AIBIT_LOCALES["ja"] = {
  "emu.addFile": "ROMファイルを読み込む",
  "emu.addHint": "対応拡張子: GB・GBC・NES（無料）/ GBA・SFC・SMC・NDS（PRO）",
  "emu.localOnly": "ローカル専用",
+ "emu.iosTip": "iOS: ファイルアプリで iCloud（☁️）ファイルは先にダウンロードしてから選択してください。",
  "emu.empty": "まだROMがありません。合法的に所有するROMファイルを選択してください。",
  "emu.added": "ROMメタデータをローカルライブラリに追加しました (サーバー送信0)",
  "emu.proExtTitle": "PRO専用拡張子",
