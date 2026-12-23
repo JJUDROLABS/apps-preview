@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>앱 테스트 허브 — App Preview Hub</title>
-<meta name="description" content="출시 예정 앱 7종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio, K-Local Pass, AIBIT. 결제 즉시 다운로드하는 Polar.sh 디지털 상품 스토어 6종(AIBIT Prompt Vault · Creator Kit 포함) 포함." />
+<meta name="description" content="출시 예정 앱 8종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio, K-Local Pass, AIBIT, ShortHook Studio. 결제 즉시 다운로드하는 Polar.sh 디지털 상품 스토어 6종(AIBIT Prompt Vault · Creator Kit 포함) 포함." />
 <meta name="theme-color" content="#0f172a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -123,6 +123,7 @@
   .app[data-accent="indigo"] .open { background: #4f46e5; }
   .app[data-accent="navy"] .open { background: #1B2A4A; }
   .app[data-accent="cyan"] .open { background: #0891b2; }
+  .app[data-accent="amber"] .open { background: #b45309; }
   .app[data-accent="navy"] .badge { background: #fdece8; color: #b33624; }
   .store { margin-top: 26px; }
   .store-head { margin: 0 4px; }
@@ -257,9 +258,9 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
     <div class="hero-inner">
       <span class="eyebrow" data-build-preview-only>● PREVIEW BUILD · 테스트 버전</span>
       <span class="eyebrow" data-build-production-only>● LIVE APPS · 정식 버전</span>
-      <h1><b data-build-preview-only>앱 테스트 허브</b><b data-build-production-only>JJUDROLABS 앱 허브</b><span>App Preview Hub — 7 apps, one link</span></h1>
-      <p data-build-preview-only>출시를 준비 중인 앱 7종을 아이폰·안드로이드·PC 브라우저에서 바로 열어 써볼 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
-      <p data-build-production-only>JJUDROLABS의 앱 7종을 아이폰·안드로이드·PC 브라우저에서 바로 열어 쓸 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
+      <h1><b data-build-preview-only>앱 테스트 허브</b><b data-build-production-only>JJUDROLABS 앱 허브</b><span>App Preview Hub — 8 apps, one link</span></h1>
+      <p data-build-preview-only>출시를 준비 중인 앱 8종을 아이폰·안드로이드·PC 브라우저에서 바로 열어 써볼 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
+      <p data-build-production-only>JJUDROLABS의 앱 8종을 아이폰·안드로이드·PC 브라우저에서 바로 열어 쓸 수 있습니다. 버튼을 누르면 각 앱이 새 화면에서 실행됩니다.</p>
       <div class="count-row">
         <span class="chip">📱 아이폰 · 안드로이드 · PC 웹앱</span>
         <span class="chip">🌐 10개국어 지원</span>
@@ -446,6 +447,31 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
         <a class="store-link" href="#product-prompt-vault">🛒 별매: AIBIT Prompt Vault $9.99 · Creator Kit $19.99 · Polar 스토어 ↓</a>
       </article>
 
+      <article class="app" data-accent="amber">
+        <div class="app-head">
+          <div class="icon"><img src="shorthook/icons/icon-192.png" alt="ShortHook Studio 앱 아이콘" width="56" height="56" /></div>
+          <div class="app-titles">
+            <h2 class="app-name">ShortHook Studio <span class="badge">무료 테스트 · MVP</span></h2>
+            <div class="app-en">Faceless Shorts Script, Hook &amp; .srt Generator</div>
+            <p class="app-desc">주제 한 줄을 넣으면 3초 훅 5종과 65초+ 완성 대본, .srt 자막, 챕터·해시태그·고정 댓글까지 한 번에. 로그인 0 · 서버 0, 100% 브라우저에서 돌아가는 무얼굴 숏폼 대본 생성기.</p>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">3초 훅 5종 · 65초+ 대본</span>
+          <span class="tag">.srt 자막 즉시 다운로드</span>
+          <span class="tag">6장르 · 한국어/English</span>
+          <span class="tag">100% 오프라인 · 로그인 없음</span>
+        </div>
+        <div class="foot">
+          <div class="price">
+            <div class="price-label">PRICE</div>
+            <div class="price-main">무료 테스트 (MVP) · 0원</div>
+            <div class="price-sub">하루 3회 무료 · PRO 기능은 테스트용 스위치로 체험</div>
+          </div>
+          <a class="open" href="shorthook/">테스트 열기 →</a>
+        </div>
+      </article>
+
     </section>
 
     <section class="store" id="store" aria-label="디지털 상품 스토어 — Instant Downloads (Polar.sh)">
@@ -627,7 +653,7 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
         <span aria-hidden="true">·</span>
         <a href="legal/terms.html">이용약관</a>
       </nav>
-      <p>© 2026 JJUDROLABS · 7 apps · hosted on GitHub Pages · <a href="https://github.com/JJUDROLABS/apps-preview" rel="noopener">source</a></p>
+      <p>© 2026 JJUDROLABS · 8 apps · hosted on GitHub Pages · <a href="https://github.com/JJUDROLABS/apps-preview" rel="noopener">source</a></p>
     </footer>
   </main>
   <script>
