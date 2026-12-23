@@ -7,6 +7,9 @@
 (function () {
   'use strict';
 
+  /* build-mode switch: config.js / ?mode=production 에서는 테스트 UI를 숨깁니다 */
+  function isProdBuild() { return String(window.JJUDRO_BUILD_MODE || '').toLowerCase() === 'production'; }
+
   var APP = window.APP_CONFIG;
 
   /* ---------------- static data ---------------- */
@@ -988,11 +991,12 @@
       html: '<p class="sheet-msg">' + esc(t('pass.unavailable')) + '</p>' +
         '<div class="sheet-actions">' +
           '<button type="button" class="btn ghost" id="unCancel">' + esc(t('c.cancel')) + '</button>' +
-          '<button type="button" class="btn primary" id="unTest">' + esc(t('pass.enableTest')) + '</button>' +
+          (isProdBuild() ? '' : '<button type="button" class="btn primary" id="unTest">' + esc(t('pass.enableTest')) + '</button>') +
         '</div>',
       onMount: function (body) {
         body.querySelector('#unCancel').addEventListener('click', closeSheet);
-        body.querySelector('#unTest').addEventListener('click', function () {
+        var ut = body.querySelector('#unTest');
+        if (ut) ut.addEventListener('click', function () {
           Billing.setTestMode(true); closeSheet(); render({ keepScroll: true });
         });
       }
@@ -1449,7 +1453,7 @@
 
   function viewPass() {
     var active = passActive();
-    var test = Billing.isTestMode();
+    var test = !isProdBuild() && Billing.isTestMode();
     var productById_ = active ? productById(state.pass.productId) : null;
     var h = '<section class="view view-pass" id="view-pass">' +
       '<div class="view-head"><div class="view-kicker">TRAVEL PASS</div><h1 class="view-title">' + esc(t('pass.heading')) + '</h1><p class="view-sub">' + esc(t('pass.sub')) + '</p></div>';
@@ -1458,12 +1462,12 @@
       var left = passLeftDays();
       h += '<div class="active-card">' +
         '<div class="ac-top"><span class="ac-badge">✓ ' + esc(t('pass.active')) + '</span>' +
-        (state.pass.test ? '<span class="tag sample-tag">TEST</span>' : '') + '</div>' +
+        (!isProdBuild() && state.pass.test ? '<span class="tag sample-tag">TEST</span>' : '') + '</div>' +
         '<div class="ac-name">' + esc(productById_ ? t('pass.plan' + productById_.key) : t('pass.heading')) + '</div>' +
         '<div class="ac-until">' + esc(t('pass.until', { date: fmt.dateLong(state.pass.expiresAt) })) + '</div>' +
         '<div class="ac-left">' + esc(left <= 1 ? t('pass.leftToday') : t('pass.left', { n: left })) + '</div>' +
         '<div class="ac-actions">' +
-        (state.pass.test
+        (!isProdBuild() && state.pass.test
           ? '<button type="button" class="btn ghost sm" data-act="cancelPass">' + esc(t('pass.cancelTest')) + '</button>'
           : '<button type="button" class="btn ghost sm" data-act="managePass">' + esc(t('pass.manage')) + '</button>') +
         '</div></div>';
@@ -1485,11 +1489,13 @@
       '<button type="button" class="btn ghost restore-btn" data-act="restore">↻ ' + esc(t('pass.restore')) + '</button>' +
       '<p class="secure-note">🔒 ' + esc(t('pass.secure')) + '</p>';
 
-    h += '<div class="test-row">' +
-      '<div class="tr-txt"><b>🧪 ' + esc(t('pass.testToggle')) + '</b><span>' + esc(t('pass.testDesc')) + '</span></div>' +
-      '<button type="button" class="switch' + (test ? ' on' : '') + '" role="switch" aria-checked="' + (test ? 'true' : 'false') + '" aria-label="' + esc(t('pass.testToggle')) + '" data-act="toggleTest"><span></span></button>' +
-      '</div>' +
-      (test ? '<p class="test-on">' + esc(t('pass.testOn')) + '</p>' : '');
+    if (!isProdBuild()) {
+      h += '<div class="test-row">' +
+        '<div class="tr-txt"><b>🧪 ' + esc(t('pass.testToggle')) + '</b><span>' + esc(t('pass.testDesc')) + '</span></div>' +
+        '<button type="button" class="switch' + (test ? ' on' : '') + '" role="switch" aria-checked="' + (test ? 'true' : 'false') + '" aria-label="' + esc(t('pass.testToggle')) + '" data-act="toggleTest"><span></span></button>' +
+        '</div>' +
+        (test ? '<p class="test-on">' + esc(t('pass.testOn')) + '</p>' : '');
+    }
 
     h += '<h2 class="sec-title">✈️ ' + esc(t('pass.affiliateTitle')) + '</h2>' +
       '<div class="aff-card">' +

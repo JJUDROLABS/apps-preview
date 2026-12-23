@@ -11,6 +11,8 @@
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236366f1'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%23fff'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/styles.css" />
+<script src="./config.js"></script>
+<script src="../store-assets/build-mode.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#studio" data-i18n="skip">본문으로 건너뛰기</a>
@@ -261,14 +263,14 @@
           <button type="button" class="seg active" data-billing="monthly" data-i18n="pricing.monthly"></button>
           <button type="button" class="seg" data-billing="annual" data-i18n="pricing.annual"></button>
         </div>
-        <label class="switch">
+        <label class="switch" data-build-preview-only>
           <input type="checkbox" id="testMode" checked />
           <span class="slider"></span>
           <span data-i18n="pricing.testMode"></span>
         </label>
       </div>
 
-      <div class="test-plan" id="testPlanRow">
+      <div class="test-plan" id="testPlanRow" data-build-preview-only>
         <div class="tp-txt"><b data-i18n="gate.testPlan"></b><span data-i18n="gate.testPlanDesc"></span></div>
         <div class="seg-toggle" role="group" id="planSeg" aria-label="Free / Pro test">
           <button type="button" class="seg-btn on" data-plan-set="free" id="planFreeBtn">Free</button>
@@ -280,7 +282,7 @@
 
       <div class="intro-banner" id="introBanner"></div>
       <div class="plans" id="plans"></div>
-      <p class="note center" data-i18n="pricing.testHint"></p>
+      <p class="note center" data-i18n="pricing.testHint" data-build-preview-only></p>
     </div>
   </section>
 

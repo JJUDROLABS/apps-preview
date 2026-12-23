@@ -5,6 +5,9 @@
   var G = window.AIBIT_GAMES, E = window.AIBIT_EMU;
   var EMOJI = G.EMOJI;
 
+  /* build-mode switch: config.js / ?mode=production 에서는 테스트 UI를 숨깁니다 */
+  function isProdBuild() { return String(window.JJUDRO_BUILD_MODE || '').toLowerCase() === 'production'; }
+
   var SEEDS = [
     { id: 's1', engine: 'dodge', theme: 'neon', speed: 1.0, objMul: 1.0, difficulty: 2, reward: 6, pattern: 'wave', nameKey: 'game.seed1.name', descKey: 'game.seed1.desc', promptKey: 'game.seed1.prompt', creator: 'RetroWolf', base: { day: [1280, 96], week: [7420, 512], month: [28400, 1870] } },
     { id: 's2', engine: 'shooter', theme: 'space', speed: 1.0, objMul: 1.0, difficulty: 2, reward: 6, pattern: 'drift', nameKey: 'game.seed5.name', descKey: 'game.seed5.desc', promptKey: 'game.seed5.prompt', creator: 'ArcadeOwl', base: { day: [1100, 88], week: [6100, 430], month: [22100, 1520] } },
@@ -596,7 +599,7 @@
     html += '<section class="card sound-row"><span>🔊 ' + esc(t('pro.sound')) + '</span><button type="button" class="toggle-btn' + (state.sound ? ' on' : '') + '" id="soundToggle" role="switch" aria-checked="' + (state.sound) + '">' + (state.sound ? esc(t('common.soundOn')) : esc(t('common.soundOff'))) + '</button></section>';
 
     if (pro) {
-      html += '<section class="card pro-card active"><div class="pro-top"><span class="pro-crown">👑</span><span class="pro-name">' + esc(t('pro.name')) + '</span></div><h3>' + esc(t('pro.active')) + '</h3><p>' + esc(t('pro.activeBody')) + '</p><ul class="benefit-list">' + ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].map(function (k) { return '<li>✔ ' + esc(t('pro.' + k)) + '</li>'; }).join('') + '</ul><button type="button" class="btn btn-ghost btn-block" id="cancelPro">' + esc(t('pro.cancel')) + '</button><div class="notice">⚠️ ' + esc(t('notice.pro.b')) + '</div></section>';
+      html += '<section class="card pro-card active"><div class="pro-top"><span class="pro-crown">👑</span><span class="pro-name">' + esc(t('pro.name')) + '</span></div><h3>' + esc(t('pro.active')) + '</h3><p>' + esc(t('pro.activeBody')) + '</p><ul class="benefit-list">' + ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].map(function (k) { return '<li>✔ ' + esc(t('pro.' + k)) + '</li>'; }).join('') + '</ul>' + (isProdBuild() ? '' : '<button type="button" class="btn btn-ghost btn-block" id="cancelPro">' + esc(t('pro.cancel')) + '</button>') + (isProdBuild() ? '' : '<div class="notice">⚠️ ' + esc(t('notice.pro.b')) + '</div>') + '</section>';
     } else {
       html += '<section class="card pro-card"><div class="pro-top"><span class="pro-crown">👑</span><span class="pro-name">' + esc(t('pro.name')) + '</span><span class="save-badge">' + esc(t('pro.save')) + '</span></div>' +
         '<div class="discount-line">🎉 ' + esc(t('pro.discount')) + '</div>' +
@@ -604,11 +607,13 @@
         '<ul class="benefit-list">' + ['b1', 'b2', 'b3', 'b4', 'b5', 'b6'].map(function (k) { return '<li>✔ ' + esc(t('pro.' + k)) + '</li>'; }).join('') + '</ul>' +
         '<button type="button" class="btn btn-primary btn-lg btn-block" id="proBuyBtn">👑 ' + esc(t('pro.cta')) + '</button>' +
         '<button type="button" class="btn btn-ghost btn-block" id="proRestoreBtn">' + esc(t('pro.restore')) + '</button>' +
-        '<div class="notice">⚠️ ' + esc(t('notice.pro.b')) + '</div></section>';
+        (isProdBuild() ? '' : '<div class="notice">⚠️ ' + esc(t('notice.pro.b')) + '</div>') + '</section>';
     }
-    html += '<section class="card test-card"><div class="test-row"><div><b>' + esc(t('pro.testTitle')) + '</b><small>' + esc(t('pro.testBody')) + '</small></div>' +
-      '<button type="button" class="switch' + (pro ? ' on' : '') + '" id="proTestToggle" role="switch" aria-checked="' + pro + '" aria-label="' + esc(t('pro.ariaToggle')) + '"><span class="switch-knob"></span></button></div>' +
-      '<div class="test-note">🧪 ' + esc(t('pro.testNote')) + '</div></section>';
+    if (!isProdBuild()) {
+      html += '<section class="card test-card"><div class="test-row"><div><b>' + esc(t('pro.testTitle')) + '</b><small>' + esc(t('pro.testBody')) + '</small></div>' +
+        '<button type="button" class="switch' + (pro ? ' on' : '') + '" id="proTestToggle" role="switch" aria-checked="' + pro + '" aria-label="' + esc(t('pro.ariaToggle')) + '"><span class="switch-knob"></span></button></div>' +
+        '<div class="test-note">🧪 ' + esc(t('pro.testNote')) + '</div></section>';
+    }
     html += '<section class="card cmp-card"><h3>⚖️ ' + esc(t('pro.cmpTitle')) + '</h3>' + cmpTableHtml() + '</section>';
     html += roadmapHtml();
 
@@ -620,7 +625,7 @@
     var st = root.querySelector('#soundToggle');
     if (st) st.addEventListener('click', function () { state.sound = !state.sound; BT.save(); BT.sfx('click'); render(); });
     var pb = root.querySelector('#proBuyBtn'); if (pb) pb.addEventListener('click', function () { openProPurchaseModal('pro'); });
-    var pr = root.querySelector('#proRestoreBtn'); if (pr) pr.addEventListener('click', function () { window.PlayBillingBridge.restore().then(function () { BT.toast(t('pro.restored')); }); });
+    var pr = root.querySelector('#proRestoreBtn'); if (pr) pr.addEventListener('click', function () { window.PlayBillingBridge.restore().then(function () { BT.toast(t(isProdBuild() ? 'pro.restoredReal' : 'pro.restored')); }); });
     var cp = root.querySelector('#cancelPro'); if (cp) cp.addEventListener('click', function () { state.pro = false; BT.save(); BT.toast(t('pro.cancel')); render(); });
     var pt = root.querySelector('#proTestToggle');
     if (pt) pt.addEventListener('click', function () { state.pro = !state.pro; BT.save(); BT.sfx('unlock'); BT.toast(state.pro ? t('pro.statusPro') : t('pro.statusFree')); render(); });
@@ -640,18 +645,21 @@
 
   function openProPurchaseModal(from) {
     var p = BT.priceInfo();
+    var prodBuild = isProdBuild();
+    var buyLine = t('pro.buyBody', { price: p.monthly });
+    if (prodBuild) buyLine = buyLine.split('\n')[0]; /* production: 테스트 문구 줄은 제외 */
     var m = BT.modal({
       title: t('pro.buyTitle'), id: 'proBuyModal',
       body: '<div class="buy-box"><div class="killer-banner"><b>💡 ' + esc(t('pro.killer', { price: p.monthly })) + '</b><small>' + esc(t('pro.killerSub')) + '</small></div>' +
         '<div class="buy-prod">👑 ' + esc(t('pro.name')) + '</div>' +
         '<div class="buy-price"><s>' + esc(t('pro.original', { price: p.monthly })) + '</s> <b>' + esc(t('pro.first2', { price: p.first })) + '</b></div>' +
-        '<p>' + esc(t('pro.buyBody', { price: p.monthly })).replace(/\n/g, '<br>') + '</p>' +
-        '<div class="notice">⚠️ ' + esc(t('notice.pro.b')) + '</div></div>',
+        '<p>' + esc(buyLine).replace(/\n/g, '<br>') + '</p>' +
+        (isProdBuild() ? '' : '<div class="notice">⚠️ ' + esc(t('notice.pro.b')) + '</div>') + '</div>',
       buttons: [
-        { label: '👑 ' + t('pro.buyOk'), kind: 'primary', testid: 'proBuyOk', onClick: function (close) {
+        { label: '👑 ' + (prodBuild ? t('pro.cta') : t('pro.buyOk')), kind: 'primary', testid: 'proBuyOk', onClick: function (close) {
             close();
             window.PlayBillingBridge.purchase('aibit_pro_monthly').then(function (r) {
-              if (r && r.ok) { state.pro = true; BT.save(); BT.sfx('unlock'); BT.toast(t('pro.buyDone')); rerenderKeepScroll(); }
+              if (r && r.ok) { state.pro = true; BT.save(); BT.sfx('unlock'); BT.toast(t(prodBuild ? 'pro.buyDoneReal' : 'pro.buyDone')); rerenderKeepScroll(); }
             });
           } },
         { label: t('common.cancel'), kind: 'ghost' }

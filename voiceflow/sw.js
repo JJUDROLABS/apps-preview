@@ -1,5 +1,5 @@
 /* VoiceFlow service worker — offline-first app shell */
-const CACHE = 'voiceflow-v1.0.0';
+const CACHE = 'voiceflow-v1.0.1';
 const ASSETS = [
   './', './index.html', './style.css', './core.js', './app.js', './manifest.webmanifest',
   './locales/ko.js', './locales/en.js', './locales/ja.js', './locales/zh-CN.js', './locales/zh-TW.js',

@@ -6,6 +6,10 @@
 (function () {
   'use strict';
 
+  /* build-mode switch: config.js / ?mode=production 에서는 테스트 UI를 숨깁니다 */
+  function isProdBuild() { return String(window.JJUDRO_BUILD_MODE || '').toLowerCase() === 'production'; }
+
+
   var APP = window.APP_CONFIG;
   var FREE_ORGANIZE_LIMIT = 3;
   var REC_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', 'zh-CN': 'zh-CN', 'zh-TW': 'zh-TW', es: 'es-ES', de: 'de-DE', fr: 'fr-FR', pt: 'pt-BR', vi: 'vi-VN' };
@@ -611,11 +615,13 @@
 
   /* ---------------- paywall ---------------- */
   function openPaywall() {
-    var test = Billing.isTestMode();
+    var test = !isProdBuild() && Billing.isTestMode();
     var feats = ['pay.f1', 'pay.f2', 'pay.f3', 'pay.f4', 'pay.f5'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('');
-    var note = test
-      ? '<div class="note test">🧪 ' + esc(t('pay.testNote')) + '</div>'
-      : '<div class="note">' + esc(t('pay.unavailable')) + '</div><button type="button" class="btn ghost" id="pwTest">' + esc(t('pay.enableTest')) + '</button>';
+    var note = isProdBuild()
+      ? ''
+      : (test
+        ? '<div class="note test">🧪 ' + esc(t('pay.testNote')) + '</div>'
+        : '<div class="note">' + esc(t('pay.unavailable')) + '</div><button type="button" class="btn ghost" id="pwTest">' + esc(t('pay.enableTest')) + '</button>');
     var intro = introPriceText(), reg = priceText();
     var html = '<div class="pay-hero">' +
         '<div class="pay-badge">✦ ' + esc(t('c.pro')) + ' · ' + esc(t('pay.monthly')) + '</div>' +
@@ -626,7 +632,7 @@
       '<ul class="pay-list">' + feats + '</ul>' +
       compareTableHTML() +
       '<button type="button" class="btn primary big" id="pwBuy">' + esc(t('pay.ctaIntro', { price: intro })) + '</button>' +
-      '<button type="button" class="btn ghost" id="pwTestToggle">🧪 ' + esc(t('test.payBtn')) + '</button>' +
+      (isProdBuild() ? '' : '<button type="button" class="btn ghost" id="pwTestToggle">🧪 ' + esc(t('test.payBtn')) + '</button>') +
       '<button type="button" class="btn ghost" id="pwRestore">' + esc(t('pay.restore')) + '</button>' + note +
       '<div class="pay-fine">' + esc(t('pay.cancelAnytime')) + '<br>' + esc(t('pay.freeIncludes')) + '</div>';
     openSheet({
@@ -931,7 +937,7 @@
 
   function viewMore() {
     var pro = state.pro;
-    var test = Billing.isTestMode();
+    var test = !isProdBuild() && Billing.isTestMode();
     var s = state.settings;
     return '<section class="view" id="view-more">' +
       '<h1 class="view-title">' + esc(t('more.title')) + '</h1>' +
@@ -963,11 +969,12 @@
       '</div>' +
       '<h2 class="sec-title">' + esc(t('more.billing')) + '</h2>' +
       '<div class="glass list-card">' +
+        (isProdBuild() ? '' :
         testPlanRow() +
         '<div class="list-row" style="cursor:default">' +
           '<span class="lr-ico">🧪</span><span class="lr-txt"><span class="lr-t">' + esc(t('c.testMode')) + (test ? ' <span class="badge prio">' + esc(t('more.testBadge')) + '</span>' : '') + '</span><span class="lr-s">' + esc(t('c.testModeDesc')) + '</span></span>' +
           '<button type="button" class="switch' + (test ? ' on' : '') + '" role="switch" aria-checked="' + (test ? 'true' : 'false') + '" aria-label="' + esc(t('c.testMode')) + '" data-act="toggleTest"><span></span></button>' +
-        '</div>' +
+        '</div>') +
       '</div>' +
       '<div class="about">' + esc(t('more.aboutText')) + '</div>' +
     '</section>';

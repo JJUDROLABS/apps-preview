@@ -2,6 +2,9 @@
 (function () {
   "use strict";
 
+  /* build-mode switch: config.js / ?mode=production 에서는 테스트 UI를 숨깁니다 */
+  function isProdBuild() { return String(window.JJUDRO_BUILD_MODE || "").toLowerCase() === "production"; }
+
   var I18N = Object.assign({}, window.AP_I18N_A || {}, window.AP_I18N_B || {});
   var TPL = Object.assign({}, window.AP_TEMPLATES_A || {}, window.AP_TEMPLATES_B || {});
   var LANGS = ["ko", "en", "ja", "zh-CN", "zh-TW", "es", "de", "fr", "pt", "vi"];
@@ -33,7 +36,7 @@
     length: 45,
     keyword: "",
     billing: "monthly",
-    testMode: true,
+    testMode: !isProdBuild(),
     size: 1080,
     theme: "a",
     result: null,
@@ -1100,9 +1103,11 @@
         renderPlans();
       });
     });
-    $("#testMode").addEventListener("change", function (e) {
-      state.testMode = e.target.checked;
-    });
+    var tmBox = $("#testMode");
+    if (tmBox) {
+      tmBox.checked = state.testMode;
+      tmBox.addEventListener("change", function (e) { state.testMode = e.target.checked; });
+    }
 
     $$("[data-legal]").forEach(function (btn) {
       btn.addEventListener("click", function () { openLegal(btn.getAttribute("data-legal")); });
