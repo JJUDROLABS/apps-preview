@@ -1,5 +1,5 @@
 /* AIBIT service worker — offline-first app shell */
-const CACHE = 'aibit-v1.4.0';
+const CACHE = 'aibit-v1.5.0';
 const ASSETS = [
   './', './index.html', './style.css', './core.js', './games.js', './emu.js', './app.js', './manifest.webmanifest',
   './locales/ko.js', './locales/en.js', './locales/ja.js', './locales/zh-CN.js',
