@@ -8,6 +8,113 @@
   /* build-mode switch: config.js / ?mode=production 에서는 테스트 UI를 숨깁니다 */
   function isProdBuild() { return String(window.JJUDRO_BUILD_MODE || '').toLowerCase() === 'production'; }
 
+  /* ---------- v1.6: app-wide theme (dark / light) + Delta-style 9-console handheld skins ---------- */
+  var THEME_KEY = 'uiTheme';
+  var SKIN_KEY = 'emuSkin';
+  var SKINS = [
+    { id: 'classic', pro: false, labelKey: 'emu.skin.classic' },
+    { id: 'gray',    pro: false, labelKey: 'emu.skin.gray' },
+    { id: 'pink',    pro: true,  labelKey: 'emu.skin.pink' },
+    { id: 'purple',  pro: true,  labelKey: 'emu.skin.purple' },
+    { id: 'cyber',   pro: true,  labelKey: 'emu.skin.cyber' }
+  ];
+  var SKIN_MAP = {};
+  SKINS.forEach(function (s) { SKIN_MAP[s.id] = s; });
+  var DEVICE_TAG = { gb: 'DOT MATRIX · 8-BIT', gbc: 'COLOR · 8-BIT', nes: '8-BIT HOME', md: '16-BIT ARCADE', gba: 'ADVANCE · 32-BIT', sfc: 'SUPER · 16-BIT', nds: 'DUAL SCREEN', n64: '64-BIT · ANALOG', ps1: 'DUALSHOCK · 32-BIT' };
+
+  function curTheme() {
+    var th = null;
+    try { th = document.documentElement.getAttribute('data-theme'); } catch (e) { }
+    if (th !== 'light' && th !== 'dark') th = state.uiTheme === 'light' ? 'light' : 'dark';
+    return th;
+  }
+  function applyTheme(th, silent) {
+    th = th === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', th);
+    state.uiTheme = th;
+    try { localStorage.setItem(THEME_KEY, th); } catch (e) { }
+    var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', th === 'light' ? '#F4F6FA' : '#0b0f1e');
+    if (!silent) BT.save();
+    updateThemeButtons();
+  }
+  function updateThemeButtons() {
+    var th = curTheme();
+    var lbl = t('theme.toggleAria');
+    BT.$$('[data-theme-toggle]').forEach(function (b) {
+      b.setAttribute('aria-label', lbl); b.setAttribute('title', lbl);
+      var ic = b.querySelector('.theme-ico'); if (ic) ic.textContent = th === 'light' ? '🌙' : '☀️';
+    });
+    BT.$$('[data-set-theme]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-set-theme') === th); });
+    BT.$$('.theme-now').forEach(function (n) { n.textContent = t('theme.current', { name: t('theme.' + th) }); });
+  }
+  function toggleTheme() {
+    applyTheme(curTheme() === 'light' ? 'dark' : 'light');
+    BT.sfx('click');
+    if (!ES) BT.toast(t('theme.saved', { name: t('theme.' + curTheme()) }));
+  }
+  function curEmuSkin() {
+    var id = state.emuSkin;
+    if (!SKIN_MAP[id]) { try { id = localStorage.getItem(SKIN_KEY); } catch (e) { id = null; } }
+    if (!SKIN_MAP[id]) id = 'classic';
+    if (SKIN_MAP[id].pro && !state.pro) id = 'classic';
+    return id;
+  }
+  function applySkinUI() {
+    var id = curEmuSkin();
+    var dev = document.getElementById('emuDevice'); if (dev) dev.setAttribute('data-skin', id);
+    var sc = document.getElementById('emuScreen'); if (sc) sc.setAttribute('data-skin', id);
+    var chip = document.getElementById('stSkin'); if (chip) chip.textContent = '🎨 ' + t(SKIN_MAP[id].labelKey);
+    BT.$$('.skin-card[data-skin]').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-skin') === id); });
+    BT.$$('[data-cskin]').forEach(function (c) { c.classList.toggle('skin-on', c.getAttribute('data-cskin') === id); });
+  }
+  function setEmuSkin(id) {
+    if (!SKIN_MAP[id]) return false;
+    if (SKIN_MAP[id].pro && !state.pro) return false;
+    state.emuSkin = id; BT.save();
+    try { localStorage.setItem(SKIN_KEY, id); } catch (e) { }
+    applySkinUI();
+    return true;
+  }
+  function skinCardsHtml() {
+    var cur = curEmuSkin();
+    return SKINS.map(function (s) {
+      var locked = s.pro && !state.pro, active = cur === s.id;
+      return '<button type="button" class="skin-card skin-' + s.id + (active ? ' active' : '') + (locked ? ' locked' : '') + '" data-skin="' + s.id + '" data-testid="skinCard-' + s.id + '" aria-label="' + esc(t(s.labelKey)) + '">' +
+        '<span class="skin-swatch"><span class="sw-screen"></span><span class="sw-dpad"></span><span class="sw-btn"></span><span class="sw-btn"></span></span>' +
+        '<span class="skin-meta"><b>' + esc(t(s.labelKey)) + '</b><span class="mini-badge ' + (s.pro ? 'pro' : 'trial') + '">' + esc(s.pro ? '👑 ' + t('emu.skin.pro') : t('emu.skin.free')) + '</span></span>' +
+        '</button>';
+    }).join('');
+  }
+  function tryPickSkin(id) {
+    if (!SKIN_MAP[id]) return;
+    if (SKIN_MAP[id].pro && !state.pro) { BT.sfx('click'); BT.toast(t('emu.skin.proToast', { name: t(SKIN_MAP[id].labelKey) })); openProPurchaseModal('emu'); return; }
+    if (setEmuSkin(id)) { BT.sfx('unlock'); BT.toast(t('emu.skin.saved', { name: t(SKIN_MAP[id].labelKey) })); }
+  }
+  function bindSkinCards(root) {
+    root.querySelectorAll('.skin-card[data-skin]').forEach(function (c) {
+      c.addEventListener('click', function () { tryPickSkin(c.getAttribute('data-skin')); });
+    });
+  }
+  function openSkinModal() {
+    var body = '<p class="sub">' + esc(t('emu.skin.sub')) + '</p><div class="skin-grid" id="skinGrid">' + skinCardsHtml() + '</div>' +
+      (state.pro ? '' : '<div class="notice notice-soft">👑 ' + esc(t('emu.skin.proNote')) + '</div>');
+    var m = BT.modal({ title: '🎨 ' + t('emu.skin.title'), body: body, id: 'skinModal', cls: 'skin-modal', buttons: [{ label: t('common.close'), kind: 'ghost' }] });
+    bindSkinCards(m.card);
+    return m;
+  }
+  function skinChipsHtml() {
+    var cur = curEmuSkin();
+    return SKINS.map(function (s) {
+      var locked = s.pro && !state.pro;
+      return '<button type="button" class="chip' + (cur === s.id ? ' skin-on' : '') + (locked ? ' locked' : '') + '" data-cskin="' + s.id + '" data-testid="skinChip-' + s.id + '">' + esc(t(s.labelKey)) + (locked ? ' 🔒' : '') + '</button>';
+    }).join('');
+  }
+  function bindSkinChips(root) {
+    root.querySelectorAll('[data-cskin]').forEach(function (c) {
+      c.addEventListener('click', function () { tryPickSkin(c.getAttribute('data-cskin')); });
+    });
+  }
+
   var SEEDS = [
     { id: 's1', engine: 'dodge', theme: 'neon', speed: 1.0, objMul: 1.0, difficulty: 2, reward: 6, pattern: 'wave', nameKey: 'game.seed1.name', descKey: 'game.seed1.desc', promptKey: 'game.seed1.prompt', creator: 'RetroWolf', base: { day: [1280, 96], week: [7420, 512], month: [28400, 1870] } },
     { id: 's2', engine: 'shooter', theme: 'space', speed: 1.0, objMul: 1.0, difficulty: 2, reward: 6, pattern: 'drift', nameKey: 'game.seed5.name', descKey: 'game.seed5.desc', promptKey: 'game.seed5.prompt', creator: 'ArcadeOwl', base: { day: [1100, 88], week: [6100, 430], month: [22100, 1520] } },
@@ -171,6 +278,7 @@
     }
     main.scrollTop = 0;
     window.scrollTo(0, 0);
+    updateThemeButtons();
   }
   function rerenderKeepScroll() {
     var main = document.getElementById('main'); var top = main ? main.scrollTop : 0;
@@ -572,13 +680,39 @@
       '<button type="button" class="seg' + (ui.moreView === 'friends' ? ' active' : '') + '" data-mview="friends">👥 ' + esc(t('more.friends')) + '</button>' +
       '<button type="button" class="seg' + (ui.moreView === 'pro' ? ' active' : '') + '" data-mview="pro">🪙 ' + esc(t('more.pro')) + '</button>' +
       '<button type="button" class="seg' + (ui.moreView === 'guide' ? ' active' : '') + '" data-mview="guide">📢 ' + esc(t('more.guide')) + '</button>' +
+      '<button type="button" class="seg' + (ui.moreView === 'settings' ? ' active' : '') + '" data-mview="settings" aria-label="' + esc(t('more.settings')) + '" title="' + esc(t('more.settings')) + '">⚙️</button>' +
       '</div><div id="moreBody"></div>';
     main.innerHTML = html;
     main.querySelectorAll('[data-mview]').forEach(function (b) { b.addEventListener('click', function () { ui.moreView = b.getAttribute('data-mview'); BT.sfx('click'); render(); }); });
     var body = main.querySelector('#moreBody');
     if (ui.moreView === 'friends') renderFriends(body);
     else if (ui.moreView === 'pro') renderPro(body);
+    else if (ui.moreView === 'settings') renderSettings(body);
     else renderGuide(body);
+  }
+
+  function renderSettings(root) {
+    var th = curTheme();
+    var html = '<div class="view-head"><div><h2>⚙️ ' + esc(t('more.settings')) + '</h2><p class="sub">' + esc(t('theme.sub')) + '</p></div></div>' +
+      '<section class="card theme-card"><h3>🌗 ' + esc(t('theme.title')) + '</h3>' +
+      '<div class="theme-seg" role="group" aria-label="' + esc(t('theme.title')) + '">' +
+      '<button type="button" class="seg' + (th === 'dark' ? ' active' : '') + '" data-set-theme="dark" data-testid="themeDark">🌙 ' + esc(t('theme.dark')) + '</button>' +
+      '<button type="button" class="seg' + (th === 'light' ? ' active' : '') + '" data-set-theme="light" data-testid="themeLight">☀️ ' + esc(t('theme.light')) + '</button>' +
+      '</div><div class="theme-now">' + esc(t('theme.current', { name: t('theme.' + th) })) + '</div></section>' +
+      '<section class="card"><h3>🎨 ' + esc(t('emu.skin.title')) + '</h3><p class="sub">' + esc(t('emu.skin.sub')) + '</p>' +
+      '<div class="skin-grid" id="settingsSkinGrid">' + skinCardsHtml() + '</div>' +
+      (state.pro ? '' : '<div class="notice notice-soft">👑 ' + esc(t('emu.skin.proNote')) + '</div>') + '</section>' +
+      '<section class="card"><p class="sub">' + esc(t('emu.skin.autoSave')) + '</p></section>';
+    root.innerHTML = html;
+    root.querySelectorAll('[data-set-theme]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var th2 = b.getAttribute('data-set-theme');
+        applyTheme(th2); BT.sfx('click'); BT.toast(t('theme.saved', { name: t('theme.' + th2) }));
+        root.querySelectorAll('[data-set-theme]').forEach(function (x) { x.classList.toggle('active', x.getAttribute('data-set-theme') === th2); });
+        var nw = root.querySelector('.theme-now'); if (nw) nw.textContent = t('theme.current', { name: t('theme.' + th2) });
+      });
+    });
+    bindSkinCards(root);
   }
 
   function renderFriends(root) {
@@ -1067,12 +1201,16 @@
           return '<button type="button" class="chip' + (curConsole === id ? ' active' : '') + '" data-cconsole="' + id + '">' + esc(CONSOLES[id].short) + '</button>';
         }).join('') + '</div></div>';
     }
+    function skinRowHtml() {
+      if (ctx.kind !== 'emu') return '';
+      return '<div class="ctrl-field"><div class="ctrl-label">🎨 ' + esc(t('emu.skin.title')) + '</div><div class="skin-row" id="ctrlSkins">' + skinChipsHtml() + '</div></div>';
+    }
     function seg(attr, val, label, active, testid) {
       return '<button type="button" class="seg' + (active ? ' active' : '') + '" data-' + attr + '="' + val + '"' + (testid ? ' data-testid="' + testid + '"' : '') + '>' + esc(label) + '</button>';
     }
     function bodyInner(c) {
       return '<div class="ctrl-preview" id="ctrlPreview">' + previewInner(c) + '</div>' +
-        consoleRowHtml() +
+        consoleRowHtml() + skinRowHtml() +
         '<div class="ctrl-field"><div class="ctrl-label">' + esc(t('ctrl.mode')) + '</div><div class="seg-tabs wrap" id="ctrlModes">' +
         seg('mode', 'dpad', t('ctrl.mode.dpad'), c.mode === 'dpad', 'ctrlModeDpad') + seg('mode', 'bigbtn', t('ctrl.mode.bigbtn'), c.mode === 'bigbtn', 'ctrlModeBig') + seg('mode', 'swipe', t('ctrl.mode.swipe'), c.mode === 'swipe', 'ctrlModeSwipe') + '</div></div>' +
         '<div class="ctrl-field"><div class="ctrl-label">' + esc(t('ctrl.hand')) + '</div><div class="seg-tabs" id="ctrlHands">' +
@@ -1109,6 +1247,7 @@
       var hb = m.card.querySelector('#ctrlHaptics'); if (hb) { hb.classList.toggle('on', cur.haptics); hb.textContent = cur.haptics ? t('ctrl.on') : t('ctrl.off'); hb.setAttribute('aria-checked', cur.haptics); }
     }
     function bind() {
+      bindSkinChips(m.card);
       m.card.querySelectorAll('[data-cconsole]').forEach(function (b) {
         b.addEventListener('click', function () {
           var id = b.getAttribute('data-cconsole'); if (!CONSOLES[id]) return;
@@ -1448,6 +1587,7 @@
     var sp = el.querySelector('#stSpeed'); if (sp) sp.textContent = '⏩ ' + ES.speed + '×';
     var fl = el.querySelector('#stFilter'); if (fl) fl.textContent = '📺 ' + t('emu.filter.' + ES.filter);
     var sl = el.querySelector('#stSlot'); if (sl) sl.textContent = '💾 ' + ES.slot;
+    var sk = el.querySelector('#stSkin'); if (sk) sk.textContent = '🎨 ' + t(SKIN_MAP[curEmuSkin()].labelKey);
   }
   function emuSetSpeed(x) {
     if (!ES) return;
@@ -1485,15 +1625,23 @@
     var el = document.createElement('div'); el.className = 'emu-screen'; el.id = 'emuScreen';
     var filter = state.emuFilter || 'default';
     if (!state.pro && filter !== 'default' && !(filter === 'crt' && state.emuTrial.crt)) filter = 'default';
+    var skin0 = curEmuSkin(), theme0 = curTheme();
+    el.setAttribute('data-skin', skin0);
     el.innerHTML = '<div class="gs-top"><button type="button" class="icon-btn" id="emuBack" aria-label="' + esc(t('common.exit')) + '">✕</button>' +
       '<div class="gs-title"><b id="emuTitle">' + esc(t(cart.nameKey)) + '</b><small id="emuSub">' + esc(t(cd.nameKey)) + ' · ' + esc(t(cd.extKey)) + ' · 160×144</small></div>' +
+      '<button type="button" class="icon-btn theme-btn" id="emuThemeBtn" data-theme-toggle data-testid="emuThemeBtn" aria-label="' + esc(t('theme.toggleAria')) + '"><span class="theme-ico">' + (theme0 === 'light' ? '🌙' : '☀️') + '</span></button>' +
+      '<button type="button" class="icon-btn" id="emuSkinBtn" data-testid="emuSkinBtn" aria-label="' + esc(t('emu.skin.customize')) + '">🎨</button>' +
       '<button type="button" class="icon-btn" id="emuKeys" aria-label="' + esc(t('ctrl.open')) + '">⚙️</button></div>' +
-      '<div class="emu-status"><span class="st-chip" id="stSlot">💾 1</span><span class="st-chip" id="stSpeed">⏩ 1×</span><span class="st-chip" id="stFilter">📺</span><span class="st-chip" id="stCheat">🧪 0</span><span class="st-chip st-score" id="stScore">🏆 0</span></div>' +
+      '<div class="emu-status"><span class="st-chip" id="stSlot">💾 1</span><span class="st-chip" id="stSpeed">⏩ 1×</span><span class="st-chip" id="stFilter">📺</span><span class="st-chip" id="stCheat">🧪 0</span><span class="st-chip st-score" id="stScore">🏆 0</span><span class="st-chip" id="stSkin" data-testid="stSkin">🎨 ' + esc(t(SKIN_MAP[skin0].labelKey)) + '</span></div>' +
+      '<div class="emu-device" id="emuDevice" data-console="' + cid + '" data-skin="' + skin0 + '">' +
+      '<div class="emu-device-head"><span class="emu-power-led"></span><span class="emu-brand">AIBIT</span><span class="emu-device-sub" id="emuDeviceSub">' + esc(cd.short + ' · ' + (DEVICE_TAG[cid] || '')) + '</span></div>' +
       '<div class="emu-stage filter-' + filter + (cd.dual ? ' dual' : '') + '" id="emuStage">' +
       '<span class="nds-label nds-top-label" id="ndsTopLabel"' + (cd.dual ? '' : ' hidden') + '>' + esc(t('emu.nds.top')) + '</span>' +
       '<div class="emu-bezel"><canvas id="emuCanvas" width="160" height="144"></canvas></div>' +
       '<div class="nds-touch" id="ndsTouch"' + (cd.dual ? '' : ' hidden') + '><span class="nds-label">' + esc(t('emu.nds.bottom')) + '</span><span class="nds-touch-hint" id="ndsTouchHint">' + esc(t('emu.nds.touch')) + '</span></div>' +
       '<div class="gs-over" id="emuOver" hidden></div></div>' +
+      '<div class="gs-ctrl-wrap" id="emuCtrlWrap"><div class="gs-ctrl" id="emuCtrl"></div></div>' +
+      '</div>' +
       '<div class="emu-tools">' +
       '<button type="button" data-tool="saves" data-testid="emuToolSaves"><span>💾</span><small>' + esc(t('emu.screen.saves')) + '</small></button>' +
       '<button type="button" data-tool="speed" data-testid="emuToolSpeed"><span>⏩</span><small>1×</small></button>' +
@@ -1501,7 +1649,6 @@
       '<button type="button" data-tool="cheat" data-testid="emuToolCheat"><span>🧪</span><small>' + esc(t('emu.screen.cheats')) + '</small></button>' +
       '<button type="button" data-tool="rewind" data-testid="emuToolRewind"><span>↺</span><small>' + esc(t('emu.screen.rewind')) + '</small></button>' +
       '</div>' +
-      '<div class="gs-ctrl-wrap" id="emuCtrlWrap"><div class="gs-ctrl" id="emuCtrl"></div></div>' +
       '<div class="gs-hint" id="emuHint"></div>';
     document.body.appendChild(el); document.body.classList.add('locked');
     var canvas = el.querySelector('#emuCanvas');
@@ -1541,6 +1688,15 @@
       var cidNow = ES ? ES.console : cid;
       ctrl.innerHTML = controlsMarkup('emu', c, cidNow);
       bindControls(ctrl, function (k, down) { emuHandleKey(k, down); }, c);
+      /* v1.6: Delta-style bottom pill row — MENU · SELECT · START */
+      var sysRow = ctrl.querySelector('.emu-system');
+      if (sysRow) {
+        var mb = document.createElement('button');
+        mb.type = 'button'; mb.className = 'ctrl-btn sys-btn emu-menu-btn'; mb.id = 'emuMenuBtn'; mb.setAttribute('data-testid', 'emuMenuBtn');
+        mb.setAttribute('aria-label', t('emu.skin.customize')); mb.textContent = t('emu.skin.menu');
+        mb.addEventListener('click', function () { BT.sfx('click'); openSkinModal(); });
+        sysRow.insertBefore(mb, sysRow.firstChild);
+      }
       var cdNow = CONSOLES[cidNow];
       el.querySelector('#emuHint').textContent = '🎮 ' + t(cdNow.nameKey) + ' · ' + t(cdNow.keysKey) + (cdNow.bios ? ' · ⚠️ ' + t('emu.support.bios.ps1') : '');
     }
@@ -1552,6 +1708,8 @@
       var stage = el.querySelector('#emuStage'); if (stage) stage.classList.toggle('dual', !!cd2.dual);
       var dt = el.querySelector('#ndsTouch'); if (dt) dt.hidden = !cd2.dual;
       var tl = el.querySelector('#ndsTopLabel'); if (tl) tl.hidden = !cd2.dual;
+      var dev = el.querySelector('#emuDevice'); if (dev) dev.setAttribute('data-console', newCid);
+      var dsub = el.querySelector('#emuDeviceSub'); if (dsub) dsub.textContent = cd2.short + ' · ' + (DEVICE_TAG[newCid] || '');
       updateCtrlBar();
       requestAnimationFrame(fitEmuCanvas); setTimeout(fitEmuCanvas, 40);
     }
@@ -1581,6 +1739,8 @@
     canvas.addEventListener('pointercancel', function () { activePtr = false; if (ES) { runtime.setKey('left', false); runtime.setKey('right', false); } });
 
     el.querySelector('#emuBack').addEventListener('click', function () { closeEmu(); });
+    el.querySelector('#emuThemeBtn').addEventListener('click', function () { toggleTheme(); });
+    el.querySelector('#emuSkinBtn').addEventListener('click', function () { BT.sfx('click'); openSkinModal(); });
     el.querySelector('#emuKeys').addEventListener('click', function () {
       openControlsModal(function () { if (ES) updateCtrlBar(); }, {
         kind: 'emu', console: ES.console,
@@ -1809,6 +1969,9 @@
   /* ---------- init ---------- */
   function init() {
     BT.i18n.set(BT.i18n.lang);
+    applyTheme(curTheme(), true); /* v1.6: sync data-theme + meta theme-color from localStorage['uiTheme'] */
+    var themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
     setSelectedConsole(curEmuConsole()); /* v1.5: normalise the registered console on every visit */
     var sel = document.getElementById('langSelect');
     sel.innerHTML = BT.LANGS.map(function (c) { return '<option value="' + c + '">' + esc(BT.LANG_LABELS[c]) + '</option>'; }).join('');
@@ -1834,7 +1997,9 @@
     openProPurchaseModal: openProPurchaseModal, computeTier: computeTier, sanitizeGameSpec: G.sanitizeGameSpec,
     parsePrompt: G.parsePrompt, openCheatModal: openCheatModal, S: function () { return GS; }, E: function () { return ES; },
     SEEDS: SEEDS, PROMPTS: PROMPTS, CONSOLES: CONSOLES, CONSOLE_IDS: CONSOLE_IDS, controlsMarkup: controlsMarkup,
-    selectedConsole: curEmuConsole, setSelectedConsole: setSelectedConsole
+    selectedConsole: curEmuConsole, setSelectedConsole: setSelectedConsole,
+    SKINS: SKINS, curEmuSkin: curEmuSkin, setEmuSkin: setEmuSkin, curTheme: curTheme, applyTheme: applyTheme, toggleTheme: toggleTheme,
+    openSkinModal: openSkinModal
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

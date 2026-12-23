@@ -43,7 +43,8 @@
       emuLib: [], emuSaves: {}, emuCheats: {}, emuCheatPresets: [],
       emuTrial: { date: tk, speed: false, crt: false, cheat: false },
       emuFilter: 'default', emuSpeed: 1, emuSlot: 1,
-      emuConsole: null, selectedConsole: null
+      emuConsole: null, selectedConsole: null,
+      uiTheme: 'dark', emuSkin: 'classic'
     };
   }
   function loadState() {
@@ -73,11 +74,16 @@
     /* v1.5: selectedConsole (auto-registered console + dedicated pad) — migrate from the older emuConsole field */
     if (typeof d.selectedConsole !== 'string' || !d.selectedConsole) d.selectedConsole = (typeof d.emuConsole === 'string' && d.emuConsole) ? d.emuConsole : null;
     if (typeof d.emuConsole !== 'string' || !d.emuConsole) d.emuConsole = d.selectedConsole;
+    /* v1.6: app-wide theme (dark/light) + Delta-style handheld skin — mirrored to localStorage['uiTheme'] / ['emuSkin'] */
+    try { var th = localStorage.getItem('uiTheme'); if (th === 'light' || th === 'dark') d.uiTheme = th; } catch (e) { }
+    if (d.uiTheme !== 'light' && d.uiTheme !== 'dark') d.uiTheme = 'dark';
+    try { var sk = localStorage.getItem('emuSkin'); if (typeof sk === 'string' && sk) d.emuSkin = sk; } catch (e) { }
+    if (typeof d.emuSkin !== 'string' || !d.emuSkin) d.emuSkin = 'classic';
     d.coins = Math.max(0, Math.round(Number(d.coins) || 0));
     return d;
   }
   var state = loadState();
-  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); if (state.uiTheme) localStorage.setItem('uiTheme', state.uiTheme); if (state.emuSkin) localStorage.setItem('emuSkin', state.emuSkin); } catch (e) { /* ignore */ } }
 
   /* ---------- i18n ---------- */
   var i18n = {
