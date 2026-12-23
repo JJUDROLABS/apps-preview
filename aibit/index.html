@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,6 +23,9 @@ var c=String(window.JJUDRO_BUILD_MODE||"").trim().toLowerCase();var mode=(q==="p
 window.JJUDRO_BUILD_MODE=mode;window.JJUDRO_BUILD={mode:mode,isProduction:function(){return mode==="production";},isPreview:function(){return mode!=="production";}};
 document.documentElement.setAttribute("data-build-mode",mode);var s=document.createElement("style");s.textContent='html[data-build-mode="production"] [data-build-preview-only]{display:none!important}html[data-build-mode="preview"] [data-build-production-only]{display:none!important}';document.head.appendChild(s);})();
 </script>
+<script>/* v1.6 theme bootstrap — restore saved uiTheme before first paint (no flash) */
+(function(){try{var t=localStorage.getItem("uiTheme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
 </head>
 <body>
 <div class="app-shell" id="app">
@@ -36,6 +39,7 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
       </div>
     </div>
     <div class="header-right">
+      <button type="button" class="icon-btn theme-btn" id="themeToggle" data-theme-toggle data-testid="themeToggle" aria-label="Theme"><span class="theme-ico">☀️</span></button>
       <button type="button" class="coin-pill" id="coinPill" data-i18n-aria="pro.balance" aria-label="coins">🪙 <span id="coinCount">0</span></button>
       <div class="lang-wrap">
         <svg class="lang-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>
