@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>앱 테스트 허브 — App Preview Hub</title>
-<meta name="description" content="출시 예정 앱 8종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio, K-Local Pass, AIBIT, ShortHook Studio. 결제 즉시 다운로드하는 Polar.sh 디지털 상품 스토어 6종(AIBIT Prompt Vault · Creator Kit 포함) 포함." />
+<meta name="description" content="출시 예정 앱 8종을 스마트폰에서 바로 열어보는 테스트 허브 — CareLog, VoiceFlow, BizPocket, TCG PackLog Pro, AutoPost Studio, K-Local Pass, AIBIT, ShortHook Studio. 결제 즉시 다운로드하는 Polar.sh 디지털 상품 스토어 8종(AIBIT · ShortHook Studio 포함) 포함." />
 <meta name="theme-color" content="#0f172a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -215,6 +215,9 @@
   .store-note { margin: 10px 4px 0; font-size: 11px; color: #64748b; }
   .store-note-aibit { margin-top: 6px; color: #94a3b8; line-height: 1.55; }
   .store-note-aibit strong { color: #cbd5e1; }
+  .store-note-shorthook { margin-top: 6px; color: #94a3b8; line-height: 1.55; }
+  .store-note-shorthook strong { color: #cbd5e1; }
+  .product-gallery.single { grid-template-columns: 1fr; }
   .store-link {
     display: inline-flex; align-items: center; gap: 5px;
     padding-top: 10px; border-top: 1px dashed var(--line);
@@ -470,6 +473,7 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
           </div>
           <a class="open" href="shorthook/">테스트 열기 →</a>
         </div>
+        <a class="store-link" href="#product-shorthook-vault">🛒 별매: Hook &amp; Script Vault $9.99 · Creator Kit $19.99 · Polar 스토어 ↓</a>
       </article>
 
     </section>
@@ -478,7 +482,7 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
       <div class="store-head">
         <span class="store-eyebrow">⚡ INSTANT DOWNLOADS — POLAR.SH</span>
         <h2>디지털 상품 스토어</h2>
-        <p>앱 구독과 별개로, 결제 즉시 내려받는 <strong>1회 결제 · USD</strong> 디지털 상품 6종입니다. 버튼을 누르면 Polar.sh 보안 결제 페이지가 새 창에서 열립니다.</p>
+        <p>앱 구독과 별개로, 결제 즉시 내려받는 <strong>1회 결제 · USD</strong> 디지털 상품 8종입니다. 버튼을 누르면 Polar.sh 보안 결제 페이지가 새 창에서 열립니다.</p>
       </div>
       <div class="store-grid">
 
@@ -626,9 +630,66 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
           </div>
         </article>
 
+        <article class="product" id="product-shorthook-vault" data-tone="cyan">
+          <div class="product-top">
+            <div class="product-ico" aria-hidden="true">🎬</div>
+            <div>
+              <h3 class="product-name">ShortHook Hook &amp; Script Vault</h3>
+              <div class="product-sub">144 Faceless Shorts Hooks (EN + KO) · v1.0</div>
+            </div>
+          </div>
+          <img class="product-cover" src="store-assets/shorthook/cover-hook-vault.png" alt="ShortHook Hook &amp; Script Vault — Stop the scroll in 3 seconds." width="1600" height="1000" loading="lazy" />
+          <div class="product-gallery single" aria-label="ShortHook Hook Vault 오프라인 카탈로그 (English UI)">
+            <img src="store-assets/shorthook/shot-vault.png" alt="ShortHook Hook Vault — offline hook catalog, English hook cards for 'The Lost Colony of Roanoke'" width="1600" height="900" loading="lazy" />
+          </div>
+          <p class="product-desc">3초 훅 공식 <strong>144종(영어 72 · 한국어 72, 6장르 × 5훅 유형)</strong>과 65초·90초 대본 뼈대 24종, 오프라인 카탈로그 catalog.html. 주제를 넣으면 카드가 스스로 채워지고 클릭 한 번으로 복사됩니다. 100% 오프라인 · 로그인 0 · 서버 0.</p>
+          <div class="product-tags">
+            <span class="ptag">훅 144종 (EN + KO)</span>
+            <span class="ptag">대본 뼈대 24종</span>
+            <span class="ptag">오프라인 catalog.html</span>
+            <span class="ptag">[FACT SLOT] 정직 고지</span>
+          </div>
+          <div class="product-foot">
+            <div class="product-price"><span class="price-usd">$9.99</span><span class="price-note">USD · 1회 결제 · 즉시 다운로드</span></div>
+            <div class="product-actions">
+              <a class="demo" href="https://jjudrolabs.github.io/apps-preview/shorthook/" target="_blank" rel="noopener">Try Free Demo</a>
+              <a class="buy" href="https://buy.polar.sh/polar_cl_1XYI6dtZ9BhF3CPDWIkK5pvw64VrLM7UdrarK1AHiiV" target="_blank" rel="noopener noreferrer">Buy on Polar ($9.99)</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" id="product-shorthook-kit" data-tone="cyan">
+          <div class="product-top">
+            <div class="product-ico" aria-hidden="true">🎞️</div>
+            <div>
+              <h3 class="product-name">ShortHook Creator Kit</h3>
+              <div class="product-sub">Hooks, Scripts, .srt, A/B Packs &amp; Offline Generator · v1.0</div>
+            </div>
+          </div>
+          <img class="product-cover" src="store-assets/shorthook/cover-creator-kit.png" alt="ShortHook Creator Kit — Hooks, Scripts, .srt, A/B Packs &amp; Offline Generator" width="1600" height="1000" loading="lazy" />
+          <div class="product-gallery single" aria-label="ShortHook Creator Kit 오프라인 생성기 (English UI)">
+            <img src="store-assets/shorthook/shot-kit.png" alt="ShortHook Creator Kit — offline script generator, English script skeleton with [FACT SLOT] beats" width="1600" height="900" loading="lazy" />
+          </div>
+          <p class="product-desc">Hook Vault 전체 + <strong>EN/KO .srt 자막 템플릿 4종</strong> + 6장르 A/B 팩(제목·고정 댓글·챕터·해시태그) + 오프라인 스크립트 생성기 generator_demo.html + 게시 체크리스트·저작권 가이드. 로그인 0 · 서버 0 · 100% 오프라인.</p>
+          <div class="product-tags">
+            <span class="ptag">Hook Vault 전체 포함</span>
+            <span class="ptag">.srt 자막 4종</span>
+            <span class="ptag">A/B 팩 6장르</span>
+            <span class="ptag">오프라인 생성기</span>
+          </div>
+          <div class="product-foot">
+            <div class="product-price"><span class="price-usd">$19.99</span><span class="price-note">USD · 1회 결제 · 즉시 다운로드</span></div>
+            <div class="product-actions">
+              <a class="demo" href="https://jjudrolabs.github.io/apps-preview/shorthook/" target="_blank" rel="noopener">Try Free Demo</a>
+              <a class="buy" href="https://buy.polar.sh/polar_cl_QNDSL7gQYrG2uKfainm1MNK0nevEAS8YpsiCV3eWSA6" target="_blank" rel="noopener noreferrer">Buy on Polar ($19.99)</a>
+            </div>
+          </div>
+        </article>
+
       </div>
       <p class="store-note">※ 디지털 상품 특성상 다운로드 후 환불은 불가합니다. 영수증·재다운로드는 Polar.sh 고객 포털에서 확인할 수 있습니다.</p>
       <p class="store-note store-note-aibit">⚠️ <strong>AIBIT 번들 2종 정직 고지</strong> — 정식 네이티브 모바일 앱(Google Play / App Store)은 <strong>2027년 1월 출시 예정(네이티브 에뮬레이터 코어 포함)</strong>이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
+      <p class="store-note store-note-shorthook">🧩 <strong>ShortHook Studio 번들 2종 정직 고지</strong> — 규칙·템플릿 기반 작성 도구로 사실을 생성·검증하지 않으며 <code>[FACT SLOT]</code>은 구매자가 직접 확인한 사실로 채웁니다. 조회수·구독자·수익을 보장하지 않고, 리뷰·사용자 수·수익 수치는 없으며 주장하지 않습니다. HTML 도구는 추적·네트워크 호출이 없습니다.</p>
     </section>
 
     <section class="note" aria-label="이용 안내">
