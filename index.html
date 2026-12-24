@@ -4,14 +4,28 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>JJUDRO LABS — 공식 브랜드 스토어 · 앱 · 디지털 키트 · 맞춤 제작</title>
-<meta name="description" content="JJUDRO LABS 공식 브랜드 스토어 — 아이폰·안드로이드·PC에서 바로 쓰는 무료 앱 8종, 결제 즉시 내려받는 디지털 키트 13종(Polar USD · 래피드 KRW), 1:1 맞춤 제작 서비스 2종, 유튜브 채널 7개." />
+<meta name="description" content="JJUDRO LABS 공식 브랜드 스토어 — 무료 웹앱 8종, 1회 결제로 즉시 내려받는 디지털 키트 13종(Polar.sh USD · 래피드 KRW), 1:1 맞춤 제작 2종, 유튜브 채널 7개. | Official brand store: 8 free web apps, 13 instant-download digital kits (Polar.sh USD · Latpeed KRW), 2 custom build services, 7 YouTube channels." />
 <meta name="theme-color" content="#04091A" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="canonical" href="https://jjudrolabs.github.io/apps-preview/" />
+<link rel="alternate" hreflang="en" href="https://jjudrolabs.github.io/apps-preview/?lang=en" />
+<link rel="alternate" hreflang="ko" href="https://jjudrolabs.github.io/apps-preview/?lang=ko" />
+<link rel="alternate" hreflang="x-default" href="https://jjudrolabs.github.io/apps-preview/?lang=en" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="JJUDRO LABS — Official Brand Store" />
-<meta property="og:description" content="8 free web apps · 13 instant-download digital kits · 2 custom build services · 7 YouTube channels" />
+<meta property="og:site_name" content="JJUDRO LABS" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:title" content="JJUDRO LABS — Official Brand Store · Free Apps, One-Time Digital Kits &amp; Custom Builds" />
+<meta property="og:description" content="8 free web apps, 13 instant-download digital kits (Polar.sh USD · Latpeed KRW) and 2 custom build services. One-time purchases — no subscription." />
 <meta property="og:url" content="https://jjudrolabs.github.io/apps-preview/" />
+<meta property="og:image" content="https://jjudrolabs.github.io/apps-preview/store-assets/aibit/cover-prompt-vault.png" />
+<meta property="og:image:width" content="640" />
+<meta property="og:image:height" content="360" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="JJUDRO LABS — Official Brand Store · Free Apps, One-Time Digital Kits &amp; Custom Builds" />
+<meta name="twitter:description" content="8 free web apps, 13 instant-download digital kits (Polar.sh USD · Latpeed KRW) and 2 custom build services. One-time purchases — no subscription." />
+<meta name="twitter:image" content="https://jjudrolabs.github.io/apps-preview/store-assets/aibit/cover-prompt-vault.png" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304091A'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%2325D9F2'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%237DEBFF'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23FFB547'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='%23FFD58A'/%3E%3C/svg%3E" />
 <style>
 :root{
@@ -287,6 +301,13 @@ html[data-theme="light"] .channels{background:linear-gradient(180deg, rgba(8,145
   .modal-close{top:10px; right:10px}
 }
 
+/* ---------- deep link + honest note ---------- */
+.card-honest{margin:2px 0 0; font-size:11.5px; line-height:1.5; color:var(--text-3); font-weight:600}
+.m-link-row{display:flex; align-items:center; gap:8px; margin:10px 0 0}
+.m-link-copy{border:1px solid var(--line); background:var(--panel); color:var(--text-2); font-size:12px; font-weight:700; padding:7px 10px; border-radius:9px; cursor:pointer}
+.m-link-copy:hover{color:var(--text); border-color:var(--cyan)}
+.m-link-copy.is-copied{color:var(--cyan); border-color:var(--cyan)}
+.m-pay-note{margin:8px 0 0; font-size:11.5px; color:var(--text-3); font-weight:600; line-height:1.5}
 /* ---------- welcome gate ---------- */
 .gate{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:24px;
   background:radial-gradient(90% 70% at 50% 0%, rgba(37,217,242,.18), transparent 60%), radial-gradient(70% 60% at 100% 100%, rgba(255,181,71,.12), transparent 60%), #04091A;
@@ -323,6 +344,7 @@ var m=/[?&]lang=(ko|en)(?:[&#]|$)/i.exec(location.search||'');var l=m?m[1].toLow
 if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.removeItem('jjudro_lang');}catch(e){}}}catch(e){}})();
 </script>
 
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jjudrolabs.github.io/apps-preview/#org","name":"JJUDRO LABS","url":"https://jjudrolabs.github.io/apps-preview/","sameAs":["https://www.youtube.com/@jjudrolabs","https://www.instagram.com/jjudrolabs/","https://m.blog.naver.com/linkin0705","https://github.com/JJUDROLABS/apps-preview"]},{"@type":"WebSite","@id":"https://jjudrolabs.github.io/apps-preview/#website","name":"JJUDRO LABS — Official Brand Store","url":"https://jjudrolabs.github.io/apps-preview/","inLanguage":["ko","en"],"publisher":{"@id":"https://jjudrolabs.github.io/apps-preview/#org"}},{"@type":"ItemList","name":"JJUDRO LABS digital kits — Polar.sh (USD, one-time purchase)","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"AIBIT Prompt Vault","description":"50 SAFE SPEC game prompts for AI builders · 8-language guides","url":"https://jjudrolabs.github.io/apps-preview/#product-prompt-vault","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_qDDC1Fh4lu1P4cI7TUWwCsSdeEdtze1H0UWn32RP2PF"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"AIBIT Creator Kit","description":"Offline HTML5 retro game engine templates · single .html export","url":"https://jjudrolabs.github.io/apps-preview/#product-creator-kit","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_WPnUAMzMEuWEk35OyvaG2qSo2rGDmpOz7LugK0Z7vf3"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"ShortHook Hook & Script Vault","description":"144 three-second hooks (EN + KO) · 24 script skeletons","url":"https://jjudrolabs.github.io/apps-preview/#product-shorthook-vault","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_1XYI6dtZ9BhF3CPDWIkK5pvw64VrLM7UdrarK1AHiiV"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"ShortHook Creator Kit","description":"Hook Vault + .srt templates + A/B packs + offline generator","url":"https://jjudrolabs.github.io/apps-preview/#product-shorthook-kit","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_QNDSL7gQYrG2uKfainm1MNK0nevEAS8YpsiCV3eWSA6"}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"AutoPost Studio — Offline Social Content & Card Generator","description":"Offline HTML app · 10 languages · lifetime","url":"https://jjudrolabs.github.io/apps-preview/#product-autopost","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_cHX8MCvTDlXHfY07kMhOpH6cE7ghncBDUFeLs3fwnaP"}}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"TCG Collection Tracker PRO","description":"10-sheet Excel tracker for trading-card collection & pack P/L","url":"https://jjudrolabs.github.io/apps-preview/#product-tcg","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_rvEOxQzuT8sMAWzfOPZB5JH6bEJp3mxKNbDaR1RStCE"}}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Small Business & Personal Budget Ledger 2026","description":"Excel ledger + 5-page PDF guide","url":"https://jjudrolabs.github.io/apps-preview/#product-ledger","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_GIzIk0JfGQvWRDiWo22PowDhGkW8nvWXTSGe74Ge4Jl"}}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"Kids Daily Habit & Routine GoodNotes PDF Planner","description":"14-page A4 landscape PDF planner · ages 5–9","url":"https://jjudrolabs.github.io/apps-preview/#product-kids","offers":{"@type":"Offer","price":"7.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_w7sRLcLpDKYW7C2DfuW0lcNb8Nt3U1zNeSxhv2Oard9"}}}]}]}</script>
 </head>
 <body>
 
@@ -377,7 +399,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
   <section class="hero" id="top">
     <div class="wrap">
       <div class="hero-eyebrows">
-        <span class="eyebrow" data-build-preview-only data-en="● PREVIEW BUILD · Test build">● PREVIEW BUILD · 테스트 버전</span>
+        <span class="eyebrow" data-build-preview-only data-en="● OFFICIAL STORE · Digital kits live · One-time purchase">● 공식 브랜드 스토어 · 디지털 키트 판매 중 · 1회 결제</span>
         <span class="eyebrow" data-build-production-only data-en="● LIVE APPS · JJUDROLABS Apps Hub · Live build">● LIVE APPS · JJUDROLABS 앱 허브 · 정식 버전</span>
       </div>
       <h1 class="hero-title">
@@ -446,17 +468,18 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="card-title" data-en="AIBIT">AIBIT</h4>
           <p class="card-sub" data-en="Retro AI Prompt Mini-Game Arcade · Offline PWA">Retro AI Prompt Mini-Game Arcade · Offline PWA</p>
           <p class="card-desc" data-en="One prompt, one playable retro game. No login, works offline, yours to keep. 12 showcase games, BYO-ROM homebrew demo, cheats and fast-forward, custom keys, single-HTML5 export, 8 languages.">한 줄 프롬프트면 내 게임이 뚝딱. 로그인 없이, 오프라인에서도, 내 파일로 영구 소장하는 레트로 AI 아케이드. 전시용 게임 12종 · BYO-ROM 홈브루 데모 · 치트/배속 · 커스텀 키 · 단일 HTML5 내보내기 · 8개국어.</p>
-          <div class="card-tags"><span data-en="One-prompt AI games">AI 프롬프트 즉석 게임</span><span data-en="BYO-ROM emulator">BYO-ROM 에뮬레이터</span><span data-en="OFFLINE · NO LOGIN">OFFLINE · NO LOGIN</span><span data-en="8 languages">8개국어</span></div>
+          <p class="card-honest" data-en="9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS">9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비</p>
+          <div class="card-tags"><span data-en="One-prompt AI games">AI 프롬프트 즉석 게임</span><span data-en="9 handheld skins">9기종 핸드헬드 스킨</span><span data-en="OFFLINE · NO LOGIN">OFFLINE · NO LOGIN</span><span data-en="8 languages">8개국어</span></div>
         </div>
         <div class="card-foot">
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="Free · PRO ₩4,900 / $3.99 /mo">무료 · PRO ₩4,900 / $3.99 월</span>
-              <span class="price-sub"><span data-en="First 2 months 30% OFF">첫 2개월 30% 할인</span><span data-build-preview-only data-en=" · PlayBillingBridge test mode"> · PlayBillingBridge 테스트 모드</span></span>
+              <span class="price-sub"><span data-en="First 2 months 30% OFF">첫 2개월 30% 할인</span><span data-build-preview-only data-en=" · PRO subscription is a preview build (Google Play launch, Jan 2027)"> · PRO 구독은 미리보기 빌드 (Google Play 출시 2027-01)</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="aibit" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-app open" href="aibit/" data-app-link><span class="app-label">무료로 체험하기 →</span></a></div>
+          <div class="actions"><a class="btn btn-app open" href="aibit/" data-app-link data-app-label-en="Try AIBIT free — no login →"><span class="app-label">무료로 체험하기 →</span></a></div>
         </div>
         <button type="button" class="card-hit" data-open="aibit" aria-label="AIBIT 자세히 보기" data-en-aria="View details: AIBIT"></button>
       </article>
@@ -473,11 +496,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="$9.99">₩13,400</span>
-              <span class="price-sub"><span data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></span>
+              <span class="price-sub"><span data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="prompt-vault" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/AkrS_" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩13,400">래피드 구매 · ₩13,400</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_qDDC1Fh4lu1P4cI7TUWwCsSdeEdtze1H0UWn32RP2PF" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $9.99">Polar · $9.99</a></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/AkrS_" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩13,400">래피드 구매 · ₩13,400</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_qDDC1Fh4lu1P4cI7TUWwCsSdeEdtze1H0UWn32RP2PF?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=aibit_vault" target="_blank" rel="noopener noreferrer" data-en="Buy Prompt Vault · $9.99 (one-time)">Polar 구매 · $9.99</a></div>
         </div>
         <button type="button" class="card-hit" data-open="prompt-vault" aria-label="AIBIT Prompt Vault 자세히 보기" data-en-aria="View details: AIBIT Prompt Vault"></button>
       </article>
@@ -494,11 +517,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="$19.99">₩26,900</span>
-              <span class="price-sub"><span data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></span>
+              <span class="price-sub"><span data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="creator-kit" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/bx8hX" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩26,900">래피드 구매 · ₩26,900</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_WPnUAMzMEuWEk35OyvaG2qSo2rGDmpOz7LugK0Z7vf3" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $19.99">Polar · $19.99</a></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/bx8hX" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩26,900">래피드 구매 · ₩26,900</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_WPnUAMzMEuWEk35OyvaG2qSo2rGDmpOz7LugK0Z7vf3?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=aibit_kit" target="_blank" rel="noopener noreferrer" data-en="Buy AIBIT Kit · $19.99 (one-time)">Polar 구매 · $19.99</a></div>
         </div>
         <button type="button" class="card-hit" data-open="creator-kit" aria-label="AIBIT Creator Kit 자세히 보기" data-en-aria="View details: AIBIT Creator Kit"></button>
       </article>
@@ -520,11 +543,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="Free MVP · $0">무료 테스트 (MVP) · 0원</span>
-              <span class="price-sub"><span data-en="3 free generations/day · try PRO with the test switch">하루 3회 무료 · PRO 기능은 테스트용 스위치로 체험</span></span>
+              <span class="price-sub"><span data-en="Free · 3 generations/day · no sign-up · PRO is a preview build">하루 3회 무료 · PRO 기능은 테스트용 스위치로 체험</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="shorthook-studio" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-app open" href="shorthook/" data-app-link><span class="app-label">무료로 체험하기 →</span></a></div>
+          <div class="actions"><a class="btn btn-app open" href="shorthook/" data-app-link data-app-label-en="Try ShortHook free →"><span class="app-label">무료로 체험하기 →</span></a></div>
         </div>
         <button type="button" class="card-hit" data-open="shorthook-studio" aria-label="ShortHook Studio 자세히 보기" data-en-aria="View details: ShortHook Studio"></button>
       </article>
@@ -541,11 +564,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="$9.99">₩13,400</span>
-              <span class="price-sub"><span data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></span>
+              <span class="price-sub"><span data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="shorthook-vault" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/RtfpC" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩13,400">래피드 구매 · ₩13,400</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_1XYI6dtZ9BhF3CPDWIkK5pvw64VrLM7UdrarK1AHiiV" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $9.99">Polar · $9.99</a></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/RtfpC" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩13,400">래피드 구매 · ₩13,400</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_1XYI6dtZ9BhF3CPDWIkK5pvw64VrLM7UdrarK1AHiiV?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=shorthook_vault" target="_blank" rel="noopener noreferrer" data-en="Buy Hook Vault · $9.99 (one-time)">Polar 구매 · $9.99</a></div>
         </div>
         <button type="button" class="card-hit" data-open="shorthook-vault" aria-label="ShortHook Hook &amp; Script Vault 자세히 보기" data-en-aria="View details: ShortHook Hook &amp; Script Vault"></button>
       </article>
@@ -562,11 +585,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="$19.99">₩26,900</span>
-              <span class="price-sub"><span data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></span>
+              <span class="price-sub"><span data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="shorthook-kit" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/Gjixn" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩26,900">래피드 구매 · ₩26,900</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_QNDSL7gQYrG2uKfainm1MNK0nevEAS8YpsiCV3eWSA6" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $19.99">Polar · $19.99</a></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/Gjixn" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩26,900">래피드 구매 · ₩26,900</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_QNDSL7gQYrG2uKfainm1MNK0nevEAS8YpsiCV3eWSA6?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=shorthook_kit" target="_blank" rel="noopener noreferrer" data-en="Buy ShortHook Kit · $19.99 (one-time)">Polar 구매 · $19.99</a></div>
         </div>
         <button type="button" class="card-hit" data-open="shorthook-kit" aria-label="ShortHook Creator Kit 자세히 보기" data-en-aria="View details: ShortHook Creator Kit"></button>
       </article>
@@ -609,11 +632,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="$19.99">₩19,000</span>
-              <span class="price-sub"><span data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></span>
+              <span class="price-sub"><span data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="autopost-offline" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/8kfka" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩19,000">래피드 구매 · ₩19,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_cHX8MCvTDlXHfY07kMhOpH6cE7ghncBDUFeLs3fwnaP" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $19.99">Polar · $19.99</a></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/8kfka" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩19,000">래피드 구매 · ₩19,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_cHX8MCvTDlXHfY07kMhOpH6cE7ghncBDUFeLs3fwnaP?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=autopost_offline" target="_blank" rel="noopener noreferrer" data-en="Buy AutoPost Offline · $19.99 (one-time)">Polar 구매 · $19.99</a></div>
         </div>
         <button type="button" class="card-hit" data-open="autopost-offline" aria-label="AutoPost Studio 오프라인 평생판 자세히 보기" data-en-aria="View details: AutoPost Studio — Offline"></button>
       </article>
@@ -656,11 +679,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="$9.99">₩9,000</span>
-              <span class="price-sub"><span data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></span>
+              <span class="price-sub"><span data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="tcg-tracker" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/ooM9s" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩9,000">래피드 구매 · ₩9,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_rvEOxQzuT8sMAWzfOPZB5JH6bEJp3mxKNbDaR1RStCE" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $9.99">Polar · $9.99</a></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/ooM9s" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩9,000">래피드 구매 · ₩9,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_rvEOxQzuT8sMAWzfOPZB5JH6bEJp3mxKNbDaR1RStCE?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=tcg_tracker" target="_blank" rel="noopener noreferrer" data-en="Buy TCG Tracker · $9.99 (one-time)">Polar 구매 · $9.99</a></div>
         </div>
         <button type="button" class="card-hit" data-open="tcg-tracker" aria-label="TCG 컬렉션 트래커 PRO (엑셀 10시트) 자세히 보기" data-en-aria="View details: TCG Collection Tracker PRO"></button>
       </article>
@@ -710,11 +733,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="$9.99">₩12,000</span>
-              <span class="price-sub"><span data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></span>
+              <span class="price-sub"><span data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="ledger" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/KeuJ8" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩12,000">래피드 구매 · ₩12,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_GIzIk0JfGQvWRDiWo22PowDhGkW8nvWXTSGe74Ge4Jl" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $9.99">Polar · $9.99</a></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/KeuJ8" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩12,000">래피드 구매 · ₩12,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_GIzIk0JfGQvWRDiWo22PowDhGkW8nvWXTSGe74Ge4Jl?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=ledger_2026" target="_blank" rel="noopener noreferrer" data-en="Buy Ledger 2026 · $9.99 (one-time)">Polar 구매 · $9.99</a></div>
         </div>
         <button type="button" class="card-hit" data-open="ledger" aria-label="사업·가계 분리 통합 장부 2026 자세히 보기" data-en-aria="View details: Small Business &amp; Personal Budget Ledger 2026"></button>
       </article>
@@ -889,11 +912,11 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="card-price-row">
             <div class="card-price">
               <span class="price-main" data-en="$7.99">₩12,000</span>
-              <span class="price-sub"><span data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></span>
+              <span class="price-sub"><span data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="kids-planner" data-en="Details">자세히</button>
           </div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/bjDlm" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩12,000">래피드 구매 · ₩12,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_w7sRLcLpDKYW7C2DfuW0lcNb8Nt3U1zNeSxhv2Oard9" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $7.99">Polar · $7.99</a></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/bjDlm" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩12,000">래피드 구매 · ₩12,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_w7sRLcLpDKYW7C2DfuW0lcNb8Nt3U1zNeSxhv2Oard9?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=kids_planner" target="_blank" rel="noopener noreferrer" data-en="Buy Kids Planner · $7.99 (one-time)">Polar 구매 · $7.99</a></div>
         </div>
         <button type="button" class="card-hit" data-open="kids-planner" aria-label="엄마표 생활습관·학습 트래커 PDF (굿노트 14쪽) 자세히 보기" data-en-aria="View details: Kids Daily Habit &amp; Routine GoodNotes PDF Planner"></button>
       </article>
@@ -981,7 +1004,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
 
         <div class="honest" aria-label="정직 고지">
-          <p data-en="AIBIT bundles (2) — honest note: the native mobile app (Google Play / App Store) is scheduled for January 2027 (native emulator core included). For now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 — 정식 네이티브 모바일 앱(Google Play / App Store)은 2027년 1월 출시 예정(네이티브 에뮬레이터 코어 포함)이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
+          <p data-en="AIBIT bundles (2) — honest note: 9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS. The native mobile app (Google Play / App Store) is scheduled for January 2027 (native emulator core included); for now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 — 9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비. 정식 네이티브 모바일 앱(Google Play / App Store)은 2027년 1월 출시 예정이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
           <p data-en="ShortHook Studio bundles (2) — honest note: template-based writing tools that do not generate or verify facts; [FACT SLOT] placeholders are filled by the buyer with facts they have checked. No views, subscribers or earnings are guaranteed, and no review counts, user counts or revenue figures are claimed. The HTML tools make no tracking or network calls.">ShortHook Studio 번들 2종 — 규칙·템플릿 기반 작성 도구로 사실을 생성·검증하지 않으며 [FACT SLOT]은 구매자가 직접 확인한 사실로 채웁니다. 조회수·구독자·수익을 보장하지 않고, 리뷰·사용자 수·수익 수치는 없으며 주장하지 않습니다. HTML 도구는 추적·네트워크 호출이 없습니다.</p>
           <p data-en="Digital products are non-refundable after download. Receipts and re-downloads are available in the Polar.sh and Latpeed customer portals.">환불 안내 — 디지털 상품 특성상 다운로드 후 환불은 불가합니다. 영수증·재다운로드는 Polar.sh · 래피드 고객 포털에서 확인할 수 있습니다.</p>
         </div>
@@ -990,8 +1013,9 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
       <section class="notice" id="notice" aria-labelledby="noticeTitle">
         <h2 id="noticeTitle" data-en="Good to know">알아두세요</h2>
         <ul>
-          <li data-build-preview-only data-en="This address is the preview build. In-app subscription screens run in test mode. Only the one-time digital products (Polar.sh · Latpeed) are real checkout and instant download.">테스트(미리보기) 버전입니다. 앱 안의 구독 결제 화면은 테스트 모드로 동작합니다. 디지털 상품 스토어(Polar.sh · 래피드)의 1회 결제 상품만 실제 결제·즉시 다운로드로 진행됩니다.</li>
-          <li data-build-production-only data-en="In-app subscriptions are billed through Google Play. One-time digital products (Polar.sh · Latpeed) are real checkout and instant download.">앱 안의 구독 결제는 Google Play 결제로 진행됩니다. 디지털 상품 스토어(Polar.sh · 래피드)의 1회 결제 상품은 실제 결제·즉시 다운로드로 진행됩니다.</li>
+          <li data-build-preview-only data-en="Digital packs on Polar.sh &amp; Latpeed are live one-time purchases — real checkout and instant download.">Polar.sh · 래피드의 디지털 키트는 실제 1회 결제·즉시 다운로드 상품입니다.</li>
+          <li data-build-preview-only data-en="In-app subscriptions are preview builds until Google Play launch (Jan 2027).">앱 안의 구독은 2027년 1월 Google Play 출시 전까지 미리보기(테스트) 빌드로 동작합니다.</li>
+          <li data-build-production-only data-en="Digital packs on Polar.sh &amp; Latpeed are live one-time purchases — real checkout and instant download. In-app subscriptions are billed through Google Play.">Polar.sh · 래피드의 디지털 키트는 실제 1회 결제·즉시 다운로드 상품입니다. 앱 안의 구독 결제는 Google Play 결제로 진행됩니다.</li>
           <li data-en="Everything you enter is stored only in your browser — not on a server.">입력한 기록은 서버가 아니라 내 브라우저에만 저장됩니다.</li>
           <li data-en="Install like an app — iPhone: Safari → Share → Add to Home Screen. Android: Chrome → ⋮ → Add to Home screen (or Install app).">홈 화면에 앱처럼 설치 — 아이폰은 Safari → 공유 → 홈 화면에 추가, 안드로이드는 Chrome → ⋮ 메뉴 → 홈 화면에 추가(또는 앱 설치).</li>
           <li data-en="On PC and tablets, the apps open centred in any modern browser.">PC·태블릿에서는 Chrome·Edge·Safari 등 어느 브라우저에서도 중앙 정렬된 앱 화면으로 열립니다.</li>
@@ -1098,7 +1122,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
     <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true">
       <button type="button" class="modal-close" id="modalClose" data-close-modal aria-label="닫기" data-en-aria="Close">✕</button>
       <div class="modal-body" id="modalBody">
-      <div class="pane" data-pane="aibit" data-dom-id="app-aibit" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/aibit.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/aibit.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}]" hidden>
+      <div class="pane" data-pane="aibit" data-dom-id="product-aibit" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/aibit.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/aibit.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/apps/aibit.webp" alt="AIBIT app preview banner" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
@@ -1111,9 +1135,9 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="One-prompt AI game creation (SAFE SPEC)">AI 프롬프트 즉석 게임 생성 (SAFE SPEC)</li><li data-en="9-console retro emulator · BYO-ROM">레트로 에뮬레이터 9기종 · BYO-ROM</li><li data-en="Cheats, fast-forward, custom keys">치트 · 배속 · 커스텀 키 배치</li><li data-en="Single-HTML5 game export">단일 HTML5 게임 내보내기</li><li data-en="8-language UI · 100% offline">8개국어 UI · 100% 오프라인</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="Free · PRO ₩4,900 / $3.99 /mo">무료 · PRO ₩4,900 / $3.99 월</span><span class="m-price-sub" data-en="First 2 months 30% OFF · PlayBillingBridge test mode">첫 2개월 30% 할인 · PlayBillingBridge 테스트 모드</span></div>
-          <div class="actions"><a class="btn btn-app" href="aibit/" data-app-link><span class="app-label">무료로 체험하기 →</span></a></div>
-          <p class="m-note" data-en="AIBIT bundles (2) — honest note: the native mobile app (Google Play / App Store) is scheduled for January 2027 (native emulator core included). For now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 정직 고지 — 정식 네이티브 모바일 앱(Google Play / App Store)은 2027년 1월 출시 예정(네이티브 에뮬레이터 코어 포함)이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
+          <div class="m-price"><span class="m-price-main" data-en="Free · PRO ₩4,900 / $3.99 /mo">무료 · PRO ₩4,900 / $3.99 월</span><span class="m-price-sub" data-en="First 2 months 30% OFF · PRO subscription is a preview build (Google Play launch, Jan 2027)">첫 2개월 30% 할인 · PRO 구독은 미리보기 빌드 (Google Play 출시 2027-01)</span></div>
+          <div class="actions"><a class="btn btn-app" href="aibit/" data-app-link data-app-label-en="Try AIBIT free — no login →"><span class="app-label">무료로 체험하기 →</span></a></div>
+          <p class="m-note" data-en="AIBIT bundles (2) — honest note: 9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS. The native mobile app (Google Play / App Store) is scheduled for January 2027 (native emulator core included); for now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 정직 고지 — 9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비. 정식 네이티브 모바일 앱(Google Play / App Store)은 2027년 1월 출시 예정이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
         </div>
       </div>
       <div class="pane" data-pane="prompt-vault" data-dom-id="product-prompt-vault" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-prompt-vault.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-aibit-vault.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-prompt-vault.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}]" hidden>
@@ -1129,9 +1153,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="50 original game prompts (6 genres · 9 themes)">오리지널 게임 프롬프트 50종 (6장르 · 9테마)</li><li data-en="Validated SAFE SPEC v1 JSON">검증된 SAFE SPEC v1 JSON</li><li data-en="Offline HTML catalog">오프라인 HTML 카탈로그</li><li data-en="Guides in 8 languages">8개국어 가이드</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="$9.99">₩13,400</span><span class="m-price-sub" data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/AkrS_" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩13,400">래피드 구매 · ₩13,400</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_qDDC1Fh4lu1P4cI7TUWwCsSdeEdtze1H0UWn32RP2PF" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $9.99">Polar · $9.99</a><a class="btn btn-demo" href="aibit/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
-          <p class="m-note" data-en="AIBIT bundles (2) — honest note: the native mobile app (Google Play / App Store) is scheduled for January 2027 (native emulator core included). For now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 정직 고지 — 정식 네이티브 모바일 앱(Google Play / App Store)은 2027년 1월 출시 예정(네이티브 에뮬레이터 코어 포함)이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
+          <div class="m-price"><span class="m-price-main" data-en="$9.99">₩13,400</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/AkrS_" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩13,400">래피드 구매 · ₩13,400</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_qDDC1Fh4lu1P4cI7TUWwCsSdeEdtze1H0UWn32RP2PF?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=aibit_vault" target="_blank" rel="noopener noreferrer" data-en="Buy Prompt Vault · $9.99 (one-time)">Polar 구매 · $9.99</a><a class="btn btn-demo" href="aibit/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
+          <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
+          <p class="m-note" data-en="AIBIT bundles (2) — honest note: 9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS. The native mobile app (Google Play / App Store) is scheduled for January 2027 (native emulator core included); for now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 정직 고지 — 9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비. 정식 네이티브 모바일 앱(Google Play / App Store)은 2027년 1월 출시 예정이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
         </div>
       </div>
       <div class="pane" data-pane="creator-kit" data-dom-id="product-creator-kit" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-creator-kit.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-aibit-kit.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-light.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-creator-kit.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-light.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}]" hidden>
@@ -1147,12 +1172,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="4 template engines (shooter · jumper · breakout · snake)">4개 템플릿 엔진 (슈터 · 점퍼 · 벽돌깨기 · 스네이크)</li><li data-en="Single .html file export">단일 .html 파일 내보내기</li><li data-en="8-bit WebAudio SFX ×8 · custom key layout">8비트 WebAudio SFX 8종 · 커스텀 키 배치</li><li data-en="SAFE SPEC JSON · pixel icon pack">SAFE SPEC JSON · 픽셀 아이콘 팩</li><li data-en="Guides in 8 languages">8개국어 가이드</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="$19.99">₩26,900</span><span class="m-price-sub" data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/bx8hX" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩26,900">래피드 구매 · ₩26,900</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_WPnUAMzMEuWEk35OyvaG2qSo2rGDmpOz7LugK0Z7vf3" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $19.99">Polar · $19.99</a><a class="btn btn-demo" href="aibit/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
-          <p class="m-note" data-en="AIBIT Creator Kit — honest note: the native app is scheduled for January 2027 (native emulator core). Commercial ROM/BIOS files are not included. Only the 4 template engines (shooter, jumper, breakout, snap) — shooter·jumper·breakout·snake — play here; the Vault&#x27;s dodge and catcher prompts show an engine notice in this Kit.">AIBIT Creator Kit 정직 고지 — 정식 네이티브 앱은 2027년 1월 출시 예정(네이티브 에뮬레이터 코어 포함)이며 상용 ROM/BIOS 파일은 포함되지 않습니다. 4개 템플릿 엔진(shooter·jumper·breakout·snake)만 재생되며, Prompt Vault의 dodge·catcher 프롬프트는 이 Kit에서 엔진 오류 안내가 뜹니다.</p>
+          <div class="m-price"><span class="m-price-main" data-en="$19.99">₩26,900</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/bx8hX" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩26,900">래피드 구매 · ₩26,900</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_WPnUAMzMEuWEk35OyvaG2qSo2rGDmpOz7LugK0Z7vf3?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=aibit_kit" target="_blank" rel="noopener noreferrer" data-en="Buy AIBIT Kit · $19.99 (one-time)">Polar 구매 · $19.99</a><a class="btn btn-demo" href="aibit/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
+          <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
+          <p class="m-note" data-en="AIBIT Creator Kit — honest note: 9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS. The native app is scheduled for January 2027 (native emulator core). Commercial ROM/BIOS files are not included. Only the 4 template engines (shooter, jumper, breakout, snake) play here; the Vault&#x27;s dodge and catcher prompts show an engine notice in this Kit.">AIBIT Creator Kit 정직 고지 — 9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비. 정식 네이티브 앱은 2027년 1월 출시 예정이며 상용 ROM/BIOS 파일은 포함되지 않습니다. 4개 템플릿 엔진(shooter·jumper·breakout·snake)만 재생되며, Prompt Vault의 dodge·catcher 프롬프트는 이 Kit에서 엔진 오류 안내가 뜹니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="shorthook-studio" data-dom-id="app-shorthook" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}]" hidden>
+      <div class="pane" data-pane="shorthook-studio" data-dom-id="product-shorthook-studio" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/shot-shorthook-kit.webp" alt="ShortHook Studio app preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
@@ -1165,8 +1191,8 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="5 three-second hooks · 65s+ script">3초 훅 5종 · 65초+ 완성 대본</li><li data-en="Instant .srt subtitle download">.srt 자막 즉시 다운로드</li><li data-en="Chapters · hashtags · pinned comment">챕터 · 해시태그 · 고정 댓글</li><li data-en="6 genres · Korean/English">6장르 · 한국어/English</li><li data-en="100% offline · no login">100% 오프라인 · 로그인 없음</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="Free MVP · $0">무료 테스트 (MVP) · 0원</span><span class="m-price-sub" data-en="3 free generations/day · try PRO with the test switch">하루 3회 무료 · PRO 기능은 테스트용 스위치로 체험</span></div>
-          <div class="actions"><a class="btn btn-app" href="shorthook/" data-app-link><span class="app-label">무료로 체험하기 →</span></a></div>
+          <div class="m-price"><span class="m-price-main" data-en="Free MVP · $0">무료 테스트 (MVP) · 0원</span><span class="m-price-sub" data-en="Free · 3 generations/day · no sign-up · PRO is a preview build">하루 3회 무료 · PRO 기능은 테스트용 스위치로 체험</span></div>
+          <div class="actions"><a class="btn btn-app" href="shorthook/" data-app-link data-app-label-en="Try ShortHook free →"><span class="app-label">무료로 체험하기 →</span></a></div>
           <p class="m-note" data-en="ShortHook Studio bundles (2) — honest note: template-based writing tools that do not generate or verify facts; [FACT SLOT] placeholders are filled by the buyer with facts they have checked. No views, subscribers or earnings are guaranteed, and no review counts, user counts or revenue figures are claimed. The HTML tools make no tracking or network calls.">ShortHook Studio 번들 2종 정직 고지 — 규칙·템플릿 기반 작성 도구로 사실을 생성·검증하지 않으며 [FACT SLOT]은 구매자가 직접 확인한 사실로 채웁니다. 조회수·구독자·수익을 보장하지 않고, 리뷰·사용자 수·수익 수치는 없으며 주장하지 않습니다. HTML 도구는 추적·네트워크 호출이 없습니다.</p>
         </div>
       </div>
@@ -1183,8 +1209,9 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="144 three-second hooks (72 EN · 72 KO, 6 genres × 5 types)">3초 훅 144종 (영어 72 · 한국어 72, 6장르 × 5유형)</li><li data-en="24 script skeletons for 65s and 90s">65초·90초 대본 뼈대 24종</li><li data-en="Offline catalog.html · hooks_v1.json">오프라인 catalog.html · hooks_v1.json</li><li data-en="Guidebook">안내서</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="$9.99">₩13,400</span><span class="m-price-sub" data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/RtfpC" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩13,400">래피드 구매 · ₩13,400</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_1XYI6dtZ9BhF3CPDWIkK5pvw64VrLM7UdrarK1AHiiV" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $9.99">Polar · $9.99</a><a class="btn btn-demo" href="shorthook/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
+          <div class="m-price"><span class="m-price-main" data-en="$9.99">₩13,400</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/RtfpC" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩13,400">래피드 구매 · ₩13,400</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_1XYI6dtZ9BhF3CPDWIkK5pvw64VrLM7UdrarK1AHiiV?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=shorthook_vault" target="_blank" rel="noopener noreferrer" data-en="Buy Hook Vault · $9.99 (one-time)">Polar 구매 · $9.99</a><a class="btn btn-demo" href="shorthook/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
+          <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
           <p class="m-note" data-en="ShortHook Studio bundles (2) — honest note: template-based writing tools that do not generate or verify facts; [FACT SLOT] placeholders are filled by the buyer with facts they have checked. No views, subscribers or earnings are guaranteed, and no review counts, user counts or revenue figures are claimed. The HTML tools make no tracking or network calls.">ShortHook Studio 번들 2종 정직 고지 — 규칙·템플릿 기반 작성 도구로 사실을 생성·검증하지 않으며 [FACT SLOT]은 구매자가 직접 확인한 사실로 채웁니다. 조회수·구독자·수익을 보장하지 않고, 리뷰·사용자 수·수익 수치는 없으며 주장하지 않습니다. HTML 도구는 추적·네트워크 호출이 없습니다.</p>
         </div>
       </div>
@@ -1201,8 +1228,9 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="Full Hook Vault included">Hook Vault 전체 포함</li><li data-en=".srt subtitle templates (4)">.srt 자막 템플릿 4종</li><li data-en="6-genre A/B packs (titles, pinned comments, chapters, hashtags)">6장르 A/B 팩 (제목·고정 댓글·챕터·해시태그)</li><li data-en="Offline script generator">오프라인 스크립트 생성기</li><li data-en="Posting checklist · copyright guide">게시 체크리스트 · 저작권 가이드</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="$19.99">₩26,900</span><span class="m-price-sub" data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/Gjixn" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩26,900">래피드 구매 · ₩26,900</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_QNDSL7gQYrG2uKfainm1MNK0nevEAS8YpsiCV3eWSA6" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $19.99">Polar · $19.99</a><a class="btn btn-demo" href="shorthook/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
+          <div class="m-price"><span class="m-price-main" data-en="$19.99">₩26,900</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/Gjixn" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩26,900">래피드 구매 · ₩26,900</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_QNDSL7gQYrG2uKfainm1MNK0nevEAS8YpsiCV3eWSA6?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=shorthook_kit" target="_blank" rel="noopener noreferrer" data-en="Buy ShortHook Kit · $19.99 (one-time)">Polar 구매 · $19.99</a><a class="btn btn-demo" href="shorthook/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
+          <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
           <p class="m-note" data-en="ShortHook Studio bundles (2) — honest note: template-based writing tools that do not generate or verify facts; [FACT SLOT] placeholders are filled by the buyer with facts they have checked. No views, subscribers or earnings are guaranteed, and no review counts, user counts or revenue figures are claimed. The HTML tools make no tracking or network calls.">ShortHook Studio 번들 2종 정직 고지 — 규칙·템플릿 기반 작성 도구로 사실을 생성·검증하지 않으며 [FACT SLOT]은 구매자가 직접 확인한 사실로 채웁니다. 조회수·구독자·수익을 보장하지 않고, 리뷰·사용자 수·수익 수치는 없으며 주장하지 않습니다. HTML 도구는 추적·네트워크 호출이 없습니다.</p>
         </div>
       </div>
@@ -1237,8 +1265,9 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="Offline HTML app (www) · start batch/command files">오프라인 HTML 앱 (www) · 시작 배치·커맨드 파일</li><li data-en="English README with Q&amp;A (14)">영문 사용법 + Q&amp;A 14문항 README</li><li data-en="3 hooks · timecoded script · hashtags · checklist">후킹 3종 · 타임코드 대본 · 해시태그 · 체크리스트</li><li data-en="1080px card images · weekly planner · 10 languages">1080px 카드 이미지 · 주간 플래너 · 10개국어</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="$19.99">₩19,000</span><span class="m-price-sub" data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/8kfka" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩19,000">래피드 구매 · ₩19,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_cHX8MCvTDlXHfY07kMhOpH6cE7ghncBDUFeLs3fwnaP" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $19.99">Polar · $19.99</a><a class="btn btn-demo" href="autopost-studio/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
+          <div class="m-price"><span class="m-price-main" data-en="$19.99">₩19,000</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/8kfka" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩19,000">래피드 구매 · ₩19,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_cHX8MCvTDlXHfY07kMhOpH6cE7ghncBDUFeLs3fwnaP?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=autopost_offline" target="_blank" rel="noopener noreferrer" data-en="Buy AutoPost Offline · $19.99 (one-time)">Polar 구매 · $19.99</a><a class="btn btn-demo" href="autopost-studio/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
+          <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
           
         </div>
       </div>
@@ -1273,8 +1302,9 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="10 Excel sheets (Guide · Dashboard · Collection · Pack Log · Buy-Sell · Price History · Grading · Wishlist · Set Checklist · Settings)">Excel 10시트 (Guide · Dashboard · Collection · Pack Log · Buy-Sell · Price History · Grading · Wishlist · Set Checklist · Settings)</li><li data-en="Pack-opening P/L and collection value auto-calc">팩 개봉 손익·수집 가치 자동 계산</li><li data-en="Sample data · dashboard included">샘플 데이터 · 대시보드 포함</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="$9.99">₩9,000</span><span class="m-price-sub" data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/ooM9s" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩9,000">래피드 구매 · ₩9,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_rvEOxQzuT8sMAWzfOPZB5JH6bEJp3mxKNbDaR1RStCE" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $9.99">Polar · $9.99</a></div>
+          <div class="m-price"><span class="m-price-main" data-en="$9.99">₩9,000</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/ooM9s" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩9,000">래피드 구매 · ₩9,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_rvEOxQzuT8sMAWzfOPZB5JH6bEJp3mxKNbDaR1RStCE?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=tcg_tracker" target="_blank" rel="noopener noreferrer" data-en="Buy TCG Tracker · $9.99 (one-time)">Polar 구매 · $9.99</a></div>
+          <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
           <p class="m-note" data-en="Separate regional editions — the Korean KRW edition (Latpeed) and the English USD edition (Polar). Not a live price feed (manual entry).">환율·통화가 다른 에디션입니다 — 한국어/원화 판(래피드)과 영문/달러 판(Polar · USD 자동 계산)이 각각 제공됩니다. 실시간 시세 연동은 아닙니다(수동 입력).</p>
         </div>
       </div>
@@ -1309,8 +1339,9 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="5 Excel sheets (Guide · Dashboard · Business Ledger · Household Ledger · Tax Set-Aside)">Excel 5시트 (Guide · Dashboard · Business Ledger · Household Ledger · Tax Set-Aside)</li><li data-en="Monthly auto-summary dashboard">월별 자동 집계 대시보드</li><li data-en="Tax set-aside calculator + 5-page PDF guide">세금 예비비·적립률 자동 계산</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="$9.99">₩12,000</span><span class="m-price-sub" data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/KeuJ8" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩12,000">래피드 구매 · ₩12,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_GIzIk0JfGQvWRDiWo22PowDhGkW8nvWXTSGe74Ge4Jl" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $9.99">Polar · $9.99</a></div>
+          <div class="m-price"><span class="m-price-main" data-en="$9.99">₩12,000</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/KeuJ8" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩12,000">래피드 구매 · ₩12,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_GIzIk0JfGQvWRDiWo22PowDhGkW8nvWXTSGe74Ge4Jl?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=ledger_2026" target="_blank" rel="noopener noreferrer" data-en="Buy Ledger 2026 · $9.99 (one-time)">Polar 구매 · $9.99</a></div>
+          <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
           <p class="m-note" data-en="Regional editions — the Korean KRW edition (Latpeed) covers Korean VAT and income tax; the English USD edition (Polar) estimates 2026 US self-employment and federal income tax (not tax advice).">지역별 에디션입니다 — 한국어/원화 판(래피드)은 부가세·종합소득세 기준, 영문/달러 판(Polar)은 2026 미국 자영업세·연방소득세 간이 추정 기준입니다(세무 자문 아님).</p>
         </div>
       </div>
@@ -1453,8 +1484,9 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
           <ul class="m-list"><li data-en="Morning &amp; evening routine checklists">아침·저녁 루틴 체크리스트</li><li data-en="Praise sticker chart (monthly · weekly)">칭찬 스티커판 (월간·주간)</li><li data-en="Study &amp; reading logs">공부·독서 기록 플래너</li><li data-en="14 pages · A4 landscape · tap-to-jump tabs">14페이지 · A4 가로 · 탭 이동 링크</li></ul>
           
-          <div class="m-price"><span class="m-price-main" data-en="$7.99">₩12,000</span><span class="m-price-sub" data-en="One-time · instant download">1회 결제 · 즉시 다운로드</span></div>
-          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/bjDlm" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩12,000">래피드 구매 · ₩12,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_w7sRLcLpDKYW7C2DfuW0lcNb8Nt3U1zNeSxhv2Oard9" target="_blank" rel="noopener noreferrer" data-en="Buy on Polar · $7.99">Polar · $7.99</a></div>
+          <div class="m-price"><span class="m-price-main" data-en="$7.99">₩12,000</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
+          <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/bjDlm" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩12,000">래피드 구매 · ₩12,000</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_w7sRLcLpDKYW7C2DfuW0lcNb8Nt3U1zNeSxhv2Oard9?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=kids_planner" target="_blank" rel="noopener noreferrer" data-en="Buy Kids Planner · $7.99 (one-time)">Polar 구매 · $7.99</a></div>
+          <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
           <p class="m-note" data-en="Regional editions — a Korean edition (Latpeed) and an English edition (Polar).">지역별 에디션입니다 — 한국어 판(래피드)과 영어 판(Polar)이 각각 제공됩니다.</p>
         </div>
       </div>
@@ -1566,6 +1598,18 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
   if (storedLang !== 'ko' && storedLang !== 'en') storedLang = '';
   if (qLang) { setLS(LS_LANG, qLang); storedLang = qLang; }
 
+  var META_TEXT = {
+    ko: { title: "JJUDRO LABS — 공식 브랜드 스토어 · 앱 · 디지털 키트 · 맞춤 제작", desc: "JJUDRO LABS 공식 브랜드 스토어 — 무료 웹앱 8종, 1회 결제로 즉시 내려받는 디지털 키트 13종(Polar.sh USD · 래피드 KRW), 1:1 맞춤 제작 2종, 유튜브 채널 7개. | Official brand store: 8 free web apps, 13 instant-download digital kits (Polar.sh USD · Latpeed KRW), 2 custom build services, 7 YouTube channels." },
+    en: { title: "JJUDRO LABS — Official Brand Store · Free Apps, One-Time Digital Kits & Custom Builds", desc: "8 free web apps, 13 instant-download digital kits (Polar.sh USD · Latpeed KRW) and 2 custom build services. One-time purchases — no subscription." }
+  };
+  function applyMeta(l) {
+    var m = META_TEXT[l] || META_TEXT.ko;
+    try { document.title = m.title; } catch (e) {}
+    var d = doc.querySelector('meta[name="description"]'); if (d) d.setAttribute('content', m.desc);
+    var o = doc.querySelector('meta[property="og:title"]'); if (o) o.setAttribute('content', m.title);
+    var g = doc.querySelector('meta[property="og:description"]'); if (g) g.setAttribute('content', m.desc);
+    var ol = doc.querySelector('meta[property="og:locale"]'); if (ol) ol.setAttribute('content', l === 'en' ? 'en_US' : 'ko_KR');
+  }
   function applyLang(l) {
     lang = l;
     html.setAttribute('lang', l);
@@ -1593,6 +1637,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
     }
     updateAppLabels();
     updateMeta();
+    applyMeta(l);
     if (openKey) buildGallery(openKey, l);
   }
 
@@ -1602,7 +1647,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
     if (lang === 'en') txt = prod ? 'Open →' : 'Try Free Demo →';
     else txt = prod ? '열기 →' : '무료로 체험하기 →';
     var els = doc.querySelectorAll('.app-label');
-    for (var i = 0; i < els.length; i++) els[i].textContent = txt;
+    for (var i = 0; i < els.length; i++) {
+      var host = els[i].closest ? els[i].closest('[data-app-label-en]') : null;
+      els[i].textContent = (lang === 'en' && !prod && host) ? host.getAttribute('data-app-label-en') : txt;
+    }
   }
 
   function countVisible() {
@@ -1664,13 +1712,43 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
     catch (e) { el.scrollIntoView(); }
   }
 
-  function scrollToHash(smooth) {
-    if (!location.hash) return;
-    var id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = location.hash.slice(1); }
+  function readHashId() {
+    if (!location.hash) return '';
+    try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return location.hash.slice(1); }
+  }
+  function findPaneForHash(id) {
+    if (!id || !modalBody) return null;
+    var panes = modalBody.querySelectorAll('.pane');
+    var i;
+    for (i = 0; i < panes.length; i++) if (panes[i].getAttribute('data-dom-id') === id) return panes[i];
+    if (id.indexOf('product-') === 0) {
+      var key = id.slice(8);
+      if (key === 'shorthook') key = 'shorthook-studio';
+      for (i = 0; i < panes.length; i++) if (panes[i].getAttribute('data-pane') === key) return panes[i];
+    }
     var el = doc.getElementById(id);
-    if (!el) return;
-    window.setTimeout(function () { scrollToEl(el, !smooth); }, 30);
+    if (el) {
+      var opener = el.getAttribute('data-open');
+      if (!opener && el.querySelector) { var h = el.querySelector('[data-open]'); if (h) opener = h.getAttribute('data-open'); }
+      if (opener) for (i = 0; i < panes.length; i++) if (panes[i].getAttribute('data-pane') === opener) return panes[i];
+    }
+    return null;
+  }
+  function openFromHash() {
+    var pane = findPaneForHash(readHashId());
+    if (!pane) return false;
+    var key = pane.getAttribute('data-pane');
+    if (!modal || modal.hidden || openKey !== key) openModal(key);
+    return true;
+  }
+  function scrollToHash(smooth) {
+    var id = readHashId();
+    if (!id) return;
+    window.setTimeout(function () {
+      if (openFromHash()) return;
+      var el = doc.getElementById(id);
+      if (el) scrollToEl(el, !smooth);
+    }, 30);
   }
 
   /* ---------- filter pills ---------- */
@@ -1859,9 +1937,41 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
     }
   }
 
+  /* ---------- deep-link copy button on every product pane ---------- */
+  (function addCopyLinks() {
+    if (!modalBody) return;
+    var panes = modalBody.querySelectorAll('.pane');
+    for (var i = 0; i < panes.length; i++) {
+      (function (pane) {
+        var info = pane.querySelector('.m-info'); if (!info) return;
+        var row = doc.createElement('div'); row.className = 'm-link-row';
+        var b = doc.createElement('button'); b.type = 'button'; b.className = 'm-link-copy';
+        var labelBase = function () { return lang === 'en' ? '🔗 Copy product link' : '🔗 링크 복사'; };
+        b.setAttribute('data-en', '🔗 Copy product link'); b.setAttribute('data-ko', '🔗 링크 복사');
+        b.textContent = labelBase();
+        b.addEventListener('click', function () {
+          var domId = pane.getAttribute('data-dom-id') || ('product-' + pane.getAttribute('data-pane'));
+          var url = location.origin + location.pathname + '#' + domId;
+          var done = function () {
+            b.classList.add('is-copied'); b.textContent = lang === 'en' ? '✓ Link copied' : '✓ 링크 복사됨';
+            window.setTimeout(function () { b.classList.remove('is-copied'); b.textContent = labelBase(); }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { try { window.prompt('Copy link', url); } catch (e) {} });
+          else { try { window.prompt('Copy link', url); } catch (e) {} }
+        });
+        row.appendChild(b);
+        var anchorEl = info.querySelector('.m-block-title');
+        if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(row, anchorEl); else info.appendChild(row);
+      })(panes[i]);
+    }
+  })();
+  window.addEventListener('hashchange', function () {
+    if (modal && !modal.hidden) return;
+    scrollToHash(false);
+  });
+
   /* ---------- production build: append ?mode=production to app links ---------- */
   if (isProd()) {
-    try { document.title = 'JJUDRO LABS — 공식 브랜드 스토어 · 앱 · 디지털 키트 · 맞춤 제작'; } catch (e) {}
     var appAnchors = doc.querySelectorAll('a[data-app-link][href]');
     for (var ai = 0; ai < appAnchors.length; ai++) {
       var h0 = appAnchors[ai].getAttribute('href');
@@ -1876,6 +1986,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
   var initial = qLang || storedLang;
   if (initial) {
     applyLang(initial);
+    if (location.hash) scrollToHash(true);
   } else {
     var navLang = String(navigator.language || '').toLowerCase();
     applyLang(navLang.indexOf('ko') === 0 ? 'ko' : 'en');
