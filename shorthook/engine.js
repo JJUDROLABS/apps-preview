@@ -12,7 +12,7 @@
   /* ------------------------------------------------------------------ labels */
   const LABELS = {
     ko: {
-      hook: '3초 훅', setup: '배경 제시', tension: '긴장 만들기', twist: '반전 포인트',
+      hook: '오프닝 훅', setup: '배경 제시', tension: '긴장 만들기', twist: '반전 포인트',
       deep: '디테일 확장', payoff: '핵심 정리', cta: '마무리 · 구독 유도',
       hint: {
         hook: '첫 3초에 시선을 붙잡는 한 문장',
@@ -27,7 +27,7 @@
       hookBroll: '대표 컷 · 큰 자막 · 빠른 컷 전환 (얼굴 없이도 OK)'
     },
     en: {
-      hook: '3-Second Hook', setup: 'Set the Scene', tension: 'Build Tension', twist: 'The Twist',
+      hook: 'Opening Hook', setup: 'Set the Scene', tension: 'Build Tension', twist: 'The Twist',
       deep: 'Deep Dive', payoff: 'The Takeaway', cta: 'Wrap-up · Subscribe',
       hint: {
         hook: 'One line that stops the scroll in the first 3 seconds',

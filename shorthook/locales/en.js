@@ -67,7 +67,7 @@ window.I18N_DICT.en = {
   'srt.empty': 'Caption cues will appear here after you generate a script.',
   'srt.howTo': 'YouTube Studio → Subtitles → Add language → Upload file → pick .srt',
   'srt.cuesTitle': 'Cue preview',
-  'srt.twinNote': 'The English captions come from an English version generated with the same topic and structure.',
+  'srt.twinNote': 'The second-language captions come from a version generated with the same topic and structure.',
 
   'kit.title': 'Long-form reuse kit',
   'kit.sub': 'Reuse the same script for the description, search tags and pinned comment.',
@@ -89,13 +89,13 @@ window.I18N_DICT.en = {
 
   'more.title': 'More',
   'more.planFreeTitle': 'FREE plan',
-  'more.planFreeSub': '3 generations a day · Korean .srt · standard story',
+  'more.planFreeSub': '3 generations a day · single-language .srt · standard story',
   'more.planProTitle': 'PRO active',
   'more.planProSub': 'Unlimited · Korean + English .srt · 4 template packs',
   'more.compareTitle': 'Free vs PRO',
   'more.cmpFeature': 'Feature', 'more.cmpFree': 'Free', 'more.cmpPro': 'PRO',
   'more.cmp1': 'Daily scripts', 'more.cmp1F': '3', 'more.cmp1P': 'Unlimited',
-  'more.cmp2': 'Caption .srt', 'more.cmp2F': 'Korean', 'more.cmp2P': 'Korean + English',
+  'more.cmp2': 'Caption .srt', 'more.cmp2F': 'Script language', 'more.cmp2P': 'Korean + English',
   'more.cmp3': 'Template packs', 'more.cmp3F': '1 standard', 'more.cmp3P': '4 packs (countdown, myths, checklist, FAQ)',
   'more.cmp4': 'History', 'more.cmp4F': 'Last 5', 'more.cmp4P': 'Last 30',
   'more.cmp5': 'Your own API key (BYOK)', 'more.cmp5F': 'Yes', 'more.cmp5P': 'Yes',
@@ -154,7 +154,7 @@ window.I18N_DICT.en = {
   'toast.nothing': 'No generated script yet',
 
   'pay.quotaTitle': 'You used all 3 free generations today',
-  'pay.quotaBody': 'PRO unlocks unlimited generations, English .srt export and all 4 template packs.',
+  'pay.quotaBody': 'PRO unlocks unlimited generations, dual-language .srt export and all 4 template packs.',
   'pay.lockedTitle': 'This is a PRO feature',
   'pay.lockedBody': 'Hold on — this unlocks with PRO.',
   'pay.b1': 'Unlimited daily generations',
