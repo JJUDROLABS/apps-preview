@@ -53,7 +53,7 @@ APPS = [
  dict(key="aibit", name="AIBIT", tag="RETRO AI PROMPT MINI-GAME ARCADE · OFFLINE",
       h1="한 줄 프롬프트면<br>내 게임이 뚝딱",
       sub="Retro AI Prompt Mini-Game Arcade · Offline PWA · No login",
-      chips=["전시 게임 12종", "BYO-ROM 홈브루 데모", "치트 · 배속 · 커스텀 키"],
+      chips=["전시 게임 16종", "BYO-ROM 홈브루 데모", "치트 · 배속 · 커스텀 키"],
       bg="linear-gradient(135deg,#151a33 0%,#0b0f1e 55%,#1a0f2e 100%)",
       glow1="rgba(34,211,238,.40)", glow2="rgba(244,114,182,.34)", motif="🕹️",
       chipBg="rgba(34,211,238,.14)", chipInk="#a5f3fc", accent="#22d3ee", accentInk="#062a30"),
