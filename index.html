@@ -332,6 +332,50 @@ html[data-theme="light"] .tier-top3{border-color:rgba(8,145,178,.26);background:
 .status-legend{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .status-legend > span{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;line-height:1.5;color:var(--text-2)}
 @media (max-width:560px){ .tier-top3{padding:16px 12px 18px} }
+/* ---------- Founder's Bundle highlight (All-in-One) ---------- */
+.bundle-spot{position:relative; margin-top:26px; padding:24px 22px 22px; border:1px solid rgba(255,181,71,.42); border-radius:22px; background:linear-gradient(135deg,rgba(255,181,71,.10),rgba(37,217,242,.055) 48%,transparent 82%),var(--panel); scroll-margin-top:96px; overflow:hidden}
+html[data-theme="light"] .bundle-spot{border-color:rgba(180,106,0,.34); background:linear-gradient(135deg,rgba(180,106,0,.085),rgba(8,145,178,.05) 48%,transparent 82%),var(--panel)}
+.bundle-spot::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg,var(--cyan) 0%,var(--amber) 52%,var(--amber-2) 100%)}
+.bundle-head{display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap}
+.bundle-kicker{font:700 11px/1.2 ui-monospace,"SF Mono",Menlo,monospace; letter-spacing:.16em; color:var(--amber); text-transform:uppercase}
+.bundle-flag{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:800; padding:4px 9px; border-radius:999px; border:1px solid rgba(255,181,71,.46); background:var(--amber-soft); color:var(--amber); white-space:nowrap}
+.bundle-flag::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+.bundle-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:20px; margin-top:14px}
+@media (min-width:920px){ .bundle-grid{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr); gap:26px; align-items:start} }
+.bundle-main{min-width:0}
+.bundle-title{margin:0; font-size:clamp(21px,2.9vw,30px); font-weight:800; letter-spacing:-.025em; line-height:1.2; word-break:keep-all; overflow-wrap:anywhere}
+.bundle-lead{margin:10px 0 0; font-size:13.5px; line-height:1.65; color:var(--text-2); max-width:64ch; word-break:keep-all; overflow-wrap:anywhere}
+.bundle-sub-title{margin:16px 0 0}
+.bundle-includes{list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:8px}
+.bundle-item{display:flex; flex-direction:column; gap:2px; min-width:0; padding:8px 10px; border:1px solid var(--line); border-radius:11px; background:var(--panel)}
+.bi-name{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12.5px; font-weight:800; line-height:1.35; color:var(--text); word-break:keep-all; overflow-wrap:anywhere}
+.bi-price{flex:0 0 auto; font:700 11px/1.2 ui-monospace,"SF Mono",Menlo,monospace; font-style:normal; color:var(--text-3)}
+.bi-desc{font-size:11.5px; line-height:1.45; color:var(--text-3); font-weight:600}
+.bundle-honest{list-style:none; margin:14px 0 0; padding:10px 12px; border:1px dashed var(--line-2); border-radius:12px; display:flex; flex-direction:column; gap:4px}
+.bundle-honest li{position:relative; padding-left:14px; font-size:11.5px; line-height:1.55; color:var(--text-2); font-weight:600}
+.bundle-honest li::before{content:""; position:absolute; left:2px; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--amber)}
+.bundle-honest b{color:var(--text); font-weight:800}
+.bundle-buy{min-width:0; display:flex; flex-direction:column; gap:10px; padding:18px 18px 16px; border:1px solid var(--line-2); border-radius:16px; background:var(--bg-2)}
+.bundle-price{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.bundle-was{display:inline-flex; align-items:baseline; gap:5px; font-size:12px; font-weight:700; color:var(--text-3)}
+.bundle-was s{font-size:15px; font-weight:800}
+.bundle-arrow{color:var(--text-3); font-weight:800}
+.bundle-now{font-size:32px; font-weight:800; letter-spacing:-.03em; line-height:1; color:var(--text)}
+.bundle-off{display:inline-flex; align-items:center; font:800 11px/1.1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; letter-spacing:0; padding:4px 8px; border-radius:999px; background:var(--amber); color:#1F1200; white-space:nowrap}
+html[data-theme="light"] .bundle-off{color:#FFFFFF}
+.bundle-price-note{margin:0; font-size:12px; line-height:1.6; color:var(--text-2); font-weight:600; word-break:keep-all; overflow-wrap:anywhere}
+.bundle-code-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.bundle-code-label{font-size:11.5px; font-weight:700; color:var(--text-3)}
+.bundle-code{display:inline-flex; align-items:center; gap:10px; border:1px dashed var(--amber); background:var(--amber-soft); border-radius:10px; padding:7px 11px; cursor:pointer; color:var(--text); transition:border-color .15s ease, background .15s ease}
+.bundle-code:hover{border-style:solid}
+.bundle-code:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+.bundle-code-val{font:800 15px/1 ui-monospace,"SF Mono",Menlo,monospace; letter-spacing:.08em; color:var(--amber)}
+.bundle-code-copy{font-size:11.5px; font-weight:800; color:var(--text-2)}
+.bundle-code.is-copied{border-style:solid; border-color:var(--cyan)}
+.bundle-code.is-copied .bundle-code-copy{color:var(--cyan)}
+.bundle-cta{width:100%; white-space:normal; text-align:center; font-size:14px; padding:13px 14px; line-height:1.35}
+.bundle-pay-note{margin:0; font-size:11.5px; line-height:1.55; color:var(--text-3); font-weight:600; word-break:keep-all; overflow-wrap:anywhere}
+@media (max-width:560px){ .bundle-spot{padding:18px 14px 16px} .bundle-buy{padding:14px} .bundle-now{font-size:28px} }
 /* ---------- deep link + honest note ---------- */
 .card-honest{margin:2px 0 0; font-size:11.5px; line-height:1.5; color:var(--text-3); font-weight:600}
 .m-link-row{display:flex; align-items:center; gap:8px; margin:10px 0 0}
@@ -376,6 +420,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
 </script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://jjudrolabs.github.io/apps-preview/#org","name":"JJUDRO LABS","url":"https://jjudrolabs.github.io/apps-preview/","sameAs":["https://www.youtube.com/@jjudrolabs","https://www.instagram.com/jjudrolabs/","https://m.blog.naver.com/linkin0705","https://github.com/JJUDROLABS/apps-preview","https://jjudrolabs.itch.io/"]},{"@type":"WebSite","@id":"https://jjudrolabs.github.io/apps-preview/#website","name":"JJUDRO LABS — Official Brand Store","url":"https://jjudrolabs.github.io/apps-preview/","inLanguage":["ko","en"],"publisher":{"@id":"https://jjudrolabs.github.io/apps-preview/#org"}},{"@type":"ItemList","name":"JJUDRO LABS digital kits — Polar.sh (USD, one-time purchase)","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"AIBIT Prompt Vault","description":"50 SAFE SPEC game prompts for AI builders · 8-language guides","url":"https://jjudrolabs.github.io/apps-preview/#product-prompt-vault","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_qDDC1Fh4lu1P4cI7TUWwCsSdeEdtze1H0UWn32RP2PF"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"AIBIT Creator Kit","description":"Offline HTML5 retro game engine templates · single .html export","url":"https://jjudrolabs.github.io/apps-preview/#product-creator-kit","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_WPnUAMzMEuWEk35OyvaG2qSo2rGDmpOz7LugK0Z7vf3"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"ShortHook Hook & Script Vault","description":"144 three-second hooks (EN + KO) · 24 script skeletons","url":"https://jjudrolabs.github.io/apps-preview/#product-shorthook-vault","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_1XYI6dtZ9BhF3CPDWIkK5pvw64VrLM7UdrarK1AHiiV"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"ShortHook Creator Kit","description":"Hook Vault + .srt templates + A/B packs + offline generator","url":"https://jjudrolabs.github.io/apps-preview/#product-shorthook-kit","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_QNDSL7gQYrG2uKfainm1MNK0nevEAS8YpsiCV3eWSA6"}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"AutoPost Studio — Offline Social Content & Card Generator","description":"Offline HTML app · 10 languages · lifetime","url":"https://jjudrolabs.github.io/apps-preview/#product-autopost","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_cHX8MCvTDlXHfY07kMhOpH6cE7ghncBDUFeLs3fwnaP"}}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"TCG Collection Tracker PRO","description":"10-sheet Excel tracker for trading-card collection & pack P/L","url":"https://jjudrolabs.github.io/apps-preview/#product-tcg","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_rvEOxQzuT8sMAWzfOPZB5JH6bEJp3mxKNbDaR1RStCE"}}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Small Business & Personal Budget Ledger 2026","description":"Excel ledger + 5-page PDF guide","url":"https://jjudrolabs.github.io/apps-preview/#product-ledger","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_GIzIk0JfGQvWRDiWo22PowDhGkW8nvWXTSGe74Ge4Jl"}}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"Kids Daily Habit & Routine GoodNotes PDF Planner","description":"14-page A4 landscape PDF planner · ages 5–9","url":"https://jjudrolabs.github.io/apps-preview/#product-kids","offers":{"@type":"Offer","price":"7.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_w7sRLcLpDKYW7C2DfuW0lcNb8Nt3U1zNeSxhv2Oard9"}}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"JJUDRO LABS Founder's Bundle (8 Digital Kits)","description":"All 8 JJUDRO LABS digital kits in one purchase. Regular price $107.92; $70.15 with discount code FOUNDER20 (35% off) for the first 20 customers (one per customer). AutoFlow Kit not included. AIBIT: No API key, No LLM call · No ROM included. Digital download — all sales final.","brand":{"@type":"Brand","name":"JJUDRO LABS"},"offers":{"@type":"Offer","price":"107.92","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://buy.polar.sh/polar_cl_gyowagJkgRRF3utHkNWeyAHvnyKOppOghbuJ62WOcCv"}}</script>
 </head>
 <body>
 
@@ -590,6 +635,51 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="carelog" aria-label="CareLog 자세히 보기" data-en-aria="View details: CareLog"></button>
       </article>
+        </div>
+      </section>
+
+      <!-- ============ All-in-One Bundle · Founder's Bundle highlight ============ -->
+      <section class="bundle-spot" id="founders-bundle" aria-labelledby="bundle-title">
+        <div class="bundle-head">
+          <span class="bundle-kicker">★ All-in-One Bundle · 8 Digital Kits</span>
+          <span class="bundle-flag" data-en="Launch offer · First 20 only">런칭 특가 · 첫 20명 한정</span>
+        </div>
+        <div class="bundle-grid">
+          <div class="bundle-main">
+            <h3 class="bundle-title" id="bundle-title">JJUDRO LABS Founder's Bundle (8 Digital Kits)</h3>
+            <p class="bundle-lead" data-en="All 8 digital kits in the Polar store in one purchase — $107.92 in single items, $70.15 with code FOUNDER20 (35% off), limited to the first 20 customers (one per customer). One-time payment · instant download.">Polar 스토어의 디지털 키트 8종을 한 번에 담은 올인원 번들. 단품 합계 $107.92 → 코드 FOUNDER20 적용가 $70.15 (35% 할인), 첫 20명 한정 · 1인 1회. 1회 결제 · 즉시 다운로드.</p>
+            <h4 class="m-block-title bundle-sub-title" data-en="What's included · 8 kits · $107.92">포함 8종 · 단품 합계 $107.92</h4>
+            <ul class="bundle-includes">
+              <li class="bundle-item"><span class="bi-name">ShortHook Creator Kit <span class="bi-price">$19.99</span></span><span class="bi-desc" data-en="Hooks, scripts, .srt &amp; offline generator">훅·대본·.srt·오프라인 생성기 풀키트</span></li>
+              <li class="bundle-item"><span class="bi-name">ShortHook Hook &amp; Script Vault <span class="bi-price">$9.99</span></span><span class="bi-desc" data-en="144 faceless-shorts hooks + 24 script blueprints (EN/KO)">숏폼 훅 144종 + 대본 뼈대 24종 (한·영)</span></li>
+              <li class="bundle-item"><span class="bi-name">AIBIT Creator Kit <span class="bi-price">$19.99</span></span><span class="bi-desc" data-en="Offline retro game engine · single .html export">오프라인 레트로 게임 엔진 · 단일 .html 내보내기</span></li>
+              <li class="bundle-item"><span class="bi-name">AIBIT Prompt Vault <span class="bi-price">$9.99</span></span><span class="bi-desc" data-en="50 SAFE SPEC game prompts · 8-language guides">게임 프롬프트 50종 · 8개국어 가이드</span></li>
+              <li class="bundle-item"><span class="bi-name">Small Business &amp; Personal Budget Ledger 2026 <span class="bi-price">$9.99</span></span><span class="bi-desc" data-en="Excel ledger + 5-page PDF guide">사업·가계 통합 장부 엑셀 + PDF 가이드</span></li>
+              <li class="bundle-item"><span class="bi-name">TCG Pack Pull &amp; Card Collection Tracker PRO <span class="bi-price">$9.99</span></span><span class="bi-desc" data-en="10-sheet Excel collection &amp; pack P/L tracker">10시트 엑셀 컬렉션·팩 손익 트래커</span></li>
+              <li class="bundle-item"><span class="bi-name">AutoPost Studio — Offline <span class="bi-price">$19.99</span></span><span class="bi-desc" data-en="Offline social content &amp; card generator (HTML app)">오프라인 숏폼 대본·카드뉴스 생성기 (HTML 앱)</span></li>
+              <li class="bundle-item"><span class="bi-name">Kids Daily Habit &amp; Routine GoodNotes PDF Planner <span class="bi-price">$7.99</span></span><span class="bi-desc" data-en="14-page GoodNotes / printable habit planner (ages 5–9)">굿노트·인쇄용 습관 플래너 14쪽 (5~9세)</span></li>
+            </ul>
+            <ul class="bundle-honest" aria-label="정직 고지">
+              <li><b>AutoFlow Kit not included</b><span class="lang-ko"> — AutoFlow Kit(오토플로우 키트)은 이 번들에 포함되지 않습니다</span></li>
+              <li><b>AIBIT: No API key, No LLM call · No ROM included</b><span class="lang-ko"> — AIBIT 2종은 API 키·LLM 호출·ROM 없이 오프라인으로 동작합니다</span></li>
+              <li><b>Digital download — all sales final</b><span class="lang-ko"> — 디지털 다운로드 상품 · 다운로드 후 환불 불가</span></li>
+            </ul>
+          </div>
+          <aside class="bundle-buy" aria-label="Founder's Bundle price">
+            <div class="bundle-price">
+              <span class="bundle-was"><span data-en="Regular">정가</span> <s>$107.92</s></span>
+              <span class="bundle-arrow" aria-hidden="true">→</span>
+              <span class="bundle-now">$70.15</span>
+              <span class="bundle-off">35% off · −$37.77</span>
+            </div>
+            <p class="bundle-price-note" data-en="Enter code FOUNDER20 at checkout: $107.92 → $70.15 (−$37.77, 35% off). Limited to the first 20 customers, one per customer. After 20 redemptions the code stops working and the bundle stays available at its regular price of $107.92.">결제 화면에서 코드 FOUNDER20 입력: $107.92 → $70.15 (−$37.77, 35% 할인). 첫 20명 한정 · 1인 1회, 20회 소진 시 코드가 자동 종료되고 번들은 정가 $107.92로 판매됩니다.</p>
+            <div class="bundle-code-row">
+              <span class="bundle-code-label" data-en="Discount code">할인 코드</span>
+              <button type="button" class="bundle-code" id="bundleCodeBtn" aria-label="할인 코드 FOUNDER20 복사" data-en-aria="Copy discount code FOUNDER20"><span class="bundle-code-val">FOUNDER20</span><span class="bundle-code-copy" data-en="Copy">복사</span></button>
+            </div>
+            <a class="btn btn-primary bundle-cta" id="bundleCta" href="https://buy.polar.sh/polar_cl_gyowagJkgRRF3utHkNWeyAHvnyKOppOghbuJ62WOcCv?utm_source=jjudrolabs_store&amp;utm_medium=highlight&amp;utm_campaign=founders_bundle" target="_blank" rel="noopener noreferrer">Get Founder's Bundle ($70.15 w/ FOUNDER20) →</a>
+            <p class="bundle-pay-note" data-en="One-time purchase · Instant download · USD · Polar.sh (enter FOUNDER20 in the Discount code box)">1회 결제 · 결제 즉시 다운로드 · USD · Polar.sh (Discount code 칸에 FOUNDER20 입력)</p>
+          </aside>
         </div>
       </section>
 
@@ -2077,6 +2167,42 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
       }
     }
   }
+
+  /* ---------- Founder's Bundle: copy FOUNDER20 code ---------- */
+  (function () {
+    var codeBtn = doc.getElementById('bundleCodeBtn');
+    if (!codeBtn) return;
+    var codeLab = codeBtn.querySelector('.bundle-code-copy');
+    var CODE = 'FOUNDER20';
+    var codeTimer = null;
+    function codeIsEn() { return html.getAttribute('lang') === 'en'; }
+    function codeDone() {
+      codeBtn.classList.add('is-copied');
+      if (codeLab) codeLab.textContent = codeIsEn() ? '✓ Copied' : '✓ 복사됨';
+      if (codeTimer) window.clearTimeout(codeTimer);
+      codeTimer = window.setTimeout(function () {
+        codeBtn.classList.remove('is-copied');
+        if (codeLab) codeLab.textContent = codeIsEn() ? 'Copy' : '복사';
+      }, 1800);
+    }
+    function codeFallback() {
+      try {
+        var ta = doc.createElement('textarea');
+        ta.value = CODE; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+        doc.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, CODE.length);
+        var ok = doc.execCommand('copy');
+        doc.body.removeChild(ta);
+        if (ok) { codeDone(); return; }
+      } catch (e) {}
+      try { window.prompt('FOUNDER20 — copy this code', CODE); } catch (e2) {}
+    }
+    codeBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CODE).then(codeDone, codeFallback);
+      } else { codeFallback(); }
+    });
+  })();
 
   /* ---------- init ---------- */
   applyFilter();
