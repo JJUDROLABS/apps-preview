@@ -305,6 +305,33 @@ html[data-theme="light"] .channels{background:linear-gradient(180deg, rgba(8,145
   .modal-close{top:10px; right:10px}
 }
 
+/* ---------- 3-tier store structure + status badges ---------- */
+.badge{display:inline-flex;align-items:center;gap:5px;font:800 10.5px/1.1 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:0;text-transform:none;padding:4px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-live{color:#34D399;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.36)}
+.badge-demo{color:#7DEBFF;background:rgba(37,217,242,.12);border-color:rgba(37,217,242,.36)}
+.badge-soon{color:#FFB547;background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.4)}
+html[data-theme="light"] .badge-live{color:#047857;background:rgba(5,150,105,.10);border-color:rgba(5,150,105,.34)}
+html[data-theme="light"] .badge-demo{color:#0E7490;background:rgba(8,145,178,.10);border-color:rgba(8,145,178,.34)}
+html[data-theme="light"] .badge-soon{color:#9A5B00;background:rgba(180,106,0,.10);border-color:rgba(180,106,0,.34)}
+.tier-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;scroll-margin-top:96px}
+.tier-head + .group{margin-top:24px}
+.tier-top3{margin-top:46px;padding:22px 20px 24px;border:1px solid rgba(37,217,242,.28);border-radius:20px;background:linear-gradient(180deg,rgba(37,217,242,.065),transparent 58%)}
+html[data-theme="light"] .tier-top3{border-color:rgba(8,145,178,.26);background:linear-gradient(180deg,rgba(8,145,178,.055),transparent 58%)}
+.tier-catalog-head{margin-top:64px;padding-top:26px;border-top:1px solid var(--line)}
+.tools-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+@media (min-width:700px){ .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} }
+.tool-card{display:flex;flex-direction:column;gap:7px;padding:18px 18px 15px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--cyan-soft),var(--panel) 60%);text-decoration:none;color:var(--text);transition:border-color .16s ease, transform .16s ease}
+.tool-card:hover{border-color:var(--card-hover);transform:translateY(-2px)}
+.tool-card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.tool-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tool-ico{font-size:22px;line-height:1}
+.tool-title{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.tool-desc{font-size:12.5px;line-height:1.55;color:var(--text-2);word-break:keep-all;overflow-wrap:anywhere}
+.tool-go{margin-top:auto;padding-top:8px;color:var(--cyan-2);font-weight:800;font-size:13px}
+.status-legend{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.status-legend > span{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;line-height:1.5;color:var(--text-2)}
+@media (max-width:560px){ .tier-top3{padding:16px 12px 18px} }
 /* ---------- deep link + honest note ---------- */
 .card-honest{margin:2px 0 0; font-size:11.5px; line-height:1.5; color:var(--text-3); font-weight:600}
 .m-link-row{display:flex; align-items:center; gap:8px; margin:10px 0 0}
@@ -431,7 +458,12 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         <div class="sec-head catalog-head">
           <span class="sec-kicker" data-en="STORE · ZERO-COST HOSTING">STORE · 0원 호스팅</span>
           <h2 id="storeTitle" data-en="Store Catalog">스토어 카탈로그</h2>
-          <p data-en="8 apps to try free, 13 one-time digital kits, and 2 custom build services. Checkout follows your language — Latpeed &amp; Kmong (KRW) for Korean, Polar.sh (USD) for English.">무료로 써보는 앱 8종, 1회 결제로 바로 내려받는 디지털 키트 13종, 1:1 맞춤 제작 2종. 언어에 따라 결제처를 자동으로 안내합니다 — 한국어는 래피드·크몽(KRW), English는 Polar.sh(USD) 우선.</p>
+          <p data-en="Three tiers: 3 free web tools → the first-release Top 3 → the full catalog of 20 items (8 apps, 13 one-time digital kits, 2 custom builds). Checkout follows your language — Latpeed &amp; Kmong (KRW) for Korean, Polar.sh (USD) for English.">무료 웹툴 3종 → 1차 주력 TOP 3 → 전체 카탈로그 20종 순서입니다. 앱 8종 · 1회 결제로 바로 내려받는 디지털 키트 13종 · 1:1 맞춤 제작 2종이며, 언어에 따라 결제처를 자동으로 안내합니다 — 한국어는 래피드·크몽(KRW), English는 Polar.sh(USD) 우선.</p>
+          <div class="status-legend" aria-label="상태 배지 안내">
+            <span><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span data-en="A free web app you can use right now, or a digital kit / service you can buy and download immediately.">지금 무료로 바로 쓰는 웹 앱 · 1회 결제 즉시 다운로드·의뢰 가능</span></span>
+            <span><span class="badge badge-demo" data-en="Demo">데모</span><span data-en="Web demo or preview only — the full release is still being prepared.">웹 데모·미리보기만 공개 (정식 기능 준비 중)</span></span>
+            <span><span class="badge badge-soon" data-en="Coming soon">출시 준비 중</span><span data-en="Official release in preparation — a free web preview is available to try.">정식 출시 준비 단계 (무료 웹 버전은 미리 체험 가능)</span></span>
+          </div>
         </div>
 
         <div class="toolbar">
@@ -442,6 +474,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           </div>
           <div class="pills" role="group" aria-label="카테고리 필터">
             <button type="button" class="pill" data-filter="all" aria-pressed="true" data-en="All">전체</button>
+            <button type="button" class="pill" data-filter="top3" aria-pressed="false" data-en="Top 3">TOP 3</button>
             <button type="button" class="pill" data-filter="apps" aria-pressed="false" data-en="Apps">앱·테스트</button>
             <button type="button" class="pill" data-filter="digital" aria-pressed="false" data-en="Digital Kits">디지털 키트</button>
             <button type="button" class="pill" data-filter="creator" aria-pressed="false" data-en="Creator">크리에이터</button>
@@ -455,31 +488,143 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           </div>
         </div>
 
+      <!-- ============ Tier 1 · 무료 웹툴 3종 (유입) ============ -->
+      <section class="tier tier-tools" id="tier-tools" aria-labelledby="tier-tools-title">
+        <div class="tier-head">
+          <span class="group-idx" aria-hidden="true">01</span>
+          <h3 class="group-title" id="tier-tools-title"><span class="g-emoji" aria-hidden="true">🧰</span><span data-en="3 Free Web Tools">무료 웹툴 3종</span></h3>
+          <span class="group-count" aria-hidden="true">3</span>
+          <p class="group-note" data-en="No install, no login — open one in your browser right now. Free to use.">설치·로그인 없이 브라우저에서 바로 여는 무료 도구. 먼저 한 번 써 보세요.</p>
+        </div>
+        <div class="tools-grid">
+          <a class="tool-card" id="tool-benefit-finder" data-tool="benefit-finder" href="https://my-benefit-finder.netlify.app/" target="_blank" rel="noopener">
+            <span class="tool-top"><span class="tool-ico" aria-hidden="true">🎁</span><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span></span>
+            <span class="tool-title" data-en="Hidden Benefits Self-Check (1 min)">숨은 지원금 1분 자가진단</span>
+            <span class="tool-desc" data-en="5 quick questions match 11 benefits and 4 unclaimed refunds, with 15 official application links.">5단계 질문으로 11개 혜택·미환급금 4종을 찾고 공식 신청 링크 15개를 바로 안내합니다.</span>
+            <span class="tool-go" data-en="Open free tool →">무료로 열어보기 →</span>
+          </a>
+          <a class="tool-card" id="tool-spending-type" data-tool="spending-type" href="https://spending-type-test.netlify.app/" target="_blank" rel="noopener">
+            <span class="tool-top"><span class="tool-ico" aria-hidden="true">🧠</span><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span></span>
+            <span class="tool-title" data-en="Spending &amp; Wealth Type Test">나의 소비·부자 성향 테스트</span>
+            <span class="tool-desc" data-en="10 questions · 8 money types — see your spending pattern and share the result.">10문항·8유형으로 내 소비 습관을 진단하고 결과를 공유할 수 있어요.</span>
+            <span class="tool-go" data-en="Open free tool →">무료로 열어보기 →</span>
+          </a>
+          <a class="tool-card" id="tool-delivery-margin" data-tool="delivery-margin" href="https://delivery-margin-calculator.netlify.app/" target="_blank" rel="noopener">
+            <span class="tool-top"><span class="tool-ico" aria-hidden="true">🛵</span><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span></span>
+            <span class="tool-title" data-en="Delivery App Fee &amp; Margin Calculator">배달앱 수수료·마진 계산기</span>
+            <span class="tool-desc" data-en="2026 fee plans for Baemin, Coupang Eats, Yogiyo and Ttankyeoyo — VAT and break-even included.">배민·쿠팡이츠·요기요·땡겨요 2026 상생요금제와 부가세·손익분기까지 계산합니다.</span>
+            <span class="tool-go" data-en="Open free tool →">무료로 열어보기 →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ Tier 2 · 1차 주력 TOP 3 ============ -->
+      <section class="group tier-top3" id="cat-top3" data-group="top3" aria-labelledby="g-title-top3">
+        <div class="group-head">
+          <span class="group-idx" aria-hidden="true">02</span>
+          <h3 class="group-title" id="g-title-top3"><span class="g-emoji" aria-hidden="true">🔥</span><span data-en="First-Release Top 3">1차 주력 TOP 3</span></h3>
+          <span class="group-count" aria-hidden="true">3</span>
+          <p class="group-note" data-en="The three apps in the first Google Play release (Jan 2027) — ShortHook Studio · TCG PackLog Pro · CareLog v1.2. The free web versions work right now.">2027년 1월 Google Play 1차 출시 3종 — ShortHook Studio · TCG PackLog Pro · CareLog v1.2. 무료 웹 버전은 지금 바로 쓸 수 있습니다.</p>
+        </div>
+        <div class="grid">
+<article class="card" id="app-shorthook" data-key="shorthook-studio" data-status="live" data-top3="1" data-type="app" data-group="creator" data-family="shorthook" data-search="shorthook-studio shorthook studio shorthook studio faceless shorts script, hook &amp; .srt generator faceless shorts script, hook &amp; .srt generator 주제 한 줄을 넣으면 3초 훅 5종과 65초+ 완성 대본, .srt 자막, 챕터·해시태그·고정 댓글까지 한 번에. 로그인 0 · 서버 0, 100% 브라우저에서 돌아가는 무얼굴 숏폼 대본 생성기. type a single topic and get five 3-second hooks, a full 65s+ script, .srt subtitles, chapters, hashtags and a pinned comment — all at once. no login, no server; a faceless-shorts script generator that runs 100% in your browser. 앱 · 무료 테스트 (mvp) app · free mvp shorthook 3초 훅 5종 · 65초+ 대본 .srt 자막 즉시 다운로드 6장르 · 한국어/english 100% 오프라인 · 로그인 없음 5 three-second hooks · 65s+ script instant .srt download 6 genres · ko/en 100% offline · no login 3초 훅 5종 · 65초+ 완성 대본 .srt 자막 즉시 다운로드 챕터 · 해시태그 · 고정 댓글 6장르 · 한국어/english 100% 오프라인 · 로그인 없음 5 three-second hooks · 65s+ script instant .srt subtitle download chapters · hashtags · pinned comment 6 genres · korean/english 100% offline · no login shorthook studio shorts hooks srt script 숏폼 훅 대본 자막 creator shorthook app indie hackers">
+        <div class="card-media"><img src="store-media/apps/shorthook.webp" alt="ShortHook Studio app preview" width="900" height="506" loading="lazy" decoding="async"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="App · Free MVP">앱 · 무료 테스트 (MVP)</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
+          <h4 class="card-title" data-en="ShortHook Studio">ShortHook Studio</h4>
+          <p class="card-sub" data-en="Faceless Shorts Script, Hook &amp; .srt Generator">Faceless Shorts Script, Hook &amp; .srt Generator</p>
+          <p class="card-desc" data-en="Type a single topic and get five 3-second hooks, a full 65s+ script, .srt subtitles, chapters, hashtags and a pinned comment — all at once. No login, no server; a faceless-shorts script generator that runs 100% in your browser.">주제 한 줄을 넣으면 3초 훅 5종과 65초+ 완성 대본, .srt 자막, 챕터·해시태그·고정 댓글까지 한 번에. 로그인 0 · 서버 0, 100% 브라우저에서 돌아가는 무얼굴 숏폼 대본 생성기.</p>
+          <div class="card-tags"><span data-en="5 three-second hooks · 65s+ script">3초 훅 5종 · 65초+ 대본</span><span data-en="Instant .srt download">.srt 자막 즉시 다운로드</span><span data-en="6 genres · KO/EN">6장르 · 한국어/English</span><span data-en="100% offline · no login">100% 오프라인 · 로그인 없음</span></div>
+        </div>
+        <div class="card-foot">
+          <div class="card-price-row">
+            <div class="card-price">
+              <span class="price-main" data-en="Free · PRO ₩5,900 / $4.99 /mo">무료 · PRO ₩5,900 / $4.99 월</span>
+              <span class="price-sub"><span data-en="Free · 3 generations/day · no sign-up · first 2 months 30% off → ₩4,100/mo">하루 3회 무료 · 첫 2개월 30% 할인 → ₩4,100/월</span><span data-build-preview-only data-en=" · PRO subscription is a preview build (Google Play launch, Jan 2027)"> · PRO 구독은 미리보기 빌드 (Google Play 출시 2027-01)</span></span>
+            </div>
+            <button type="button" class="btn btn-ghost card-detail" data-open="shorthook-studio" data-en="Details">자세히</button>
+          </div>
+          <div class="actions"><a class="btn btn-app open" href="shorthook/" data-app-link data-app-label-en="Try ShortHook free →"><span class="app-label">무료로 체험하기 →</span></a><a class="btn btn-demo" href="https://www.indiehackers.com/product/shorthook-studio" target="_blank" rel="noopener noreferrer" data-en="Indie Hackers">Indie Hackers</a></div>
+        </div>
+        <button type="button" class="card-hit" data-open="shorthook-studio" aria-label="ShortHook Studio 자세히 보기" data-en-aria="View details: ShortHook Studio"></button>
+      </article>
+<article class="card" id="app-tcg" data-key="tcg-packlog" data-status="live" data-top3="1" data-type="app" data-group="creator" data-family="tcg" data-search="tcg-packlog tcg packlog pro tcg packlog pro pack opening log · collection · price tracker pack opening log · collection · price tracker 8종 트레이딩 카드 게임의 팩 개봉 기록, 컬렉션 바인더, 거래 시세 추적을 한곳에서. 포켓몬·원피스·유희왕·mtg 등 10개국어 지원. pack-opening logs, collection binders and price tracking for 8 trading card games — pokémon, one piece, yu-gi-oh!, mtg and more — in one app. 10 languages. 앱 · 구독형 app · subscription tcg packlog 팩 개봉 기록 컬렉션·시세 추적 8종 tcg · 10개국어 pack opening log collection · price tracker 8 tcgs · 10 languages 팩 개봉 기록 · 컬렉션 바인더 거래 시세 추적 8종 tcg · 10개국어 pack opening log · collection binder price tracking 8 tcgs · 10 languages tcg packlog pro 포켓몬 원피스 유희왕 mtg 카드 컬렉션 creator tcg app">
+        <div class="card-media"><img src="store-media/apps/tcg-packlog.webp" alt="TCG PackLog Pro app preview" width="900" height="439" loading="lazy" decoding="async"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="App · Subscription">앱 · 구독형</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">TCG PackLog</span></div>
+          <h4 class="card-title" data-en="TCG PackLog Pro">TCG PackLog Pro</h4>
+          <p class="card-sub" data-en="Pack Opening Log · Collection · Price Tracker">Pack Opening Log · Collection · Price Tracker</p>
+          <p class="card-desc" data-en="Pack-opening logs, collection binders and price tracking for 8 trading card games — Pokémon, One Piece, Yu-Gi-Oh!, MTG and more — in one app. 10 languages.">8종 트레이딩 카드 게임의 팩 개봉 기록, 컬렉션 바인더, 거래 시세 추적을 한곳에서. 포켓몬·원피스·유희왕·MTG 등 10개국어 지원.</p>
+          <div class="card-tags"><span data-en="Pack opening log">팩 개봉 기록</span><span data-en="Collection · price tracker">컬렉션·시세 추적</span><span data-en="8 TCGs · 10 languages">8종 TCG · 10개국어</span></div>
+        </div>
+        <div class="card-foot">
+          <div class="card-price-row">
+            <div class="card-price">
+              <span class="price-main" data-en="Free trial · PRO ₩3,900/mo">무료 체험 · PRO ₩3,900/월</span>
+              <span class="price-sub"><span data-en="First 3 months 25% OFF → ₩2,900/mo">첫 가입 3개월 25% OFF → ₩2,900/월</span></span>
+            </div>
+            <button type="button" class="btn btn-ghost card-detail" data-open="tcg-packlog" data-en="Details">자세히</button>
+          </div>
+          <div class="actions"><a class="btn btn-app open" href="tcg-packlog/" data-app-link><span class="app-label">무료로 체험하기 →</span></a></div>
+        </div>
+        <button type="button" class="card-hit" data-open="tcg-packlog" aria-label="TCG PackLog Pro 자세히 보기" data-en-aria="View details: TCG PackLog Pro"></button>
+      </article>
+<article class="card" id="app-carelog" data-key="carelog" data-status="live" data-top3="1" data-type="app" data-group="family" data-family="" data-search="carelog carelog carelog baby &amp; pet health log baby &amp; pet health log 아이·반려동물의 증상, 체온, 식단, 투약, 예방접종을 3초 만에 기록하고 병원 진료용 1장 요약 리포트를 만들어 줍니다. record symptoms, temperature, meals, medication and vaccinations for your child or pet in three seconds — and get a one-page summary report for the clinic or vet. 앱 · 구독형 app · subscription  증상·체온·식단 기록 병원 1장 요약 리포트 (pdf·공유) 100% 오프라인 symptoms · temperature · meals 1-page clinic summary (pdf · share) 100% offline 증상·체온·식단·투약·예방접종 기록 병원 1장 요약 리포트 (pdf·공유) 100% 오프라인 · 브라우저 저장 symptoms, temperature, meals, medication, vaccinations 1-page clinic summary report (pdf · share) 100% offline · browser storage carelog 육아 아이 반려동물 건강 기록 체온 식단 병원 리포트 family  app">
+        <div class="card-media"><img src="store-media/apps/carelog.webp" alt="CareLog app preview" width="900" height="439" loading="lazy" decoding="async"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
+          <h4 class="card-title" data-en="CareLog">CareLog</h4>
+          <p class="card-sub" data-en="Baby &amp; Pet Health Log">Baby &amp; Pet Health Log</p>
+          <p class="card-desc" data-en="Record symptoms, temperature, meals, medication and vaccinations for your child or pet in three seconds — and get a one-page summary report for the clinic or vet.">아이·반려동물의 증상, 체온, 식단, 투약, 예방접종을 3초 만에 기록하고 병원 진료용 1장 요약 리포트를 만들어 줍니다.</p>
+          <div class="card-tags"><span data-en="Symptoms · temperature · meals">증상·체온·식단 기록</span><span data-en="1-page clinic summary (PDF · share)">병원 1장 요약 리포트 (PDF·공유)</span><span data-en="100% offline">100% 오프라인</span></div>
+        </div>
+        <div class="card-foot">
+          <div class="card-price-row">
+            <div class="card-price">
+              <span class="price-main" data-en="Free trial · Pro $4.99/mo">무료 체험 · Pro ₩6,900/월</span>
+              <span class="price-sub"><span data-en="First 2 months 30% OFF → ₩4,800/mo">$4.99 / month · 첫 가입 2개월 30% OFF → ₩4,800/월</span></span>
+            </div>
+            <button type="button" class="btn btn-ghost card-detail" data-open="carelog" data-en="Details">자세히</button>
+          </div>
+          <div class="actions"><a class="btn btn-app open" href="carelog/" data-app-link><span class="app-label">무료로 체험하기 →</span></a></div>
+        </div>
+        <button type="button" class="card-hit" data-open="carelog" aria-label="CareLog 자세히 보기" data-en-aria="View details: CareLog"></button>
+      </article>
+        </div>
+      </section>
+
+      <!-- ============ Tier 3 · 전체 카탈로그 (나머지) ============ -->
+      <div class="tier-head tier-catalog-head" id="tier-catalog">
+        <span class="group-idx" aria-hidden="true">03</span>
+        <h3 class="group-title" id="tier-catalog-title"><span class="g-emoji" aria-hidden="true">📦</span><span data-en="Full Catalog">전체 카탈로그</span></h3>
+        <span class="group-count" aria-hidden="true">20</span>
+        <p class="group-note" data-en="Everything else — 5 more apps · 13 digital kits · 2 custom builds.">나머지 전체 — 앱 5종 · 디지털 키트 13종 · 맞춤 제작 2종.</p>
+      </div>
       <section class="group" id="cat-creator" data-group="creator" aria-labelledby="g-title-creator">
         <div class="group-head">
-          <span class="group-idx" aria-hidden="true">01</span>
+          <span class="group-idx" aria-hidden="true">3-1</span>
           <h3 class="group-title" id="g-title-creator"><span class="g-emoji" aria-hidden="true">🎮</span><span data-en="Creator &amp; Games">크리에이터 · 게임</span></h3>
-          <span class="group-count" aria-hidden="true">10</span>
+          <span class="group-count" aria-hidden="true">8</span>
           <p class="group-note" data-en="AIBIT · ShortHook Studio · AutoPost Studio · TCG PackLog — apps and kits for makers and players.">AIBIT · ShortHook Studio · AutoPost Studio · TCG PackLog — 만드는 사람과 플레이하는 사람을 위한 앱과 키트.</p>
         </div>
         <div class="family" data-family="aibit">
           <div class="family-head"><span class="family-name">AIBIT</span><span class="family-line" aria-hidden="true"></span><span class="family-note" data-en="App + 2 digital kits">앱 + 디지털 키트 2종</span></div>
           <div class="grid">
-      <article class="card" id="app-aibit" data-key="aibit" data-type="app" data-group="creator" data-family="aibit" data-search="aibit aibit aibit retro ai prompt mini-game arcade · offline pwa retro ai prompt mini-game arcade · offline pwa 한 줄 프롬프트면 내 게임이 뚝딱. 로그인 없이, 오프라인에서도, 내 파일로 영구 소장하는 레트로 ai 아케이드. 전시용 게임 16종 · byo-rom 홈브루 데모 · 치트/배속 · 커스텀 키 · 단일 html5 내보내기 · 8개국어. one prompt, one playable retro game. no login, works offline, yours to keep. 16 showcase games, byo-rom homebrew demo, cheats and fast-forward, custom keys, single-html5 export, 8 languages. 앱 · 무료 체험 app · free trial aibit ai 프롬프트 즉석 게임 byo-rom 에뮬레이터 offline · no login 8개국어 one-prompt ai games byo-rom emulator offline · no login 8 languages ai 프롬프트 즉석 게임 생성 (safe spec) 레트로 에뮬레이터 9기종 · byo-rom 치트 · 배속 · 커스텀 키 배치 단일 html5 게임 내보내기 8개국어 ui · 100% 오프라인 one-prompt ai game creation (safe spec) 9-console retro emulator · byo-rom cheats, fast-forward, custom keys single-html5 game export 8-language ui · 100% offline aibit retro arcade ai game emulator 에뮬 레트로 게임 prompt creator aibit app itch.io indie hackers">
+      <article class="card" id="app-aibit" data-key="aibit" data-status="demo" data-type="app" data-group="creator" data-family="aibit" data-search="aibit retro mini-game maker offline pwa no api key no llm call 16 showcase games 한 줄 프롬프트면 내 게임이 뚝딱 로그인 없이 오프라인에서도 내 파일로 영구 소장하는 레트로 미니게임 메이커 전시용 게임 16종 치트 배속 커스텀 키 단일 html5 내보내기 8개국어 offline retro mini-game maker no api key no llm call no rom included 16 showcase games cheats and fast-forward custom keys single-html5 export 8 languages 앱 · 웹 데모 app · web demo aibit prompt mini-game prompt maker retro arcade emulator 9 handheld skins offline · no login aibit app itch.io indie hackers 2027 emulator core">
         <div class="card-media"><img src="store-media/apps/aibit.webp" alt="AIBIT app preview banner" width="900" height="439" loading="eager" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="App · Free trial">앱 · 무료 체험</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
+          <div class="card-meta"><span class="badge badge-demo" data-en="Demo">데모</span><span class="card-type" data-en="App · Web demo">앱 · 웹 데모</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
           <h4 class="card-title" data-en="AIBIT">AIBIT</h4>
-          <p class="card-sub" data-en="Retro AI Prompt Mini-Game Arcade · Offline PWA">Retro AI Prompt Mini-Game Arcade · Offline PWA</p>
-          <p class="card-desc" data-en="One prompt, one playable retro game. No login, works offline, yours to keep. 16 showcase games, BYO-ROM homebrew demo, cheats and fast-forward, custom keys, single-HTML5 export, 8 languages.">한 줄 프롬프트면 내 게임이 뚝딱. 로그인 없이, 오프라인에서도, 내 파일로 영구 소장하는 레트로 AI 아케이드. 전시용 게임 16종 · BYO-ROM 홈브루 데모 · 치트/배속 · 커스텀 키 · 단일 HTML5 내보내기 · 8개국어.</p>
-          <p class="card-honest" data-en="9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS">9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비</p>
-          <div class="card-tags"><span data-en="One-prompt AI games">AI 프롬프트 즉석 게임</span><span data-en="9 handheld skins">9기종 핸드헬드 스킨</span><span data-en="OFFLINE · NO LOGIN">OFFLINE · NO LOGIN</span><span data-en="8 languages">8개국어</span></div>
+          <p class="card-sub" data-en="Offline Retro Mini-Game Maker · No API Key, No LLM Call">오프라인 레트로 미니게임 메이커 · API 키 0 · LLM 호출 0</p>
+          <p class="card-desc" data-en="An offline retro arcade that turns one line of prompt text (keyword parsing, no LLM call) into a playable mini-game. No login, yours to keep. 16 showcase games, cheats and fast-forward, custom keys, single-HTML5 export, 8 languages.">한 줄 프롬프트(키워드 파싱, LLM 호출 없음)로 바로 플레이 가능한 레트로 미니게임을 만드는 오프라인 아케이드. 로그인 없이 내 파일로 영구 소장. 전시용 게임 16종 · 치트/배속 · 커스텀 키 · 단일 HTML5 내보내기 · 8개국어.</p>
+          <p class="card-honest" data-en="Offline Retro Mini-Game Maker (No API key, No LLM call · No ROM included · 2027-01 Native Emulator Core planned)">오프라인 레트로 미니게임 메이커 (API 키 없음 · LLM 호출 없음 · ROM 미포함 · 2027-01 네이티브 에뮬레이터 코어 예정)</p>
+          <div class="card-tags"><span data-en="Prompt → mini-game (no LLM call)">프롬프트 → 미니게임 (LLM 호출 0)</span><span data-en="16 showcase games">전시 게임 16종</span><span data-en="OFFLINE · NO LOGIN">OFFLINE · NO LOGIN</span><span data-en="8 languages">8개국어</span></div>
         </div>
         <div class="card-foot">
           <div class="card-price-row">
             <div class="card-price">
-              <span class="price-main" data-en="Free · PRO ₩4,900 / $3.99 /mo">무료 · PRO ₩4,900 / $3.99 월</span>
-              <span class="price-sub"><span data-en="First 2 months 30% OFF">첫 2개월 30% 할인</span><span data-build-preview-only data-en=" · PRO subscription is a preview build (Google Play launch, Jan 2027)"> · PRO 구독은 미리보기 빌드 (Google Play 출시 2027-01)</span></span>
+              <span class="price-main" data-en="Free trial · PRO ₩4,900 / $3.99 per month">무료 체험 · PRO 월 ₩4,900 / $3.99</span>
+              <span class="price-sub"><span data-en="Yearly ₩39,000 / $29.99">연 ₩39,000 / $29.99</span><span data-en=" · Lifetime launch 30 days ₩59,000 / $49.99 (then ₩89,000 / $69.99)"> · 평생 런칭 30일 ₩59,000 / $49.99 (이후 ₩89,000 / $69.99)</span><span data-en=" · Google Play launch Jan 2027"> · 2027-01 Google Play 출시 예정</span></span>
             </div>
             <button type="button" class="btn btn-ghost card-detail" data-open="aibit" data-en="Details">자세히</button>
           </div>
@@ -487,10 +632,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="aibit" aria-label="AIBIT 자세히 보기" data-en-aria="View details: AIBIT"></button>
       </article>
-      <article class="card" id="product-prompt-vault" data-key="prompt-vault" data-type="digital" data-group="creator" data-family="aibit" data-search="prompt-vault aibit prompt vault aibit prompt vault ai 레트로 미니게임 프롬프트 50선 + 8개국어 가이드 · v1.0 50 safe spec game prompts for ai builders · v1.0 ai 빌더에 붙여 넣으면 바로 레트로 아케이드 게임이 나오는 오리지널 게임 프롬프트 50종(6장르 · 9테마) + 검증된 safe spec v1 json + 오프라인 html 카탈로그 + 8개국어 가이드. 로그인 0 · 100% 오프라인 · 단일 html5 파일. 50 original game prompts (6 genres · 9 themes) that turn into a playable retro arcade game when pasted into an ai builder — plus a validated safe spec v1 json, an offline html catalog and guides in 8 languages. no login · 100% offline · single html5 file. 디지털 키트 digital kit aibit 프롬프트 50종 · 6장르 safe spec json 오프라인 html 카탈로그 8개국어 v1.0 → v1.6+ 로드맵 50 prompts · 6 genres safe spec json offline html catalog 8 languages v1.0 → v1.6+ roadmap 오리지널 게임 프롬프트 50종 (6장르 · 9테마) 검증된 safe spec v1 json 오프라인 html 카탈로그 8개국어 가이드 50 original game prompts (6 genres · 9 themes) validated safe spec v1 json offline html catalog guides in 8 languages aibit prompt vault 프롬프트 safe spec retro arcade creator aibit digital">
+      <article class="card" id="product-prompt-vault" data-key="prompt-vault" data-status="live" data-type="digital" data-group="creator" data-family="aibit" data-search="prompt-vault aibit prompt vault aibit prompt vault ai 레트로 미니게임 프롬프트 50선 + 8개국어 가이드 · v1.0 50 safe spec game prompts for ai builders · v1.0 ai 빌더에 붙여 넣으면 바로 레트로 아케이드 게임이 나오는 오리지널 게임 프롬프트 50종(6장르 · 9테마) + 검증된 safe spec v1 json + 오프라인 html 카탈로그 + 8개국어 가이드. 로그인 0 · 100% 오프라인 · 단일 html5 파일. 50 original game prompts (6 genres · 9 themes) that turn into a playable retro arcade game when pasted into an ai builder — plus a validated safe spec v1 json, an offline html catalog and guides in 8 languages. no login · 100% offline · single html5 file. 디지털 키트 digital kit aibit 프롬프트 50종 · 6장르 safe spec json 오프라인 html 카탈로그 8개국어 v1.0 → v1.6+ 로드맵 50 prompts · 6 genres safe spec json offline html catalog 8 languages v1.0 → v1.6+ roadmap 오리지널 게임 프롬프트 50종 (6장르 · 9테마) 검증된 safe spec v1 json 오프라인 html 카탈로그 8개국어 가이드 50 original game prompts (6 genres · 9 themes) validated safe spec v1 json offline html catalog guides in 8 languages aibit prompt vault 프롬프트 safe spec retro arcade creator aibit digital">
         <div class="card-media"><img class="lang-ko" src="store-media/products/kr-aibit-vault.webp" alt="AIBIT Prompt Vault preview" width="500" height="500" loading="eager" decoding="async"><img class="lang-en" src="store-media/products/cover-aibit-prompt-vault.webp" alt="AIBIT Prompt Vault preview" width="640" height="360" loading="eager" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
           <h4 class="card-title" data-en="AIBIT Prompt Vault">AIBIT Prompt Vault</h4>
           <p class="card-sub" data-en="50 SAFE SPEC Game Prompts for AI Builders · v1.0">AI 레트로 미니게임 프롬프트 50선 + 8개국어 가이드 · v1.0</p>
           <p class="card-desc" data-en="50 original game prompts (6 genres · 9 themes) that turn into a playable retro arcade game when pasted into an AI builder — plus a validated SAFE SPEC v1 JSON, an offline HTML catalog and guides in 8 languages. No login · 100% offline · single HTML5 file.">AI 빌더에 붙여 넣으면 바로 레트로 아케이드 게임이 나오는 오리지널 게임 프롬프트 50종(6장르 · 9테마) + 검증된 SAFE SPEC v1 JSON + 오프라인 HTML 카탈로그 + 8개국어 가이드. 로그인 0 · 100% 오프라인 · 단일 HTML5 파일.</p>
@@ -508,10 +653,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="prompt-vault" aria-label="AIBIT Prompt Vault 자세히 보기" data-en-aria="View details: AIBIT Prompt Vault"></button>
       </article>
-      <article class="card" id="product-creator-kit" data-key="creator-kit" data-type="digital" data-group="creator" data-family="aibit" data-search="creator-kit aibit creator kit aibit creator kit 오프라인 html5 레트로 게임 엔진 템플릿 · 4엔진 · sfx 8종 · v1.0 offline retro game engine (1-file export) · v1.0 브라우저에서 레트로 게임을 만들고 조정해 단일 .html 파일로 내보내는 오프라인 html5 게임 엔진 + 빌더. 4개 템플릿 엔진(슈터·점퍼·벽돌깨기·스네이크) · 커스텀 키 배치 · 8비트 webaudio sfx 8종 · safe spec json 가져오기/내보내기 · 픽셀 아이콘 팩. 의존성 0 · 로그인 0 · 100% 오프라인. an offline html5 game engine and builder — design and tune a retro game in the browser, then export it as a single .html file. four template engines (shooter, jumper, breakout, snake), custom key layout, 8-bit webaudio sfx, safe spec json import/export and a pixel icon pack. zero dependencies · no login · 100% offline. 디지털 키트 digital kit aibit 4개 템플릿 엔진 단일 .html 내보내기 8비트 sfx 8종 8개국어 v1.0 → v1.6+ 로드맵 4 template engines single .html export 8-bit sfx ×8 8 languages v1.0 → v1.6+ roadmap 4개 템플릿 엔진 (슈터 · 점퍼 · 벽돌깨기 · 스네이크) 단일 .html 파일 내보내기 8비트 webaudio sfx 8종 · 커스텀 키 배치 safe spec json · 픽셀 아이콘 팩 8개국어 가이드 4 template engines (shooter · jumper · breakout · snake) single .html file export 8-bit webaudio sfx ×8 · custom key layout safe spec json · pixel icon pack guides in 8 languages aibit creator kit 엔진 engine html5 offline retro game pdf creator aibit digital">
+      <article class="card" id="product-creator-kit" data-key="creator-kit" data-status="live" data-type="digital" data-group="creator" data-family="aibit" data-search="creator-kit aibit creator kit aibit creator kit 오프라인 html5 레트로 게임 엔진 템플릿 · 4엔진 · sfx 8종 · v1.0 offline retro game engine (1-file export) · v1.0 브라우저에서 레트로 게임을 만들고 조정해 단일 .html 파일로 내보내는 오프라인 html5 게임 엔진 + 빌더. 4개 템플릿 엔진(슈터·점퍼·벽돌깨기·스네이크) · 커스텀 키 배치 · 8비트 webaudio sfx 8종 · safe spec json 가져오기/내보내기 · 픽셀 아이콘 팩. 의존성 0 · 로그인 0 · 100% 오프라인. an offline html5 game engine and builder — design and tune a retro game in the browser, then export it as a single .html file. four template engines (shooter, jumper, breakout, snake), custom key layout, 8-bit webaudio sfx, safe spec json import/export and a pixel icon pack. zero dependencies · no login · 100% offline. 디지털 키트 digital kit aibit 4개 템플릿 엔진 단일 .html 내보내기 8비트 sfx 8종 8개국어 v1.0 → v1.6+ 로드맵 4 template engines single .html export 8-bit sfx ×8 8 languages v1.0 → v1.6+ roadmap 4개 템플릿 엔진 (슈터 · 점퍼 · 벽돌깨기 · 스네이크) 단일 .html 파일 내보내기 8비트 webaudio sfx 8종 · 커스텀 키 배치 safe spec json · 픽셀 아이콘 팩 8개국어 가이드 4 template engines (shooter · jumper · breakout · snake) single .html file export 8-bit webaudio sfx ×8 · custom key layout safe spec json · pixel icon pack guides in 8 languages aibit creator kit 엔진 engine html5 offline retro game pdf creator aibit digital">
         <div class="card-media"><img class="lang-ko" src="store-media/products/kr-aibit-kit.webp" alt="AIBIT Creator Kit preview" width="500" height="500" loading="eager" decoding="async"><img class="lang-en" src="store-media/products/cover-aibit-creator-kit.webp" alt="AIBIT Creator Kit preview" width="640" height="360" loading="eager" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
           <h4 class="card-title" data-en="AIBIT Creator Kit">AIBIT Creator Kit</h4>
           <p class="card-sub" data-en="Offline Retro Game Engine (1-File Export) · v1.0">오프라인 HTML5 레트로 게임 엔진 템플릿 · 4엔진 · SFX 8종 · v1.0</p>
           <p class="card-desc" data-en="An offline HTML5 game engine and builder — design and tune a retro game in the browser, then export it as a single .html file. Four template engines (shooter, jumper, breakout, snake), custom key layout, 8-bit WebAudio SFX, SAFE SPEC JSON import/export and a pixel icon pack. Zero dependencies · no login · 100% offline.">브라우저에서 레트로 게임을 만들고 조정해 단일 .html 파일로 내보내는 오프라인 HTML5 게임 엔진 + 빌더. 4개 템플릿 엔진(슈터·점퍼·벽돌깨기·스네이크) · 커스텀 키 배치 · 8비트 WebAudio SFX 8종 · SAFE SPEC JSON 가져오기/내보내기 · 픽셀 아이콘 팩. 의존성 0 · 로그인 0 · 100% 오프라인.</p>
@@ -532,33 +677,12 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           </div>
         </div>
         <div class="family" data-family="shorthook">
-          <div class="family-head"><span class="family-name">SHORTHOOK STUDIO</span><span class="family-line" aria-hidden="true"></span><span class="family-note" data-en="App + 2 digital kits">앱 + 디지털 키트 2종</span></div>
+          <div class="family-head"><span class="family-name">SHORTHOOK STUDIO</span><span class="family-line" aria-hidden="true"></span><span class="family-note" data-en="2 digital kits">디지털 키트 2종</span></div>
           <div class="grid">
-      <article class="card" id="app-shorthook" data-key="shorthook-studio" data-type="app" data-group="creator" data-family="shorthook" data-search="shorthook-studio shorthook studio shorthook studio faceless shorts script, hook &amp; .srt generator faceless shorts script, hook &amp; .srt generator 주제 한 줄을 넣으면 3초 훅 5종과 65초+ 완성 대본, .srt 자막, 챕터·해시태그·고정 댓글까지 한 번에. 로그인 0 · 서버 0, 100% 브라우저에서 돌아가는 무얼굴 숏폼 대본 생성기. type a single topic and get five 3-second hooks, a full 65s+ script, .srt subtitles, chapters, hashtags and a pinned comment — all at once. no login, no server; a faceless-shorts script generator that runs 100% in your browser. 앱 · 무료 테스트 (mvp) app · free mvp shorthook 3초 훅 5종 · 65초+ 대본 .srt 자막 즉시 다운로드 6장르 · 한국어/english 100% 오프라인 · 로그인 없음 5 three-second hooks · 65s+ script instant .srt download 6 genres · ko/en 100% offline · no login 3초 훅 5종 · 65초+ 완성 대본 .srt 자막 즉시 다운로드 챕터 · 해시태그 · 고정 댓글 6장르 · 한국어/english 100% 오프라인 · 로그인 없음 5 three-second hooks · 65s+ script instant .srt subtitle download chapters · hashtags · pinned comment 6 genres · korean/english 100% offline · no login shorthook studio shorts hooks srt script 숏폼 훅 대본 자막 creator shorthook app indie hackers">
-        <div class="card-media"><img src="store-media/apps/shorthook.webp" alt="ShortHook Studio app preview" width="900" height="506" loading="lazy" decoding="async"></div>
-        <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="App · Free MVP">앱 · 무료 테스트 (MVP)</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
-          <h4 class="card-title" data-en="ShortHook Studio">ShortHook Studio</h4>
-          <p class="card-sub" data-en="Faceless Shorts Script, Hook &amp; .srt Generator">Faceless Shorts Script, Hook &amp; .srt Generator</p>
-          <p class="card-desc" data-en="Type a single topic and get five 3-second hooks, a full 65s+ script, .srt subtitles, chapters, hashtags and a pinned comment — all at once. No login, no server; a faceless-shorts script generator that runs 100% in your browser.">주제 한 줄을 넣으면 3초 훅 5종과 65초+ 완성 대본, .srt 자막, 챕터·해시태그·고정 댓글까지 한 번에. 로그인 0 · 서버 0, 100% 브라우저에서 돌아가는 무얼굴 숏폼 대본 생성기.</p>
-          <div class="card-tags"><span data-en="5 three-second hooks · 65s+ script">3초 훅 5종 · 65초+ 대본</span><span data-en="Instant .srt download">.srt 자막 즉시 다운로드</span><span data-en="6 genres · KO/EN">6장르 · 한국어/English</span><span data-en="100% offline · no login">100% 오프라인 · 로그인 없음</span></div>
-        </div>
-        <div class="card-foot">
-          <div class="card-price-row">
-            <div class="card-price">
-              <span class="price-main" data-en="Free · PRO ₩5,900 / $4.99 /mo">무료 · PRO ₩5,900 / $4.99 월</span>
-              <span class="price-sub"><span data-en="Free · 3 generations/day · no sign-up · first 2 months 30% off → ₩4,100/mo">하루 3회 무료 · 첫 2개월 30% 할인 → ₩4,100/월</span><span data-build-preview-only data-en=" · PRO subscription is a preview build (Google Play launch, Jan 2027)"> · PRO 구독은 미리보기 빌드 (Google Play 출시 2027-01)</span></span>
-            </div>
-            <button type="button" class="btn btn-ghost card-detail" data-open="shorthook-studio" data-en="Details">자세히</button>
-          </div>
-          <div class="actions"><a class="btn btn-app open" href="shorthook/" data-app-link data-app-label-en="Try ShortHook free →"><span class="app-label">무료로 체험하기 →</span></a><a class="btn btn-demo" href="https://www.indiehackers.com/product/shorthook-studio" target="_blank" rel="noopener noreferrer" data-en="Indie Hackers">Indie Hackers</a></div>
-        </div>
-        <button type="button" class="card-hit" data-open="shorthook-studio" aria-label="ShortHook Studio 자세히 보기" data-en-aria="View details: ShortHook Studio"></button>
-      </article>
-      <article class="card" id="product-shorthook-vault" data-key="shorthook-vault" data-type="digital" data-group="creator" data-family="shorthook" data-search="shorthook-vault shorthook hook &amp; script vault shorthook hook &amp; script vault 무얼굴 숏폼 3초 훅 144종 + 65·90초 대본 설계도 (한·영) 144 faceless shorts hooks (en + ko) · v1.0 3초 훅 공식 144종(영어 72 · 한국어 72, 6장르 × 5훅 유형)과 65초·90초 대본 뼈대 24종, 오프라인 카탈로그 catalog.html. 주제를 넣으면 카드가 스스로 채워지고 클릭 한 번으로 복사됩니다. 100% 오프라인 · 로그인 0 · 서버 0. 144 three-second hook formulas (72 en · 72 ko, 6 genres × 5 hook types), 24 script skeletons for 65s and 90s shorts, and an offline catalog.html. type a topic and the cards fill themselves in — one click to copy. 100% offline · no login · no server. 디지털 키트 digital kit shorthook 훅 144종 (en + ko) 대본 뼈대 24종 오프라인 catalog.html [fact slot] 정직 고지 144 hooks (en + ko) 24 script skeletons offline catalog.html [fact slot] honest note 3초 훅 144종 (영어 72 · 한국어 72, 6장르 × 5유형) 65초·90초 대본 뼈대 24종 오프라인 catalog.html · hooks_v1.json 안내서 144 three-second hooks (72 en · 72 ko, 6 genres × 5 types) 24 script skeletons for 65s and 90s offline catalog.html · hooks_v1.json guidebook shorthook hook script vault 훅 대본 srt catalog fact slot creator shorthook digital">
+            <article class="card" id="product-shorthook-vault" data-key="shorthook-vault" data-status="live" data-type="digital" data-group="creator" data-family="shorthook" data-search="shorthook-vault shorthook hook &amp; script vault shorthook hook &amp; script vault 무얼굴 숏폼 3초 훅 144종 + 65·90초 대본 설계도 (한·영) 144 faceless shorts hooks (en + ko) · v1.0 3초 훅 공식 144종(영어 72 · 한국어 72, 6장르 × 5훅 유형)과 65초·90초 대본 뼈대 24종, 오프라인 카탈로그 catalog.html. 주제를 넣으면 카드가 스스로 채워지고 클릭 한 번으로 복사됩니다. 100% 오프라인 · 로그인 0 · 서버 0. 144 three-second hook formulas (72 en · 72 ko, 6 genres × 5 hook types), 24 script skeletons for 65s and 90s shorts, and an offline catalog.html. type a topic and the cards fill themselves in — one click to copy. 100% offline · no login · no server. 디지털 키트 digital kit shorthook 훅 144종 (en + ko) 대본 뼈대 24종 오프라인 catalog.html [fact slot] 정직 고지 144 hooks (en + ko) 24 script skeletons offline catalog.html [fact slot] honest note 3초 훅 144종 (영어 72 · 한국어 72, 6장르 × 5유형) 65초·90초 대본 뼈대 24종 오프라인 catalog.html · hooks_v1.json 안내서 144 three-second hooks (72 en · 72 ko, 6 genres × 5 types) 24 script skeletons for 65s and 90s offline catalog.html · hooks_v1.json guidebook shorthook hook script vault 훅 대본 srt catalog fact slot creator shorthook digital">
         <div class="card-media"><img class="lang-ko" src="store-media/products/kr-shorthook-vault.webp" alt="ShortHook Hook &amp; Script Vault preview" width="500" height="500" loading="lazy" decoding="async"><img class="lang-en" src="store-media/products/cover-shorthook-vault.webp" alt="ShortHook Hook &amp; Script Vault preview" width="1000" height="625" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
           <h4 class="card-title" data-en="ShortHook Hook &amp; Script Vault">ShortHook Hook &amp; Script Vault</h4>
           <p class="card-sub" data-en="144 Faceless Shorts Hooks (EN + KO) · v1.0">무얼굴 숏폼 3초 훅 144종 + 65·90초 대본 설계도 (한·영)</p>
           <p class="card-desc" data-en="144 three-second hook formulas (72 EN · 72 KO, 6 genres × 5 hook types), 24 script skeletons for 65s and 90s shorts, and an offline catalog.html. Type a topic and the cards fill themselves in — one click to copy. 100% offline · no login · no server.">3초 훅 공식 144종(영어 72 · 한국어 72, 6장르 × 5훅 유형)과 65초·90초 대본 뼈대 24종, 오프라인 카탈로그 catalog.html. 주제를 넣으면 카드가 스스로 채워지고 클릭 한 번으로 복사됩니다. 100% 오프라인 · 로그인 0 · 서버 0.</p>
@@ -576,10 +700,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="shorthook-vault" aria-label="ShortHook Hook &amp; Script Vault 자세히 보기" data-en-aria="View details: ShortHook Hook &amp; Script Vault"></button>
       </article>
-      <article class="card" id="product-shorthook-kit" data-key="shorthook-kit" data-type="digital" data-group="creator" data-family="shorthook" data-search="shorthook-kit shorthook creator kit shorthook creator kit 훅·대본·srt·a/b·오프라인 생성기 풀키트 (한·영) hooks, scripts, .srt, a/b packs &amp; offline generator · v1.0 hook vault 전체 + en/ko .srt 자막 템플릿 4종 + 6장르 a/b 팩(제목·고정 댓글·챕터·해시태그) + 오프라인 스크립트 생성기 generator_demo.html + 게시 체크리스트·저작권 가이드. 로그인 0 · 서버 0 · 100% 오프라인. the full hook vault plus en/ko .srt subtitle templates (4), 6-genre a/b packs (titles, pinned comments, chapters, hashtags), an offline script generator (generator_demo.html), a posting checklist and a copyright guide. no login · no server · 100% offline. 디지털 키트 digital kit shorthook hook vault 전체 포함 .srt 자막 4종 a/b 팩 6장르 오프라인 생성기 full hook vault included .srt subtitles ×4 a/b packs · 6 genres offline generator hook vault 전체 포함 .srt 자막 템플릿 4종 6장르 a/b 팩 (제목·고정 댓글·챕터·해시태그) 오프라인 스크립트 생성기 게시 체크리스트 · 저작권 가이드 full hook vault included .srt subtitle templates (4) 6-genre a/b packs (titles, pinned comments, chapters, hashtags) offline script generator posting checklist · copyright guide shorthook creator kit srt generator ab pack 훅 대본 자막 creator shorthook digital">
+      <article class="card" id="product-shorthook-kit" data-key="shorthook-kit" data-status="live" data-type="digital" data-group="creator" data-family="shorthook" data-search="shorthook-kit shorthook creator kit shorthook creator kit 훅·대본·srt·a/b·오프라인 생성기 풀키트 (한·영) hooks, scripts, .srt, a/b packs &amp; offline generator · v1.0 hook vault 전체 + en/ko .srt 자막 템플릿 4종 + 6장르 a/b 팩(제목·고정 댓글·챕터·해시태그) + 오프라인 스크립트 생성기 generator_demo.html + 게시 체크리스트·저작권 가이드. 로그인 0 · 서버 0 · 100% 오프라인. the full hook vault plus en/ko .srt subtitle templates (4), 6-genre a/b packs (titles, pinned comments, chapters, hashtags), an offline script generator (generator_demo.html), a posting checklist and a copyright guide. no login · no server · 100% offline. 디지털 키트 digital kit shorthook hook vault 전체 포함 .srt 자막 4종 a/b 팩 6장르 오프라인 생성기 full hook vault included .srt subtitles ×4 a/b packs · 6 genres offline generator hook vault 전체 포함 .srt 자막 템플릿 4종 6장르 a/b 팩 (제목·고정 댓글·챕터·해시태그) 오프라인 스크립트 생성기 게시 체크리스트 · 저작권 가이드 full hook vault included .srt subtitle templates (4) 6-genre a/b packs (titles, pinned comments, chapters, hashtags) offline script generator posting checklist · copyright guide shorthook creator kit srt generator ab pack 훅 대본 자막 creator shorthook digital">
         <div class="card-media"><img class="lang-ko" src="store-media/products/kr-shorthook-kit.webp" alt="ShortHook Creator Kit preview" width="500" height="500" loading="lazy" decoding="async"><img class="lang-en" src="store-media/products/cover-shorthook-kit.webp" alt="ShortHook Creator Kit preview" width="1000" height="625" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
           <h4 class="card-title" data-en="ShortHook Creator Kit">ShortHook Creator Kit</h4>
           <p class="card-sub" data-en="Hooks, Scripts, .srt, A/B Packs &amp; Offline Generator · v1.0">훅·대본·SRT·A/B·오프라인 생성기 풀키트 (한·영)</p>
           <p class="card-desc" data-en="The full Hook Vault plus EN/KO .srt subtitle templates (4), 6-genre A/B packs (titles, pinned comments, chapters, hashtags), an offline script generator (generator_demo.html), a posting checklist and a copyright guide. No login · no server · 100% offline.">Hook Vault 전체 + EN/KO .srt 자막 템플릿 4종 + 6장르 A/B 팩(제목·고정 댓글·챕터·해시태그) + 오프라인 스크립트 생성기 generator_demo.html + 게시 체크리스트·저작권 가이드. 로그인 0 · 서버 0 · 100% 오프라인.</p>
@@ -602,10 +726,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         <div class="family" data-family="autopost">
           <div class="family-head"><span class="family-name">AUTOPOST STUDIO</span><span class="family-line" aria-hidden="true"></span><span class="family-note" data-en="App + Offline edition">앱 + 오프라인 평생판</span></div>
           <div class="grid">
-      <article class="card" id="app-autopost" data-key="autopost-studio" data-type="app" data-group="creator" data-family="autopost" data-search="autopost-studio autopost studio autopost studio scripts, cards &amp; a weekly plan for faceless channels scripts, cards &amp; a weekly plan for faceless channels 키워드 하나를 넣으면 훅·타임코드·해시태그가 담긴 숏폼 대본과 1080px 카드 이미지, 주간 플래너를 만들어 줍니다. 가입 없이 바로 체험. drop in one keyword and get short-form scripts with hooks, timecodes and hashtags, 1080px card images and a weekly planner. no sign-up — try it right away. 앱 · saas app · saas autopost studio 숏폼 대본 · 카드 이미지 주간 플래너 (pro) 10개국어 · 무료 3회/일 short-form scripts · card images weekly planner (pro) 10 languages · 3 free/day 키워드 → 오프닝 훅 3종 · 타임코드 대본 · 해시태그 1080px 카드 이미지 (1080×1920 선택) 주간 플래너 (pro) 10개국어 · 무료 3회/일 keyword → 3 opening hooks · timecoded script · hashtags 1080px card images (1080×1920 option) weekly planner (pro) 10 languages · 3 free generations/day autopost studio shorts reels thread script card news 대본 카드뉴스 creator autopost app">
+      <article class="card" id="app-autopost" data-key="autopost-studio" data-status="soon" data-type="app" data-group="creator" data-family="autopost" data-search="autopost-studio autopost studio autopost studio scripts, cards &amp; a weekly plan for faceless channels scripts, cards &amp; a weekly plan for faceless channels 키워드 하나를 넣으면 훅·타임코드·해시태그가 담긴 숏폼 대본과 1080px 카드 이미지, 주간 플래너를 만들어 줍니다. 가입 없이 바로 체험. drop in one keyword and get short-form scripts with hooks, timecodes and hashtags, 1080px card images and a weekly planner. no sign-up — try it right away. 앱 · saas app · saas autopost studio 숏폼 대본 · 카드 이미지 주간 플래너 (pro) 10개국어 · 무료 3회/일 short-form scripts · card images weekly planner (pro) 10 languages · 3 free/day 키워드 → 오프닝 훅 3종 · 타임코드 대본 · 해시태그 1080px 카드 이미지 (1080×1920 선택) 주간 플래너 (pro) 10개국어 · 무료 3회/일 keyword → 3 opening hooks · timecoded script · hashtags 1080px card images (1080×1920 option) weekly planner (pro) 10 languages · 3 free generations/day autopost studio shorts reels thread script card news 대본 카드뉴스 creator autopost app">
         <div class="card-media"><img src="store-media/apps/autopost-studio.webp" alt="AutoPost Studio app preview" width="900" height="439" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="App · SaaS">앱 · SaaS</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AutoPost Studio</span></div>
+          <div class="card-meta"><span class="badge badge-soon" data-en="Coming soon">출시 준비 중</span><span class="card-type" data-en="App · SaaS">앱 · SaaS</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AutoPost Studio</span></div>
           <h4 class="card-title" data-en="AutoPost Studio">AutoPost Studio</h4>
           <p class="card-sub" data-en="Scripts, cards &amp; a weekly plan for faceless channels">Scripts, cards &amp; a weekly plan for faceless channels</p>
           <p class="card-desc" data-en="Drop in one keyword and get short-form scripts with hooks, timecodes and hashtags, 1080px card images and a weekly planner. No sign-up — try it right away.">키워드 하나를 넣으면 훅·타임코드·해시태그가 담긴 숏폼 대본과 1080px 카드 이미지, 주간 플래너를 만들어 줍니다. 가입 없이 바로 체험.</p>
@@ -623,10 +747,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="autopost-studio" aria-label="AutoPost Studio 자세히 보기" data-en-aria="View details: AutoPost Studio"></button>
       </article>
-      <article class="card" id="product-autopost" data-key="autopost-offline" data-type="digital" data-group="creator" data-family="autopost" data-search="autopost-offline autopost studio 오프라인 평생판 autopost studio — offline 쇼츠·릴스·스레드 대본·카드뉴스 자동 생성 오프라인 html 앱 (zip) offline social content &amp; card generator · html app (zip) 키워드 하나로 오프닝 훅 3종·타임코드 대본·해시태그·업로드 체크리스트와 1080px 카드 이미지, 주간 플래너까지 만드는 오프라인 html 앱. 설치·가입·구독 없이 브라우저에서 바로, 10개국어 지원. an offline html app that turns one keyword into three opening hooks, a timecoded script, hashtags, an upload checklist, 1080px card images and a weekly planner. no install, sign-up or subscription — 10 languages. 디지털 키트 digital kit autopost studio html 오프라인 앱 (zip) 10개국어 무제한 · 평생 offline html app (zip) 10 languages unlimited · lifetime 오프라인 html 앱 (www) · 시작 배치·커맨드 파일 영문 사용법 + q&amp;a 14문항 readme 후킹 3종 · 타임코드 대본 · 해시태그 · 체크리스트 1080px 카드 이미지 · 주간 플래너 · 10개국어 offline html app (www) · start batch/command files english readme with q&amp;a (14) 3 hooks · timecoded script · hashtags · checklist 1080px card images · weekly planner · 10 languages autopost studio offline 오프라인 평생판 html zip 카드뉴스 creator autopost digital">
+      <article class="card" id="product-autopost" data-key="autopost-offline" data-status="live" data-type="digital" data-group="creator" data-family="autopost" data-search="autopost-offline autopost studio 오프라인 평생판 autopost studio — offline 쇼츠·릴스·스레드 대본·카드뉴스 자동 생성 오프라인 html 앱 (zip) offline social content &amp; card generator · html app (zip) 키워드 하나로 오프닝 훅 3종·타임코드 대본·해시태그·업로드 체크리스트와 1080px 카드 이미지, 주간 플래너까지 만드는 오프라인 html 앱. 설치·가입·구독 없이 브라우저에서 바로, 10개국어 지원. an offline html app that turns one keyword into three opening hooks, a timecoded script, hashtags, an upload checklist, 1080px card images and a weekly planner. no install, sign-up or subscription — 10 languages. 디지털 키트 digital kit autopost studio html 오프라인 앱 (zip) 10개국어 무제한 · 평생 offline html app (zip) 10 languages unlimited · lifetime 오프라인 html 앱 (www) · 시작 배치·커맨드 파일 영문 사용법 + q&amp;a 14문항 readme 후킹 3종 · 타임코드 대본 · 해시태그 · 체크리스트 1080px 카드 이미지 · 주간 플래너 · 10개국어 offline html app (www) · start batch/command files english readme with q&amp;a (14) 3 hooks · timecoded script · hashtags · checklist 1080px card images · weekly planner · 10 languages autopost studio offline 오프라인 평생판 html zip 카드뉴스 creator autopost digital">
         <div class="card-media"><img class="lang-ko" src="store-media/products/kr-autopost.webp" alt="AutoPost Studio — Offline preview" width="500" height="500" loading="lazy" decoding="async"><img class="lang-en" src="store-media/products/autopost-offline-1.webp" alt="AutoPost Studio — Offline preview" width="1000" height="1000" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AutoPost Studio</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AutoPost Studio</span></div>
           <h4 class="card-title" data-en="AutoPost Studio — Offline">AutoPost Studio 오프라인 평생판</h4>
           <p class="card-sub" data-en="Offline Social Content &amp; Card Generator · HTML app (ZIP)">쇼츠·릴스·스레드 대본·카드뉴스 자동 생성 오프라인 HTML 앱 (ZIP)</p>
           <p class="card-desc" data-en="An offline HTML app that turns one keyword into three opening hooks, a timecoded script, hashtags, an upload checklist, 1080px card images and a weekly planner. No install, sign-up or subscription — 10 languages.">키워드 하나로 오프닝 훅 3종·타임코드 대본·해시태그·업로드 체크리스트와 1080px 카드 이미지, 주간 플래너까지 만드는 오프라인 HTML 앱. 설치·가입·구독 없이 브라우저에서 바로, 10개국어 지원.</p>
@@ -647,33 +771,12 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           </div>
         </div>
         <div class="family" data-family="tcg">
-          <div class="family-head"><span class="family-name">TCG PACKLOG</span><span class="family-line" aria-hidden="true"></span><span class="family-note" data-en="App + Excel tracker">앱 + 엑셀 트래커</span></div>
+          <div class="family-head"><span class="family-name">TCG PACKLOG</span><span class="family-line" aria-hidden="true"></span><span class="family-note" data-en="Excel tracker">엑셀 트래커</span></div>
           <div class="grid">
-      <article class="card" id="app-tcg" data-key="tcg-packlog" data-type="app" data-group="creator" data-family="tcg" data-search="tcg-packlog tcg packlog pro tcg packlog pro pack opening log · collection · price tracker pack opening log · collection · price tracker 8종 트레이딩 카드 게임의 팩 개봉 기록, 컬렉션 바인더, 거래 시세 추적을 한곳에서. 포켓몬·원피스·유희왕·mtg 등 10개국어 지원. pack-opening logs, collection binders and price tracking for 8 trading card games — pokémon, one piece, yu-gi-oh!, mtg and more — in one app. 10 languages. 앱 · 구독형 app · subscription tcg packlog 팩 개봉 기록 컬렉션·시세 추적 8종 tcg · 10개국어 pack opening log collection · price tracker 8 tcgs · 10 languages 팩 개봉 기록 · 컬렉션 바인더 거래 시세 추적 8종 tcg · 10개국어 pack opening log · collection binder price tracking 8 tcgs · 10 languages tcg packlog pro 포켓몬 원피스 유희왕 mtg 카드 컬렉션 creator tcg app">
-        <div class="card-media"><img src="store-media/apps/tcg-packlog.webp" alt="TCG PackLog Pro app preview" width="900" height="439" loading="lazy" decoding="async"></div>
-        <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="App · Subscription">앱 · 구독형</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">TCG PackLog</span></div>
-          <h4 class="card-title" data-en="TCG PackLog Pro">TCG PackLog Pro</h4>
-          <p class="card-sub" data-en="Pack Opening Log · Collection · Price Tracker">Pack Opening Log · Collection · Price Tracker</p>
-          <p class="card-desc" data-en="Pack-opening logs, collection binders and price tracking for 8 trading card games — Pokémon, One Piece, Yu-Gi-Oh!, MTG and more — in one app. 10 languages.">8종 트레이딩 카드 게임의 팩 개봉 기록, 컬렉션 바인더, 거래 시세 추적을 한곳에서. 포켓몬·원피스·유희왕·MTG 등 10개국어 지원.</p>
-          <div class="card-tags"><span data-en="Pack opening log">팩 개봉 기록</span><span data-en="Collection · price tracker">컬렉션·시세 추적</span><span data-en="8 TCGs · 10 languages">8종 TCG · 10개국어</span></div>
-        </div>
-        <div class="card-foot">
-          <div class="card-price-row">
-            <div class="card-price">
-              <span class="price-main" data-en="Free trial · PRO ₩3,900/mo">무료 체험 · PRO ₩3,900/월</span>
-              <span class="price-sub"><span data-en="First 3 months 25% OFF → ₩2,900/mo">첫 가입 3개월 25% OFF → ₩2,900/월</span></span>
-            </div>
-            <button type="button" class="btn btn-ghost card-detail" data-open="tcg-packlog" data-en="Details">자세히</button>
-          </div>
-          <div class="actions"><a class="btn btn-app open" href="tcg-packlog/" data-app-link><span class="app-label">무료로 체험하기 →</span></a></div>
-        </div>
-        <button type="button" class="card-hit" data-open="tcg-packlog" aria-label="TCG PackLog Pro 자세히 보기" data-en-aria="View details: TCG PackLog Pro"></button>
-      </article>
-      <article class="card" id="product-tcg" data-key="tcg-tracker" data-type="digital" data-group="creator" data-family="tcg" data-search="tcg-tracker tcg 컬렉션 트래커 pro (엑셀 10시트) tcg collection tracker pro 카드 컬렉션·팩 개봉 손익 자동 계산 템플릿 (kr edition) pack pull &amp; card collection tracker — 10-sheet excel (usd) 포켓몬·원피스·유희왕·mtg 등 트레이딩 카드의 컬렉션 가치, 팩 개봉 손익, 거래 손익, 감정 제출, 위시리스트를 한눈에 보여주는 10시트 excel 트래커. 샘플 데이터와 대시보드 포함. a 10-sheet excel tracker for trading-card collection value, pack-opening profit/loss, buy-sell gains, grading submissions and wishlists — for pokémon, one piece, yu-gi-oh!, mtg and more. includes sample data and a dashboard. 디지털 키트 digital kit tcg packlog excel 10시트 (zip) 팩 개봉 손익 자동 계산 샘플 데이터 포함 10-sheet excel (zip) pack p/l auto-calc sample data included excel 10시트 (guide · dashboard · collection · pack log · buy-sell · price history · grading · wishlist · set checklist · settings) 팩 개봉 손익·수집 가치 자동 계산 샘플 데이터 · 대시보드 포함 10 excel sheets (guide · dashboard · collection · pack log · buy-sell · price history · grading · wishlist · set checklist · settings) pack-opening p/l and collection value auto-calc sample data · dashboard included tcg tracker collection excel 엑셀 카드 컬렉션 장부 포켓몬 원피스 creator tcg digital">
+            <article class="card" id="product-tcg" data-key="tcg-tracker" data-status="live" data-type="digital" data-group="creator" data-family="tcg" data-search="tcg-tracker tcg 컬렉션 트래커 pro (엑셀 10시트) tcg collection tracker pro 카드 컬렉션·팩 개봉 손익 자동 계산 템플릿 (kr edition) pack pull &amp; card collection tracker — 10-sheet excel (usd) 포켓몬·원피스·유희왕·mtg 등 트레이딩 카드의 컬렉션 가치, 팩 개봉 손익, 거래 손익, 감정 제출, 위시리스트를 한눈에 보여주는 10시트 excel 트래커. 샘플 데이터와 대시보드 포함. a 10-sheet excel tracker for trading-card collection value, pack-opening profit/loss, buy-sell gains, grading submissions and wishlists — for pokémon, one piece, yu-gi-oh!, mtg and more. includes sample data and a dashboard. 디지털 키트 digital kit tcg packlog excel 10시트 (zip) 팩 개봉 손익 자동 계산 샘플 데이터 포함 10-sheet excel (zip) pack p/l auto-calc sample data included excel 10시트 (guide · dashboard · collection · pack log · buy-sell · price history · grading · wishlist · set checklist · settings) 팩 개봉 손익·수집 가치 자동 계산 샘플 데이터 · 대시보드 포함 10 excel sheets (guide · dashboard · collection · pack log · buy-sell · price history · grading · wishlist · set checklist · settings) pack-opening p/l and collection value auto-calc sample data · dashboard included tcg tracker collection excel 엑셀 카드 컬렉션 장부 포켓몬 원피스 creator tcg digital">
         <div class="card-media"><img class="lang-ko" src="store-media/products/kr-tcg.webp" alt="TCG Collection Tracker PRO preview" width="500" height="500" loading="lazy" decoding="async"><img class="lang-en" src="store-media/products/tcg-tracker-1.webp" alt="TCG Collection Tracker PRO preview" width="1000" height="1000" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">TCG PackLog</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">TCG PackLog</span></div>
           <h4 class="card-title" data-en="TCG Collection Tracker PRO">TCG 컬렉션 트래커 PRO (엑셀 10시트)</h4>
           <p class="card-sub" data-en="Pack Pull &amp; Card Collection Tracker — 10-sheet Excel (USD)">카드 컬렉션·팩 개봉 손익 자동 계산 템플릿 (KR edition)</p>
           <p class="card-desc" data-en="A 10-sheet Excel tracker for trading-card collection value, pack-opening profit/loss, buy-sell gains, grading submissions and wishlists — for Pokémon, One Piece, Yu-Gi-Oh!, MTG and more. Includes sample data and a dashboard.">포켓몬·원피스·유희왕·MTG 등 트레이딩 카드의 컬렉션 가치, 팩 개봉 손익, 거래 손익, 감정 제출, 위시리스트를 한눈에 보여주는 10시트 Excel 트래커. 샘플 데이터와 대시보드 포함.</p>
@@ -697,16 +800,16 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
 
       <section class="group" id="cat-business" data-group="business" aria-labelledby="g-title-business">
         <div class="group-head">
-          <span class="group-idx" aria-hidden="true">02</span>
+          <span class="group-idx" aria-hidden="true">3-2</span>
           <h3 class="group-title" id="g-title-business"><span class="g-emoji" aria-hidden="true">💼</span><span data-en="Business &amp; Automation">비즈니스 · 셀러 · 자동화</span></h3>
           <span class="group-count" aria-hidden="true">8</span>
           <p class="group-note" data-en="BizPocket · VoiceFlow · ledgers, margin calculators and plan templates — tools that cut repetitive work for owners and sellers.">BizPocket · VoiceFlow · 장부·마진·사업계획서 템플릿 — 사장님과 셀러의 반복 업무를 줄여 주는 도구.</p>
         </div>
         <div class="grid">
-      <article class="card" id="app-bizpocket" data-key="bizpocket" data-type="app" data-group="business" data-family="" data-search="bizpocket bizpocket bizpocket margin tracker &amp; ai review replies margin tracker &amp; ai review replies 사장님·셀러용. 일일 매출·배달 수수료·원가로 순이익과 마진율을 즉시 계산하고, 부가세 예상액과 맞춤 리뷰 답글을 만들어 줍니다. for owners and sellers: instantly work out net profit and margin from daily sales, delivery fees and costs, forecast vat, and draft tailored review replies. 앱 · 구독형 app · subscription  순이익·마진율 계산 수익 캘린더 · 부가세 예상 ai 리뷰 답글 net profit · margin calculator earnings calendar · vat estimate ai review replies 일일 매출·배달 수수료·원가 → 순이익·마진율 수익 캘린더 · 부가세 예상 ai 리뷰 답글 daily sales, fees and costs → net profit · margin earnings calendar · vat estimate ai review replies bizpocket 마진 수수료 부가세 리뷰 답글 사장님 셀러 business  app">
+      <article class="card" id="app-bizpocket" data-key="bizpocket" data-status="soon" data-type="app" data-group="business" data-family="" data-search="bizpocket bizpocket bizpocket margin tracker &amp; ai review replies margin tracker &amp; ai review replies 사장님·셀러용. 일일 매출·배달 수수료·원가로 순이익과 마진율을 즉시 계산하고, 부가세 예상액과 맞춤 리뷰 답글을 만들어 줍니다. for owners and sellers: instantly work out net profit and margin from daily sales, delivery fees and costs, forecast vat, and draft tailored review replies. 앱 · 구독형 app · subscription  순이익·마진율 계산 수익 캘린더 · 부가세 예상 ai 리뷰 답글 net profit · margin calculator earnings calendar · vat estimate ai review replies 일일 매출·배달 수수료·원가 → 순이익·마진율 수익 캘린더 · 부가세 예상 ai 리뷰 답글 daily sales, fees and costs → net profit · margin earnings calendar · vat estimate ai review replies bizpocket 마진 수수료 부가세 리뷰 답글 사장님 셀러 business  app">
         <div class="card-media"><img src="store-media/apps/bizpocket.webp" alt="BizPocket app preview" width="900" height="439" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
+          <div class="card-meta"><span class="badge badge-soon" data-en="Coming soon">출시 준비 중</span><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
           <h4 class="card-title" data-en="BizPocket">BizPocket</h4>
           <p class="card-sub" data-en="Margin Tracker &amp; AI Review Replies">Margin Tracker &amp; AI Review Replies</p>
           <p class="card-desc" data-en="For owners and sellers: instantly work out net profit and margin from daily sales, delivery fees and costs, forecast VAT, and draft tailored review replies.">사장님·셀러용. 일일 매출·배달 수수료·원가로 순이익과 마진율을 즉시 계산하고, 부가세 예상액과 맞춤 리뷰 답글을 만들어 줍니다.</p>
@@ -724,10 +827,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="bizpocket" aria-label="BizPocket 자세히 보기" data-en-aria="View details: BizPocket"></button>
       </article>
-      <article class="card" id="product-ledger" data-key="ledger" data-type="digital" data-group="business" data-family="" data-search="ledger 사업·가계 분리 통합 장부 2026 small business &amp; personal budget ledger 2026 사업·가계 분리 통합 장부 엑셀 2026 · 5시트 (kr edition) business &amp; personal budget ledger 2026 — excel + 5-page pdf guide 사업 통장과 가계부를 한 곳에서 관리하고 세금 적립액까지 자동 계산하는 2026년 excel 가계부(5시트) + 5페이지 pdf 가이드. 프리랜서·셀러·1인 사업자용. a 2026 excel ledger that keeps business and household finances in one place and automatically calculates your tax set-aside — 5 sheets plus a 5-page pdf guide, built for freelancers, etsy sellers and solo businesses (us tax rules). 디지털 키트 digital kit  excel 5시트 + pdf 가이드 세금 적립 자동 계산 2026 5 excel sheets + pdf guide tax set-aside auto-calc 2026 excel 5시트 (guide · dashboard · business ledger · household ledger · tax set-aside) 월별 자동 집계 대시보드 세금 예비비·적립률 자동 계산 5 excel sheets (guide · dashboard · business ledger · household ledger · tax set-aside) monthly auto-summary dashboard tax set-aside calculator + 5-page pdf guide ledger 장부 가계부 사업 장부 엑셀 세금 예비비 budget business  digital">
+      <article class="card" id="product-ledger" data-key="ledger" data-status="live" data-type="digital" data-group="business" data-family="" data-search="ledger 사업·가계 분리 통합 장부 2026 small business &amp; personal budget ledger 2026 사업·가계 분리 통합 장부 엑셀 2026 · 5시트 (kr edition) business &amp; personal budget ledger 2026 — excel + 5-page pdf guide 사업 통장과 가계부를 한 곳에서 관리하고 세금 적립액까지 자동 계산하는 2026년 excel 가계부(5시트) + 5페이지 pdf 가이드. 프리랜서·셀러·1인 사업자용. a 2026 excel ledger that keeps business and household finances in one place and automatically calculates your tax set-aside — 5 sheets plus a 5-page pdf guide, built for freelancers, etsy sellers and solo businesses (us tax rules). 디지털 키트 digital kit  excel 5시트 + pdf 가이드 세금 적립 자동 계산 2026 5 excel sheets + pdf guide tax set-aside auto-calc 2026 excel 5시트 (guide · dashboard · business ledger · household ledger · tax set-aside) 월별 자동 집계 대시보드 세금 예비비·적립률 자동 계산 5 excel sheets (guide · dashboard · business ledger · household ledger · tax set-aside) monthly auto-summary dashboard tax set-aside calculator + 5-page pdf guide ledger 장부 가계부 사업 장부 엑셀 세금 예비비 budget business  digital">
         <div class="card-media"><img class="lang-ko" src="store-media/products/kr-ledger.webp" alt="Business &amp; Personal Budget Ledger 2026 preview" width="500" height="500" loading="lazy" decoding="async"><img class="lang-en" src="store-media/products/ledger-1.webp" alt="Business &amp; Personal Budget Ledger 2026 preview" width="1000" height="1000" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h4 class="card-title" data-en="Small Business &amp; Personal Budget Ledger 2026">사업·가계 분리 통합 장부 2026</h4>
           <p class="card-sub" data-en="Business &amp; Personal Budget Ledger 2026 — Excel + 5-page PDF guide">사업·가계 분리 통합 장부 엑셀 2026 · 5시트 (KR edition)</p>
           <p class="card-desc" data-en="A 2026 Excel ledger that keeps business and household finances in one place and automatically calculates your tax set-aside — 5 sheets plus a 5-page PDF guide, built for freelancers, Etsy sellers and solo businesses (US tax rules).">사업 통장과 가계부를 한 곳에서 관리하고 세금 적립액까지 자동 계산하는 2026년 Excel 가계부(5시트) + 5페이지 PDF 가이드. 프리랜서·셀러·1인 사업자용.</p>
@@ -745,10 +848,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="ledger" aria-label="사업·가계 분리 통합 장부 2026 자세히 보기" data-en-aria="View details: Small Business &amp; Personal Budget Ledger 2026"></button>
       </article>
-      <article class="card" id="app-voiceflow" data-key="voiceflow" data-type="app" data-group="business" data-family="" data-search="voiceflow voiceflow voiceflow voice ai action assistant &amp; focus timer voice ai action assistant &amp; focus timer 말하거나 두서없이 적은 메모를 오늘 할 일 핵심 3가지와 시간표로 정리하고, 포모도로 타이머로 실행까지 이어 줍니다. turn a spoken or messy note into today&#x27;s top three tasks and a time-blocked schedule — and follow through with a pomodoro timer. 앱 · 구독형 app · subscription  음성·메모 → 핵심 3 + 시간표 포모도로 집중 타이머 미룬 일 재정리 voice/memo → top 3 + schedule pomodoro focus timer reschedule what slipped 음성·메모 → 오늘 핵심 3 + 시간표 포모도로 집중 타이머 미룬 일 재정리 voice/memo → today&#x27;s top 3 + schedule pomodoro focus timer reschedule what slipped voiceflow 음성 메모 할일 시간표 포모도로 타이머 focus business  app">
+      <article class="card" id="app-voiceflow" data-key="voiceflow" data-status="soon" data-type="app" data-group="business" data-family="" data-search="voiceflow voiceflow voiceflow voice ai action assistant &amp; focus timer voice ai action assistant &amp; focus timer 말하거나 두서없이 적은 메모를 오늘 할 일 핵심 3가지와 시간표로 정리하고, 포모도로 타이머로 실행까지 이어 줍니다. turn a spoken or messy note into today&#x27;s top three tasks and a time-blocked schedule — and follow through with a pomodoro timer. 앱 · 구독형 app · subscription  음성·메모 → 핵심 3 + 시간표 포모도로 집중 타이머 미룬 일 재정리 voice/memo → top 3 + schedule pomodoro focus timer reschedule what slipped 음성·메모 → 오늘 핵심 3 + 시간표 포모도로 집중 타이머 미룬 일 재정리 voice/memo → today&#x27;s top 3 + schedule pomodoro focus timer reschedule what slipped voiceflow 음성 메모 할일 시간표 포모도로 타이머 focus business  app">
         <div class="card-media"><img src="store-media/apps/voiceflow.webp" alt="VoiceFlow app preview" width="900" height="439" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
+          <div class="card-meta"><span class="badge badge-soon" data-en="Coming soon">출시 준비 중</span><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
           <h4 class="card-title" data-en="VoiceFlow">VoiceFlow</h4>
           <p class="card-sub" data-en="Voice AI Action Assistant &amp; Focus Timer">Voice AI Action Assistant &amp; Focus Timer</p>
           <p class="card-desc" data-en="Turn a spoken or messy note into today&#x27;s top three tasks and a time-blocked schedule — and follow through with a Pomodoro timer.">말하거나 두서없이 적은 메모를 오늘 할 일 핵심 3가지와 시간표로 정리하고, 포모도로 타이머로 실행까지 이어 줍니다.</p>
@@ -766,10 +869,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="voiceflow" aria-label="VoiceFlow 자세히 보기" data-en-aria="View details: VoiceFlow"></button>
       </article>
-      <article class="card" id="product-delivery-margin" data-key="delivery-margin" data-type="digital" data-group="business" data-family="" data-search="delivery-margin 요식업 원가·배달마진 자동계산 엑셀 restaurant cost &amp; delivery margin excel 배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널 마진 비교 delivery margin excel — 5 channels (baemin · coupang eats · yogiyo · ttangaeyo · dine-in) 배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널의 수수료·원가·배달비를 한 표에 넣으면 채널별 마진율과 순이익이 자동 계산되는 엑셀 템플릿. an excel template that compares margin and net profit across five channels — baemin, coupang eats, yogiyo, ttangaeyo and dine-in — from fees, ingredient cost and delivery cost. 디지털 키트 digital kit  5개 채널 마진 비교 원가·수수료·배달비 순이익 자동 계산 5-channel margin compare cost · fees · delivery net profit auto-calc 배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널 비교 메뉴별 원가·수수료·배달비 계산 채널별 마진율·순이익 자동 계산 5 channels: baemin, coupang eats, yogiyo, ttangaeyo, dine-in per-menu cost, fees and delivery cost auto margin and net profit per channel 요식업 원가 배달마진 엑셀 배민 쿠팡이츠 요기요 땡겨요 margin business  digital">
+      <article class="card" id="product-delivery-margin" data-key="delivery-margin" data-status="live" data-type="digital" data-group="business" data-family="" data-search="delivery-margin 요식업 원가·배달마진 자동계산 엑셀 restaurant cost &amp; delivery margin excel 배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널 마진 비교 delivery margin excel — 5 channels (baemin · coupang eats · yogiyo · ttangaeyo · dine-in) 배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널의 수수료·원가·배달비를 한 표에 넣으면 채널별 마진율과 순이익이 자동 계산되는 엑셀 템플릿. an excel template that compares margin and net profit across five channels — baemin, coupang eats, yogiyo, ttangaeyo and dine-in — from fees, ingredient cost and delivery cost. 디지털 키트 digital kit  5개 채널 마진 비교 원가·수수료·배달비 순이익 자동 계산 5-channel margin compare cost · fees · delivery net profit auto-calc 배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널 비교 메뉴별 원가·수수료·배달비 계산 채널별 마진율·순이익 자동 계산 5 channels: baemin, coupang eats, yogiyo, ttangaeyo, dine-in per-menu cost, fees and delivery cost auto margin and net profit per channel 요식업 원가 배달마진 엑셀 배민 쿠팡이츠 요기요 땡겨요 margin business  digital">
         <div class="card-media"><img src="store-media/products/kr-delivery-margin.webp" alt="Restaurant delivery margin Excel preview" width="500" height="500" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h4 class="card-title" data-en="Restaurant Cost &amp; Delivery Margin Excel">요식업 원가·배달마진 자동계산 엑셀</h4>
           <p class="card-sub" data-en="Delivery Margin Excel — 5 channels (Baemin · Coupang Eats · Yogiyo · Ttangaeyo · Dine-in)">배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널 마진 비교</p>
           <p class="card-desc" data-en="An Excel template that compares margin and net profit across five channels — Baemin, Coupang Eats, Yogiyo, Ttangaeyo and dine-in — from fees, ingredient cost and delivery cost.">배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널의 수수료·원가·배달비를 한 표에 넣으면 채널별 마진율과 순이익이 자동 계산되는 엑셀 템플릿.</p>
@@ -787,10 +890,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="delivery-margin" aria-label="요식업 원가·배달마진 자동계산 엑셀 자세히 보기" data-en-aria="View details: Restaurant Cost &amp; Delivery Margin Excel"></button>
       </article>
-      <article class="card" id="product-ai-prompts" data-key="ai-prompts" data-type="digital" data-group="business" data-family="" data-search="ai-prompts 소상공인 ai 리뷰답글·마케팅 프롬프트 50선 pdf small business ai review &amp; marketing prompts — 50 (pdf) 배달앱 리뷰·인스타·네이버 플레이스 문구 · a4 22쪽 pdf 50 prompts for review replies, instagram &amp; naver place copy · a4 22p pdf 배달앱 리뷰, 인스타그램, 네이버 플레이스 문구를 바로 뽑아 쓰는 프롬프트 50선. a4 22쪽 pdf. 50 copy-and-paste prompts for delivery-app review replies, instagram posts and naver place copy. a4, 22 pages, pdf. 디지털 키트 digital kit  프롬프트 50선 a4 22쪽 pdf 리뷰답글·마케팅 문구 50 prompts a4 22-page pdf review replies · marketing copy 배달앱 리뷰 답글 프롬프트 인스타그램·네이버 플레이스 문구 프롬프트 a4 22쪽 pdf delivery-app review reply prompts instagram &amp; naver place copy prompts a4 22-page pdf 소상공인 ai 리뷰답글 마케팅 프롬프트 pdf 배달앱 business  digital">
+      <article class="card" id="product-ai-prompts" data-key="ai-prompts" data-status="live" data-type="digital" data-group="business" data-family="" data-search="ai-prompts 소상공인 ai 리뷰답글·마케팅 프롬프트 50선 pdf small business ai review &amp; marketing prompts — 50 (pdf) 배달앱 리뷰·인스타·네이버 플레이스 문구 · a4 22쪽 pdf 50 prompts for review replies, instagram &amp; naver place copy · a4 22p pdf 배달앱 리뷰, 인스타그램, 네이버 플레이스 문구를 바로 뽑아 쓰는 프롬프트 50선. a4 22쪽 pdf. 50 copy-and-paste prompts for delivery-app review replies, instagram posts and naver place copy. a4, 22 pages, pdf. 디지털 키트 digital kit  프롬프트 50선 a4 22쪽 pdf 리뷰답글·마케팅 문구 50 prompts a4 22-page pdf review replies · marketing copy 배달앱 리뷰 답글 프롬프트 인스타그램·네이버 플레이스 문구 프롬프트 a4 22쪽 pdf delivery-app review reply prompts instagram &amp; naver place copy prompts a4 22-page pdf 소상공인 ai 리뷰답글 마케팅 프롬프트 pdf 배달앱 business  digital">
         <div class="card-media"><img src="store-media/products/kr-ai-prompts.webp" alt="AI review &amp; marketing prompts PDF preview" width="500" height="500" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h4 class="card-title" data-en="Small Business AI Review &amp; Marketing Prompts — 50 (PDF)">소상공인 AI 리뷰답글·마케팅 프롬프트 50선 PDF</h4>
           <p class="card-sub" data-en="50 prompts for review replies, Instagram &amp; Naver Place copy · A4 22p PDF">배달앱 리뷰·인스타·네이버 플레이스 문구 · A4 22쪽 PDF</p>
           <p class="card-desc" data-en="50 copy-and-paste prompts for delivery-app review replies, Instagram posts and Naver Place copy. A4, 22 pages, PDF.">배달앱 리뷰, 인스타그램, 네이버 플레이스 문구를 바로 뽑아 쓰는 프롬프트 50선. A4 22쪽 PDF.</p>
@@ -808,10 +911,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="ai-prompts" aria-label="소상공인 AI 리뷰답글·마케팅 프롬프트 50선 PDF 자세히 보기" data-en-aria="View details: Small Business AI Review &amp; Marketing Prompts — 50 (PDF)"></button>
       </article>
-      <article class="card" id="product-seller-margin" data-key="seller-margin" data-type="digital" data-group="business" data-family="" data-search="seller-margin 온라인 셀러 마진·정산·재고 자동계산 엑셀 online seller margin, payout &amp; inventory excel 스마트스토어·쿠팡·11번가 셀러 수익성 키트 · 5시트 smartstore · coupang · 11st seller profitability kit — 5 sheets 스마트스토어·쿠팡·11번가 셀러의 마진, 정산, 재고를 한 파일에서 자동 계산하는 5시트 엑셀 키트. a 5-sheet excel kit that automates margin, payout and inventory calculations for smartstore, coupang and 11st sellers. 디지털 키트 digital kit  셀러 마진·정산·재고 excel 5시트 스마트스토어·쿠팡·11번가 seller margin · payout · stock 5 excel sheets smartstore · coupang · 11st 마진·정산·재고 자동 계산 5시트 스마트스토어·쿠팡·11번가 기준 월별 수익성 요약 5 sheets: margin, payout and inventory auto-calc for smartstore, coupang and 11st monthly profitability summary 셀러 마진 정산 재고 엑셀 스마트스토어 쿠팡 11번가 business  digital">
+      <article class="card" id="product-seller-margin" data-key="seller-margin" data-status="live" data-type="digital" data-group="business" data-family="" data-search="seller-margin 온라인 셀러 마진·정산·재고 자동계산 엑셀 online seller margin, payout &amp; inventory excel 스마트스토어·쿠팡·11번가 셀러 수익성 키트 · 5시트 smartstore · coupang · 11st seller profitability kit — 5 sheets 스마트스토어·쿠팡·11번가 셀러의 마진, 정산, 재고를 한 파일에서 자동 계산하는 5시트 엑셀 키트. a 5-sheet excel kit that automates margin, payout and inventory calculations for smartstore, coupang and 11st sellers. 디지털 키트 digital kit  셀러 마진·정산·재고 excel 5시트 스마트스토어·쿠팡·11번가 seller margin · payout · stock 5 excel sheets smartstore · coupang · 11st 마진·정산·재고 자동 계산 5시트 스마트스토어·쿠팡·11번가 기준 월별 수익성 요약 5 sheets: margin, payout and inventory auto-calc for smartstore, coupang and 11st monthly profitability summary 셀러 마진 정산 재고 엑셀 스마트스토어 쿠팡 11번가 business  digital">
         <div class="card-media"><img src="store-media/products/kr-seller-margin.webp" alt="Online seller margin Excel preview" width="500" height="500" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h4 class="card-title" data-en="Online Seller Margin, Payout &amp; Inventory Excel">온라인 셀러 마진·정산·재고 자동계산 엑셀</h4>
           <p class="card-sub" data-en="SmartStore · Coupang · 11st seller profitability kit — 5 sheets">스마트스토어·쿠팡·11번가 셀러 수익성 키트 · 5시트</p>
           <p class="card-desc" data-en="A 5-sheet Excel kit that automates margin, payout and inventory calculations for SmartStore, Coupang and 11st sellers.">스마트스토어·쿠팡·11번가 셀러의 마진, 정산, 재고를 한 파일에서 자동 계산하는 5시트 엑셀 키트.</p>
@@ -829,10 +932,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="seller-margin" aria-label="온라인 셀러 마진·정산·재고 자동계산 엑셀 자세히 보기" data-en-aria="View details: Online Seller Margin, Payout &amp; Inventory Excel"></button>
       </article>
-      <article class="card" id="product-seller-ext" data-key="seller-ext" data-type="digital" data-group="business" data-family="" data-search="seller-ext 셀러 마진 크롬 확장 프로그램 seller margin — chrome extension 스마트스토어·쿠팡·11번가·지마켓 실시간 마진·수수료·roas 계산 real-time margin, fee &amp; roas calculator — chrome extension 스마트스토어·쿠팡·11번가·지마켓에서 실시간으로 마진·수수료·roas를 계산해 주는 크롬 확장 프로그램. a chrome extension that calculates margin, fees and roas in real time on smartstore, coupang, 11st and gmarket. 디지털 키트 digital kit  크롬 확장 프로그램 실시간 마진·수수료·roas 스마트스토어·쿠팡·11번가·지마켓 chrome extension real-time margin · fee · roas smartstore · coupang · 11st · gmarket 크롬 확장 프로그램 설치 패키지 실시간 마진·수수료·roas 계산 스마트스토어·쿠팡·11번가·지마켓 지원 chrome extension package real-time margin, fee and roas calculation smartstore, coupang, 11st and gmarket support 셀러 마진 크롬 확장 프로그램 roas 스마트스토어 쿠팡 11번가 지마켓 business  digital">
+      <article class="card" id="product-seller-ext" data-key="seller-ext" data-status="live" data-type="digital" data-group="business" data-family="" data-search="seller-ext 셀러 마진 크롬 확장 프로그램 seller margin — chrome extension 스마트스토어·쿠팡·11번가·지마켓 실시간 마진·수수료·roas 계산 real-time margin, fee &amp; roas calculator — chrome extension 스마트스토어·쿠팡·11번가·지마켓에서 실시간으로 마진·수수료·roas를 계산해 주는 크롬 확장 프로그램. a chrome extension that calculates margin, fees and roas in real time on smartstore, coupang, 11st and gmarket. 디지털 키트 digital kit  크롬 확장 프로그램 실시간 마진·수수료·roas 스마트스토어·쿠팡·11번가·지마켓 chrome extension real-time margin · fee · roas smartstore · coupang · 11st · gmarket 크롬 확장 프로그램 설치 패키지 실시간 마진·수수료·roas 계산 스마트스토어·쿠팡·11번가·지마켓 지원 chrome extension package real-time margin, fee and roas calculation smartstore, coupang, 11st and gmarket support 셀러 마진 크롬 확장 프로그램 roas 스마트스토어 쿠팡 11번가 지마켓 business  digital">
         <div class="card-media"><img src="store-media/products/kr-seller-ext.webp" alt="Seller Margin Chrome extension preview" width="500" height="500" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h4 class="card-title" data-en="Seller Margin — Chrome Extension">셀러 마진 크롬 확장 프로그램</h4>
           <p class="card-sub" data-en="Real-time margin, fee &amp; ROAS calculator — Chrome extension">스마트스토어·쿠팡·11번가·지마켓 실시간 마진·수수료·ROAS 계산</p>
           <p class="card-desc" data-en="A Chrome extension that calculates margin, fees and ROAS in real time on SmartStore, Coupang, 11st and Gmarket.">스마트스토어·쿠팡·11번가·지마켓에서 실시간으로 마진·수수료·ROAS를 계산해 주는 크롬 확장 프로그램.</p>
@@ -850,10 +953,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="seller-ext" aria-label="셀러 마진 크롬 확장 프로그램 자세히 보기" data-en-aria="View details: Seller Margin — Chrome Extension"></button>
       </article>
-      <article class="card" id="product-grant-plan" data-key="grant-plan" data-type="digital" data-group="business" data-family="" data-search="grant-plan 정부지원사업 사업계획서 표준양식 hwpx·docx government grant business plan template — hwpx + docx 소상공인·예비창업자 psst 13쪽 표준양식 (한글·워드) 13-page grant business plan template — hwpx + docx 소상공인·예비창업자를 위한 정부지원사업 사업계획서 13쪽 표준양식. 한글(hwpx)·워드(docx) 두 판으로 제공. a 13-page government grant business plan template for small businesses and founders — provided in hangul (hwpx) and word (docx). 디지털 키트 digital kit  hwpx·docx 2종 13쪽 표준양식 소상공인·예비창업자 hwpx + docx 13-page template small business · founders 한글(hwpx) 표준양식 13쪽 워드(docx) 표준양식 13쪽 정부지원사업 사업계획서 구성 13-page hangul (hwpx) template 13-page word (docx) template government grant business plan structure 정부지원사업 사업계획서 hwpx docx 소상공인 예비창업자 양식 business  digital">
+      <article class="card" id="product-grant-plan" data-key="grant-plan" data-status="live" data-type="digital" data-group="business" data-family="" data-search="grant-plan 정부지원사업 사업계획서 표준양식 hwpx·docx government grant business plan template — hwpx + docx 소상공인·예비창업자 psst 13쪽 표준양식 (한글·워드) 13-page grant business plan template — hwpx + docx 소상공인·예비창업자를 위한 정부지원사업 사업계획서 13쪽 표준양식. 한글(hwpx)·워드(docx) 두 판으로 제공. a 13-page government grant business plan template for small businesses and founders — provided in hangul (hwpx) and word (docx). 디지털 키트 digital kit  hwpx·docx 2종 13쪽 표준양식 소상공인·예비창업자 hwpx + docx 13-page template small business · founders 한글(hwpx) 표준양식 13쪽 워드(docx) 표준양식 13쪽 정부지원사업 사업계획서 구성 13-page hangul (hwpx) template 13-page word (docx) template government grant business plan structure 정부지원사업 사업계획서 hwpx docx 소상공인 예비창업자 양식 business  digital">
         <div class="card-media"><img src="store-media/products/kr-grant-plan.webp" alt="Grant business plan template preview" width="500" height="500" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h4 class="card-title" data-en="Government Grant Business Plan Template — HWPX + DOCX">정부지원사업 사업계획서 표준양식 HWPX·DOCX</h4>
           <p class="card-sub" data-en="13-page grant business plan template — HWPX + DOCX">소상공인·예비창업자 PSST 13쪽 표준양식 (한글·워드)</p>
           <p class="card-desc" data-en="A 13-page government grant business plan template for small businesses and founders — provided in Hangul (HWPX) and Word (DOCX).">소상공인·예비창업자를 위한 정부지원사업 사업계획서 13쪽 표준양식. 한글(HWPX)·워드(DOCX) 두 판으로 제공.</p>
@@ -876,37 +979,16 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
 
       <section class="group" id="cat-family" data-group="family" aria-labelledby="g-title-family">
         <div class="group-head">
-          <span class="group-idx" aria-hidden="true">03</span>
-          <h3 class="group-title" id="g-title-family"><span class="g-emoji" aria-hidden="true">👨‍👩‍👧</span><span data-en="Family &amp;amp; Living">육아 · 생활 · 여행</span></h3>
-          <span class="group-count" aria-hidden="true">3</span>
-          <p class="group-note" data-en="CareLog · Kids Daily Habit Planner · K-Local Pass — tools for everyday life and travel with kids.">CareLog · Kids Daily Habit Planner · K-Local Pass — 아이와 함께하는 일상과 여행을 위한 도구.</p>
+          <span class="group-idx" aria-hidden="true">3-3</span>
+          <h3 class="group-title" id="g-title-family"><span class="g-emoji" aria-hidden="true">👨‍👩‍👧</span><span data-en="Family &amp; Living">육아 · 생활 · 여행</span></h3>
+          <span class="group-count" aria-hidden="true">2</span>
+          <p class="group-note" data-en="Kids Daily Habit Planner · K-Local Pass — tools for everyday life and travel with kids.">Kids Daily Habit Planner · K-Local Pass — 아이와 함께하는 일상과 여행을 위한 도구.</p>
         </div>
         <div class="grid">
-      <article class="card" id="app-carelog" data-key="carelog" data-type="app" data-group="family" data-family="" data-search="carelog carelog carelog baby &amp; pet health log baby &amp; pet health log 아이·반려동물의 증상, 체온, 식단, 투약, 예방접종을 3초 만에 기록하고 병원 진료용 1장 요약 리포트를 만들어 줍니다. record symptoms, temperature, meals, medication and vaccinations for your child or pet in three seconds — and get a one-page summary report for the clinic or vet. 앱 · 구독형 app · subscription  증상·체온·식단 기록 병원 1장 요약 리포트 (pdf·공유) 100% 오프라인 symptoms · temperature · meals 1-page clinic summary (pdf · share) 100% offline 증상·체온·식단·투약·예방접종 기록 병원 1장 요약 리포트 (pdf·공유) 100% 오프라인 · 브라우저 저장 symptoms, temperature, meals, medication, vaccinations 1-page clinic summary report (pdf · share) 100% offline · browser storage carelog 육아 아이 반려동물 건강 기록 체온 식단 병원 리포트 family  app">
-        <div class="card-media"><img src="store-media/apps/carelog.webp" alt="CareLog app preview" width="900" height="439" loading="lazy" decoding="async"></div>
-        <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
-          <h4 class="card-title" data-en="CareLog">CareLog</h4>
-          <p class="card-sub" data-en="Baby &amp; Pet Health Log">Baby &amp; Pet Health Log</p>
-          <p class="card-desc" data-en="Record symptoms, temperature, meals, medication and vaccinations for your child or pet in three seconds — and get a one-page summary report for the clinic or vet.">아이·반려동물의 증상, 체온, 식단, 투약, 예방접종을 3초 만에 기록하고 병원 진료용 1장 요약 리포트를 만들어 줍니다.</p>
-          <div class="card-tags"><span data-en="Symptoms · temperature · meals">증상·체온·식단 기록</span><span data-en="1-page clinic summary (PDF · share)">병원 1장 요약 리포트 (PDF·공유)</span><span data-en="100% offline">100% 오프라인</span></div>
-        </div>
-        <div class="card-foot">
-          <div class="card-price-row">
-            <div class="card-price">
-              <span class="price-main" data-en="Free trial · Pro $4.99/mo">무료 체험 · Pro ₩6,900/월</span>
-              <span class="price-sub"><span data-en="First 2 months 30% OFF → ₩4,800/mo">$4.99 / month · 첫 가입 2개월 30% OFF → ₩4,800/월</span></span>
-            </div>
-            <button type="button" class="btn btn-ghost card-detail" data-open="carelog" data-en="Details">자세히</button>
-          </div>
-          <div class="actions"><a class="btn btn-app open" href="carelog/" data-app-link><span class="app-label">무료로 체험하기 →</span></a></div>
-        </div>
-        <button type="button" class="card-hit" data-open="carelog" aria-label="CareLog 자세히 보기" data-en-aria="View details: CareLog"></button>
-      </article>
-      <article class="card" id="product-kids" data-key="kids-planner" data-type="digital" data-group="family" data-family="" data-search="kids-planner 엄마표 생활습관·학습 트래커 pdf (굿노트 14쪽) kids daily habit &amp; routine goodnotes pdf planner 굿노트 엄마표 생활습관·학습 트래커 pdf · a4 가로 14쪽 (kr edition) 14-page a4 landscape · goodnotes &amp; printable · ages 5–9 아이 이름만 적고 바로 쓰는 14페이지 a4 가로형 아침·저녁 루틴, 칭찬 스티커판, 공부·독서 기록 플래너. 굿노트·노타빌리티 등 pdf 필기 앱이나 종이 인쇄로 사용(5~9세). a 14-page a4 landscape planner — morning and evening routines, a praise sticker chart, and study and reading logs. use it in goodnotes, notability or any pdf note app, or print it (ages 5–9). 디지털 키트 digital kit  pdf 14페이지 · a4 굿노트 · 인쇄 5~9세 14-page pdf · a4 goodnotes · printable ages 5–9 아침·저녁 루틴 체크리스트 칭찬 스티커판 (월간·주간) 공부·독서 기록 플래너 14페이지 · a4 가로 · 탭 이동 링크 morning &amp; evening routine checklists praise sticker chart (monthly · weekly) study &amp; reading logs 14 pages · a4 landscape · tap-to-jump tabs kids planner 굿노트 엄마표 생활습관 학습 트래커 아이 루틴 스티커 pdf family  digital">
+            <article class="card" id="product-kids" data-key="kids-planner" data-status="live" data-type="digital" data-group="family" data-family="" data-search="kids-planner 엄마표 생활습관·학습 트래커 pdf (굿노트 14쪽) kids daily habit &amp; routine goodnotes pdf planner 굿노트 엄마표 생활습관·학습 트래커 pdf · a4 가로 14쪽 (kr edition) 14-page a4 landscape · goodnotes &amp; printable · ages 5–9 아이 이름만 적고 바로 쓰는 14페이지 a4 가로형 아침·저녁 루틴, 칭찬 스티커판, 공부·독서 기록 플래너. 굿노트·노타빌리티 등 pdf 필기 앱이나 종이 인쇄로 사용(5~9세). a 14-page a4 landscape planner — morning and evening routines, a praise sticker chart, and study and reading logs. use it in goodnotes, notability or any pdf note app, or print it (ages 5–9). 디지털 키트 digital kit  pdf 14페이지 · a4 굿노트 · 인쇄 5~9세 14-page pdf · a4 goodnotes · printable ages 5–9 아침·저녁 루틴 체크리스트 칭찬 스티커판 (월간·주간) 공부·독서 기록 플래너 14페이지 · a4 가로 · 탭 이동 링크 morning &amp; evening routine checklists praise sticker chart (monthly · weekly) study &amp; reading logs 14 pages · a4 landscape · tap-to-jump tabs kids planner 굿노트 엄마표 생활습관 학습 트래커 아이 루틴 스티커 pdf family  digital">
         <div class="card-media"><img class="lang-ko" src="store-media/products/kr-kids.webp" alt="Kids Daily Habit &amp; Routine planner preview" width="500" height="500" loading="lazy" decoding="async"><img class="lang-en" src="store-media/products/kids-planner-1.webp" alt="Kids Daily Habit &amp; Routine planner preview" width="1000" height="1000" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h4 class="card-title" data-en="Kids Daily Habit &amp; Routine GoodNotes PDF Planner">엄마표 생활습관·학습 트래커 PDF (굿노트 14쪽)</h4>
           <p class="card-sub" data-en="14-page A4 landscape · GoodNotes &amp; printable · ages 5–9">굿노트 엄마표 생활습관·학습 트래커 PDF · A4 가로 14쪽 (KR edition)</p>
           <p class="card-desc" data-en="A 14-page A4 landscape planner — morning and evening routines, a praise sticker chart, and study and reading logs. Use it in GoodNotes, Notability or any PDF note app, or print it (ages 5–9).">아이 이름만 적고 바로 쓰는 14페이지 A4 가로형 아침·저녁 루틴, 칭찬 스티커판, 공부·독서 기록 플래너. 굿노트·노타빌리티 등 PDF 필기 앱이나 종이 인쇄로 사용(5~9세).</p>
@@ -924,10 +1006,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="kids-planner" aria-label="엄마표 생활습관·학습 트래커 PDF (굿노트 14쪽) 자세히 보기" data-en-aria="View details: Kids Daily Habit &amp; Routine GoodNotes PDF Planner"></button>
       </article>
-      <article class="card" id="app-klocal" data-key="klocal-pass" data-type="app" data-group="family" data-family="" data-search="klocal-pass k-local pass k-local pass korea local travel guide &amp; day pass korea local travel guide &amp; day pass 외국인 방한 여행객과 국내여행객을 위한 k-로컬 명소·지역 특산품·k-콘텐츠 성지·교통 가이드. ‘보여 주기’ 한국어 카드와 3/7/14일 여행 패스까지 한 앱에. a korea local travel guide for international and domestic travellers — local attractions, regional specialties, k-content pilgrimage spots and transit guides, plus korean ‘show-to-staff’ cards and 3/7/14-day passes. 앱 · 여행 패스 app · travel pass  k-로컬 명소·특산품 44곳 보여 주기 한국어 카드 36종 교통 가이드 · 커뮤니티 10개국어 44 local spots &amp; specialties 36 korean show-to-staff cards transit guide · community 10 languages k-로컬 명소·특산품 44곳 ‘보여 주기’ 한국어 카드 36종 교통 가이드 · 커뮤니티 10개국어 · 3/7/14일 패스 44 k-local spots &amp; specialties 36 korean ‘show-to-staff’ cards transit guide · community 10 languages · 3/7/14-day passes k-local pass korea travel 여행 패스 외국인 관광 가이드 family  app">
+      <article class="card" id="app-klocal" data-key="klocal-pass" data-status="soon" data-type="app" data-group="family" data-family="" data-search="klocal-pass k-local pass k-local pass korea local travel guide &amp; day pass korea local travel guide &amp; day pass 외국인 방한 여행객과 국내여행객을 위한 k-로컬 명소·지역 특산품·k-콘텐츠 성지·교통 가이드. ‘보여 주기’ 한국어 카드와 3/7/14일 여행 패스까지 한 앱에. a korea local travel guide for international and domestic travellers — local attractions, regional specialties, k-content pilgrimage spots and transit guides, plus korean ‘show-to-staff’ cards and 3/7/14-day passes. 앱 · 여행 패스 app · travel pass  k-로컬 명소·특산품 44곳 보여 주기 한국어 카드 36종 교통 가이드 · 커뮤니티 10개국어 44 local spots &amp; specialties 36 korean show-to-staff cards transit guide · community 10 languages k-로컬 명소·특산품 44곳 ‘보여 주기’ 한국어 카드 36종 교통 가이드 · 커뮤니티 10개국어 · 3/7/14일 패스 44 k-local spots &amp; specialties 36 korean ‘show-to-staff’ cards transit guide · community 10 languages · 3/7/14-day passes k-local pass korea travel 여행 패스 외국인 관광 가이드 family  app">
         <div class="card-media"><img src="store-media/apps/k-local-pass.webp" alt="K-Local Pass app preview" width="900" height="439" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="App · Travel pass">앱 · 여행 패스</span></div>
+          <div class="card-meta"><span class="badge badge-soon" data-en="Coming soon">출시 준비 중</span><span class="card-type" data-en="App · Travel pass">앱 · 여행 패스</span></div>
           <h4 class="card-title" data-en="K-Local Pass">K-Local Pass</h4>
           <p class="card-sub" data-en="Korea Local Travel Guide &amp; Day Pass">Korea Local Travel Guide &amp; Day Pass</p>
           <p class="card-desc" data-en="A Korea local travel guide for international and domestic travellers — local attractions, regional specialties, K-content pilgrimage spots and transit guides, plus Korean ‘show-to-staff’ cards and 3/7/14-day passes.">외국인 방한 여행객과 국내여행객을 위한 K-로컬 명소·지역 특산품·K-콘텐츠 성지·교통 가이드. ‘보여 주기’ 한국어 카드와 3/7/14일 여행 패스까지 한 앱에.</p>
@@ -950,16 +1032,16 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
 
       <section class="group" id="cat-services" data-group="services" aria-labelledby="g-title-services">
         <div class="group-head">
-          <span class="group-idx" aria-hidden="true">04</span>
+          <span class="group-idx" aria-hidden="true">3-4</span>
           <h3 class="group-title" id="g-title-services"><span class="g-emoji" aria-hidden="true">🛠️</span><span data-en="Custom Services">맞춤 제작 서비스</span></h3>
           <span class="group-count" aria-hidden="true">2</span>
           <p class="group-note" data-en="Two 1:1 custom build services live on Kmong. Brief → draft review → build &amp; QA → deploy &amp; handover.">크몽에서 판매 중인 1:1 맞춤 제작 서비스 2종. 요청서 접수 → 초안 확인 → 제작·검수 → 배포·인수.</p>
         </div>
         <div class="grid">
-      <article class="card" id="product-kmong-qr" data-key="kmong-qr" data-type="service" data-group="services" data-family="" data-search="kmong-qr 매장 다국어 qr 메뉴·주문 웹앱 맞춤 제작 multilingual qr menu &amp; ordering web app — custom build 크몽 #949326 · 1:1 맞춤 제작 (standard 15만 원~) kmong #949326 · 1:1 custom build (from ₩150,000) qr 한 장으로 외국인 손님이 자기 언어로 메뉴를 보고 주문하면, 사장님 휴대폰으로 새 주문 알림이 옵니다. 매장 규칙을 반영한 1:1 맞춤 제작 웹앱. one qr code lets guests read the menu and order in their own language, while new orders arrive on the owner&#x27;s phone. a 1:1 custom web app built around your store&#x27;s rules. 맞춤 제작 custom build kmong #949326 4개 언어 qr 메뉴판 실시간 주문 알림 테이블별 qr · 인쇄 파일 납품 후 30일 무상 오류 수정 4-language qr menu real-time order alerts per-table qr · print files 30-day bug-fix warranty 한국어·영어·일본어·중국어(간체) 4개 언어 qr 메뉴판 웹앱 테이블별 qr + 공용 qr, 인쇄용 png·pdf 무료 호스팅 배포 (보유 도메인 연결 가능) 납품 후 30일 이내 제작 범위 내 기능 오류 무상 수정 4-language qr menu web app (korean, english, japanese, chinese) per-table qr + shared qr, print-ready png · pdf free hosting deployment (connect your own domain) free fixes for in-scope bugs within 30 days of delivery 크몽 kmong qr 메뉴판 다국어 주문 테이블오더 맞춤제작 웹앱 서비스 services  service">
+      <article class="card" id="product-kmong-qr" data-key="kmong-qr" data-status="live" data-type="service" data-group="services" data-family="" data-search="kmong-qr 매장 다국어 qr 메뉴·주문 웹앱 맞춤 제작 multilingual qr menu &amp; ordering web app — custom build 크몽 #949326 · 1:1 맞춤 제작 (standard 15만 원~) kmong #949326 · 1:1 custom build (from ₩150,000) qr 한 장으로 외국인 손님이 자기 언어로 메뉴를 보고 주문하면, 사장님 휴대폰으로 새 주문 알림이 옵니다. 매장 규칙을 반영한 1:1 맞춤 제작 웹앱. one qr code lets guests read the menu and order in their own language, while new orders arrive on the owner&#x27;s phone. a 1:1 custom web app built around your store&#x27;s rules. 맞춤 제작 custom build kmong #949326 4개 언어 qr 메뉴판 실시간 주문 알림 테이블별 qr · 인쇄 파일 납품 후 30일 무상 오류 수정 4-language qr menu real-time order alerts per-table qr · print files 30-day bug-fix warranty 한국어·영어·일본어·중국어(간체) 4개 언어 qr 메뉴판 웹앱 테이블별 qr + 공용 qr, 인쇄용 png·pdf 무료 호스팅 배포 (보유 도메인 연결 가능) 납품 후 30일 이내 제작 범위 내 기능 오류 무상 수정 4-language qr menu web app (korean, english, japanese, chinese) per-table qr + shared qr, print-ready png · pdf free hosting deployment (connect your own domain) free fixes for in-scope bugs within 30 days of delivery 크몽 kmong qr 메뉴판 다국어 주문 테이블오더 맞춤제작 웹앱 서비스 services  service">
         <div class="card-media"><img src="store-media/services/kmong-qr-1.webp" alt="Multilingual QR menu &amp; ordering web app preview" width="960" height="720" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Custom Build">맞춤 제작</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">Kmong #949326</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Custom Build">맞춤 제작</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">Kmong #949326</span></div>
           <h4 class="card-title" data-en="Multilingual QR Menu &amp; Ordering Web App — Custom Build">매장 다국어 QR 메뉴·주문 웹앱 맞춤 제작</h4>
           <p class="card-sub" data-en="Kmong #949326 · 1:1 custom build (from ₩150,000)">크몽 #949326 · 1:1 맞춤 제작 (STANDARD 15만 원~)</p>
           <p class="card-desc" data-en="One QR code lets guests read the menu and order in their own language, while new orders arrive on the owner&#x27;s phone. A 1:1 custom web app built around your store&#x27;s rules.">QR 한 장으로 외국인 손님이 자기 언어로 메뉴를 보고 주문하면, 사장님 휴대폰으로 새 주문 알림이 옵니다. 매장 규칙을 반영한 1:1 맞춤 제작 웹앱.</p>
@@ -977,10 +1059,10 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
         <button type="button" class="card-hit" data-open="kmong-qr" aria-label="매장 다국어 QR 메뉴·주문 웹앱 맞춤 제작 자세히 보기" data-en-aria="View details: Multilingual QR Menu &amp; Ordering Web App — Custom Build"></button>
       </article>
-      <article class="card" id="product-kmong-automation" data-key="kmong-automation" data-type="service" data-group="services" data-family="" data-search="kmong-automation 소상공인·셀러 업무 자동화 웹툴·크롬 확장 제작 small business automation web tools &amp; chrome extensions — custom build 크몽 #949383 · 1:1 맞춤 제작 (standard 15만 원~) kmong #949383 · 1:1 custom build (from ₩150,000) 매일 반복하는 계산·입력·집계를 내 업무 흐름에 딱 맞는 웹툴·크롬 확장·대시보드로 만들어 드립니다. 1:1 맞춤 제작. we turn the calculations, data entry and reporting you repeat every day into a web tool, chrome extension or dashboard built around your workflow. 1:1 custom build. 맞춤 제작 custom build kmong #949383 업무 자동화 웹툴 크롬 확장 (mv3) 대시보드 · 구글시트 연동 납품 후 30일 무상 오류 수정 automation web tool chrome extension (mv3) dashboard · sheets integration 30-day bug-fix warranty 단일 계산기·자동화 웹툴 (standard) 크롬 확장 프로그램 mv3 (deluxe+) 대시보드 · google sheets 연동 · 웹훅 알림 (premium) 무료 호스팅 배포 (보유 도메인 연결 가능) 납품 후 30일 이내 제작 범위 내 기능 오류 무상 수정 single calculator / automation web tool (standard) chrome extension, manifest v3 (deluxe+) dashboard · google sheets integration · webhook alerts (premium) free hosting deployment (connect your own domain) free fixes for in-scope bugs within 30 days of delivery 크몽 kmong 업무 자동화 웹툴 크롬 확장 대시보드 구글시트 맞춤제작 서비스 services  service">
+      <article class="card" id="product-kmong-automation" data-key="kmong-automation" data-status="live" data-type="service" data-group="services" data-family="" data-search="kmong-automation 소상공인·셀러 업무 자동화 웹툴·크롬 확장 제작 small business automation web tools &amp; chrome extensions — custom build 크몽 #949383 · 1:1 맞춤 제작 (standard 15만 원~) kmong #949383 · 1:1 custom build (from ₩150,000) 매일 반복하는 계산·입력·집계를 내 업무 흐름에 딱 맞는 웹툴·크롬 확장·대시보드로 만들어 드립니다. 1:1 맞춤 제작. we turn the calculations, data entry and reporting you repeat every day into a web tool, chrome extension or dashboard built around your workflow. 1:1 custom build. 맞춤 제작 custom build kmong #949383 업무 자동화 웹툴 크롬 확장 (mv3) 대시보드 · 구글시트 연동 납품 후 30일 무상 오류 수정 automation web tool chrome extension (mv3) dashboard · sheets integration 30-day bug-fix warranty 단일 계산기·자동화 웹툴 (standard) 크롬 확장 프로그램 mv3 (deluxe+) 대시보드 · google sheets 연동 · 웹훅 알림 (premium) 무료 호스팅 배포 (보유 도메인 연결 가능) 납품 후 30일 이내 제작 범위 내 기능 오류 무상 수정 single calculator / automation web tool (standard) chrome extension, manifest v3 (deluxe+) dashboard · google sheets integration · webhook alerts (premium) free hosting deployment (connect your own domain) free fixes for in-scope bugs within 30 days of delivery 크몽 kmong 업무 자동화 웹툴 크롬 확장 대시보드 구글시트 맞춤제작 서비스 services  service">
         <div class="card-media"><img src="store-media/services/kmong-at-1.webp" alt="Small business automation web tool preview" width="960" height="720" loading="lazy" decoding="async"></div>
         <div class="card-body">
-          <div class="card-meta"><span class="card-type" data-en="Custom Build">맞춤 제작</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">Kmong #949383</span></div>
+          <div class="card-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Custom Build">맞춤 제작</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">Kmong #949383</span></div>
           <h4 class="card-title" data-en="Small Business Automation Web Tools &amp; Chrome Extensions — Custom Build">소상공인·셀러 업무 자동화 웹툴·크롬 확장 제작</h4>
           <p class="card-sub" data-en="Kmong #949383 · 1:1 custom build (from ₩150,000)">크몽 #949383 · 1:1 맞춤 제작 (STANDARD 15만 원~)</p>
           <p class="card-desc" data-en="We turn the calculations, data entry and reporting you repeat every day into a web tool, Chrome extension or dashboard built around your workflow. 1:1 custom build.">매일 반복하는 계산·입력·집계를 내 업무 흐름에 딱 맞는 웹툴·크롬 확장·대시보드로 만들어 드립니다. 1:1 맞춤 제작.</p>
@@ -1008,7 +1090,7 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
         </div>
 
         <div class="honest" aria-label="정직 고지">
-          <p data-en="AIBIT bundles (2) — honest note: 9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS. The native mobile app (Google Play / App Store) is scheduled for January 2027 (native emulator core included); for now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 — 9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비. 정식 네이티브 모바일 앱(Google Play / App Store)은 2027년 1월 출시 예정이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
+          <p data-en="AIBIT bundles (2) — honest note: Offline Retro Mini-Game Maker (No API key, No LLM call · No ROM included · 2027-01 Native Emulator Core planned). 16 showcase games and 9 handheld skins are built in; the handheld modes run demo homebrew-style games until the native emulator cores ship. The native mobile app (Google Play / App Store) and PRO billing are scheduled for January 2027; for now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT — 오프라인 레트로 미니게임 메이커 (API 키 없음 · LLM 호출 없음 · ROM 미포함 · 2027-01 네이티브 에뮬레이터 코어 예정). 전시 게임 16종 · 9기종 핸드헬드 스킨이 들어 있고, 핸드헬드 모드는 네이티브 에뮬레이터 코어가 들어오기 전까지 데모 홈브루 게임을 실행합니다. 정식 네이티브 모바일 앱(Google Play / App Store)과 PRO 결제는 2027년 1월 예정이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
           <p data-en="ShortHook Studio bundles (2) — honest note: template-based writing tools that do not generate or verify facts; [FACT SLOT] placeholders are filled by the buyer with facts they have checked. No views, subscribers or earnings are guaranteed, and no review counts, user counts or revenue figures are claimed. The HTML tools make no tracking or network calls.">ShortHook Studio 번들 2종 — 규칙·템플릿 기반 작성 도구로 사실을 생성·검증하지 않으며 [FACT SLOT]은 구매자가 직접 확인한 사실로 채웁니다. 조회수·구독자·수익을 보장하지 않고, 리뷰·사용자 수·수익 수치는 없으며 주장하지 않습니다. HTML 도구는 추적·네트워크 호출이 없습니다.</p>
           <p data-en="Digital products are non-refundable after download. Receipts and re-downloads are available in the Polar.sh and Latpeed customer portals.">환불 안내 — 디지털 상품 특성상 다운로드 후 환불은 불가합니다. 영수증·재다운로드는 Polar.sh · 래피드 고객 포털에서 확인할 수 있습니다.</p>
         </div>
@@ -1132,31 +1214,32 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
     <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true">
       <button type="button" class="modal-close" id="modalClose" data-close-modal aria-label="닫기" data-en-aria="Close">✕</button>
       <div class="modal-body" id="modalBody">
-      <div class="pane" data-pane="aibit" data-dom-id="product-aibit" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/aibit.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/aibit.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}]" hidden>
+      <div class="pane" data-pane="aibit" data-dom-id="product-aibit" data-status="demo" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/aibit.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/aibit.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT app preview banner&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/apps/aibit.webp" alt="AIBIT app preview banner" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="App · Free trial">앱 · 무료 체험</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
+          <div class="m-meta"><span class="badge badge-demo" data-en="Demo">데모</span><span class="card-type" data-en="App · Web demo">앱 · 웹 데모</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
           <h3 class="m-title" id="pane-title-aibit" data-en="AIBIT">AIBIT</h3>
-          <p class="m-sub" data-en="Retro AI Prompt Mini-Game Arcade · Offline PWA">Retro AI Prompt Mini-Game Arcade · Offline PWA</p>
-          <p class="m-desc" data-en="One prompt, one playable retro game. No login, works offline, yours to keep. 16 showcase games, BYO-ROM homebrew demo, cheats and fast-forward, custom keys, single-HTML5 export, 8 languages.">한 줄 프롬프트면 내 게임이 뚝딱. 로그인 없이, 오프라인에서도, 내 파일로 영구 소장하는 레트로 AI 아케이드. 전시용 게임 16종 · BYO-ROM 홈브루 데모 · 치트/배속 · 커스텀 키 · 단일 HTML5 내보내기 · 8개국어.</p>
+          <p class="m-sub" data-en="Offline Retro Mini-Game Maker · No API Key, No LLM Call">오프라인 레트로 미니게임 메이커 · API 키 0 · LLM 호출 0</p>
+          <p class="m-desc" data-en="An offline retro arcade that turns one line of prompt text (keyword parsing, no LLM call) into a playable mini-game. No login, yours to keep. 16 showcase games, cheats and fast-forward, custom keys, single-HTML5 export, 8 languages.">한 줄 프롬프트(키워드 파싱, LLM 호출 없음)로 바로 플레이 가능한 레트로 미니게임을 만드는 오프라인 아케이드. 로그인 없이 내 파일로 영구 소장. 전시용 게임 16종 · 치트/배속 · 커스텀 키 · 단일 HTML5 내보내기 · 8개국어.</p>
           <h4 class="m-block-title" data-en="What's included">포함된 것</h4>
-          <ul class="m-list"><li data-en="One-prompt AI game creation (SAFE SPEC)">AI 프롬프트 즉석 게임 생성 (SAFE SPEC)</li><li data-en="9-console retro emulator · BYO-ROM">레트로 에뮬레이터 9기종 · BYO-ROM</li><li data-en="Cheats, fast-forward, custom keys">치트 · 배속 · 커스텀 키 배치</li><li data-en="Single-HTML5 game export">단일 HTML5 게임 내보내기</li><li data-en="8-language UI · 100% offline">8개국어 UI · 100% 오프라인</li></ul>
-          
-          <div class="m-price"><span class="m-price-main" data-en="Free · PRO ₩4,900 / $3.99 /mo">무료 · PRO ₩4,900 / $3.99 월</span><span class="m-price-sub" data-en="First 2 months 30% OFF · PRO subscription is a preview build (Google Play launch, Jan 2027)">첫 2개월 30% 할인 · PRO 구독은 미리보기 빌드 (Google Play 출시 2027-01)</span></div>
+          <ul class="m-list"><li data-en="One-line prompt mini-game maker (keyword parsing · no LLM call · no API key)">한 줄 프롬프트 미니게임 생성 (키워드 파싱 · LLM 호출 없음 · API 키 0)</li><li data-en="16 showcase games · cheats · fast-forward · custom keys">전시 게임 16종 · 치트 · 배속 · 커스텀 키</li><li data-en="Single-HTML5 game export">단일 HTML5 게임 내보내기</li><li data-en="8-language UI · 100% offline · no login">8개국어 UI · 100% 오프라인 · 로그인 0</li><li data-en="9 handheld console skins (native emulator cores planned 2027-01)">핸드헬드 스킨 9기종 UI (네이티브 에뮬레이터 코어는 2027-01 예정)</li></ul>
+          <h4 class="m-block-title" data-en="PRO plans (Google Play · Jan 2027)">PRO 요금제 (Google Play · 2027-01 출시 예정)</h4>
+          <div class="m-packages"><div class="m-pkg"><div class="m-pkg-head"><span data-en="Monthly">월 구독</span><span>₩4,900 / $3.99</span></div><div class="m-pkg-desc" data-en="Billed monthly">매월 결제</div></div><div class="m-pkg"><div class="m-pkg-head"><span data-en="Yearly">연 구독</span><span>₩39,000 / $29.99</span></div><div class="m-pkg-desc" data-en="Billed yearly · 7-day free trial · auto-renewal notice">매년 결제 · 7일 무료 체험 · 자동 결제 고지</div></div><div class="m-pkg"><div class="m-pkg-head"><span data-en="Lifetime (launch 30 days)">평생 소장 (런칭 30일)</span><span>₩59,000 / $49.99</span></div><div class="m-pkg-desc" data-en="One-time · ₩59,000 / $49.99 for the first 30 days, then ₩89,000 / $69.99">1회 결제 · 런칭 30일 ₩59,000 / $49.99, 이후 ₩89,000 / $69.99</div></div></div>
+          <p class="m-pay-note" data-en="No subscription is billed yet — PRO checkout opens with the Google Play launch (Jan 2027). The free web demo is available now.">구독 결제는 아직 열려 있지 않습니다 — PRO 결제는 Google Play 출시(2027-01)와 함께 열립니다. 지금은 무료 웹 데모를 바로 쓸 수 있습니다.</p>
           <div class="actions"><a class="btn btn-app" href="aibit/" data-app-link data-app-label-en="Try AIBIT free — no login →"><span class="app-label">무료로 체험하기 →</span></a><a class="btn btn-demo" href="https://jjudrolabs.itch.io/aibit" target="_blank" rel="noopener noreferrer" data-en="Try Free HTML5 Demo on itch.io">itch.io 무료 웹 데모</a><a class="btn btn-demo" href="https://www.indiehackers.com/product/aibit" target="_blank" rel="noopener noreferrer" data-en="Indie Hackers">Indie Hackers</a></div>
-          <p class="m-note" data-en="AIBIT bundles (2) — honest note: 9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS. The native mobile app (Google Play / App Store) is scheduled for January 2027 (native emulator core included); for now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 정직 고지 — 9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비. 정식 네이티브 모바일 앱(Google Play / App Store)은 2027년 1월 출시 예정이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
+          <p class="m-note" data-en="AIBIT bundles (2) — honest note: Offline Retro Mini-Game Maker (No API key, No LLM call · No ROM included · 2027-01 Native Emulator Core planned). 16 showcase games and 9 handheld skins are built in; the handheld modes run demo homebrew-style games until the native emulator cores ship. The native mobile app (Google Play / App Store) and PRO billing are scheduled for January 2027; for now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 정직 고지 — 오프라인 레트로 미니게임 메이커 (API 키 없음 · LLM 호출 없음 · ROM 미포함 · 2027-01 네이티브 에뮬레이터 코어 예정). 전시 게임 16종 · 9기종 핸드헬드 스킨이 들어 있고, 핸드헬드 모드는 네이티브 에뮬레이터 코어가 들어오기 전까지 데모 홈브루 게임을 실행합니다. 정식 네이티브 모바일 앱(Google Play / App Store)과 PRO 결제는 2027년 1월 예정이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
         </div>
       </div>
-      <div class="pane" data-pane="prompt-vault" data-dom-id="product-prompt-vault" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-prompt-vault.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-aibit-vault.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-prompt-vault.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}]" hidden>
+      <div class="pane" data-pane="prompt-vault" data-dom-id="product-prompt-vault" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-prompt-vault.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-aibit-vault.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-prompt-vault.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-rpg.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Prompt Vault preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/cover-aibit-prompt-vault.webp" alt="AIBIT Prompt Vault preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
           <h3 class="m-title" id="pane-title-prompt-vault" data-en="AIBIT Prompt Vault">AIBIT Prompt Vault</h3>
           <p class="m-sub" data-en="50 SAFE SPEC Game Prompts for AI Builders · v1.0">AI 레트로 미니게임 프롬프트 50선 + 8개국어 가이드 · v1.0</p>
           <p class="m-desc" data-en="50 original game prompts (6 genres · 9 themes) that turn into a playable retro arcade game when pasted into an AI builder — plus a validated SAFE SPEC v1 JSON, an offline HTML catalog and guides in 8 languages. No login · 100% offline · single HTML5 file.">AI 빌더에 붙여 넣으면 바로 레트로 아케이드 게임이 나오는 오리지널 게임 프롬프트 50종(6장르 · 9테마) + 검증된 SAFE SPEC v1 JSON + 오프라인 HTML 카탈로그 + 8개국어 가이드. 로그인 0 · 100% 오프라인 · 단일 HTML5 파일.</p>
@@ -1166,16 +1249,16 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="m-price"><span class="m-price-main" data-en="$9.99">₩13,400</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
           <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/AkrS_" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩13,400">래피드 구매 · ₩13,400</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_qDDC1Fh4lu1P4cI7TUWwCsSdeEdtze1H0UWn32RP2PF?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=aibit_vault" target="_blank" rel="noopener noreferrer" data-en="Buy Prompt Vault · $9.99 (one-time)">Polar 구매 · $9.99</a><a class="btn btn-demo" href="aibit/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
           <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
-          <p class="m-note" data-en="AIBIT bundles (2) — honest note: 9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS. The native mobile app (Google Play / App Store) is scheduled for January 2027 (native emulator core included); for now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 정직 고지 — 9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비. 정식 네이티브 모바일 앱(Google Play / App Store)은 2027년 1월 출시 예정이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
+          <p class="m-note" data-en="AIBIT bundles (2) — honest note: Offline Retro Mini-Game Maker (No API key, No LLM call · No ROM included · 2027-01 Native Emulator Core planned). 16 showcase games and 9 handheld skins are built in; the handheld modes run demo homebrew-style games until the native emulator cores ship. The native mobile app (Google Play / App Store) and PRO billing are scheduled for January 2027; for now only the web demo and companion kits (prompts, engine) are provided. Commercial ROM/BIOS files are not included — use only files you legally own.">AIBIT 번들 2종 정직 고지 — 오프라인 레트로 미니게임 메이커 (API 키 없음 · LLM 호출 없음 · ROM 미포함 · 2027-01 네이티브 에뮬레이터 코어 예정). 전시 게임 16종 · 9기종 핸드헬드 스킨이 들어 있고, 핸드헬드 모드는 네이티브 에뮬레이터 코어가 들어오기 전까지 데모 홈브루 게임을 실행합니다. 정식 네이티브 모바일 앱(Google Play / App Store)과 PRO 결제는 2027년 1월 예정이며, 지금은 웹 데모와 동반 키트(프롬프트 · 엔진)만 제공됩니다. 상용 ROM/BIOS 파일은 포함되지 않습니다(합법적으로 소유한 파일만 사용).</p>
         </div>
       </div>
-      <div class="pane" data-pane="creator-kit" data-dom-id="product-creator-kit" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-creator-kit.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-aibit-kit.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-light.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-creator-kit.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-light.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}]" hidden>
+      <div class="pane" data-pane="creator-kit" data-dom-id="product-creator-kit" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-creator-kit.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-aibit-kit.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-light.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-aibit-creator-kit.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-tip.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-result.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-nds.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-aibit-light.webp&quot;, &quot;alt&quot;: &quot;AIBIT Creator Kit preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/cover-aibit-creator-kit.webp" alt="AIBIT Creator Kit preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AIBIT</span></div>
           <h3 class="m-title" id="pane-title-creator-kit" data-en="AIBIT Creator Kit">AIBIT Creator Kit</h3>
           <p class="m-sub" data-en="Offline Retro Game Engine (1-File Export) · v1.0">오프라인 HTML5 레트로 게임 엔진 템플릿 · 4엔진 · SFX 8종 · v1.0</p>
           <p class="m-desc" data-en="An offline HTML5 game engine and builder — design and tune a retro game in the browser, then export it as a single .html file. Four template engines (shooter, jumper, breakout, snake), custom key layout, 8-bit WebAudio SFX, SAFE SPEC JSON import/export and a pixel icon pack. Zero dependencies · no login · 100% offline.">브라우저에서 레트로 게임을 만들고 조정해 단일 .html 파일로 내보내는 오프라인 HTML5 게임 엔진 + 빌더. 4개 템플릿 엔진(슈터·점퍼·벽돌깨기·스네이크) · 커스텀 키 배치 · 8비트 WebAudio SFX 8종 · SAFE SPEC JSON 가져오기/내보내기 · 픽셀 아이콘 팩. 의존성 0 · 로그인 0 · 100% 오프라인.</p>
@@ -1185,16 +1268,16 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <div class="m-price"><span class="m-price-main" data-en="$19.99">₩26,900</span><span class="m-price-sub" data-en="One-time · Instant download · No subscription">1회 결제 · 즉시 다운로드</span></div>
           <div class="actions"><a class="btn btn-kr" href="https://www.latpeed.com/products/bx8hX" target="_blank" rel="noopener noreferrer" data-en="Latpeed (KR) · ₩26,900">래피드 구매 · ₩26,900</a><a class="btn btn-global" href="https://buy.polar.sh/polar_cl_WPnUAMzMEuWEk35OyvaG2qSo2rGDmpOz7LugK0Z7vf3?utm_source=jjudrolabs_store&amp;utm_medium=card&amp;utm_campaign=aibit_kit" target="_blank" rel="noopener noreferrer" data-en="Buy AIBIT Kit · $19.99 (one-time)">Polar 구매 · $19.99</a><a class="btn btn-demo" href="aibit/" target="_blank" rel="noopener" data-en="Try the free app first →">무료 앱으로 먼저 체험하기 →</a></div>
           <p class="m-pay-note" data-en="One-time payment on Polar.sh (Merchant of Record — sales tax/VAT handled at checkout) · instant download · no subscription · no login required.">Polar.sh 1회 결제(세금 처리 포함) · 즉시 다운로드 · 구독 없음 · 로그인 불필요</p>
-          <p class="m-note" data-en="AIBIT Creator Kit — honest note: 9 handheld skins · native cores planned Jan 2027 · bring your own ROM/BIOS. The native app is scheduled for January 2027 (native emulator core). Commercial ROM/BIOS files are not included. Only the 4 template engines (shooter, jumper, breakout, snake) play here; the Vault&#x27;s dodge and catcher prompts show an engine notice in this Kit.">AIBIT Creator Kit 정직 고지 — 9기종 핸드헬드 스킨 · 네이티브 에뮬레이터 코어는 2027년 1월 예정 · ROM/BIOS는 직접 준비. 정식 네이티브 앱은 2027년 1월 출시 예정이며 상용 ROM/BIOS 파일은 포함되지 않습니다. 4개 템플릿 엔진(shooter·jumper·breakout·snake)만 재생되며, Prompt Vault의 dodge·catcher 프롬프트는 이 Kit에서 엔진 오류 안내가 뜹니다.</p>
+          <p class="m-note" data-en="AIBIT Creator Kit — honest note: Offline Retro Mini-Game Maker (No API key, No LLM call · No ROM included · 2027-01 Native Emulator Core planned) · 9 handheld skins · bring your own ROM/BIOS. The native app is scheduled for January 2027 (native emulator core). Commercial ROM/BIOS files are not included. Only the 4 template engines (shooter, jumper, breakout, snake) play here; the Vault&#x27;s dodge and catcher prompts show an engine notice in this Kit.">AIBIT Creator Kit 정직 고지 — 오프라인 레트로 미니게임 메이커 (API 키 없음 · LLM 호출 없음 · ROM 미포함 · 2027-01 네이티브 에뮬레이터 코어 예정) · 9기종 핸드헬드 스킨 · ROM/BIOS는 직접 준비. 정식 네이티브 앱은 2027년 1월 출시 예정이며 상용 ROM/BIOS 파일은 포함되지 않습니다. 4개 템플릿 엔진(shooter·jumper·breakout·snake)만 재생되며, Prompt Vault의 dodge·catcher 프롬프트는 이 Kit에서 엔진 오류 안내가 뜹니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="shorthook-studio" data-dom-id="product-shorthook-studio" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}]" hidden>
+      <div class="pane" data-pane="shorthook-studio" data-dom-id="product-shorthook-studio" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Studio app preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/shot-shorthook-kit.webp" alt="ShortHook Studio app preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="App · Free MVP">앱 · 무료 테스트 (MVP)</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="App · Free MVP">앱 · 무료 테스트 (MVP)</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
           <h3 class="m-title" id="pane-title-shorthook-studio" data-en="ShortHook Studio">ShortHook Studio</h3>
           <p class="m-sub" data-en="Faceless Shorts Script, Hook &amp; .srt Generator">Faceless Shorts Script, Hook &amp; .srt Generator</p>
           <p class="m-desc" data-en="Type a single topic and get five 3-second hooks, a full 65s+ script, .srt subtitles, chapters, hashtags and a pinned comment — all at once. No login, no server; a faceless-shorts script generator that runs 100% in your browser.">주제 한 줄을 넣으면 3초 훅 5종과 65초+ 완성 대본, .srt 자막, 챕터·해시태그·고정 댓글까지 한 번에. 로그인 0 · 서버 0, 100% 브라우저에서 돌아가는 무얼굴 숏폼 대본 생성기.</p>
@@ -1206,13 +1289,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="ShortHook Studio bundles (2) — honest note: template-based writing tools that do not generate or verify facts; [FACT SLOT] placeholders are filled by the buyer with facts they have checked. No views, subscribers or earnings are guaranteed, and no review counts, user counts or revenue figures are claimed. The HTML tools make no tracking or network calls.">ShortHook Studio 번들 2종 정직 고지 — 규칙·템플릿 기반 작성 도구로 사실을 생성·검증하지 않으며 [FACT SLOT]은 구매자가 직접 확인한 사실로 채웁니다. 조회수·구독자·수익을 보장하지 않고, 리뷰·사용자 수·수익 수치는 없으며 주장하지 않습니다. HTML 도구는 추적·네트워크 호출이 없습니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="shorthook-vault" data-dom-id="product-shorthook-vault" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}]" hidden>
+      <div class="pane" data-pane="shorthook-vault" data-dom-id="product-shorthook-vault" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-vault.webp&quot;, &quot;alt&quot;: &quot;ShortHook Hook &amp; Script Vault preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/cover-shorthook-vault.webp" alt="ShortHook Hook &amp; Script Vault preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
           <h3 class="m-title" id="pane-title-shorthook-vault" data-en="ShortHook Hook &amp; Script Vault">ShortHook Hook &amp; Script Vault</h3>
           <p class="m-sub" data-en="144 Faceless Shorts Hooks (EN + KO) · v1.0">무얼굴 숏폼 3초 훅 144종 + 65·90초 대본 설계도 (한·영)</p>
           <p class="m-desc" data-en="144 three-second hook formulas (72 EN · 72 KO, 6 genres × 5 hook types), 24 script skeletons for 65s and 90s shorts, and an offline catalog.html. Type a topic and the cards fill themselves in — one click to copy. 100% offline · no login · no server.">3초 훅 공식 144종(영어 72 · 한국어 72, 6장르 × 5훅 유형)과 65초·90초 대본 뼈대 24종, 오프라인 카탈로그 catalog.html. 주제를 넣으면 카드가 스스로 채워지고 클릭 한 번으로 복사됩니다. 100% 오프라인 · 로그인 0 · 서버 0.</p>
@@ -1225,13 +1308,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="ShortHook Studio bundles (2) — honest note: template-based writing tools that do not generate or verify facts; [FACT SLOT] placeholders are filled by the buyer with facts they have checked. No views, subscribers or earnings are guaranteed, and no review counts, user counts or revenue figures are claimed. The HTML tools make no tracking or network calls.">ShortHook Studio 번들 2종 정직 고지 — 규칙·템플릿 기반 작성 도구로 사실을 생성·검증하지 않으며 [FACT SLOT]은 구매자가 직접 확인한 사실로 채웁니다. 조회수·구독자·수익을 보장하지 않고, 리뷰·사용자 수·수익 수치는 없으며 주장하지 않습니다. HTML 도구는 추적·네트워크 호출이 없습니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="shorthook-kit" data-dom-id="product-shorthook-kit" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}]" hidden>
+      <div class="pane" data-pane="shorthook-kit" data-dom-id="product-shorthook-kit" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/cover-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/cover-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}, {&quot;src&quot;: &quot;store-media/products/shot-shorthook-kit.webp&quot;, &quot;alt&quot;: &quot;ShortHook Creator Kit preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/cover-shorthook-kit.webp" alt="ShortHook Creator Kit preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">ShortHook</span></div>
           <h3 class="m-title" id="pane-title-shorthook-kit" data-en="ShortHook Creator Kit">ShortHook Creator Kit</h3>
           <p class="m-sub" data-en="Hooks, Scripts, .srt, A/B Packs &amp; Offline Generator · v1.0">훅·대본·SRT·A/B·오프라인 생성기 풀키트 (한·영)</p>
           <p class="m-desc" data-en="The full Hook Vault plus EN/KO .srt subtitle templates (4), 6-genre A/B packs (titles, pinned comments, chapters, hashtags), an offline script generator (generator_demo.html), a posting checklist and a copyright guide. No login · no server · 100% offline.">Hook Vault 전체 + EN/KO .srt 자막 템플릿 4종 + 6장르 A/B 팩(제목·고정 댓글·챕터·해시태그) + 오프라인 스크립트 생성기 generator_demo.html + 게시 체크리스트·저작권 가이드. 로그인 0 · 서버 0 · 100% 오프라인.</p>
@@ -1244,13 +1327,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="ShortHook Studio bundles (2) — honest note: template-based writing tools that do not generate or verify facts; [FACT SLOT] placeholders are filled by the buyer with facts they have checked. No views, subscribers or earnings are guaranteed, and no review counts, user counts or revenue figures are claimed. The HTML tools make no tracking or network calls.">ShortHook Studio 번들 2종 정직 고지 — 규칙·템플릿 기반 작성 도구로 사실을 생성·검증하지 않으며 [FACT SLOT]은 구매자가 직접 확인한 사실로 채웁니다. 조회수·구독자·수익을 보장하지 않고, 리뷰·사용자 수·수익 수치는 없으며 주장하지 않습니다. HTML 도구는 추적·네트워크 호출이 없습니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="autopost-studio" data-dom-id="app-autopost" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/autopost-studio.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/autopost-studio.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio app preview&quot;}]" hidden>
+      <div class="pane" data-pane="autopost-studio" data-dom-id="app-autopost" data-status="soon" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/autopost-studio.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/autopost-studio.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio app preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/apps/autopost-studio.webp" alt="AutoPost Studio app preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="App · SaaS">앱 · SaaS</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AutoPost Studio</span></div>
+          <div class="m-meta"><span class="badge badge-soon" data-en="Coming soon">출시 준비 중</span><span class="card-type" data-en="App · SaaS">앱 · SaaS</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AutoPost Studio</span></div>
           <h3 class="m-title" id="pane-title-autopost-studio" data-en="AutoPost Studio">AutoPost Studio</h3>
           <p class="m-sub" data-en="Scripts, cards &amp; a weekly plan for faceless channels">Scripts, cards &amp; a weekly plan for faceless channels</p>
           <p class="m-desc" data-en="Drop in one keyword and get short-form scripts with hooks, timecodes and hashtags, 1080px card images and a weekly planner. No sign-up — try it right away.">키워드 하나를 넣으면 훅·타임코드·해시태그가 담긴 숏폼 대본과 1080px 카드 이미지, 주간 플래너를 만들어 줍니다. 가입 없이 바로 체험.</p>
@@ -1262,13 +1345,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           
         </div>
       </div>
-      <div class="pane" data-pane="autopost-offline" data-dom-id="product-autopost" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-autopost.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}, {&quot;src&quot;: &quot;store-media/products/autopost-offline-1.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}, {&quot;src&quot;: &quot;store-media/products/autopost-offline-2.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/autopost-offline-1.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}, {&quot;src&quot;: &quot;store-media/products/autopost-offline-2.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-autopost.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}]" hidden>
+      <div class="pane" data-pane="autopost-offline" data-dom-id="product-autopost" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-autopost.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}, {&quot;src&quot;: &quot;store-media/products/autopost-offline-1.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}, {&quot;src&quot;: &quot;store-media/products/autopost-offline-2.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/autopost-offline-1.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}, {&quot;src&quot;: &quot;store-media/products/autopost-offline-2.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-autopost.webp&quot;, &quot;alt&quot;: &quot;AutoPost Studio — Offline preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/kr-autopost.webp" alt="AutoPost Studio — Offline preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AutoPost Studio</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">AutoPost Studio</span></div>
           <h3 class="m-title" id="pane-title-autopost-offline" data-en="AutoPost Studio — Offline">AutoPost Studio 오프라인 평생판</h3>
           <p class="m-sub" data-en="Offline Social Content &amp; Card Generator · HTML app (ZIP)">쇼츠·릴스·스레드 대본·카드뉴스 자동 생성 오프라인 HTML 앱 (ZIP)</p>
           <p class="m-desc" data-en="An offline HTML app that turns one keyword into three opening hooks, a timecoded script, hashtags, an upload checklist, 1080px card images and a weekly planner. No install, sign-up or subscription — 10 languages.">키워드 하나로 오프닝 훅 3종·타임코드 대본·해시태그·업로드 체크리스트와 1080px 카드 이미지, 주간 플래너까지 만드는 오프라인 HTML 앱. 설치·가입·구독 없이 브라우저에서 바로, 10개국어 지원.</p>
@@ -1281,13 +1364,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           
         </div>
       </div>
-      <div class="pane" data-pane="tcg-packlog" data-dom-id="app-tcg" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/tcg-packlog.webp&quot;, &quot;alt&quot;: &quot;TCG PackLog Pro app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/tcg-packlog.webp&quot;, &quot;alt&quot;: &quot;TCG PackLog Pro app preview&quot;}]" hidden>
+      <div class="pane" data-pane="tcg-packlog" data-dom-id="app-tcg" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/tcg-packlog.webp&quot;, &quot;alt&quot;: &quot;TCG PackLog Pro app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/tcg-packlog.webp&quot;, &quot;alt&quot;: &quot;TCG PackLog Pro app preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/apps/tcg-packlog.webp" alt="TCG PackLog Pro app preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="App · Subscription">앱 · 구독형</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">TCG PackLog</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="App · Subscription">앱 · 구독형</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">TCG PackLog</span></div>
           <h3 class="m-title" id="pane-title-tcg-packlog" data-en="TCG PackLog Pro">TCG PackLog Pro</h3>
           <p class="m-sub" data-en="Pack Opening Log · Collection · Price Tracker">Pack Opening Log · Collection · Price Tracker</p>
           <p class="m-desc" data-en="Pack-opening logs, collection binders and price tracking for 8 trading card games — Pokémon, One Piece, Yu-Gi-Oh!, MTG and more — in one app. 10 languages.">8종 트레이딩 카드 게임의 팩 개봉 기록, 컬렉션 바인더, 거래 시세 추적을 한곳에서. 포켓몬·원피스·유희왕·MTG 등 10개국어 지원.</p>
@@ -1299,13 +1382,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           
         </div>
       </div>
-      <div class="pane" data-pane="tcg-tracker" data-dom-id="product-tcg" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-tcg.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}, {&quot;src&quot;: &quot;store-media/products/tcg-tracker-1.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}, {&quot;src&quot;: &quot;store-media/products/tcg-tracker-2.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/tcg-tracker-1.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}, {&quot;src&quot;: &quot;store-media/products/tcg-tracker-2.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-tcg.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}]" hidden>
+      <div class="pane" data-pane="tcg-tracker" data-dom-id="product-tcg" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-tcg.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}, {&quot;src&quot;: &quot;store-media/products/tcg-tracker-1.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}, {&quot;src&quot;: &quot;store-media/products/tcg-tracker-2.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/tcg-tracker-1.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}, {&quot;src&quot;: &quot;store-media/products/tcg-tracker-2.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-tcg.webp&quot;, &quot;alt&quot;: &quot;TCG Collection Tracker PRO preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/kr-tcg.webp" alt="TCG Collection Tracker PRO preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">TCG PackLog</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">TCG PackLog</span></div>
           <h3 class="m-title" id="pane-title-tcg-tracker" data-en="TCG Collection Tracker PRO">TCG 컬렉션 트래커 PRO (엑셀 10시트)</h3>
           <p class="m-sub" data-en="Pack Pull &amp; Card Collection Tracker — 10-sheet Excel (USD)">카드 컬렉션·팩 개봉 손익 자동 계산 템플릿 (KR edition)</p>
           <p class="m-desc" data-en="A 10-sheet Excel tracker for trading-card collection value, pack-opening profit/loss, buy-sell gains, grading submissions and wishlists — for Pokémon, One Piece, Yu-Gi-Oh!, MTG and more. Includes sample data and a dashboard.">포켓몬·원피스·유희왕·MTG 등 트레이딩 카드의 컬렉션 가치, 팩 개봉 손익, 거래 손익, 감정 제출, 위시리스트를 한눈에 보여주는 10시트 Excel 트래커. 샘플 데이터와 대시보드 포함.</p>
@@ -1318,13 +1401,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="Separate regional editions — the Korean KRW edition (Latpeed/Kmong) and the English USD edition (Polar). Not a live price feed (manual entry).">환율·통화가 다른 에디션입니다 — 한국어/원화 판(래피드·크몽)과 영문/달러 판(Polar · USD 자동 계산)이 각각 제공됩니다. 실시간 시세 연동은 아닙니다(수동 입력).</p>
         </div>
       </div>
-      <div class="pane" data-pane="bizpocket" data-dom-id="app-bizpocket" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/bizpocket.webp&quot;, &quot;alt&quot;: &quot;BizPocket app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/bizpocket.webp&quot;, &quot;alt&quot;: &quot;BizPocket app preview&quot;}]" hidden>
+      <div class="pane" data-pane="bizpocket" data-dom-id="app-bizpocket" data-status="soon" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/bizpocket.webp&quot;, &quot;alt&quot;: &quot;BizPocket app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/bizpocket.webp&quot;, &quot;alt&quot;: &quot;BizPocket app preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/apps/bizpocket.webp" alt="BizPocket app preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
+          <div class="m-meta"><span class="badge badge-soon" data-en="Coming soon">출시 준비 중</span><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
           <h3 class="m-title" id="pane-title-bizpocket" data-en="BizPocket">BizPocket</h3>
           <p class="m-sub" data-en="Margin Tracker &amp; AI Review Replies">Margin Tracker &amp; AI Review Replies</p>
           <p class="m-desc" data-en="For owners and sellers: instantly work out net profit and margin from daily sales, delivery fees and costs, forecast VAT, and draft tailored review replies.">사장님·셀러용. 일일 매출·배달 수수료·원가로 순이익과 마진율을 즉시 계산하고, 부가세 예상액과 맞춤 리뷰 답글을 만들어 줍니다.</p>
@@ -1336,13 +1419,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           
         </div>
       </div>
-      <div class="pane" data-pane="ledger" data-dom-id="product-ledger" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-ledger.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}, {&quot;src&quot;: &quot;store-media/products/ledger-1.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}, {&quot;src&quot;: &quot;store-media/products/ledger-2.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/ledger-1.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}, {&quot;src&quot;: &quot;store-media/products/ledger-2.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-ledger.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}]" hidden>
+      <div class="pane" data-pane="ledger" data-dom-id="product-ledger" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-ledger.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}, {&quot;src&quot;: &quot;store-media/products/ledger-1.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}, {&quot;src&quot;: &quot;store-media/products/ledger-2.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/ledger-1.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}, {&quot;src&quot;: &quot;store-media/products/ledger-2.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-ledger.webp&quot;, &quot;alt&quot;: &quot;Business &amp; Personal Budget Ledger 2026 preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/kr-ledger.webp" alt="Business &amp; Personal Budget Ledger 2026 preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h3 class="m-title" id="pane-title-ledger" data-en="Small Business &amp; Personal Budget Ledger 2026">사업·가계 분리 통합 장부 2026</h3>
           <p class="m-sub" data-en="Business &amp; Personal Budget Ledger 2026 — Excel + 5-page PDF guide">사업·가계 분리 통합 장부 엑셀 2026 · 5시트 (KR edition)</p>
           <p class="m-desc" data-en="A 2026 Excel ledger that keeps business and household finances in one place and automatically calculates your tax set-aside — 5 sheets plus a 5-page PDF guide, built for freelancers, Etsy sellers and solo businesses (US tax rules).">사업 통장과 가계부를 한 곳에서 관리하고 세금 적립액까지 자동 계산하는 2026년 Excel 가계부(5시트) + 5페이지 PDF 가이드. 프리랜서·셀러·1인 사업자용.</p>
@@ -1355,13 +1438,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="Regional editions — the Korean KRW edition (Latpeed/Kmong) covers Korean VAT and income tax; the English USD edition (Polar) estimates 2026 US self-employment and federal income tax (not tax advice).">지역별 에디션입니다 — 한국어/원화 판(래피드·크몽)은 부가세·종합소득세 기준, 영문/달러 판(Polar)은 2026 미국 자영업세·연방소득세 간이 추정 기준입니다(세무 자문 아님).</p>
         </div>
       </div>
-      <div class="pane" data-pane="voiceflow" data-dom-id="app-voiceflow" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/voiceflow.webp&quot;, &quot;alt&quot;: &quot;VoiceFlow app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/voiceflow.webp&quot;, &quot;alt&quot;: &quot;VoiceFlow app preview&quot;}]" hidden>
+      <div class="pane" data-pane="voiceflow" data-dom-id="app-voiceflow" data-status="soon" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/voiceflow.webp&quot;, &quot;alt&quot;: &quot;VoiceFlow app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/voiceflow.webp&quot;, &quot;alt&quot;: &quot;VoiceFlow app preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/apps/voiceflow.webp" alt="VoiceFlow app preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
+          <div class="m-meta"><span class="badge badge-soon" data-en="Coming soon">출시 준비 중</span><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
           <h3 class="m-title" id="pane-title-voiceflow" data-en="VoiceFlow">VoiceFlow</h3>
           <p class="m-sub" data-en="Voice AI Action Assistant &amp; Focus Timer">Voice AI Action Assistant &amp; Focus Timer</p>
           <p class="m-desc" data-en="Turn a spoken or messy note into today&#x27;s top three tasks and a time-blocked schedule — and follow through with a Pomodoro timer.">말하거나 두서없이 적은 메모를 오늘 할 일 핵심 3가지와 시간표로 정리하고, 포모도로 타이머로 실행까지 이어 줍니다.</p>
@@ -1373,13 +1456,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           
         </div>
       </div>
-      <div class="pane" data-pane="delivery-margin" data-dom-id="product-delivery-margin" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-delivery-margin.webp&quot;, &quot;alt&quot;: &quot;Restaurant delivery margin Excel preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-delivery-margin.webp&quot;, &quot;alt&quot;: &quot;Restaurant delivery margin Excel preview&quot;}]" hidden>
+      <div class="pane" data-pane="delivery-margin" data-dom-id="product-delivery-margin" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-delivery-margin.webp&quot;, &quot;alt&quot;: &quot;Restaurant delivery margin Excel preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-delivery-margin.webp&quot;, &quot;alt&quot;: &quot;Restaurant delivery margin Excel preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/kr-delivery-margin.webp" alt="Restaurant delivery margin Excel preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h3 class="m-title" id="pane-title-delivery-margin" data-en="Restaurant Cost &amp; Delivery Margin Excel">요식업 원가·배달마진 자동계산 엑셀</h3>
           <p class="m-sub" data-en="Delivery Margin Excel — 5 channels (Baemin · Coupang Eats · Yogiyo · Ttangaeyo · Dine-in)">배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널 마진 비교</p>
           <p class="m-desc" data-en="An Excel template that compares margin and net profit across five channels — Baemin, Coupang Eats, Yogiyo, Ttangaeyo and dine-in — from fees, ingredient cost and delivery cost.">배민·쿠팡이츠·요기요·땡겨요·매장 5개 채널의 수수료·원가·배달비를 한 표에 넣으면 채널별 마진율과 순이익이 자동 계산되는 엑셀 템플릿.</p>
@@ -1391,13 +1474,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="Korean KRW edition — sold on Latpeed &amp; Kmong (KR).">한국어/원화 판은 래피드와 크몽(KR)에서 판매합니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="ai-prompts" data-dom-id="product-ai-prompts" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-ai-prompts.webp&quot;, &quot;alt&quot;: &quot;AI review &amp; marketing prompts PDF preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-ai-prompts.webp&quot;, &quot;alt&quot;: &quot;AI review &amp; marketing prompts PDF preview&quot;}]" hidden>
+      <div class="pane" data-pane="ai-prompts" data-dom-id="product-ai-prompts" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-ai-prompts.webp&quot;, &quot;alt&quot;: &quot;AI review &amp; marketing prompts PDF preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-ai-prompts.webp&quot;, &quot;alt&quot;: &quot;AI review &amp; marketing prompts PDF preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/kr-ai-prompts.webp" alt="AI review &amp; marketing prompts PDF preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h3 class="m-title" id="pane-title-ai-prompts" data-en="Small Business AI Review &amp; Marketing Prompts — 50 (PDF)">소상공인 AI 리뷰답글·마케팅 프롬프트 50선 PDF</h3>
           <p class="m-sub" data-en="50 prompts for review replies, Instagram &amp; Naver Place copy · A4 22p PDF">배달앱 리뷰·인스타·네이버 플레이스 문구 · A4 22쪽 PDF</p>
           <p class="m-desc" data-en="50 copy-and-paste prompts for delivery-app review replies, Instagram posts and Naver Place copy. A4, 22 pages, PDF.">배달앱 리뷰, 인스타그램, 네이버 플레이스 문구를 바로 뽑아 쓰는 프롬프트 50선. A4 22쪽 PDF.</p>
@@ -1409,13 +1492,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="Korean KRW edition — sold on Latpeed &amp; Kmong (KR).">한국어/원화 판은 래피드와 크몽(KR)에서 판매합니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="seller-margin" data-dom-id="product-seller-margin" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-seller-margin.webp&quot;, &quot;alt&quot;: &quot;Online seller margin Excel preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-seller-margin.webp&quot;, &quot;alt&quot;: &quot;Online seller margin Excel preview&quot;}]" hidden>
+      <div class="pane" data-pane="seller-margin" data-dom-id="product-seller-margin" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-seller-margin.webp&quot;, &quot;alt&quot;: &quot;Online seller margin Excel preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-seller-margin.webp&quot;, &quot;alt&quot;: &quot;Online seller margin Excel preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/kr-seller-margin.webp" alt="Online seller margin Excel preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h3 class="m-title" id="pane-title-seller-margin" data-en="Online Seller Margin, Payout &amp; Inventory Excel">온라인 셀러 마진·정산·재고 자동계산 엑셀</h3>
           <p class="m-sub" data-en="SmartStore · Coupang · 11st seller profitability kit — 5 sheets">스마트스토어·쿠팡·11번가 셀러 수익성 키트 · 5시트</p>
           <p class="m-desc" data-en="A 5-sheet Excel kit that automates margin, payout and inventory calculations for SmartStore, Coupang and 11st sellers.">스마트스토어·쿠팡·11번가 셀러의 마진, 정산, 재고를 한 파일에서 자동 계산하는 5시트 엑셀 키트.</p>
@@ -1427,13 +1510,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="Korean KRW edition — sold on Latpeed (KR) only.">한국어/원화 판으로 래피드(래피드 KR)에서만 판매합니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="seller-ext" data-dom-id="product-seller-ext" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-seller-ext.webp&quot;, &quot;alt&quot;: &quot;Seller Margin Chrome extension preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-seller-ext.webp&quot;, &quot;alt&quot;: &quot;Seller Margin Chrome extension preview&quot;}]" hidden>
+      <div class="pane" data-pane="seller-ext" data-dom-id="product-seller-ext" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-seller-ext.webp&quot;, &quot;alt&quot;: &quot;Seller Margin Chrome extension preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-seller-ext.webp&quot;, &quot;alt&quot;: &quot;Seller Margin Chrome extension preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/kr-seller-ext.webp" alt="Seller Margin Chrome extension preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h3 class="m-title" id="pane-title-seller-ext" data-en="Seller Margin — Chrome Extension">셀러 마진 크롬 확장 프로그램</h3>
           <p class="m-sub" data-en="Real-time margin, fee &amp; ROAS calculator — Chrome extension">스마트스토어·쿠팡·11번가·지마켓 실시간 마진·수수료·ROAS 계산</p>
           <p class="m-desc" data-en="A Chrome extension that calculates margin, fees and ROAS in real time on SmartStore, Coupang, 11st and Gmarket.">스마트스토어·쿠팡·11번가·지마켓에서 실시간으로 마진·수수료·ROAS를 계산해 주는 크롬 확장 프로그램.</p>
@@ -1445,13 +1528,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="Korean KRW edition — sold on Latpeed (KR) only.">한국어/원화 판으로 래피드(래피드 KR)에서만 판매합니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="grant-plan" data-dom-id="product-grant-plan" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-grant-plan.webp&quot;, &quot;alt&quot;: &quot;Grant business plan template preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-grant-plan.webp&quot;, &quot;alt&quot;: &quot;Grant business plan template preview&quot;}]" hidden>
+      <div class="pane" data-pane="grant-plan" data-dom-id="product-grant-plan" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-grant-plan.webp&quot;, &quot;alt&quot;: &quot;Grant business plan template preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kr-grant-plan.webp&quot;, &quot;alt&quot;: &quot;Grant business plan template preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/kr-grant-plan.webp" alt="Grant business plan template preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h3 class="m-title" id="pane-title-grant-plan" data-en="Government Grant Business Plan Template — HWPX + DOCX">정부지원사업 사업계획서 표준양식 HWPX·DOCX</h3>
           <p class="m-sub" data-en="13-page grant business plan template — HWPX + DOCX">소상공인·예비창업자 PSST 13쪽 표준양식 (한글·워드)</p>
           <p class="m-desc" data-en="A 13-page government grant business plan template for small businesses and founders — provided in Hangul (HWPX) and Word (DOCX).">소상공인·예비창업자를 위한 정부지원사업 사업계획서 13쪽 표준양식. 한글(HWPX)·워드(DOCX) 두 판으로 제공.</p>
@@ -1463,13 +1546,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="Korean KRW edition — sold on Latpeed (KR) only.">한국어/원화 판으로 래피드(래피드 KR)에서만 판매합니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="carelog" data-dom-id="app-carelog" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/carelog.webp&quot;, &quot;alt&quot;: &quot;CareLog app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/carelog.webp&quot;, &quot;alt&quot;: &quot;CareLog app preview&quot;}]" hidden>
+      <div class="pane" data-pane="carelog" data-dom-id="app-carelog" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/carelog.webp&quot;, &quot;alt&quot;: &quot;CareLog app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/carelog.webp&quot;, &quot;alt&quot;: &quot;CareLog app preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/apps/carelog.webp" alt="CareLog app preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="App · Subscription">앱 · 구독형</span></div>
           <h3 class="m-title" id="pane-title-carelog" data-en="CareLog">CareLog</h3>
           <p class="m-sub" data-en="Baby &amp; Pet Health Log">Baby &amp; Pet Health Log</p>
           <p class="m-desc" data-en="Record symptoms, temperature, meals, medication and vaccinations for your child or pet in three seconds — and get a one-page summary report for the clinic or vet.">아이·반려동물의 증상, 체온, 식단, 투약, 예방접종을 3초 만에 기록하고 병원 진료용 1장 요약 리포트를 만들어 줍니다.</p>
@@ -1481,13 +1564,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           
         </div>
       </div>
-      <div class="pane" data-pane="kids-planner" data-dom-id="product-kids" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-kids.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kids-planner-1.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kids-planner-2.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kids-planner-1.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kids-planner-2.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-kids.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}]" hidden>
+      <div class="pane" data-pane="kids-planner" data-dom-id="product-kids" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/products/kr-kids.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kids-planner-1.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kids-planner-2.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/products/kids-planner-1.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kids-planner-2.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}, {&quot;src&quot;: &quot;store-media/products/kr-kids.webp&quot;, &quot;alt&quot;: &quot;Kids Daily Habit &amp; Routine planner preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/products/kr-kids.webp" alt="Kids Daily Habit &amp; Routine planner preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Digital Kit">디지털 키트</span></div>
           <h3 class="m-title" id="pane-title-kids-planner" data-en="Kids Daily Habit &amp; Routine GoodNotes PDF Planner">엄마표 생활습관·학습 트래커 PDF (굿노트 14쪽)</h3>
           <p class="m-sub" data-en="14-page A4 landscape · GoodNotes &amp; printable · ages 5–9">굿노트 엄마표 생활습관·학습 트래커 PDF · A4 가로 14쪽 (KR edition)</p>
           <p class="m-desc" data-en="A 14-page A4 landscape planner — morning and evening routines, a praise sticker chart, and study and reading logs. Use it in GoodNotes, Notability or any PDF note app, or print it (ages 5–9).">아이 이름만 적고 바로 쓰는 14페이지 A4 가로형 아침·저녁 루틴, 칭찬 스티커판, 공부·독서 기록 플래너. 굿노트·노타빌리티 등 PDF 필기 앱이나 종이 인쇄로 사용(5~9세).</p>
@@ -1500,13 +1583,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="Regional editions — a Korean edition (Latpeed) and an English edition (Polar).">지역별 에디션입니다 — 한국어 판(래피드)과 영어 판(Polar)이 각각 제공됩니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="klocal-pass" data-dom-id="app-klocal" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/k-local-pass.webp&quot;, &quot;alt&quot;: &quot;K-Local Pass app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/k-local-pass.webp&quot;, &quot;alt&quot;: &quot;K-Local Pass app preview&quot;}]" hidden>
+      <div class="pane" data-pane="klocal-pass" data-dom-id="app-klocal" data-status="soon" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/apps/k-local-pass.webp&quot;, &quot;alt&quot;: &quot;K-Local Pass app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/apps/k-local-pass.webp&quot;, &quot;alt&quot;: &quot;K-Local Pass app preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/apps/k-local-pass.webp" alt="K-Local Pass app preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="App · Travel pass">앱 · 여행 패스</span></div>
+          <div class="m-meta"><span class="badge badge-soon" data-en="Coming soon">출시 준비 중</span><span class="card-type" data-en="App · Travel pass">앱 · 여행 패스</span></div>
           <h3 class="m-title" id="pane-title-klocal-pass" data-en="K-Local Pass">K-Local Pass</h3>
           <p class="m-sub" data-en="Korea Local Travel Guide &amp; Day Pass">Korea Local Travel Guide &amp; Day Pass</p>
           <p class="m-desc" data-en="A Korea local travel guide for international and domestic travellers — local attractions, regional specialties, K-content pilgrimage spots and transit guides, plus Korean ‘show-to-staff’ cards and 3/7/14-day passes.">외국인 방한 여행객과 국내여행객을 위한 K-로컬 명소·지역 특산품·K-콘텐츠 성지·교통 가이드. ‘보여 주기’ 한국어 카드와 3/7/14일 여행 패스까지 한 앱에.</p>
@@ -1518,13 +1601,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           
         </div>
       </div>
-      <div class="pane" data-pane="kmong-qr" data-dom-id="product-kmong-qr" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/services/kmong-qr-1.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-2.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-3.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-4.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/services/kmong-qr-1.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-2.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-3.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-4.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}]" hidden>
+      <div class="pane" data-pane="kmong-qr" data-dom-id="product-kmong-qr" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/services/kmong-qr-1.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-2.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-3.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-4.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/services/kmong-qr-1.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-2.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-3.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-qr-4.webp&quot;, &quot;alt&quot;: &quot;Multilingual QR menu &amp; ordering web app preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/services/kmong-qr-1.webp" alt="Multilingual QR menu &amp; ordering web app preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Custom Build">맞춤 제작</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">Kmong #949326</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Custom Build">맞춤 제작</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">Kmong #949326</span></div>
           <h3 class="m-title" id="pane-title-kmong-qr" data-en="Multilingual QR Menu &amp; Ordering Web App — Custom Build">매장 다국어 QR 메뉴·주문 웹앱 맞춤 제작</h3>
           <p class="m-sub" data-en="Kmong #949326 · 1:1 custom build (from ₩150,000)">크몽 #949326 · 1:1 맞춤 제작 (STANDARD 15만 원~)</p>
           <p class="m-desc" data-en="One QR code lets guests read the menu and order in their own language, while new orders arrive on the owner&#x27;s phone. A 1:1 custom web app built around your store&#x27;s rules.">QR 한 장으로 외국인 손님이 자기 언어로 메뉴를 보고 주문하면, 사장님 휴대폰으로 새 주문 알림이 옵니다. 매장 규칙을 반영한 1:1 맞춤 제작 웹앱.</p>
@@ -1536,13 +1619,13 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
           <p class="m-note" data-en="A 1:1 custom build service live on Kmong (Korean marketplace). Brief → draft review → build &amp; QA → deploy &amp; handover. Orders and chat take place on Kmong.">크몽에서 판매 중인 1:1 맞춤 제작 서비스입니다. 요청서 접수 → 초안 확인 → 제작·검수 → 배포·인수. 상담·주문은 크몽에서만 진행합니다.</p>
         </div>
       </div>
-      <div class="pane" data-pane="kmong-automation" data-dom-id="product-kmong-automation" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/services/kmong-at-1.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-2.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-3.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-4.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/services/kmong-at-1.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-2.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-3.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-4.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}]" hidden>
+      <div class="pane" data-pane="kmong-automation" data-dom-id="product-kmong-automation" data-status="live" data-gallery-ko="[{&quot;src&quot;: &quot;store-media/services/kmong-at-1.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-2.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-3.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-4.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}]" data-gallery-en="[{&quot;src&quot;: &quot;store-media/services/kmong-at-1.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-2.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-3.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}, {&quot;src&quot;: &quot;store-media/services/kmong-at-4.webp&quot;, &quot;alt&quot;: &quot;Small business automation web tool preview&quot;}]" hidden>
         <div class="m-gallery">
           <div class="m-main"><img src="store-media/services/kmong-at-1.webp" alt="Small business automation web tool preview" loading="lazy" decoding="async"></div>
           <div class="m-thumbs" hidden></div>
         </div>
         <div class="m-info">
-          <div class="m-meta"><span class="card-type" data-en="Custom Build">맞춤 제작</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">Kmong #949383</span></div>
+          <div class="m-meta"><span class="badge badge-live" data-en="Available now">즉시 사용 가능</span><span class="card-type" data-en="Custom Build">맞춤 제작</span><span class="card-sep" aria-hidden="true">·</span><span class="card-family">Kmong #949383</span></div>
           <h3 class="m-title" id="pane-title-kmong-automation" data-en="Small Business Automation Web Tools &amp; Chrome Extensions — Custom Build">소상공인·셀러 업무 자동화 웹툴·크롬 확장 제작</h3>
           <p class="m-sub" data-en="Kmong #949383 · 1:1 custom build (from ₩150,000)">크몽 #949383 · 1:1 맞춤 제작 (STANDARD 15만 원~)</p>
           <p class="m-desc" data-en="We turn the calculations, data entry and reporting you repeat every day into a web tool, Chrome extension or dashboard built around your workflow. 1:1 custom build.">매일 반복하는 계산·입력·집계를 내 업무 흐름에 딱 맞는 웹툴·크롬 확장·대시보드로 만들어 드립니다. 1:1 맞춤 제작.</p>
@@ -1678,25 +1761,29 @@ if(/[?&]reset-lang=1(?:[&#]|$)/.test(location.search||'')){try{localStorage.remo
     }
   }
 
+  function cardMatchesFilter(card, f) {
+    if (f === 'all') return true;
+    var type = card.getAttribute('data-type') || '';
+    if (f === 'apps') return type === 'app';
+    if (f === 'digital') return type === 'digital';
+    if (f === 'top3') return card.getAttribute('data-top3') === '1';
+    return card.getAttribute('data-group') === f;
+  }
+
   function applyFilter() {
     var q = state.query.trim().toLowerCase();
     var f = state.filter;
     for (var g = 0; g < groupEls.length; g++) {
       var sec = groupEls[g];
-      var gname = sec.getAttribute('data-group');
-      var groupAllowed = f === 'all' || f === 'apps' || f === 'digital' || f === gname;
       var secShown = 0;
       var secCards = sec.querySelectorAll('.card');
       for (var c = 0; c < secCards.length; c++) {
         var card = secCards[c];
-        var type = card.getAttribute('data-type');
-        var typeOk = f === 'all' ? true : (f === 'apps' ? type === 'app' : (f === 'digital' ? type === 'digital' : f === gname));
-        var qOk = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
-        var show = groupAllowed && typeOk && qOk;
+        var show = cardMatchesFilter(card, f) && (!q || (card.getAttribute('data-search') || '').indexOf(q) !== -1);
         card.hidden = !show;
         if (show) secShown++;
       }
-      sec.hidden = !(groupAllowed && secShown > 0);
+      sec.hidden = !(secShown > 0);
       var fams = sec.querySelectorAll('.family');
       for (var x = 0; x < fams.length; x++) {
         fams[x].hidden = fams[x].querySelectorAll('.card:not([hidden])').length === 0;
