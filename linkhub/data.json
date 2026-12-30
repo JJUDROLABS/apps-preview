@@ -231,13 +231,17 @@
     ]
   },
   "affiliates": {
-    "title": "오늘의 꿀딜 & 제휴",
+    "title": "오늘의 꿀딜 & 제휴 쇼핑몰",
     "eyebrow": "DEALS & AFFILIATE",
     "subtitle": "매일 아침 꿀딜연구소에서 정리하는 할인·쿠폰 소식",
     "disclosureLabel": "대가성 문구 자리",
     "disclosure": "제휴 링크 오픈 시 수수료 지급 안내가 표시됩니다.",
     "disclosureNote": "현재 제휴 링크는 공개 전이라 링크 없이 안내만 표시합니다.",
     "moreLabel": "더 보기",
+    "mallsLabel": "제휴 쇼핑몰 바로가기",
+    "featuredTitle": "🔥 오늘의 특가·추천 제품",
+    "featuredNote": "제휴 승인 후 실제 특가 상품이 표시되며, 가격·혜택은 시점에 따라 달라질 수 있습니다.",
+    "featuredEmpty": "특가 제품 준비 중 · 승인 후 자동 반영",
     "items": [
       {
         "id": "coupang",
@@ -319,6 +323,56 @@
         "status": "coming_soon",
         "url": "",
         "badge": "준비 중"
+      }
+    ],
+    "featuredDeals": [
+      {
+        "id": "featured-1",
+        "status": "empty",
+        "name": "",
+        "mall": "",
+        "price": "",
+        "originalPrice": "",
+        "discount": "",
+        "image": "",
+        "url": "",
+        "badge": ""
+      },
+      {
+        "id": "featured-2",
+        "status": "empty",
+        "name": "",
+        "mall": "",
+        "price": "",
+        "originalPrice": "",
+        "discount": "",
+        "image": "",
+        "url": "",
+        "badge": ""
+      },
+      {
+        "id": "featured-3",
+        "status": "empty",
+        "name": "",
+        "mall": "",
+        "price": "",
+        "originalPrice": "",
+        "discount": "",
+        "image": "",
+        "url": "",
+        "badge": ""
+      },
+      {
+        "id": "featured-4",
+        "status": "empty",
+        "name": "",
+        "mall": "",
+        "price": "",
+        "originalPrice": "",
+        "discount": "",
+        "image": "",
+        "url": "",
+        "badge": ""
       }
     ]
   },

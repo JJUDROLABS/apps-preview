@@ -11,11 +11,11 @@ jjudro_linkhub_20261230/
 ├── data.json                         # ★ 링크·문구·상태를 모두 이 파일 하나에서 관리
 ├── README.md                         # 이 문서
 ├── jjudro_lineup_summary_1080x1350.png  # SNS 첨부용 4:5 인포그래픽 (1080×1350)
-├── screenshots/
-│   ├── hub_mobile_top.png            # 390×844 상단
-│   ├── hub_mobile_mid.png            # 390×844 중단(유튜브 섹션)
-│   ├── hub_mobile_full.png           # 390×전체 높이
-│   └── hub_affiliate_check.png       # 390×844 제휴 섹션(4+3, 더 보기 펼침) 확인용
+├── hub_top_reordered.png             # 390×844 모바일 상단 캡처(헤더 → ① 오늘의 꿀딜 & 제휴 쇼핑몰)
+├── hub_affiliate_check.png           # 제휴 섹션(쇼핑몰 4+3 · 특가 슬롯 4칸, 더 보기 펼침) 확인용
+├── hub_mobile_top.png                # (이전 배치) 390×844 상단
+├── hub_mobile_mid.png                # (이전 배치) 390×844 중단(유튜브 섹션)
+├── hub_mobile_full.png               # (이전 배치) 390×전체 높이
 └── tools/
     ├── sync_inline_data.py           # data.json → index.html 인라인 폴백 주입
     ├── qa_linkhub.py                 # 자동 검증(콘솔에러·카드수·링크 HTTP·캡처 3장)
@@ -63,11 +63,38 @@ python3 tools/qa_linkhub.py           # 카드 수·링크 응답·콘솔 에러
 
 ### 그 밖의 슬롯
 - `socials[].url` — 비우면 핸들만 표시(링크 없음)
-- `affiliates.items[]` — 상단 고정 4곳(쿠팡·네이버쇼핑·올리브영·무신사) 슬롯. `subitems[]`는 카드 안 서브 칩(쿠팡: `쿠팡 홈 바로가기`·`골드박스 오늘의 특가`, 네이버쇼핑: `쇼핑 커넥트`).
+- `affiliates.items[]` — **최상단 ① 오늘의 꿀딜 & 제휴 쇼핑몰** 안의 상단 고정 4곳(쿠팡·네이버쇼핑·올리브영·무신사) 슬롯. `subitems[]`는 카드 안 서브 칩(쿠팡: `쿠팡 홈 바로가기`·`골드박스 오늘의 특가`, 네이버쇼핑: `쇼핑 커넥트`).
 - `affiliates.moreItems[]` — 접이식 `<details>` `더 보기` 3곳(알리익스프레스·G마켓·11번가) 슬롯.
-- `affiliates.items[].url` + `status: "live"` — 제휴 링크가 열리면 `url`을 넣고 `status`를 `live`로. 그 전에는 `준비 중` 배지·비링크 유지. `affiliates.disclosure`가 하단 대가성 문구 자리입니다.
+- `affiliates.items[].url` + `status: "live"` — 제휴 링크가 열리면 `url`을 넣고 `status`를 `live`로. 그 전에는 `준비 중` 배지·비링크 유지. `affiliates.disclosure`가 대가성 문구 자리입니다.
+- `affiliates.featuredDeals[]` — **🔥 오늘의 특가·추천 제품** 2×2 슬롯 4칸(아래 표 참고).
+- `affiliates.mallsLabel`·`featuredTitle`·`featuredEmpty`·`featuredNote` — 위 블록의 라벨·빈 카드 문구. 제목 `affiliates.title`은 `오늘의 꿀딜 & 제휴 쇼핑몰`.
+- 꿀딜연구소 미니 카드는 별도 데이터 없이 `youtube.channels[]`의 `id: "kkuldeal"`(또는 `featured: true`) 채널에서 자동 생성됩니다(`name`·`handle`·`desc`·`url`).
 - `store.*` — 크몽 `kmong[]`, 글로벌 앱 `globalApps[]`, `autoflowKit`, `rapidapi`, Polar 키트 `polar.kits[]`
 - `collab.*` — 동네 매장·협업 배너 슬롯(현재 「차림상」 자리, `준비 중`)
+
+### 페이지 순서 (2026-12-30 재배치)
+1. 브랜드 헤더(브랜드·SNS·비즈니스 문의)
+2. **① 오늘의 꿀딜 & 제휴 쇼핑몰** — 꿀딜연구소 미니 카드 → 제휴 쇼핑몰 4곳 + 더 보기 3곳 → 🔥 오늘의 특가·추천 제품 2×2 → 대가성 문구
+3. 상단 요약 카운트(토스 미니앱 LIVE/심사 중)
+4. 토스 미니앱(13종)
+5. 유튜브 채널(6채널, 키즈 채널 제외)
+6. 무료 웹툴 3종 → 판매 상품(크몽 8+3 · 해외 Polar.sh)
+7. 동네 매장 제휴 · 협업 배너/문의 → 푸터
+
+### 🔥 오늘의 특가·추천 제품 슬롯 (`affiliates.featuredDeals[]`)
+- 기본값은 빈 카드 4칸(`status: "empty"`) — 화면에 `특가 제품 준비 중 · 승인 후 자동 반영`만 표시하며 가짜 상품·가격·깨진 링크는 넣지 않습니다.
+- 쿠팡 파트너스 재로그인·네이버 쇼핑커넥트 승인 후 상품이 생기면 해당 칸에 아래만 채우고 `status`를 `"live"`로 바꾸면 바로 링크 카드로 전환됩니다.
+
+| 필드 | 설명 |
+|---|---|
+| `id` | 슬롯 ID (`featured-1` ~ `featured-4`) |
+| `status` | `"empty"`(빈 카드) / `"live"`(상품 카드, `url`·`name` 필수) |
+| `name` | 상품명 (2줄 말줄임) |
+| `mall` | 쇼핑몰 배지 (예: `쿠팡`, `네이버쇼핑`) |
+| `price` / `originalPrice` / `discount` | 판매가 / 정가(취소선) / 할인율 배지 (예: `32%`) |
+| `image` | 상품 이미지 URL (없거나 실패하면 🔥 대체 표시) |
+| `url` | 제휴 링크(https) — `status: "live"`일 때만 카드가 링크로 동작 |
+| `badge` | 선택 배지 (예: `오늘의 특가`) |
 
 ### 지켜야 하는 규칙
 - **키즈 채널은 이 허브·인포그래픽에 넣지 않습니다.** 호러·성인 드라마 채널과 같은 화면에 섞지 않는 안전 분리 원칙이며, 검증 스크립트가 0건을 자동 확인합니다.
@@ -81,8 +108,9 @@ python3 tools/render_infographic.py   # tools/infographic_source.html → jjudro
 - 1080×1350(4:5), RGB. 문구·수치는 `tools/infographic_source.html`에서 직접 수정합니다.
 - 한글은 정적 Regular 폰트(Noto Sans CJK KR)만 사용하고 굵기 합성(faux bold)을 쓰지 않아 자간이 뭉개지지 않습니다. 숫자·영문만 실제 Bold.
 
-## 5. 현재 반영된 상태 (2026-12-30 09:30 KST)
+## 5. 현재 반영된 상태 (2026-12-30 10:00 KST)
 
+- **최상단 ① 오늘의 꿀딜 & 제휴 쇼핑몰**: 꿀딜연구소 미니 카드(`@jjudrolabs` · 매일 08:00 롱폼 · 10:00 쇼츠) + 제휴 쇼핑몰 4+3 + 🔥 특가·추천 제품 슬롯 4칸(현재 0/4, 빈 카드) + 대가성 문구
 - 토스 미니앱 **13종**: LIVE 12종(바로 열기 1 + 토스 검색 11) · 심사 중 1종(`월급저축순위`)
 - 유튜브 **6채널** (꿀딜연구소 최우선 강조, 키즈 채널 제외)
 - 제휴 슬롯 **4+3**: 상단 고정 4곳(`쿠팡`·`네이버쇼핑`·`올리브영`·`무신사`) + 접이식 `더 보기` 3곳(`알리익스프레스`·`G마켓`·`11번가`) — 7곳 모두 비링크 `준비 중` (쿠팡 서브 칩 `쿠팡 홈 바로가기`·`골드박스 오늘의 특가`, 네이버쇼핑 서브 칩 `쇼핑 커넥트` 포함)
