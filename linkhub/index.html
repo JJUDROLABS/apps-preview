@@ -39,6 +39,7 @@
   --radius:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
@@ -184,7 +185,7 @@ h1{
 /* ---------- SECTIONS ---------- */
 .sec{margin-top:28px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 4px}
-.sec-title{margin:2px 0 0;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.025em;color:var(--navy)}
+.sec-title{margin:2px 0 0;font-size:20px;line-height:1.25;font-weight:900;letter-spacing:-.025em;color:var(--navy);word-break:keep-all}
 .sec-sub{margin:6px 4px 0;font-size:12px;line-height:1.5;color:var(--muted);word-break:keep-all}
 .count-chips{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .count-chip{
@@ -591,6 +592,107 @@ a.deal-card:active{transform:scale(.985)}
   padding:2px 6px;border-radius:8px;
 }
 .deal-note{margin:8px 4px 0;font-size:10.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+
+/* ---------- HERO DAY / REVENUE CHIPS ---------- */
+.hero-stats{position:relative;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11px;font-weight:800;letter-spacing:-.01em;
+  padding:4px 9px;border-radius:999px;white-space:nowrap;
+}
+.hero-chip-day{background:var(--blue-soft);color:var(--blue-ink);border:1px solid var(--blue-line)}
+.hero-chip-rev{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+.hero-chip .hc-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex:none}
+
+/* ---------- TOSS TOP 3 FOCUS ---------- */
+.focus-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.focus-card{
+  position:relative;display:flex;align-items:flex-start;gap:11px;
+  padding:13px 13px 12px;
+  background:#fff;border:1px solid var(--blue-line);border-radius:18px;
+  text-decoration:none;color:inherit;
+  box-shadow:0 14px 26px -24px rgba(37,99,235,.55);
+  transition:border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+a.focus-card:hover{border-color:#93C5FD;box-shadow:0 14px 26px -18px rgba(37,99,235,.5)}
+a.focus-card:active{transform:scale(.99)}
+.focus-rank{
+  width:32px;height:32px;flex:none;border-radius:11px;display:grid;place-items:center;
+  background:var(--navy);color:#fff;font-size:12.5px;font-weight:900;letter-spacing:-.01em;
+}
+.focus-card.is-first{border-color:var(--rose-line);box-shadow:0 14px 26px -22px rgba(225,29,72,.45)}
+.focus-card.is-first .focus-rank{background:var(--rose)}
+.focus-main{min-width:0;flex:1}
+.focus-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.focus-name{margin-top:4px;font-size:16px;line-height:1.25;font-weight:900;letter-spacing:-.025em;color:var(--navy);word-break:keep-all}
+.focus-desc{margin-top:2px;font-size:11.5px;line-height:1.42;color:var(--muted);font-weight:600;word-break:keep-all}
+.search-guide{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  margin-top:8px;padding:6px 7px 6px 9px;
+  background:var(--blue-soft);border:1px dashed var(--blue-line);border-radius:12px;
+}
+.focus-card.is-first .search-guide{background:var(--rose-soft);border-color:var(--rose-line)}
+.sg-label{font-size:9.5px;font-weight:800;color:var(--blue-ink);letter-spacing:.01em}
+.focus-card.is-first .sg-label{color:var(--rose)}
+.sg-key{
+  font-size:12px;font-weight:900;letter-spacing:-.01em;color:var(--navy);
+  background:#fff;border:1px solid var(--blue-line);border-radius:8px;padding:1px 7px;
+  font-family:inherit;
+}
+.copy-btn{
+  margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.01em;
+  color:#fff;background:var(--blue);border:0;border-radius:999px;
+  padding:5px 10px;cursor:pointer;white-space:nowrap;
+  transition:background .15s ease, transform .1s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.copy-btn:hover{background:var(--blue-ink)}
+.copy-btn:active{transform:scale(.96)}
+.copy-btn.is-copied{background:var(--green)}
+.direct-hint{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11px;font-weight:800;color:var(--blue-ink)}
+.direct-hint .ic{width:12px;height:12px}
+.toss-more-body{margin-top:2px}
+.toss-more-body .group-label:first-child{margin-top:12px}
+.feature-live.feature-direct{margin-top:0}
+#toss .sec-head{display:block}
+#toss .count-chips{justify-content:flex-start;margin-top:6px}
+
+/* ---------- LATEST VIDEOS ---------- */
+.video-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.video-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 11px 8px 8px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  text-decoration:none;color:inherit;
+  transition:border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+a.video-row:hover{border-color:#CBD5E1;box-shadow:0 10px 20px -16px rgba(15,23,42,.3)}
+a.video-row:active{transform:scale(.99)}
+.video-thumb{
+  position:relative;width:96px;aspect-ratio:16/9;flex:none;border-radius:11px;overflow:hidden;
+  background:linear-gradient(140deg,#0F172A 0%,#1E293B 100%);
+  display:grid;place-items:center;
+}
+.video-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.video-thumb .vt-fallback{font-size:18px;line-height:1;opacity:.9}
+.video-kind{
+  position:absolute;left:5px;top:5px;z-index:2;
+  font-size:9px;font-weight:900;letter-spacing:-.01em;color:#fff;
+  padding:1px 5px;border-radius:6px;white-space:nowrap;
+}
+.video-kind.k-long{background:var(--rose)}
+.video-kind.k-short{background:var(--blue)}
+.video-kind.k-bonus{background:var(--amber)}
+.video-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.video-when{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
+.video-title{
+  font-size:12.5px;line-height:1.35;font-weight:800;letter-spacing:-.015em;color:var(--ink);
+  word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.video-row .row-arrow{flex:none;color:#CBD5E1;display:grid;place-items:center}
+.video-row .row-arrow .ic{width:15px;height:15px}
 </style>
 </head>
 <body>
@@ -634,6 +736,7 @@ a.deal-card:active{transform:scale(.985)}
       </div>
     </div>
     <p class="tagline" id="brandTagline">생활에 바로 쓰는 무료 계산기와 꿀딜 정보를 만듭니다.</p>
+    <div class="hero-stats" id="heroStats" aria-label="현재 진행 상황"></div>
     <div class="social-row" id="socialRow"></div>
     <a class="btn-inquiry" id="inquiryBtn" href="mailto:linkin0705@gmail.com">
       <svg class="ic icon-stroke" aria-hidden="true"><use href="#i-mail"></use></svg>
@@ -641,19 +744,72 @@ a.deal-card:active{transform:scale(.985)}
     </a>
   </header>
 
-  <!-- 2. 오늘의 꿀딜 & 제휴 쇼핑몰 (최상단) -->
+  <!-- 상단 요약 카운트 -->
+  <div class="summary-bar" id="summaryBar" aria-label="요약"></div>
+
+  <!-- 2. 토스 대표 무료 미니앱 집중 3종 (최상단) -->
+  <section class="sec" id="toss" aria-labelledby="tossTitle">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" id="tossEyebrow">TOSS MINI APPS · TOP 3</div>
+        <h2 class="sec-title" id="tossTitle">토스 대표 무료 미니앱 집중 3종</h2>
+      </div>
+      <div class="count-chips" id="tossCounts"></div>
+    </div>
+    <p class="sec-sub" id="tossSub"></p>
+
+    <!-- 대표 3종: 검색어 복사 가이드 -->
+    <div class="group-label"><span id="tossFocusLabel">토스 대표 3종 · 검색어 복사</span><span class="group-count" id="tossFocusCount"></span></div>
+    <div class="focus-list" id="tossFocus"></div>
+
+    <!-- 공식 링크 바로 열기 -->
+    <div class="group-label"><span id="tossDirectLabel">공식 링크 바로 열기</span><span class="group-count" id="tossDirectCount"></span></div>
+    <div id="tossFeatured"></div>
+
+    <!-- 접이식: 나머지 LIVE 8종 + 심사 중 1종 -->
+    <details class="aff-more toss-more" id="tossMore">
+      <summary class="aff-more-sum">
+        <span class="aff-more-title" id="tossMoreLabel">나머지 토스 미니앱 더 보기</span>
+        <span class="aff-more-desc" id="tossMoreDesc"></span>
+        <span class="aff-more-chevron"><svg class="ic icon-stroke" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
+      </summary>
+      <div class="toss-more-body">
+        <div class="group-label"><span id="tossLiveLabel">출시 완료 · 토스 앱에서 검색</span><span class="group-count" id="tossLiveCount"></span></div>
+        <div class="apps-grid" id="tossLiveGrid"></div>
+        <p class="search-hint" id="tossSearchHint"></p>
+        <div class="group-label" id="tossReviewHead"><span>심사 중</span><span class="group-count" id="tossReviewCount"></span></div>
+        <div class="apps-grid" id="tossReviewGrid"></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3. 유튜브 채널 — 꿀딜연구소 최신 영상 + 함께 운영하는 채널 -->
+  <section class="sec" id="youtube" aria-labelledby="ytTitle">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" id="ytEyebrow">YOUTUBE</div>
+        <h2 class="sec-title" id="ytTitle">유튜브 채널</h2>
+      </div>
+      <div class="count-chips" id="ytCount"></div>
+    </div>
+    <p class="sec-sub" id="ytSub"></p>
+    <div id="ytFeatured"></div>
+    <div class="group-label"><span id="ytLatestLabel">꿀딜연구소 최신 영상 · 12/30</span><span class="group-count" id="ytLatestCount"></span></div>
+    <div class="video-list" id="ytLatest"></div>
+    <div class="group-label"><span id="ytOthersLabel">함께 운영하는 채널</span><span class="group-count" id="ytOthersCount"></span></div>
+    <div class="yt-list" id="ytList"></div>
+  </section>
+
+  <!-- 4. 제휴 쇼핑몰 · 오늘의 특가 -->
   <section class="sec" id="deals" aria-labelledby="affTitle">
     <div class="sec-head">
       <div>
-        <div class="eyebrow" id="affEyebrow">DEALS &amp; AFFILIATE</div>
-        <h2 class="sec-title" id="affTitle">오늘의 꿀딜 &amp; 제휴 쇼핑몰</h2>
+        <div class="eyebrow" id="affEyebrow">AFFILIATE MALLS</div>
+        <h2 class="sec-title" id="affTitle">제휴 쇼핑몰 · 오늘의 특가</h2>
       </div>
       <div class="count-chips" id="affCounts"></div>
     </div>
     <p class="sec-sub" id="affSub"></p>
-
-    <!-- 꿀딜연구소 바로가기 미니 카드 -->
-    <div id="affChannel"></div>
 
     <!-- 상단 고정 쇼핑몰 4곳 -->
     <div class="group-label"><span id="affMallsLabel">제휴 쇼핑몰 바로가기</span><span class="group-count" id="affItemsCount"></span></div>
@@ -675,41 +831,6 @@ a.deal-card:active{transform:scale(.985)}
 
     <!-- 법정 대가성 문구 자리 -->
     <div class="disclosure" id="affDisclosure"></div>
-  </section>
-
-  <!-- 상단 요약 카운트 -->
-  <div class="summary-bar" id="summaryBar" aria-label="요약"></div>
-
-  <!-- 3. 토스 미니앱 -->
-  <section class="sec" id="toss" aria-labelledby="tossTitle">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow" id="tossEyebrow">TOSS MINI APPS</div>
-        <h2 class="sec-title" id="tossTitle">토스 미니앱</h2>
-      </div>
-      <div class="count-chips" id="tossCounts"></div>
-    </div>
-    <p class="sec-sub" id="tossSub"></p>
-    <div id="tossFeatured"></div>
-    <div class="group-label"><span id="tossLiveLabel">출시 완료 · 토스 앱에서 검색</span><span class="group-count" id="tossLiveCount"></span></div>
-    <div class="apps-grid" id="tossLiveGrid"></div>
-    <p class="search-hint" id="tossSearchHint"></p>
-    <div class="group-label"><span>심사 중</span><span class="group-count" id="tossReviewCount"></span></div>
-    <div class="apps-grid" id="tossReviewGrid"></div>
-  </section>
-
-  <!-- 4. 유튜브 채널 -->
-  <section class="sec" id="youtube" aria-labelledby="ytTitle">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow" id="ytEyebrow">YOUTUBE</div>
-        <h2 class="sec-title" id="ytTitle">유튜브 채널</h2>
-      </div>
-      <div class="count-chips" id="ytCount"></div>
-    </div>
-    <p class="sec-sub" id="ytSub"></p>
-    <div id="ytFeatured"></div>
-    <div class="yt-list" id="ytList"></div>
   </section>
 
   <!-- 5. 무료 웹툴 3종 & 판매 상품 -->
@@ -783,7 +904,9 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     "tagline": "생활에 바로 쓰는 무료 계산기와 꿀딜 정보를 만듭니다.",
     "inquiryEmail": "linkin0705@gmail.com",
     "storeUrl": "https://jjudrolabs.github.io/apps-preview/",
-    "storeLabel": "공식 스토어 전체 보기"
+    "storeLabel": "공식 스토어 전체 보기",
+    "dayChip": "AI 1인 자동화 창업 11일차",
+    "revenueChip": "현재 누적 수익 0원"
   },
   "socials": [
     {
@@ -809,10 +932,10 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     }
   ],
   "toss": {
-    "title": "토스 미니앱",
-    "eyebrow": "TOSS MINI APPS",
-    "subtitle": "토스 앱에서 바로 쓰는 생활 계산기·마감판 모음",
-    "searchHint": "토스 앱 검색창에서 앱 이름을 검색하면 바로 열 수 있어요.",
+    "title": "토스 대표 무료 미니앱 집중 3종",
+    "eyebrow": "TOSS MINI APPS · TOP 3",
+    "subtitle": "토스 앱 검색창에 앱 이름을 붙여넣으면 바로 열려요. 대표 3종부터 확인하고, 배달수수료마진계산기는 공식 링크로 바로 여세요.",
+    "searchHint": "토스 앱 → 검색창에 앱 이름을 붙여넣으면 바로 열려요. 이름을 몰라도 아래 8종은 토스 앱 검색으로 찾을 수 있습니다.",
     "apps": [
       {
         "id": "delivery-margin-calculator",
@@ -831,7 +954,9 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "tag": "쇼핑·할인",
         "status": "live_search",
         "url": "",
-        "badge": "LIVE · 토스 검색"
+        "badge": "LIVE · 토스 검색",
+        "focus": true,
+        "rank": 1
       },
       {
         "id": "alba-takehome-calc",
@@ -849,7 +974,9 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "tag": "지원금·생활",
         "status": "live_search",
         "url": "",
-        "badge": "LIVE · 토스 검색"
+        "badge": "LIVE · 토스 검색",
+        "focus": true,
+        "rank": 3
       },
       {
         "id": "resale-takehome-calc",
@@ -921,7 +1048,9 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "tag": "운세·재미",
         "status": "live_search",
         "url": "",
-        "badge": "LIVE · 토스 검색"
+        "badge": "LIVE · 토스 검색",
+        "focus": true,
+        "rank": 2
       },
       {
         "id": "jjudro-salary-percentile",
@@ -932,12 +1061,18 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "url": "",
         "badge": "심사 중"
       }
-    ]
+    ],
+    "focusLabel": "토스 대표 3종 · 검색어 복사",
+    "directLabel": "공식 링크 바로 열기",
+    "moreLabel": "나머지 토스 미니앱 더 보기",
+    "moreDesc": "출시 완료 8종 · 심사 중 1종",
+    "copyLabel": "검색어 복사",
+    "copiedLabel": "복사됨 ✓"
   },
   "youtube": {
     "title": "유튜브 채널",
     "eyebrow": "YOUTUBE",
-    "subtitle": "꿀딜연구소를 중심으로 6개 채널을 운영합니다.",
+    "subtitle": "꿀딜연구소 최신 영상을 맨 위에 두고, 이어서 운영 중인 6개 채널을 소개합니다.",
     "channels": [
       {
         "id": "kkuldeal",
@@ -953,7 +1088,36 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "featured": true,
         "badge": "매일 업로드",
         "avatar": "꿀",
-        "tone": "blue"
+        "tone": "blue",
+        "latest": [
+          {
+            "id": "jb20oYYlyYA",
+            "kind": "롱폼",
+            "kindKey": "long",
+            "when": "12/30 08:00",
+            "title": "12/30 오늘 10시·11시 마감! 연금저축 148만원·고향사랑 10만원·SKT T day",
+            "url": "https://www.youtube.com/watch?v=jb20oYYlyYA",
+            "thumb": "https://i.ytimg.com/vi/jb20oYYlyYA/hqdefault.jpg"
+          },
+          {
+            "id": "JZ2-USCXysg",
+            "kind": "쇼츠",
+            "kindKey": "short",
+            "when": "12/30 10:00",
+            "title": "12/30 오늘 11시 마감·SKT T day·연말 막차 4가지",
+            "url": "https://www.youtube.com/shorts/JZ2-USCXysg",
+            "thumb": "https://i.ytimg.com/vi/JZ2-USCXysg/hqdefault.jpg"
+          },
+          {
+            "id": "CWROB2EdO6o",
+            "kind": "번외 쇼츠",
+            "kindKey": "bonus",
+            "when": "12/30 11:43",
+            "title": "12/31 마감! 올리브영 1만원·카카오페이 3만원 무료 댓글 이벤트 2가지",
+            "url": "https://www.youtube.com/shorts/CWROB2EdO6o",
+            "thumb": "https://i.ytimg.com/vi/CWROB2EdO6o/hqdefault.jpg"
+          }
+        ]
       },
       {
         "id": "velmora",
@@ -1000,12 +1164,14 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "avatar": "6",
         "tone": "rose"
       }
-    ]
+    ],
+    "latestLabel": "꿀딜연구소 최신 영상 · 12/30",
+    "othersLabel": "함께 운영하는 채널"
   },
   "affiliates": {
-    "title": "오늘의 꿀딜 & 제휴 쇼핑몰",
-    "eyebrow": "DEALS & AFFILIATE",
-    "subtitle": "매일 아침 꿀딜연구소에서 정리하는 할인·쿠폰 소식",
+    "title": "제휴 쇼핑몰 · 오늘의 특가",
+    "eyebrow": "AFFILIATE MALLS",
+    "subtitle": "쿠팡·네이버쇼핑·올리브영·무신사, 더 보기 3곳까지 — 제휴 승인 전에는 링크 없이 준비 중으로만 표시합니다.",
     "disclosureLabel": "대가성 문구 자리",
     "disclosure": "제휴 링크 오픈 시 수수료 지급 안내가 표시됩니다.",
     "disclosureNote": "현재 제휴 링크는 공개 전이라 링크 없이 안내만 표시합니다.",
@@ -1420,6 +1586,14 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
   function renderHero(data) {
     var b = data.brand || {};
     if (b.tagline) $('#brandTagline').textContent = b.tagline;
+    var stats = $('#heroStats');
+    if (stats) {
+      var chips = '';
+      if (b.dayChip) chips += '<span class="hero-chip hero-chip-day"><span class="hc-dot"></span>' + esc(b.dayChip) + '</span>';
+      if (b.revenueChip) chips += '<span class="hero-chip hero-chip-rev"><span class="hc-dot"></span>' + esc(b.revenueChip) + '</span>';
+      stats.innerHTML = chips;
+      stats.hidden = !chips;
+    }
     var mail = 'mailto:' + (b.inquiryEmail || 'linkin0705@gmail.com');
     $('#inquiryBtn').setAttribute('href', mail);
     $('#collabBtn').setAttribute('href', mail);
@@ -1448,14 +1622,50 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     $('#summaryBar').innerHTML = parts.join('');
   }
 
-  /* ---------- TOSS ---------- */
+  /* ---------- TOSS (TOP 3 FOCUS + DIRECT LINK + MORE) ---------- */
+  function focusCardHtml(a, i, toss) {
+    var linked = isTossLink(a);
+    var num = ('0' + (a.rank || (i + 1))).slice(-2);
+    var keyword = a.searchKeyword || a.name;
+    var guide;
+    if (linked) {
+      guide = '<div class="search-guide"><span class="sg-label">토스에서 바로 열기</span><span class="direct-hint">바로 열기' + svg('arrow') + '</span></div>';
+    } else {
+      var copyLabel = toss.copyLabel || '검색어 복사';
+      guide =
+        '<div class="search-guide">' +
+          '<span class="sg-label">토스 앱 검색어</span>' +
+          '<span class="sg-key">' + esc(keyword) + '</span>' +
+          '<button type="button" class="copy-btn" data-copy="' + esc(keyword) + '" data-idle="' + esc(copyLabel) + '" data-done="' + esc(toss.copiedLabel || '복사됨 ✓') + '" aria-label="' + esc(a.name + ' 검색어 복사') + '">' + esc(copyLabel) + '</button>' +
+        '</div>';
+    }
+    var inner =
+      '<div class="focus-rank" aria-hidden="true">' + num + '</div>' +
+      '<div class="focus-main">' +
+        '<div class="focus-top">' +
+          '<span class="badge badge-' + tossBadgeKind(a) + '"><span class="pulse-dot"></span>' + esc(tossBadge(a)) + '</span>' +
+          (a.tag ? '<span class="tagchip">' + esc(a.tag) + '</span>' : '') +
+        '</div>' +
+        '<div class="focus-name">' + esc(a.name) + '</div>' +
+        '<div class="focus-desc">' + esc(a.desc) + '</div>' +
+        guide +
+      '</div>';
+    var cls = 'focus-card' + ((a.rank === 1) ? ' is-first' : '');
+    if (linked) {
+      return '<a class="' + cls + '" data-app="' + esc(a.id) + '" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+    }
+    return '<div class="' + cls + '" data-app="' + esc(a.id) + '">' + inner + '</div>';
+  }
+
   function renderToss(data) {
     var toss = data.toss || {};
     var apps = toss.apps || [];
     var live = apps.filter(function (a) { return a.status === 'live' || a.status === 'live_search'; });
     var review = apps.filter(function (a) { return a.status === 'review' || a.status === 'pending'; });
-    var feat = live.filter(function (a) { return a.featured; })[0] || live[0];
-    var rest = live.filter(function (a) { return a !== feat; });
+    var focus = live.filter(function (a) { return a.focus; }).sort(function (x, y) { return (x.rank || 99) - (y.rank || 99); });
+    var remaining = live.filter(function (a) { return focus.indexOf(a) === -1; });
+    var direct = remaining.filter(isTossLink).sort(function (x, y) { return (y.featured ? 1 : 0) - (x.featured ? 1 : 0); })[0] || null;
+    var rest = remaining.filter(function (a) { return a !== direct; });
 
     if (toss.eyebrow) $('#tossEyebrow').textContent = toss.eyebrow;
     if (toss.title) $('#tossTitle').textContent = toss.title;
@@ -1466,28 +1676,37 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
       '<span class="count-chip chip-live">LIVE ' + live.length + '</span>' +
       (review.length ? '<span class="count-chip chip-review">심사 중 ' + review.length + '</span>' : '');
 
-    // Featured LIVE card
+    // 1) 대표 3종 (검색어 복사 가이드)
+    if (toss.focusLabel) $('#tossFocusLabel').textContent = toss.focusLabel;
+    $('#tossFocusCount').textContent = focus.length + '종';
+    $('#tossFocus').innerHTML = focus.map(function (a, i) { return focusCardHtml(a, i, toss); }).join('');
+    $('#tossFocus').hidden = focus.length === 0;
+    $('#tossFocusLabel').parentNode.hidden = focus.length === 0;
+
+    // 2) 공식 링크 바로 열기 (배달수수료마진계산기)
+    if (toss.directLabel) $('#tossDirectLabel').textContent = toss.directLabel;
+    $('#tossDirectCount').textContent = direct ? 'LIVE 1종' : '';
+    $('#tossDirectLabel').parentNode.hidden = !direct;
     var fh = '';
-    if (feat) {
+    if (direct) {
       var finner =
         '<div class="feature-glow" aria-hidden="true"></div>' +
-        '<div class="feature-kicker">FEATURED TOSS MINI APP</div>' +
+        '<div class="feature-kicker">DIRECT LINK · TOSS MINI APP</div>' +
         '<div class="feature-top">' +
-          '<span class="badge badge-live-solid"><span class="pulse-dot"></span>' + esc(tossBadge(feat)) + '</span>' +
-          (feat.tag ? '<span class="feature-tag">' + esc(feat.tag) + '</span>' : '') +
+          '<span class="badge badge-live-solid"><span class="pulse-dot"></span>' + esc(tossBadge(direct)) + '</span>' +
+          (direct.tag ? '<span class="feature-tag">' + esc(direct.tag) + '</span>' : '') +
         '</div>' +
-        '<div class="feature-name">' + esc(feat.name) + '</div>' +
-        '<div class="feature-desc">' + esc(feat.desc) + '</div>' +
+        '<div class="feature-name">' + esc(direct.name) + '</div>' +
+        '<div class="feature-desc">' + esc(direct.desc) + '</div>' +
         '<div class="feature-cta"><span>토스에서 바로 열기</span><span class="cta-arrow">' + svg('arrow') + '</span></div>';
-      if (isTossLink(feat)) {
-        fh = ext({ href: feat.url }, 'feature-live', finner).replace('<a class="feature-live"', '<a class="feature-live" data-app="' + esc(feat.id) + '"');
-      } else {
-        fh = '<div class="feature-live" data-app="' + esc(feat.id) + '">' + finner + '</div>';
-      }
+      fh = '<a class="feature-live feature-direct" data-app="' + esc(direct.id) + '" href="' + esc(direct.url) + '" target="_blank" rel="noopener noreferrer">' + finner + '</a>';
     }
     $('#tossFeatured').innerHTML = fh;
 
-    // LIVE (search) grid
+    // 3) 접이식: 나머지 LIVE 8종 + 심사 중 1종
+    if (toss.moreLabel) $('#tossMoreLabel').textContent = toss.moreLabel;
+    $('#tossMoreDesc').textContent = '출시 완료 ' + rest.length + '종 · 심사 중 ' + review.length + '종';
+
     $('#tossLiveLabel').textContent = '출시 완료 · 토스 앱에서 검색';
     $('#tossLiveCount').textContent = rest.length + '종';
     $('#tossLiveGrid').innerHTML = rest.map(function (a) {
@@ -1508,7 +1727,7 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
       return '<div class="app-card is-live is-search" data-app="' + esc(a.id) + '">' + inner + '</div>';
     }).join('');
 
-    // Review grid
+    $('#tossReviewHead').hidden = review.length === 0;
     $('#tossReviewCount').textContent = review.length + '종';
     $('#tossReviewGrid').innerHTML = review.map(function (a) {
       var kind = a.status === 'review' ? 'review' : 'pending';
@@ -1552,6 +1771,32 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         '<div class="yt-cta"><span>채널 보기</span>' + svg('arrow') + '</div>';
       $('#ytFeatured').innerHTML = '<a class="yt-feature" data-yt="' + esc(feat.id) + '" href="' + esc(feat.url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
     }
+
+    // 꿀딜연구소 최신 영상 (12/30 롱폼·쇼츠·번외 쇼츠)
+    var latest = (feat && feat.latest) || yt.latest || [];
+    var latestLabel = (feat && feat.latestLabel) || yt.latestLabel;
+    if (latestLabel) $('#ytLatestLabel').textContent = latestLabel;
+    $('#ytLatestCount').textContent = latest.length + '개';
+    $('#ytLatest').innerHTML = latest.map(function (v) {
+      var kindKey = v.kindKey || 'short';
+      var inner =
+        '<span class="video-thumb">' +
+          '<span class="vt-fallback" aria-hidden="true">▶</span>' +
+          (v.thumb ? '<img src="' + esc(v.thumb) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+          '<span class="video-kind k-' + esc(kindKey) + '">' + esc(v.kind || '영상') + '</span>' +
+        '</span>' +
+        '<span class="video-body">' +
+          '<span class="video-when">' + esc(v.when || '') + '</span>' +
+          '<span class="video-title">' + esc(v.title || '') + '</span>' +
+        '</span>' +
+        '<span class="row-arrow">' + svg('chevron') + '</span>';
+      return '<a class="video-row" data-video="' + esc(v.id) + '" href="' + esc(v.url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+    }).join('');
+    $('#ytLatest').hidden = latest.length === 0;
+    $('#ytLatestLabel').parentNode.hidden = latest.length === 0;
+
+    if (yt.othersLabel) $('#ytOthersLabel').textContent = yt.othersLabel;
+    $('#ytOthersCount').textContent = rest.length + '채널';
 
     $('#ytList').innerHTML = rest.map(function (c) {
       var inner =
@@ -1619,30 +1864,11 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     return '<a class="deal-card is-live" data-deal="' + esc(slotId) + '" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
   }
 
-  function kkuldealCardHtml(data) {
-    var chans = (data.youtube && data.youtube.channels) || [];
-    var kk = chans.filter(function (c) { return c.id === 'kkuldeal'; })[0] ||
-             chans.filter(function (c) { return c.featured; })[0];
-    if (!kk || !kk.url) return '';
-    var line = kk.desc || (kk.schedule || []).join(' · ');
-    return '<a class="kkuldeal-mini" data-yt-top="' + esc(kk.id) + '" href="' + esc(kk.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(kk.name + ' ' + (kk.handle || '') + ' 유튜브 채널 바로가기') + '">' +
-      '<span class="km-avatar">' + svg('youtube', '') + '</span>' +
-      '<span class="km-main">' +
-        '<span class="km-top"><span class="km-name">' + esc(kk.name) + '</span><span class="km-handle">' + esc(kk.handle || '') + '</span></span>' +
-        '<span class="km-desc">' + esc(line) + '</span>' +
-      '</span>' +
-      '<span class="km-go">바로가기' + svg('chevron') + '</span>' +
-    '</a>';
-  }
-
   function renderAffiliates(data) {
     var aff = data.affiliates || {};
     if (aff.eyebrow) $('#affEyebrow').textContent = aff.eyebrow;
     if (aff.title) $('#affTitle').textContent = aff.title;
     $('#affSub').textContent = aff.subtitle || '';
-
-    // 꿀딜연구소 바로가기 미니 카드 (유튜브 채널 데이터에서 생성)
-    $('#affChannel').innerHTML = kkuldealCardHtml(data);
 
     var items = aff.items || [];
     var more = aff.moreItems || [];
@@ -1848,6 +2074,58 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     renderFooter(data);
     document.documentElement.setAttribute('data-rendered', 'true');
   }
+
+  /* ---------- SEARCH KEYWORD COPY ---------- */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        if (legacyCopy(text)) return;
+        throw new Error('copy failed');
+      });
+    }
+    return new Promise(function (resolve, reject) {
+      if (legacyCopy(text)) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var btn = (t && t.closest) ? t.closest('.copy-btn') : null;
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy') || '';
+    var idle = btn.getAttribute('data-idle') || '검색어 복사';
+    var done = btn.getAttribute('data-done') || '복사됨 ✓';
+    var showDone = function () {
+      btn.classList.add('is-copied');
+      btn.textContent = done;
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.classList.remove('is-copied');
+        btn.textContent = idle;
+      }, 1600);
+    };
+    copyText(text).then(showDone, function () {
+      btn.textContent = '길게 눌러 복사해 주세요';
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () { btn.textContent = idle; }, 2200);
+    });
+  });
 
   function loadData() {
     var fallback = window.__HUB_DATA__ || null;
