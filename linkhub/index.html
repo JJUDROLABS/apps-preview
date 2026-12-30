@@ -504,6 +504,93 @@ a.gapp-card:active{transform:scale(.985)}
 .foot-brand{font-size:12.5px;font-weight:900;letter-spacing:-.01em;color:var(--navy)}
 .foot-copy{margin-top:4px;font-size:10.5px;color:var(--faint);font-weight:600}
 .foot-note{margin:10px auto 0;max-width:320px;font-size:10.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+
+/* ---------- TOP DEALS: 꿀딜연구소 미니 카드 ---------- */
+.kkuldeal-mini{
+  display:flex;align-items:center;gap:11px;
+  margin-top:12px;padding:12px 13px;
+  background:linear-gradient(150deg,#EFF6FF 0%,#FFFFFF 62%);
+  border:1px solid var(--blue-line);border-radius:18px;
+  text-decoration:none;
+  box-shadow:0 14px 28px -24px rgba(37,99,235,.55);
+  transition:transform .12s ease, box-shadow .15s ease;
+}
+.kkuldeal-mini:hover{box-shadow:0 14px 26px -18px rgba(37,99,235,.45)}
+.kkuldeal-mini:active{transform:scale(.99)}
+.km-avatar{
+  width:42px;height:42px;flex:none;border-radius:12px;
+  display:grid;place-items:center;
+  background:var(--rose-soft);color:var(--rose);border:1px solid var(--rose-line);
+}
+.km-avatar .ic{width:20px;height:20px}
+.km-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.km-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.km-name{font-size:14.5px;line-height:1.25;font-weight:900;letter-spacing:-.02em;color:var(--navy)}
+.km-handle{font-size:11px;font-weight:600;color:var(--muted)}
+.km-desc{font-size:11.5px;line-height:1.4;font-weight:800;color:var(--blue-ink);word-break:keep-all}
+.km-go{
+  flex:none;display:inline-flex;align-items:center;gap:2px;
+  font-size:11px;font-weight:800;color:var(--blue-ink);
+  background:#fff;border:1px solid var(--blue-line);
+  padding:4px 7px 4px 9px;border-radius:999px;white-space:nowrap;
+}
+.km-go .ic{width:12px;height:12px}
+
+/* ---------- TOP DEALS: 특가·추천 제품 2x2 슬롯 ---------- */
+.deal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.deal-card{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  min-height:128px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  text-decoration:none;color:inherit;
+  transition:border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+a.deal-card:hover{border-color:#CBD5E1;box-shadow:0 10px 20px -16px rgba(15,23,42,.3)}
+a.deal-card:active{transform:scale(.985)}
+.deal-card.is-empty{
+  align-items:center;justify-content:center;gap:8px;
+  padding:16px 12px;text-align:center;
+  background:#FAFBFC;border:1.5px dashed #CBD5E1;
+}
+.deal-empty-icon{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:var(--amber-soft);color:#F59E0B;border:1px solid var(--amber-line);
+}
+.deal-empty-icon .ic{width:17px;height:17px}
+.deal-empty-text{font-size:11.5px;line-height:1.45;font-weight:800;color:#64748B;word-break:keep-all}
+.deal-thumb{
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  width:100%;aspect-ratio:1/1;
+  background:linear-gradient(140deg,#FFF7ED 0%,#FFEDD5 100%);
+}
+.deal-thumb img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.deal-thumb-fallback{font-size:26px;line-height:1}
+.deal-discount{
+  position:absolute;left:8px;top:8px;z-index:2;
+  font-size:10.5px;font-weight:900;letter-spacing:-.01em;
+  background:var(--rose);color:#fff;padding:2px 6px;border-radius:8px;
+}
+.deal-body{display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px 10px 11px}
+.deal-mall{
+  align-self:flex-start;
+  font-size:10px;font-weight:800;color:var(--blue-ink);
+  background:var(--blue-soft);border:1px solid var(--blue-line);
+  padding:1px 6px;border-radius:999px;white-space:nowrap;
+}
+.deal-name{
+  font-size:12.5px;line-height:1.35;font-weight:800;letter-spacing:-.01em;color:var(--ink);
+  word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.deal-prices{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:1px}
+.deal-price{font-size:14px;font-weight:900;letter-spacing:-.02em;color:var(--rose)}
+.deal-old{font-size:10.5px;font-weight:700;color:var(--faint);text-decoration:line-through}
+.deal-badge{
+  position:absolute;right:8px;top:8px;z-index:2;
+  font-size:10px;font-weight:800;color:#fff;background:var(--navy);
+  padding:2px 6px;border-radius:8px;
+}
+.deal-note{margin:8px 4px 0;font-size:10.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
 </style>
 </head>
 <body>
@@ -554,10 +641,46 @@ a.gapp-card:active{transform:scale(.985)}
     </a>
   </header>
 
+  <!-- 2. 오늘의 꿀딜 & 제휴 쇼핑몰 (최상단) -->
+  <section class="sec" id="deals" aria-labelledby="affTitle">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" id="affEyebrow">DEALS &amp; AFFILIATE</div>
+        <h2 class="sec-title" id="affTitle">오늘의 꿀딜 &amp; 제휴 쇼핑몰</h2>
+      </div>
+      <div class="count-chips" id="affCounts"></div>
+    </div>
+    <p class="sec-sub" id="affSub"></p>
+
+    <!-- 꿀딜연구소 바로가기 미니 카드 -->
+    <div id="affChannel"></div>
+
+    <!-- 상단 고정 쇼핑몰 4곳 -->
+    <div class="group-label"><span id="affMallsLabel">제휴 쇼핑몰 바로가기</span><span class="group-count" id="affItemsCount"></span></div>
+    <div class="list" id="affList"></div>
+    <!-- 접이식 더 보기 3곳 -->
+    <details class="aff-more" id="affMore">
+      <summary class="aff-more-sum">
+        <span class="aff-more-title" id="affMoreLabel">더 보기</span>
+        <span class="aff-more-desc" id="affMoreDesc"></span>
+        <span class="aff-more-chevron"><svg class="ic icon-stroke" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
+      </summary>
+      <div class="list aff-more-body" id="affMoreList"></div>
+    </details>
+
+    <!-- 🔥 오늘의 특가·추천 제품 2×2 슬롯 (data.json affiliates.featuredDeals) -->
+    <div class="group-label"><span id="affFeaturedLabel">🔥 오늘의 특가·추천 제품</span><span class="group-count" id="affFeaturedCount"></span></div>
+    <div class="deal-grid" id="affFeaturedDeals"></div>
+    <p class="deal-note" id="affFeaturedNote" hidden></p>
+
+    <!-- 법정 대가성 문구 자리 -->
+    <div class="disclosure" id="affDisclosure"></div>
+  </section>
+
   <!-- 상단 요약 카운트 -->
   <div class="summary-bar" id="summaryBar" aria-label="요약"></div>
 
-  <!-- 2. 토스 미니앱 -->
+  <!-- 3. 토스 미니앱 -->
   <section class="sec" id="toss" aria-labelledby="tossTitle">
     <div class="sec-head">
       <div>
@@ -575,7 +698,7 @@ a.gapp-card:active{transform:scale(.985)}
     <div class="apps-grid" id="tossReviewGrid"></div>
   </section>
 
-  <!-- 3. 유튜브 채널 -->
+  <!-- 4. 유튜브 채널 -->
   <section class="sec" id="youtube" aria-labelledby="ytTitle">
     <div class="sec-head">
       <div>
@@ -589,28 +712,7 @@ a.gapp-card:active{transform:scale(.985)}
     <div class="yt-list" id="ytList"></div>
   </section>
 
-  <!-- 4. 오늘의 꿀딜 & 제휴 -->
-  <section class="sec" id="deals" aria-labelledby="affTitle">
-    <div class="sec-head">
-      <div>
-        <div class="eyebrow" id="affEyebrow">DEALS &amp; AFFILIATE</div>
-        <h2 class="sec-title" id="affTitle">오늘의 꿀딜 &amp; 제휴</h2>
-      </div>
-    </div>
-    <p class="sec-sub" id="affSub"></p>
-    <div class="list" id="affList"></div>
-    <details class="aff-more" id="affMore">
-      <summary class="aff-more-sum">
-        <span class="aff-more-title" id="affMoreLabel">더 보기</span>
-        <span class="aff-more-desc" id="affMoreDesc"></span>
-        <span class="aff-more-chevron"><svg class="ic icon-stroke" aria-hidden="true"><use href="#i-chevron"></use></svg></span>
-      </summary>
-      <div class="list aff-more-body" id="affMoreList"></div>
-    </details>
-    <div class="disclosure" id="affDisclosure"></div>
-  </section>
-
-  <!-- 5. 무료 웹툴 & 판매 상품 -->
+  <!-- 5. 무료 웹툴 3종 & 판매 상품 -->
   <section class="sec" id="tools" aria-labelledby="toolTitle">
     <div class="sec-head">
       <div>
@@ -901,13 +1003,17 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     ]
   },
   "affiliates": {
-    "title": "오늘의 꿀딜 & 제휴",
+    "title": "오늘의 꿀딜 & 제휴 쇼핑몰",
     "eyebrow": "DEALS & AFFILIATE",
     "subtitle": "매일 아침 꿀딜연구소에서 정리하는 할인·쿠폰 소식",
     "disclosureLabel": "대가성 문구 자리",
     "disclosure": "제휴 링크 오픈 시 수수료 지급 안내가 표시됩니다.",
     "disclosureNote": "현재 제휴 링크는 공개 전이라 링크 없이 안내만 표시합니다.",
     "moreLabel": "더 보기",
+    "mallsLabel": "제휴 쇼핑몰 바로가기",
+    "featuredTitle": "🔥 오늘의 특가·추천 제품",
+    "featuredNote": "제휴 승인 후 실제 특가 상품이 표시되며, 가격·혜택은 시점에 따라 달라질 수 있습니다.",
+    "featuredEmpty": "특가 제품 준비 중 · 승인 후 자동 반영",
     "items": [
       {
         "id": "coupang",
@@ -989,6 +1095,56 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "status": "coming_soon",
         "url": "",
         "badge": "준비 중"
+      }
+    ],
+    "featuredDeals": [
+      {
+        "id": "featured-1",
+        "status": "empty",
+        "name": "",
+        "mall": "",
+        "price": "",
+        "originalPrice": "",
+        "discount": "",
+        "image": "",
+        "url": "",
+        "badge": ""
+      },
+      {
+        "id": "featured-2",
+        "status": "empty",
+        "name": "",
+        "mall": "",
+        "price": "",
+        "originalPrice": "",
+        "discount": "",
+        "image": "",
+        "url": "",
+        "badge": ""
+      },
+      {
+        "id": "featured-3",
+        "status": "empty",
+        "name": "",
+        "mall": "",
+        "price": "",
+        "originalPrice": "",
+        "discount": "",
+        "image": "",
+        "url": "",
+        "badge": ""
+      },
+      {
+        "id": "featured-4",
+        "status": "empty",
+        "name": "",
+        "mall": "",
+        "price": "",
+        "originalPrice": "",
+        "discount": "",
+        "image": "",
+        "url": "",
+        "badge": ""
       }
     ]
   },
@@ -1409,7 +1565,7 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     }).join('');
   }
 
-  /* ---------- AFFILIATES ---------- */
+  /* ---------- AFFILIATES (최상단: 꿀딜연구소·제휴 쇼핑몰·특가 슬롯) ---------- */
   function affRowHtml(it) {
     var linked = !!it.url && it.status === 'live';
     var subs = it.subitems || [];
@@ -1434,15 +1590,73 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     return '<div class="row-card is-soon" data-aff="' + esc(it.id) + '">' + inner + '</div>';
   }
 
+  function dealCardHtml(d, i, emptyText) {
+    d = d || {};
+    var slotId = d.id || ('featured-' + (i + 1));
+    var live = d.status === 'live' && !!d.url && !!d.name;
+    if (!live) {
+      return '<div class="deal-card is-empty" data-deal="' + esc(slotId) + '">' +
+        '<span class="deal-empty-icon">' + svg('spark', '') + '</span>' +
+        '<span class="deal-empty-text">' + esc(emptyText) + '</span>' +
+      '</div>';
+    }
+    var thumb =
+      (d.image ? '<img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" loading="lazy" onerror="this.remove()">' : '') +
+      '<span class="deal-thumb-fallback" aria-hidden="true">🔥</span>';
+    var inner =
+      '<span class="deal-thumb">' + thumb +
+        (d.discount ? '<span class="deal-discount">' + esc(d.discount) + '</span>' : '') +
+      '</span>' +
+      '<span class="deal-body">' +
+        (d.mall ? '<span class="deal-mall">' + esc(d.mall) + '</span>' : '') +
+        '<span class="deal-name">' + esc(d.name) + '</span>' +
+        '<span class="deal-prices">' +
+          (d.price ? '<span class="deal-price">' + esc(d.price) + '</span>' : '') +
+          (d.originalPrice ? '<span class="deal-old">' + esc(d.originalPrice) + '</span>' : '') +
+        '</span>' +
+      '</span>' +
+      (d.badge ? '<span class="deal-badge">' + esc(d.badge) + '</span>' : '');
+    return '<a class="deal-card is-live" data-deal="' + esc(slotId) + '" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+  }
+
+  function kkuldealCardHtml(data) {
+    var chans = (data.youtube && data.youtube.channels) || [];
+    var kk = chans.filter(function (c) { return c.id === 'kkuldeal'; })[0] ||
+             chans.filter(function (c) { return c.featured; })[0];
+    if (!kk || !kk.url) return '';
+    var line = kk.desc || (kk.schedule || []).join(' · ');
+    return '<a class="kkuldeal-mini" data-yt-top="' + esc(kk.id) + '" href="' + esc(kk.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(kk.name + ' ' + (kk.handle || '') + ' 유튜브 채널 바로가기') + '">' +
+      '<span class="km-avatar">' + svg('youtube', '') + '</span>' +
+      '<span class="km-main">' +
+        '<span class="km-top"><span class="km-name">' + esc(kk.name) + '</span><span class="km-handle">' + esc(kk.handle || '') + '</span></span>' +
+        '<span class="km-desc">' + esc(line) + '</span>' +
+      '</span>' +
+      '<span class="km-go">바로가기' + svg('chevron') + '</span>' +
+    '</a>';
+  }
+
   function renderAffiliates(data) {
     var aff = data.affiliates || {};
     if (aff.eyebrow) $('#affEyebrow').textContent = aff.eyebrow;
     if (aff.title) $('#affTitle').textContent = aff.title;
     $('#affSub').textContent = aff.subtitle || '';
 
-    $('#affList').innerHTML = (aff.items || []).map(affRowHtml).join('');
+    // 꿀딜연구소 바로가기 미니 카드 (유튜브 채널 데이터에서 생성)
+    $('#affChannel').innerHTML = kkuldealCardHtml(data);
 
+    var items = aff.items || [];
     var more = aff.moreItems || [];
+    var deals = aff.featuredDeals || [];
+    var dealsLive = deals.filter(function (d) { return d && d.status === 'live' && d.url && d.name; }).length;
+
+    if (aff.mallsLabel) $('#affMallsLabel').textContent = aff.mallsLabel;
+    $('#affItemsCount').textContent = items.length + (more.length ? '+' + more.length : '') + '곳';
+    $('#affCounts').innerHTML =
+      '<span class="count-chip">제휴몰 ' + (items.length + more.length) + '곳</span>' +
+      '<span class="count-chip ' + (dealsLive ? 'chip-live' : 'chip-review') + '">특가 ' + dealsLive + '/' + deals.length + '</span>';
+
+    $('#affList').innerHTML = items.map(affRowHtml).join('');
+
     var moreBox = $('#affMore');
     if (more.length) {
       moreBox.hidden = false;
@@ -1453,6 +1667,15 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
       $('#affMoreList').innerHTML = '';
       moreBox.hidden = true;
     }
+
+    // 🔥 오늘의 특가·추천 제품 슬롯 (featuredDeals)
+    if (aff.featuredTitle) $('#affFeaturedLabel').textContent = aff.featuredTitle;
+    $('#affFeaturedCount').textContent = dealsLive + '/' + deals.length + ' 칸';
+    var emptyText = aff.featuredEmpty || '특가 제품 준비 중 · 승인 후 자동 반영';
+    $('#affFeaturedDeals').innerHTML = deals.map(function (d, i) { return dealCardHtml(d, i, emptyText); }).join('');
+    var noteEl = $('#affFeaturedNote');
+    if (aff.featuredNote) { noteEl.textContent = aff.featuredNote; noteEl.hidden = false; }
+    else { noteEl.textContent = ''; noteEl.hidden = true; }
 
     $('#affDisclosure').innerHTML =
       '<div class="disc-label">' + esc(aff.disclosureLabel || '대가성 문구 자리') + '</div>' +
