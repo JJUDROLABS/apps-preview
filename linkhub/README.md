@@ -1,0 +1,91 @@
+# JJUDRO LABS 통합 링크 허브 (2026-12-30)
+
+모바일 우선(9:16) 링크 허브 1장 + 스레드·인스타 첨부용 요약 인포그래픽 1장.
+순수 정적 파일이라 **빌드 도구 없이** 그대로 GitHub Pages에 올리면 동작합니다.
+
+## 1. 파일 구성
+
+```
+jjudro_linkhub_20261230/
+├── index.html                        # 링크 허브 (모바일 390 기준, 데스크톱은 중앙 448px 카드)
+├── data.json                         # ★ 링크·문구·상태를 모두 이 파일 하나에서 관리
+├── README.md                         # 이 문서
+├── jjudro_lineup_summary_1080x1350.png  # SNS 첨부용 4:5 인포그래픽 (1080×1350)
+├── screenshots/
+│   ├── hub_mobile_top.png            # 390×844 상단
+│   ├── hub_mobile_mid.png            # 390×844 중단(유튜브 섹션)
+│   ├── hub_mobile_full.png           # 390×전체 높이
+│   └── hub_affiliate_check.png       # 390×844 제휴 섹션(4+3, 더 보기 펼침) 확인용
+└── tools/
+    ├── sync_inline_data.py           # data.json → index.html 인라인 폴백 주입
+    ├── qa_linkhub.py                 # 자동 검증(콘솔에러·카드수·링크 HTTP·캡처 3장)
+    ├── infographic_source.html       # 인포그래픽 원본(1080×1350)
+    ├── render_infographic.py         # 인포그래픽 PNG 렌더
+    └── qa_report_linkhub.txt         # 최근 검증 로그
+```
+
+- `index.html`은 **온라인에서는 `data.json`을 fetch**하고, `data.json`이 없거나 `file://`로 열면 **내장된 `window.__HUB_DATA__` 스냅샷**으로 그립니다. 둘 중 하나만 있어도 화면이 깨지지 않습니다.
+
+## 2. GitHub Pages 배포 (약 2분)
+
+### A. 이 저장소(`apps-preview`)에 하위 폴더로 올리는 경우
+1. 이 폴더를 저장소 안 `linkhub/` 로 그대로 복사 (index.html·data.json만 있어도 동작)
+2. `git add linkhub && git commit -m "linkhub" && git push`
+3. `https://jjudrolabs.github.io/apps-preview/linkhub/` 로 접속 확인
+
+### B. 별도 저장소(권장: `linkhub` 같은 이름)로 올리는 경우
+1. 새 저장소 생성 → 이 폴더 안의 `index.html`, `data.json`, `screenshots/` 저장
+2. Settings → Pages → Source: `Deploy from a branch` / Branch: `main` / 폴더: `/ (root)` → Save
+3. 1~2분 뒤 `https://<계정>.github.io/<저장소>/` 접속
+
+> 유튜브 채널 소개·프로필 링크 길이를 줄이고 싶으면 이 Pages 주소를 쓰면 됩니다.
+
+## 3. 링크·문구 교체 방법 (가장 중요)
+
+**`data.json`만 고치면 됩니다.** 수정 후 아래를 한 번 실행하면 `file://` 오프라인용 스냅샷까지 같이 맞춰집니다.
+
+```bash
+python3 tools/sync_inline_data.py     # data.json → index.html 인라인 폴백 주입
+python3 -m json.tool data.json        # JSON 문법 검사(오류 없으면 그대로 출력)
+python3 tools/qa_linkhub.py           # 카드 수·링크 응답·콘솔 에러·스크린샷 재검증
+```
+
+### 토스 미니앱 상태값
+| `status` | 화면 표시 | 링크 동작 |
+|---|---|---|
+| `live` | `LIVE · 바로 열기` | `url` 로 즉시 이동 (강조 카드) |
+| `live_search` | `LIVE · 토스 검색` | `url`이 비어 있으면 **비링크 카드**(깨진 링크 0) |
+| `review` | `심사 중` | 링크 없음 |
+| `pending` | `오픈 예정` | 링크 없음 |
+
+- 승인·출시된 앱의 공유 링크(`https://minion.toss.im/XXXX`)를 받으면 해당 앱의 `url`에 넣고 `status`를 `live_search`로 두면 **배지가 자동으로 `LIVE · 바로 열기`로 바뀌고 카드가 링크**가 됩니다.
+- 상단 요약(`토스 미니앱 LIVE N종 · 심사 중 M종`)과 섹션 카운트는 **`status` 값에서 자동 계산**되므로 따로 숫자를 고칠 필요가 없습니다.
+
+### 그 밖의 슬롯
+- `socials[].url` — 비우면 핸들만 표시(링크 없음)
+- `affiliates.items[]` — 상단 고정 4곳(쿠팡·네이버쇼핑·올리브영·무신사) 슬롯. `subitems[]`는 카드 안 서브 칩(쿠팡: `쿠팡 홈 바로가기`·`골드박스 오늘의 특가`, 네이버쇼핑: `쇼핑 커넥트`).
+- `affiliates.moreItems[]` — 접이식 `<details>` `더 보기` 3곳(알리익스프레스·G마켓·11번가) 슬롯.
+- `affiliates.items[].url` + `status: "live"` — 제휴 링크가 열리면 `url`을 넣고 `status`를 `live`로. 그 전에는 `준비 중` 배지·비링크 유지. `affiliates.disclosure`가 하단 대가성 문구 자리입니다.
+- `store.*` — 크몽 `kmong[]`, 글로벌 앱 `globalApps[]`, `autoflowKit`, `rapidapi`, Polar 키트 `polar.kits[]`
+- `collab.*` — 동네 매장·협업 배너 슬롯(현재 「차림상」 자리, `준비 중`)
+
+### 지켜야 하는 규칙
+- **키즈 채널은 이 허브·인포그래픽에 넣지 않습니다.** 호러·성인 드라마 채널과 같은 화면에 섞지 않는 안전 분리 원칙이며, 검증 스크립트가 0건을 자동 확인합니다.
+- 링크를 넣기 전에 실제 응답을 확인하세요. 확인 전 슬롯은 `url`을 비우고 `준비 중`/`오픈 예정` 배지로 둡니다.
+
+## 4. SNS 인포그래픽 다시 만들기
+
+```bash
+python3 tools/render_infographic.py   # tools/infographic_source.html → jjudro_lineup_summary_1080x1350.png
+```
+- 1080×1350(4:5), RGB. 문구·수치는 `tools/infographic_source.html`에서 직접 수정합니다.
+- 한글은 정적 Regular 폰트(Noto Sans CJK KR)만 사용하고 굵기 합성(faux bold)을 쓰지 않아 자간이 뭉개지지 않습니다. 숫자·영문만 실제 Bold.
+
+## 5. 현재 반영된 상태 (2026-12-30 09:30 KST)
+
+- 토스 미니앱 **13종**: LIVE 12종(바로 열기 1 + 토스 검색 11) · 심사 중 1종(`월급저축순위`)
+- 유튜브 **6채널** (꿀딜연구소 최우선 강조, 키즈 채널 제외)
+- 제휴 슬롯 **4+3**: 상단 고정 4곳(`쿠팡`·`네이버쇼핑`·`올리브영`·`무신사`) + 접이식 `더 보기` 3곳(`알리익스프레스`·`G마켓`·`11번가`) — 7곳 모두 비링크 `준비 중` (쿠팡 서브 칩 `쿠팡 홈 바로가기`·`골드박스 오늘의 특가`, 네이버쇼핑 서브 칩 `쇼핑 커넥트` 포함)
+- 무료 웹툴 3종: 모두 실제 배포 URL 연결(netlify)
+- 크몽 **8종 판매 중**(심사 중 3종은 상단 표기만) · Polar 디지털 키트 4종 · Founder's Bundle(8종, `$107.92 → $70.15`, `FOUNDER20`) · 글로벌 앱 8종(링크 확인 4 / 준비 중 4) · AutoFlow Kit · RapidAPI(공개 목록 미확인 → `확인 전`)
+- 외부 링크 26개 HTTP 확인 완료(200). Instagram만 서버가 curl을 429로 제한하며, 브라우저 접속은 정상입니다.

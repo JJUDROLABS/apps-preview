@@ -1,0 +1,555 @@
+{
+  "meta": {
+    "version": "2026-12-30",
+    "updatedAt": "2026-12-30 KST",
+    "note": "이 파일 하나만 수정하면 링크 허브 전체가 바뀝니다. index.html의 인라인 데이터는 오프라인(file://) 폴백용 스냅샷입니다."
+  },
+  "brand": {
+    "name": "JJUDRO LABS",
+    "subName": "꿀딜연구소",
+    "eyebrow": "OFFICIAL LINK HUB",
+    "tagline": "생활에 바로 쓰는 무료 계산기와 꿀딜 정보를 만듭니다.",
+    "inquiryEmail": "linkin0705@gmail.com",
+    "storeUrl": "https://jjudrolabs.github.io/apps-preview/",
+    "storeLabel": "공식 스토어 전체 보기"
+  },
+  "socials": [
+    {
+      "id": "youtube",
+      "label": "유튜브",
+      "handle": "@jjudrolabs",
+      "url": "https://www.youtube.com/@jjudrolabs",
+      "icon": "youtube"
+    },
+    {
+      "id": "instagram",
+      "label": "인스타그램",
+      "handle": "@jjudrolabs",
+      "url": "https://www.instagram.com/jjudrolabs/",
+      "icon": "instagram"
+    },
+    {
+      "id": "threads",
+      "label": "스레드",
+      "handle": "@daily__tip_kr",
+      "url": "https://www.threads.com/@daily__tip_kr",
+      "icon": "threads"
+    }
+  ],
+  "toss": {
+    "title": "토스 미니앱",
+    "eyebrow": "TOSS MINI APPS",
+    "subtitle": "토스 앱에서 바로 쓰는 생활 계산기·마감판 모음",
+    "searchHint": "토스 앱 검색창에서 앱 이름을 검색하면 바로 열 수 있어요.",
+    "apps": [
+      {
+        "id": "delivery-margin-calculator",
+        "name": "배달수수료마진계산기",
+        "desc": "4개 배달앱 순수익 10초 비교",
+        "tag": "자영업·배달",
+        "status": "live",
+        "url": "https://minion.toss.im/Xhk4kjzd",
+        "badge": "LIVE · 바로 열기",
+        "featured": true
+      },
+      {
+        "id": "today-deal-board",
+        "name": "오늘의꿀딜마감판",
+        "desc": "오늘 마감 할인·쿠폰 한눈에",
+        "tag": "쇼핑·할인",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "alba-takehome-calc",
+        "name": "알바실수령계산기",
+        "desc": "시급·주휴수당·실수령 바로 계산",
+        "tag": "급여·세금",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "grant-dday-board",
+        "name": "지원금마감판",
+        "desc": "지원금·장려금 마감 일정 한눈에",
+        "tag": "지원금·생활",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "resale-takehome-calc",
+        "name": "중고실수령계산기",
+        "desc": "수수료·택배비 빼고 실수령 계산",
+        "tag": "중고거래·정산",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "jjudro-call-script",
+        "name": "전화대본메모장",
+        "desc": "병원·환불·민원 전화 대본 한눈에",
+        "tag": "생활·메모",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "jjudro-savings-interest-calc",
+        "name": "예적금이자계산기",
+        "desc": "세후 예금·적금 만기 금액 계산",
+        "tag": "금융·저축",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "spend-10b-challenge",
+        "name": "100억쓰기챌린지",
+        "desc": "100억 있으면 어디에 쓸까?",
+        "tag": "체험·재미",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "jjudro-money-habit",
+        "name": "재물운관상",
+        "desc": "6문항으로 보는 내 돈 습관 관상",
+        "tag": "운세·재미",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "jjudro-compound-sim",
+        "name": "복리목돈계산기",
+        "desc": "목돈·월납입·수익률 복리 계산",
+        "tag": "금융·저축",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "jjudro-tax-simulator",
+        "name": "가상세금계산기",
+        "desc": "연봉·3.3%·부가세 간편 모의 계산",
+        "tag": "세금·계산",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "jjudro-daily-iljin",
+        "name": "오늘의일진한줄",
+        "desc": "생년월일로 오늘의 일진·한 줄 조언",
+        "tag": "운세·재미",
+        "status": "live_search",
+        "url": "",
+        "badge": "LIVE · 토스 검색"
+      },
+      {
+        "id": "jjudro-salary-percentile",
+        "name": "월급저축순위",
+        "desc": "내 월급·저축률 참고 분포 보기",
+        "tag": "통계·재미",
+        "status": "review",
+        "url": "",
+        "badge": "심사 중"
+      }
+    ]
+  },
+  "youtube": {
+    "title": "유튜브 채널",
+    "eyebrow": "YOUTUBE",
+    "subtitle": "꿀딜연구소를 중심으로 6개 채널을 운영합니다.",
+    "channels": [
+      {
+        "id": "kkuldeal",
+        "name": "꿀딜연구소",
+        "handle": "@jjudrolabs",
+        "desc": "매일 08:00 롱폼 · 10:00 쇼츠",
+        "line": "생활 밀착 할인·쿠폰·꿀템을 매일 아침 정리해 드립니다.",
+        "schedule": [
+          "08:00 롱폼",
+          "10:00 쇼츠"
+        ],
+        "url": "https://www.youtube.com/@jjudrolabs",
+        "featured": true,
+        "badge": "매일 업로드",
+        "avatar": "꿀",
+        "tone": "blue"
+      },
+      {
+        "id": "velmora",
+        "name": "Velmora",
+        "handle": "@GetVelmora",
+        "desc": "글로벌 숏폼드라마 (US / JP)",
+        "url": "https://www.youtube.com/@GetVelmora",
+        "avatar": "V",
+        "tone": "navy"
+      },
+      {
+        "id": "oddlytrue",
+        "name": "OddlyTrue Lab",
+        "handle": "@oddlytrue-lab",
+        "desc": "뇌과학·착시 실험실",
+        "url": "https://www.youtube.com/@oddlytrue-lab",
+        "avatar": "O",
+        "tone": "blue"
+      },
+      {
+        "id": "oldstory",
+        "name": "그시절뒷이야기",
+        "handle": "@oldstory_kr",
+        "desc": "기이한 역사 생활사",
+        "url": "https://www.youtube.com/@oldstory_kr",
+        "avatar": "그",
+        "tone": "amber"
+      },
+      {
+        "id": "nightarchive",
+        "name": "기록되지않는밤",
+        "handle": "@nightarchive_kr",
+        "desc": "실화 미스터리",
+        "url": "https://www.youtube.com/@nightarchive_kr",
+        "avatar": "기",
+        "tone": "navy"
+      },
+      {
+        "id": "error666",
+        "name": "에러666",
+        "handle": "@aierror666",
+        "desc": "90년대 아날로그 호러",
+        "url": "https://www.youtube.com/@aierror666",
+        "avatar": "6",
+        "tone": "rose"
+      }
+    ]
+  },
+  "affiliates": {
+    "title": "오늘의 꿀딜 & 제휴",
+    "eyebrow": "DEALS & AFFILIATE",
+    "subtitle": "매일 아침 꿀딜연구소에서 정리하는 할인·쿠폰 소식",
+    "disclosureLabel": "대가성 문구 자리",
+    "disclosure": "제휴 링크 오픈 시 수수료 지급 안내가 표시됩니다.",
+    "disclosureNote": "현재 제휴 링크는 공개 전이라 링크 없이 안내만 표시합니다.",
+    "moreLabel": "더 보기",
+    "items": [
+      {
+        "id": "coupang",
+        "name": "쿠팡",
+        "desc": "쿠팡 홈과 골드박스 오늘의 특가 제휴 링크",
+        "mark": "쿠팡",
+        "status": "coming_soon",
+        "url": "",
+        "badge": "준비 중",
+        "subitems": [
+          {
+            "id": "coupang-home",
+            "label": "쿠팡 홈 바로가기"
+          },
+          {
+            "id": "coupang-goldbox",
+            "label": "골드박스 오늘의 특가"
+          }
+        ]
+      },
+      {
+        "id": "naver-shopping",
+        "name": "네이버쇼핑",
+        "desc": "네이버 쇼핑 커넥트 제휴 링크",
+        "mark": "네이버",
+        "status": "coming_soon",
+        "url": "",
+        "badge": "준비 중",
+        "subitems": [
+          {
+            "id": "naver-shopping-connect",
+            "label": "쇼핑 커넥트"
+          }
+        ]
+      },
+      {
+        "id": "oliveyoung",
+        "name": "올리브영",
+        "desc": "올리브영 세일·기획전 제휴 링크",
+        "mark": "올리브영",
+        "status": "coming_soon",
+        "url": "",
+        "badge": "준비 중"
+      },
+      {
+        "id": "musinsa",
+        "name": "무신사",
+        "desc": "무신사 세일·기획전 제휴 링크",
+        "mark": "무신사",
+        "status": "coming_soon",
+        "url": "",
+        "badge": "준비 중"
+      }
+    ],
+    "moreItems": [
+      {
+        "id": "aliexpress",
+        "name": "알리익스프레스",
+        "desc": "알리익스프레스 특가·할인 제휴 링크",
+        "mark": "알리",
+        "status": "coming_soon",
+        "url": "",
+        "badge": "준비 중"
+      },
+      {
+        "id": "gmarket",
+        "name": "G마켓",
+        "desc": "G마켓 슈퍼딜·기획전 제휴 링크",
+        "mark": "G마켓",
+        "status": "coming_soon",
+        "url": "",
+        "badge": "준비 중"
+      },
+      {
+        "id": "elevenst",
+        "name": "11번가",
+        "desc": "11번가 쇼킹딜·기획전 제휴 링크",
+        "mark": "11번가",
+        "status": "coming_soon",
+        "url": "",
+        "badge": "준비 중"
+      }
+    ]
+  },
+  "webtools": {
+    "title": "무료 웹툴 3종",
+    "eyebrow": "FREE TOOLS",
+    "subtitle": "로그인 없이 바로 쓰는 무료 도구",
+    "items": [
+      {
+        "id": "my-benefit-finder",
+        "name": "숨은 지원금 자가진단",
+        "desc": "놓치기 쉬운 지원금·장려금·미환급금 1분 확인",
+        "url": "https://my-benefit-finder.netlify.app/",
+        "badge": "무료",
+        "icon": "gift"
+      },
+      {
+        "id": "delivery-margin-calculator",
+        "name": "배달앱 수수료·마진 계산기",
+        "desc": "4개 배달앱 순수익 비교 · 토스 미니앱으로도 이용",
+        "url": "https://delivery-margin-calculator.netlify.app/",
+        "badge": "무료",
+        "icon": "calc"
+      },
+      {
+        "id": "spending-type-test",
+        "name": "소비 성향 테스트",
+        "desc": "1분 카톡 공유 소비·부자 성향 테스트",
+        "url": "https://spending-type-test.netlify.app/",
+        "badge": "무료",
+        "icon": "spark"
+      }
+    ]
+  },
+  "store": {
+    "title": "판매 상품",
+    "eyebrow": "STORE",
+    "subtitle": "엑셀 템플릿·맞춤 제작(크몽 8종) · 글로벌 앱·디지털 키트(Polar.sh)",
+    "kmongLabel": "크몽 · 판매 중 8종",
+    "kmong": [
+      {
+        "id": "948120",
+        "name": "요식업 원가·배달마진 자동계산 엑셀",
+        "desc": "5개 판매 채널 마진 비교 · 일일 손익분기까지",
+        "url": "https://kmong.com/gig/948120"
+      },
+      {
+        "id": "939396",
+        "name": "카드 컬렉션·팩깡 손익 자동 계산 템플릿",
+        "desc": "TCG 컬렉션·팩깡 수익 정리 엑셀",
+        "url": "https://kmong.com/gig/939396"
+      },
+      {
+        "id": "948306",
+        "name": "사업·가계 분리 장부 엑셀 2026",
+        "desc": "통장 쪼개기·세금 예비비까지 한 파일",
+        "url": "https://kmong.com/gig/948306"
+      },
+      {
+        "id": "948228",
+        "name": "소상공인 AI 마케팅·리뷰답글 프롬프트 50선",
+        "desc": "리뷰 답글·홍보 문구에 바로 쓰는 프롬프트 PDF",
+        "url": "https://kmong.com/gig/948228"
+      },
+      {
+        "id": "949326",
+        "name": "매장 다국어 QR 메뉴·주문 웹앱 맞춤 제작",
+        "desc": "영·일·중 다국어 QR 메뉴·주문 페이지 제작",
+        "url": "https://kmong.com/gig/949326"
+      },
+      {
+        "id": "949383",
+        "name": "소상공인 셀러 업무 자동화 웹툴·크롬 확장 제작",
+        "desc": "반복 업무를 줄이는 맞춤 웹툴·크롬 확장",
+        "url": "https://kmong.com/gig/949383"
+      },
+      {
+        "id": "949464",
+        "name": "정부지원사업 사업계획서 표준양식",
+        "desc": "HWPX·DOCX로 바로 쓰는 사업계획서 양식",
+        "url": "https://kmong.com/gig/949464"
+      },
+      {
+        "id": "949401",
+        "name": "스마트스토어·쿠팡 셀러 마진·정산·재고 엑셀",
+        "desc": "셀러 정산·마진·재고를 한 번에 정리",
+        "url": "https://kmong.com/gig/949401"
+      }
+    ],
+    "polarLabel": "Polar.sh · 디지털 키트 4종",
+    "polar": {
+      "kits": [
+        {
+          "id": "aibit-prompt-vault",
+          "name": "AIBIT Prompt Vault",
+          "desc": "레트로 게임 프롬프트 50선 (EN·KO)",
+          "price": "$9.99",
+          "url": "https://buy.polar.sh/polar_cl_qDDC1Fh4lu1P4cI7TUWwCsSdeEdtze1H0UWn32RP2PF"
+        },
+        {
+          "id": "aibit-creator-kit",
+          "name": "AIBIT Creator Kit",
+          "desc": "오프라인 레트로 게임 엔진 (1파일 내보내기)",
+          "price": "$19.99",
+          "url": "https://buy.polar.sh/polar_cl_WPnUAMzMEuWEk35OyvaG2qSo2rGDmpOz7LugK0Z7vf3"
+        },
+        {
+          "id": "shorthook-vault",
+          "name": "ShortHook Hook & Script Vault",
+          "desc": "쇼츠 훅 144종 + 65·90초 대본 뼈대 24종",
+          "price": "$9.99",
+          "url": "https://buy.polar.sh/polar_cl_1XYI6dtZ9BhF3CPDWIkK5pvw64VrLM7UdrarK1AHiiV"
+        },
+        {
+          "id": "shorthook-creator-kit",
+          "name": "ShortHook Creator Kit",
+          "desc": "훅·대본·.srt·오프라인 생성기 풀키트",
+          "price": "$19.99",
+          "url": "https://buy.polar.sh/polar_cl_QNDSL7gQYrG2uKfainm1MNK0nevEAS8YpsiCV3eWSA6"
+        }
+      ]
+    },
+    "kmongNote": "심사 중 3종",
+    "globalLabel": "해외 판매 · Polar.sh",
+    "founderBundle": {
+      "id": "founders-bundle",
+      "name": "Founder's Bundle (8 Digital Kits)",
+      "desc": "Polar 스토어 디지털 키트 8종 올인원 번들 · 단품 합계 $107.92",
+      "priceOriginal": "$107.92",
+      "priceFinal": "$70.15",
+      "code": "FOUNDER20",
+      "note": "코드 FOUNDER20 적용가 · 첫 20명 한정 · 1인 1회",
+      "badge": "8종 묶음",
+      "url": "https://buy.polar.sh/polar_cl_gyowagJkgRRF3utHkNWeyAHvnyKOppOghbuJ62WOcCv",
+      "storeUrl": "https://jjudrolabs.github.io/apps-preview/#founders-bundle"
+    },
+    "globalApps": [
+      {
+        "id": "shorthook-studio",
+        "name": "ShortHook Studio",
+        "desc": "주제 한 줄 → 훅·65초 대본·.srt (무료 체험)",
+        "status": "live_preview",
+        "url": "https://jjudrolabs.github.io/apps-preview/shorthook/",
+        "badge": "무료 체험"
+      },
+      {
+        "id": "tcg-packlog",
+        "name": "TCG PackLog Pro",
+        "desc": "8종 TCG 팩 개봉·컬렉션·시세 추적 (10개국어)",
+        "status": "store",
+        "url": "https://jjudrolabs.github.io/apps-preview/#app-tcg",
+        "badge": "스토어"
+      },
+      {
+        "id": "carelog",
+        "name": "CareLog",
+        "desc": "아이·반려동물 증상·투약 기록 → 병원 1장 요약",
+        "status": "store",
+        "url": "https://jjudrolabs.github.io/apps-preview/#app-carelog",
+        "badge": "스토어"
+      },
+      {
+        "id": "voiceflow",
+        "name": "VoiceFlow",
+        "desc": "음성·메모 → 오늘 할 일 3가지·시간표·포모도로",
+        "status": "soon",
+        "url": "",
+        "badge": "준비 중"
+      },
+      {
+        "id": "bizpocket",
+        "name": "BizPocket",
+        "desc": "사장님·셀러 순이익·마진·부가세·리뷰 답글",
+        "status": "soon",
+        "url": "",
+        "badge": "준비 중"
+      },
+      {
+        "id": "autopost-studio",
+        "name": "AutoPost Studio",
+        "desc": "키워드 하나 → 숏폼 대본·카드 이미지·주간 플래너",
+        "status": "soon",
+        "url": "",
+        "badge": "준비 중"
+      },
+      {
+        "id": "klocal-pass",
+        "name": "K-Local Pass",
+        "desc": "K-로컬 여행 가이드 · 3/7/14일 패스",
+        "status": "soon",
+        "url": "",
+        "badge": "준비 중"
+      },
+      {
+        "id": "aibit",
+        "name": "AIBIT",
+        "desc": "오프라인 레트로 미니게임 메이커 (웹 데모)",
+        "status": "live_preview",
+        "url": "https://jjudrolabs.itch.io/aibit",
+        "badge": "웹 데모"
+      }
+    ],
+    "autoflowKit": {
+      "id": "autoflow-kit",
+      "name": "AutoFlow Kit",
+      "desc": "무료 n8n 템플릿 · 영상 하나로 4개 채널 초안",
+      "status": "live",
+      "url": "https://jjudrolabs.github.io/autoflow-kit/",
+      "badge": "무료"
+    },
+    "rapidapi": {
+      "id": "rapidapi",
+      "name": "RapidAPI",
+      "desc": "공개 API 목록 — 워크스페이스 문서에서 확인된 항목 없음 (Pro 기능은 기재 제외)",
+      "status": "unverified",
+      "url": "",
+      "badge": "확인 전"
+    }
+  },
+  "collab": {
+    "title": "동네 매장 제휴 · 협업",
+    "eyebrow": "PARTNERSHIP",
+    "subtitle": "동네 매장과 지역 서비스를 함께 소개할 자리입니다.",
+    "bannerTitle": "협업 배너 자리",
+    "bannerDesc": "「차림상」 등 동네 매장·서비스 협업 배너가 이 자리에 들어갑니다.",
+    "badge": "준비 중",
+    "ctaLabel": "협업·비즈니스 문의"
+  },
+  "footer": {
+    "brand": "JJUDRO LABS · 꿀딜연구소",
+    "copyright": "© 2026 JJUDRO LABS. All rights reserved.",
+    "note": "가격·행사·혜택 정보는 시점에 따라 달라질 수 있습니다. 구매 전 각 서비스의 공식 안내를 확인해 주세요."
+  }
+}
