@@ -113,7 +113,7 @@ window.I18N_DICT.ko = {
   'more.save': '저장', 'more.clearKey': '키 삭제',
   'more.byokRun': '이 키로 대본 다시 쓰기',
   'more.byokHint': '현재 주제로 대본을 다시 씁니다. 실패하면 내장 엔진 대본이 그대로 남습니다. 키 삭제를 누르면 저장된 키가 즉시 지워집니다.',
-  'more.legalNote': 'ⓘ ShortHook Studio는 워터마크 제거 기능이 없으며, 다른 플랫폼의 영상·콘텐츠를 자동으로 크롤링·다운로드하지 않습니다. 주제 한 줄로 훅·대본·.srt를 만드는 템플릿 기반 도구입니다.',
+  'more.legalNote': 'ⓘ ShortHook Studio는 워터마크 제거 기능이 없으며, 다른 플랫폼의 영상·콘텐츠를 자동으로 크롤링·다운로드하지 않습니다. 주제 한 줄로 훅·대본·.srt를 만드는 템플릿 기반 도구입니다. 만 14세 이상 이용자를 대상으로 합니다.',
   'more.keySaved': '키 저장됨 · {provider}', 'more.keyNone': '저장된 키 없음',
   'more.history': '최근 기록',
   'more.historyEmpty': '아직 기록이 없습니다.',
