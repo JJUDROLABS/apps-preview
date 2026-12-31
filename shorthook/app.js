@@ -623,7 +623,17 @@
       render();
       return;
     }
-    if (act === 'byok-run') { await runByok(); return; }
+    if (act === 'byok-run') {
+      if (!ST.byokConsent) { openByokConsent(); return; }
+      await runByok(); return;
+    }
+    if (act === 'byok-consent') {
+      ST.byokConsent = true;
+      Store.save();
+      UI.closeModal();
+      await runByok();
+      return;
+    }
     if (act === 'restore') {
       const h = ST.history[+el.dataset.idx];
       if (!h) return;
@@ -640,6 +650,19 @@
       render();
       return;
     }
+  }
+
+  function openByokConsent() {
+    const key = UI.loadByokKey();
+    const prov = ST.byok.provider;
+    if (!prov || prov === 'none' || !key) { UI.toast(t('toast.byokNoKey')); return; }
+    const html = '' +
+      '<div class="sheet-handle"></div>' +
+      '<h3 class="sheet-title">' + esc(t('byok.consentTitle')) + '</h3>' +
+      '<p class="sheet-body">' + esc(t('byok.consentBody')) + '</p>' +
+      '<button type="button" class="btn btn-primary" data-act="byok-consent">' + esc(t('byok.consentAgree')) + '</button>' +
+      '<button type="button" class="btn btn-ghost" data-act="close-modal">' + esc(t('byok.consentCancel')) + '</button>';
+    UI.openModal(html);
   }
 
   async function runByok() {

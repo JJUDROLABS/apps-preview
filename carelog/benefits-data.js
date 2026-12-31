@@ -38,142 +38,425 @@
   };
 
   /* ---------- Korea — nationwide (central government) ----------
-     status: 'confirmed' = 2027.01 기준 시행(또는 현행 유지) / 'pending' = 국회 계류·하반기 시행 예정
-     Verified against official announcements on 2026-12-31 (Korea · as of Jan 2027). */
+     status: confirmed_jan1 | confirmed_jan21 | ongoing_existing | pending_legislation | scheduled_2h_2027
+     Verified against official sources on 2026-12-31 (as of 2027-01); merged with 간다무 audit 2026-12-31.
+     ※ 기존 8건(부모급여·아동수당·첫만남이용권·아이돌봄·보육료·육아휴직·출산전후휴가·가정양육수당)을 유지하고,
+       감사표의 확정 시행 3건(기준 중위소득·생계급여·신청주의 폐지)을 추가한 교체·보강 기준입니다. */
   var KR_CENTRAL = [
-    {
-      id: 'kr-parental-benefit', ages: ['baby'], status: 'confirmed',
-      statusNote: { ko: '2027.01~06 현행 유지 · 2027.07 양육지원급여 개편 예정', en: 'Jan–Jun 2027 stays as is · parental benefits are reorganized from Jul 2027' },
-      title: { ko: '부모급여', en: 'Parental Benefit (Bumogyeoyeo)' },
-      amount: { ko: '0세(0~11개월) 월 100만 원 · 1세(12~23개월) 월 50만 원', en: 'Age 0 (0–11 mo): ₩1,000,000/mo · Age 1 (12–23 mo): ₩500,000/mo' },
-      desc: {
-        ko: '만 2세 미만 모든 아동에게 지급해요. 어린이집을 이용하면 보육료를 뺀 차액을 현금으로 받아요. 출생일을 포함한 60일 이내에 신청하면 출생 월부터 소급 지원돼요. 2027년 7월부터는 아동수당·첫만남이용권과 함께 아동기본수당·아이맞이지원금으로 개편될 예정이에요(국회 예산 확정, 법 개정·7월 시행).',
-        en: 'Paid for every child under age 2. If the child attends daycare, the childcare fee is deducted and the balance is paid in cash. Apply within 60 days of birth for retroactive payment from the birth month. From July 2027 this is planned to merge with the Child Allowance and First Encounter Voucher into a Child Basic Allowance and Birth Welcome Grant (budget passed by the National Assembly; legislation and July rollout pending).'
-      },
-      source: { ko: '보건복지부 · 복지로', en: 'Ministry of Health and Welfare · Bokjiro' },
-      url: 'https://www.bokjiro.go.kr'
+  {
+    "id": "kr-child-allowance",
+    "ages": [
+      "baby",
+      "toddler",
+      "kids"
+    ],
+    "status": "confirmed_jan1",
+    "statusNote": {
+      "ko": "2027.01 시행 · 만 10세 미만 확대(2027년 1~12월분) · 지급일 매월 25일",
+      "en": "Effective Jan 2027 · expanded to under 10 (all 12 months of 2027) · paid on the 25th"
     },
-    {
-      id: 'kr-child-allowance', ages: ['baby', 'toddler', 'kids'], status: 'confirmed',
-      statusNote: { ko: '2027.01 확정 시행 — 만 10세 미만으로 확대', en: 'Confirmed for Jan 2027 — expanded to children under 10' },
-      title: { ko: '아동수당', en: 'Child Allowance (Adongsudang)' },
-      amount: { ko: '월 10만~13만 원 (수도권 10만 · 비수도권 10.5만 · 인구감소지역 11~12만, 상품권 선택 시 최대 13만)', en: '₩100,000–₩130,000/mo (capital area ₩100,000 · non-capital ₩105,000 · depopulation areas ₩110,000–₩120,000, up to ₩130,000 with local vouchers)' },
-      desc: {
-        ko: '2027년 1월부터 지급 대상이 만 10세 미만으로 넓어져요(매년 1세씩 2030년 만 13세 미만까지 확대, 소득 기준 없음). 나이가 차 중단됐던 2017년 1월생~2018년 3월생은 지자체 직권으로 소급 지급돼요. 한 번도 받은 적 없는 아동은 복지로·행정복지센터에서 새로 신청하고, 2027년 1월 21일 이후 출생아는 별도 신청 없이 당연지급 대상이에요.',
-        en: 'From January 2027, eligibility widens to children under 10 (rising one year each year to under 13 in 2030; no income test). Children born Jan 2017–Mar 2018 whose payments had stopped are reinstated retroactively by the local government. Children who have never received it must apply via Bokjiro or the welfare center; babies born on or after 21 Jan 2027 are enrolled automatically.'
-      },
-      source: { ko: '보건복지부 · 복지로', en: 'Ministry of Health and Welfare · Bokjiro' },
-      url: 'https://mohw.go.kr/menu.es?mid=a10711030100'
+    "title": {
+      "ko": "아동수당 — 만 10세 미만 확대",
+      "en": "Child Allowance — under 10"
     },
-    {
-      id: 'kr-first-meeting-voucher', ages: ['pregnancy', 'baby'], status: 'confirmed',
-      statusNote: { ko: '2027.01~06 현행 유지 · 2027.07 아이맞이지원금으로 개편 예정', en: 'Jan–Jun 2027 stays as is · planned to move into the Birth Welcome Grant from Jul 2027' },
-      title: { ko: '첫만남이용권', en: 'First Encounter Voucher' },
-      amount: { ko: '첫째 200만 원 · 둘째 이상 300만 원 (국민행복카드 포인트)', en: 'First child ₩2,000,000 · second or later ₩3,000,000 (National Happiness Card points)' },
-      desc: {
-        ko: '2024년 1월 1일 이후 출생아가 대상이에요. 출생일부터 2년 안에 사용해야 하고, 유흥·사행·위생(미용실 제외)·레저·면세점 등은 쓸 수 없어요. 출생신고 때 행정복지센터에서 신청하거나 복지로·정부24에서 온라인 신청해요. 2027년 7월부터는 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만 원, 우대지역 +500만 원)으로 개편될 예정이에요.',
-        en: 'For children born on or after 1 January 2024. Spend within 2 years of birth; entertainment, gambling, certain hygiene, leisure and duty-free businesses are excluded. Apply at the administrative welfare center with the birth registration, or online via Bokjiro or Gov24. From July 2027 it is planned to become the Birth Welcome Grant (first child ₩10M · second ₩12M · third+ ₩15M, +₩5M in priority regions).'
-      },
-      source: { ko: '보건복지부 · 정부24', en: 'Ministry of Health and Welfare · Gov24' },
-      url: 'https://www.gov.kr/portal/service/serviceInfo/135200005015'
+    "amount": {
+      "ko": "월 10만 원(수도권) · 10만 5천 원(비수도권) · 11~12만 원(인구감소지역) — 상품권 선택 시 최대 13만 원",
+      "en": "₩100,000/mo (capital) · ₩105,000 (non-capital) · ₩110,000–₩120,000 (depopulation areas) — up to ₩130,000 with local vouchers"
     },
-    {
-      id: 'kr-idolbom', ages: ['baby', 'toddler', 'kids'], status: 'confirmed',
-      statusNote: { ko: '2027.01 확정 시행 — 시간제 기본형 13,430원 · 6~12세 지원율 5~10%p 상향', en: 'Confirmed for Jan 2027 — hourly basic rate ₩13,430 · support rate for ages 6–12 raised by 5–10%p' },
-      title: { ko: '아이돌봄서비스', en: 'Childcare Helper Service (Idolbom)' },
-      amount: { ko: '시간제 기본형 시간당 1만 3,430원 · 정부지원 15~85% (기준 중위소득 250% 이하)', en: '₩13,430/hour (hourly basic) · 15–85% government support (income ≤ 250% of median)' },
-      desc: {
-        ko: '맞벌이·한부모 등 양육 공백이 있는 가정에 아이돌보미가 집으로 찾아와 돌봐요. 2027년 1월부터 6~12세 아동의 정부지원 비율이 5~10%p 올라 미취학 아동과 같은 수준(15~85%)이 되고, 소득 판정도 건강보험료 대신 소득·재산 38개 항목 조사로 바뀌어요. 시간제는 생후 3개월~만 12세, 연 960시간까지예요.',
-        en: 'A trained childcarer comes to the home for families with a care gap (dual-income, single parent, etc.). From January 2027 the support rate for children aged 6–12 rises by 5–10 percentage points to match younger children (15–85%), and income is assessed from 38 income and asset items instead of health insurance premiums. Hourly care covers 3 months–12 years, up to 960 hours a year.'
-      },
-      source: { ko: '성평등가족부 · 아이돌봄', en: 'Ministry of Gender Equality and Family · Idolbom' },
-      url: 'https://www.idolbom.go.kr'
+    "desc": {
+      "ko": "2027년 1월부터 지급 대상이 만 10세 미만으로 넓어져요(매년 1세씩 2030년 만 13세 미만까지, 소득 기준 없음). 이미 받던 아동은 대부분 지자체 직권으로 다시 지급되고, 한 번도 신청하지 않은 아동만 복지로·행정복지센터에서 새로 신청하세요. 2017년 1월~2018년 3월생은 순차 소급 지급, 2017년생은 특례로 2027년 1~12월분을 모두 받아요. 2027-01-21 이후 출생아는 신청 없이 출생한 달부터 지급되고, 1월 1~20일 출생아는 종전 규정대로 출생일 포함 60일 안에 직접 신청해야 출생한 달부터 받아요.",
+      "en": "From January 2027, eligibility widens to children under 10 (rising one year each year to under 13 in 2030; no income test). Children already receiving it are generally re-enrolled automatically; only children who have never applied need to apply via Bokjiro or the local community service center. Children born Jan 2017–Mar 2018 are reinstated retroactively, and children born in 2017 receive all 12 months of 2027 under a special rule. For births on or after 21 Jan 2027, payment starts in the month of birth without a separate application; babies born Jan 1–20 follow the old rule and must apply within 60 days of birth."
     },
-    {
-      id: 'kr-daycare-fee', ages: ['baby', 'toddler', 'kids'], status: 'confirmed',
-      statusNote: { ko: '2027.01 확정 시행 — 0~2세 보육료 6% 인상 · 무상교육·보육 3세반까지 확대', en: 'Confirmed for Jan 2027 — daycare fees for ages 0–2 up 6% · free education extends to age-3 classes' },
-      title: { ko: '보육료 · 유아학비', en: 'Childcare & Kindergarten Fee Support' },
-      amount: { ko: '0~2세 보육료 지원단가 6% 인상 · 3~5세 어린이집 월 최대 35만 원(28만+7만) · 3~5세 급·간식비 국비 지원', en: 'Ages 0–2 daycare fee rates +6% · ages 3–5 daycare up to ₩350,000/mo (₩280,000 + ₩70,000) · meal/snack ingredient support for ages 3–5' },
-      desc: {
-        ko: '2027년부터 유아 무상교육·보육이 3세반까지 넓어지고, 어린이집 3~5세 지원액은 월 7만 원이 더해져 월 35만 원 단가가 돼요. 0~2세 영유아보육료 지원단가는 6% 인상되고, 3~5세 어린이집 급·간식 재료비(하루 3,600원의 70%)가 새로 국비 지원돼요. 국민행복카드로 결제하고, 주소지 행정복지센터나 복지로에서 신청해요.',
-        en: 'From 2027, free early-childhood education and care extends to age-3 classes, and daycare support for ages 3–5 adds ₩70,000 to reach ₩350,000 a month. Daycare fee rates for ages 0–2 rise 6%, and meal/snack ingredient support for ages 3–5 (70% of ₩3,600 a day) is newly funded. Pay with the National Happiness Card; apply at the local administrative welfare center or Bokjiro.'
-      },
-      source: { ko: '교육부 · 아이사랑', en: 'Ministry of Education · Childcare Korea' },
-      url: 'https://www.childcare.go.kr'
+    "source": {
+      "ko": "아동수당법(법률 제21489호·제22101호) · 보건복지부",
+      "en": "Child Allowance Act (Act No. 21489 · 22101) · Ministry of Health and Welfare"
     },
-    {
-      id: 'kr-parental-leave', ages: ['pregnancy', 'baby', 'toddler', 'kids'], status: 'confirmed',
-      statusNote: { ko: '2027.01 기준 변동 없음 (현행 유지)', en: 'No change as of Jan 2027 (stays as is)' },
-      title: { ko: '육아휴직급여', en: 'Parental Leave Benefit (Yukahyu-jik)' },
-      amount: { ko: '1~3개월 최대 월 250만 원 · 4~6개월 200만 원 · 7개월 이상 160만 원', en: 'Months 1–3 up to ₩2,500,000 · months 4–6 ₩2,000,000 · month 7+ ₩1,600,000 a month' },
-      desc: {
-        ko: '고용보험 가입 근로자가 만 8세 이하 또는 초등 2학년 이하 자녀를 위해 육아휴직을 쓰면 지급돼요. 6+6 부모육아휴직제는 부모가 함께 쓰면 첫 6개월 상한이 250만~450만 원으로 올라가요. 자녀당 최대 1년 6개월(부모 각 3개월 이상 사용 등)까지 쓸 수 있어요. 2027년 1월 기준 지급 기준은 변동이 없어요.',
-        en: 'For insured workers on parental leave for a child aged 8 or under (or in grade 2 or below). Under the 6+6 parental leave scheme, the first 6 months cap rises to ₩2.5M–₩4.5M a month when both parents take leave. Up to 1.5 years per child in certain cases. Benefit rates are unchanged as of January 2027.'
-      },
-      source: { ko: '고용노동부 · 고용24', en: 'Ministry of Employment and Labor · Work24' },
-      url: 'https://www.work24.go.kr'
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20270121&lsiSeq=291247"
+  },
+  {
+    "id": "kr-median-income",
+    "ages": [
+      "pregnancy",
+      "baby",
+      "toddler",
+      "kids"
+    ],
+    "status": "confirmed_jan1",
+    "statusNote": {
+      "ko": "2027.01 시행 · 보건복지부 고시 제2026-157호 (2027-01-01)",
+      "en": "Effective Jan 2027 · MOHW Notice No. 2026-157 (Jan 1, 2027)"
     },
-    {
-      id: 'kr-maternity-leave', ages: ['pregnancy'], status: 'confirmed',
-      statusNote: { ko: '2027.01 현행 유지 · 2027.06부터 근로·자녀장려금 가구 무급기간 통상임금 100% 지원 예정', en: 'Stays as is in Jan 2027 · from Jun 2027 a full wage top-up is planned for work/child tax credit families' },
-      title: { ko: '출산전후휴가급여', en: 'Maternity Leave Benefit' },
-      amount: { ko: '90일 휴가 · 급여 월 최대 220만 원', en: '90 days leave · benefit up to ₩2,200,000/month' },
-      desc: {
-        ko: '고용보험에 가입한 여성 근로자가 출산 전후 90일(미숙아 100일 · 다태아 120일) 휴가를 쓰면 급여를 지원해요. 우선지원대상기업은 휴가 기간 전체, 대규모기업은 마지막 30일(미숙아 40일 · 다태아 45일)을 고용보험이 지급해요. 2027년 6월부터는 근로·자녀장려금을 받는 가구라면 무급기간 상한 없이 통상임금 100%까지 보장될 예정이에요.',
-        en: 'For insured female workers taking 90 days of maternity leave (100 days for premature birth · 120 days for twins). For smaller employers the benefit covers the full leave; for large employers it covers the last 30 days (40 premature · 45 twins). From June 2027, families receiving the work or child tax credit are expected to get 100% of ordinary wages with no cap on the unpaid period.'
-      },
-      source: { ko: '고용노동부 · 고용24', en: 'Ministry of Employment and Labor · Work24' },
-      url: 'https://www.work24.go.kr'
+    "title": {
+      "ko": "기준 중위소득 6.70% 인상",
+      "en": "2027 Median Income +6.70%"
     },
-    {
-      id: 'kr-home-care-allowance', ages: ['toddler', 'kids'], status: 'confirmed',
-      statusNote: { ko: '2027.01 기준 변동 없음 (현행 유지)', en: 'No change as of Jan 2027 (stays as is)' },
-      title: { ko: '가정양육수당', en: 'Home Care Allowance' },
-      amount: { ko: '월 10만 원 (24~86개월 미만)', en: '₩100,000/mo (24 to under 86 months)' },
-      desc: {
-        ko: '어린이집·유치원·종일제 아이돌봄을 이용하지 않고 가정에서 양육하는 24개월 이상 86개월 미만 아동에게 지급해요. 농어촌·장애아동은 별도 단가가 있어요. 2027년 1월 기준 지급 금액은 변동이 없어요.',
-        en: 'For children aged 24 to under 86 months raised at home without daycare, kindergarten or full-day childminding. Different rates apply in rural areas and for children with disabilities. The amount is unchanged as of January 2027.'
-      },
-      source: { ko: '보건복지부 · 복지로', en: 'Ministry of Health and Welfare · Bokjiro' },
-      url: 'https://www.bokjiro.go.kr'
+    "amount": {
+      "ko": "4인 6,929,885원/월 · 1인 2,736,042원/월 (2026년 대비 6.70%↑, 역대 최대)",
+      "en": "₩6,929,885/mo for a family of 4 · ₩2,736,042 for 1 person (+6.70% vs 2026)"
     },
-    {
-      id: 'kr-child-basic-allowance', ages: ['baby', 'toddler', 'kids'], status: 'pending',
-      statusNote: { ko: '국회 예산 확정(2026.12.02) · 법 개정 및 2027.07 시행 예정', en: 'Budget passed (2 Dec 2026) · legislation and July 2027 rollout pending' },
-      title: { ko: '아동기본수당 (개편 예정)', en: 'Child Basic Allowance (planned)' },
-      amount: { ko: '기본지역 월 20만 원 · 우대지역 월 30만 원 (0~1세 가정보육 가산금 월 30만 원 추가)', en: '₩200,000/mo (standard) · ₩300,000/mo (priority regions) + ₩300,000 home-care add-on for ages 0–1' },
-      desc: {
-        ko: '2027년 7월부터 기존 아동수당·부모급여·첫만남이용권을 아동기본수당과 아이맞이지원금으로 통합·개편하는 안이에요. 13세 미만 아동에게 지급하고, 절반은 현금·절반은 지역사랑상품권 등으로 줄 예정이에요. 예산은 국회에서 확정됐지만 법 개정과 세부 기준은 아직 확정 전이에요.',
-        en: 'A plan to merge the Child Allowance, Parental Benefit and First Encounter Voucher into a Child Basic Allowance and Birth Welcome Grant from July 2027. Paid for children under 13, half in cash and half in local vouchers. The budget passed the National Assembly; the legislation and detailed rules are not final yet.'
-      },
-      source: { ko: '보건복지부 · 인구전략위원회(개편안)', en: 'Ministry of Health and Welfare · Population Strategy Committee (plan)' },
-      url: 'https://www.korea.kr'
+    "desc": {
+      "ko": "기준 중위소득은 급여액이 아니라 기초생활보장·차상위 등 80여 개 복지사업의 선정기준이에요. 이 금액이 오른다고 모든 가구가 같은 금액을 받는 것은 아니며, 실제 수급 여부·금액은 소득·재산 조사로 정해져요.",
+      "en": "Median income is an eligibility threshold for about 80 welfare programs, not a payment. A higher threshold does not mean every household receives the same amount; eligibility and benefit amounts are determined by income and asset assessment."
     },
-    {
-      id: 'kr-birth-welcome-grant', ages: ['pregnancy', 'baby'], status: 'pending',
-      statusNote: { ko: '국회 예산 확정(2026.12.02) · 2027.07 시행 예정 · 1~6월 출생아는 7월 소급 정산', en: 'Budget passed (2 Dec 2026) · July 2027 rollout · Jan–Jun births settled retroactively in July' },
-      title: { ko: '아이맞이지원금 (개편 예정)', en: 'Birth Welcome Grant (planned)' },
-      amount: { ko: '첫째 1,000만 · 둘째 1,200만 · 셋째 이상 1,500만 원 (우대지역 +500만 원), 분기 4회 지급', en: 'First child ₩10M · second ₩12M · third+ ₩15M (+₩5M in priority regions), paid in 4 quarterly instalments' },
-      desc: {
-        ko: '2027년 7월부터 태어나는 아이부터 첫만남이용권·부모급여를 대신해 출생 후 1년 동안 지급하는 예정 급여예요. 2027년 1~6월 출생아는 7월부터 기존 급여와 차액을 정산해 받을 예정이에요. 사용처·기한 제한이 없는 현금으로 지급될 예정이에요.',
-        en: 'Planned benefit paid over the first year of life for babies born from July 2027, replacing the First Encounter Voucher and Parental Benefit. Babies born Jan–Jun 2027 are to receive the difference in a July settlement. Expected to be paid in cash with no restriction on use.'
-      },
-      source: { ko: '보건복지부 · 인구전략위원회(개편안)', en: 'Ministry of Health and Welfare · Population Strategy Committee (plan)' },
-      url: 'https://www.korea.kr'
+    "source": {
+      "ko": "보건복지부 고시 제2026-157호 · 중앙생활보장위원회",
+      "en": "MOHW Notice No. 2026-157 · Central Livelihood Security Committee"
     },
-    {
-      id: 'kr-child-future-fund', ages: ['baby'], status: 'pending',
-      statusNote: { ko: '하반기 시행 예정 · 2026년 9월 이후 출생아 대상', en: 'Planned for H2 2027 · for babies born from September 2026' },
-      title: { ko: '우리아이자립펀드 (예정)', en: 'Child Independence Fund (planned)' },
-      amount: { ko: '정부지원 + 비과세 (중위소득 150% 이하 가구)', en: 'Government contribution + tax-free (households ≤ 150% of median income)' },
-      desc: {
-        ko: '아이가 어른이 될 때까지 정부지원과 부모 납입을 함께 적립해 목돈으로 돌려주는 자산형성 상품이에요. 2026년 9월 이후 출생아 중 기준 중위소득 150% 이하 가구를 대상으로, 2027년 하반기 시행이 예정돼 있어요. 세부 조건은 아직 확정 전이에요.',
-        en: 'An asset-building account that combines government contributions and parent deposits and pays out a lump sum when the child becomes an adult. Planned for H2 2027 for babies born from September 2026 in households at or below 150% of median income. Detailed rules are not final yet.'
-      },
-      source: { ko: '보건복지부 · 인구전략위원회(예정안)', en: 'Ministry of Health and Welfare · Population Strategy Committee (plan)' },
-      url: 'https://www.korea.kr'
-    }
-  ];
+    "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000283464&chrClsCd=010202&urlMode=admRulRvsInfoR"
+  },
+  {
+    "id": "kr-livelihood-benefit",
+    "ages": [
+      "pregnancy",
+      "baby",
+      "toddler",
+      "kids"
+    ],
+    "status": "confirmed_jan1",
+    "statusNote": {
+      "ko": "2027.01 시행 · 선정기준 비율은 2026년과 동일(생계 32%·의료 40%·주거 48%·교육 50%)",
+      "en": "Effective Jan 2027 · same ratios as 2026 (livelihood 32% · medical 40% · housing 48% · education 50%)"
+    },
+    "title": {
+      "ko": "생계급여 최대 급여액 인상",
+      "en": "Livelihood Benefit Ceiling Up"
+    },
+    "amount": {
+      "ko": "1인 875,533원/월 · 4인 2,217,563원/월 (소득이 없을 때의 최대 상한)",
+      "en": "₩875,533/mo (1 person) · ₩2,217,563/mo (family of 4) — maximum when income is zero"
+    },
+    "desc": {
+      "ko": "생계급여 최대 급여액은 소득이 없을 때 받을 수 있는 상한이에요. 실제 지급액 = 최대 급여액 − 소득인정액이라 가구마다 다릅니다. 의료·주거·교육급여는 선정기준 비율만 같고 급여 방식은 달라요. 2027년 1월부터 부모와 따로 사는 수급가구 20대 청년은 본인 몫 생계급여를 분리 지급받아요.",
+      "en": "The figure shown is the maximum livelihood benefit for zero income, not a guaranteed amount. Actual payment = ceiling minus assessed income, so it differs by household. Medical, housing and education benefits share the same thresholds but have different rules. From January 2027, young adults in their 20s in separate households receive their own share of the livelihood benefit separately."
+    },
+    "source": {
+      "ko": "보건복지부 고시 제2026-157호",
+      "en": "MOHW Notice No. 2026-157"
+    },
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148968956"
+  },
+  {
+    "id": "kr-auto-payment",
+    "ages": [
+      "pregnancy",
+      "baby"
+    ],
+    "status": "confirmed_jan21",
+    "statusNote": {
+      "ko": "2027.01.21 시행 · 복지급여 신청주의 개선 6법",
+      "en": "Effective Jan 21, 2027 · 6 laws improving application-based welfare"
+    },
+    "title": {
+      "ko": "아동수당·부모급여·첫만남이용권 신청 없이 지급",
+      "en": "Automatic Payment — No Application"
+    },
+    "amount": {
+      "ko": "2027-01-21 이후 출생아부터 별도 신청 없이 출생한 달부터 지급 · 첫만남이용권 의무 지급",
+      "en": "For births on or after Jan 21, 2027: paid from the month of birth with no application · First Encounter Voucher becomes mandatory"
+    },
+    "desc": {
+      "ko": "지자체가 출생신고 자료로 안내한 뒤 계좌 확인을 거쳐 지급해요. 2027-01-01~01-20 출생아는 종전 규정대로 출생일 포함 60일 안에 직접 신청해야 출생한 달부터 받습니다. 자동 지급도 계좌 확인 동의가 필요하며, 지급 전 '아동수당 신청' 링크를 보내는 문자는 피싱일 수 있으니 보건복지상담센터 129로 확인하세요.",
+      "en": "The local government contacts you using the birth registration and pays after you confirm the bank account. Babies born Jan 1–20, 2027 still follow the old rule: apply within 60 days of birth to receive payment from the birth month. Even automatic payment needs bank-account confirmation. Be wary of texts asking you to 'apply' via a link — call 129 (MOHW call center) to verify."
+    },
+    "source": {
+      "ko": "아동수당법(법률 제22101호) · 보건복지부",
+      "en": "Child Allowance Act (Act No. 22101) · Ministry of Health and Welfare"
+    },
+    "url": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20270121&lsiSeq=291247"
+  },
+  {
+    "id": "kr-parental-benefit",
+    "ages": [
+      "baby"
+    ],
+    "status": "ongoing_existing",
+    "statusNote": {
+      "ko": "기존 유지 · 2026.12.31 이전 출생아 적용 (2027년 출생아는 개편안 대상)",
+      "en": "Ongoing — Existing · applies to children born on or before Dec 31, 2026 (2027 births fall under the reform plan)"
+    },
+    "title": {
+      "ko": "부모급여 (0~23개월)",
+      "en": "Parental Benefit (0–23 mo)"
+    },
+    "amount": {
+      "ko": "0세(0~11개월) 월 100만 원 · 1세(12~23개월) 월 50만 원",
+      "en": "Age 0 (0–11 mo): ₩1,000,000/mo · Age 1 (12–23 mo): ₩500,000/mo"
+    },
+    "desc": {
+      "ko": "만 2세 미만 아동에게 지급해요. 2026년 12월 31일 이전 출생아는 2027년에도 현행 부모급여가 그대로 유지돼요. 어린이집을 이용하면 보육료를 뺀 차액을 현금으로 받아요(0세 100만−보육료 58.4만=41.6만 원, 1세는 차액 없음). 출생일 포함 60일 이내에 신청하면 출생 월부터 소급 지원돼요. 2027년에 태어난 아기는 개편안(아동기본수당·아이맞이지원금, 국회 계류) 대상이며, 2027년 1~6월 출생아는 상반기 현행 급여를 먼저 받고 7월 이후 차액 정산 예정이에요.",
+      "en": "Paid for children under age 2. Children born on or before Dec 31, 2026 keep the current Parental Benefit through 2027. If the child attends daycare, the childcare fee is deducted and the balance is paid in cash (age 0: ₩1,000,000 − ₩584,000 = ₩416,000; no balance for age 1). Apply within 60 days of birth for retroactive payment. Babies born in 2027 fall under the reform plan (Child Basic Allowance · Birth Welcome Grant, pending legislation); babies born Jan–Jun 2027 receive current benefits first, with the difference settled after July."
+    },
+    "source": {
+      "ko": "보건복지부 · 복지로",
+      "en": "Ministry of Health and Welfare · Bokjiro"
+    },
+    "url": "https://www.bokjiro.go.kr"
+  },
+  {
+    "id": "kr-first-meeting-voucher",
+    "ages": [
+      "pregnancy",
+      "baby"
+    ],
+    "status": "ongoing_existing",
+    "statusNote": {
+      "ko": "기존 유지 · 2026.12.31 이전 출생아 (2027-01-21부터 미신청 아동 자동 지급)",
+      "en": "Ongoing — Existing · children born on or before Dec 31, 2026 (auto-paid for unapplied children under 2 from Jan 21, 2027)"
+    },
+    "title": {
+      "ko": "첫만남이용권",
+      "en": "First Encounter Voucher"
+    },
+    "amount": {
+      "ko": "첫째 200만 원 · 둘째 이상 300만 원 (국민행복카드 포인트)",
+      "en": "First child ₩2,000,000 · second or later ₩3,000,000 (National Happiness Card points)"
+    },
+    "desc": {
+      "ko": "2024년 1월 1일 이후 출생아(2026년 12월 31일 이전 출생아)가 대상이에요. 출생일부터 2년 안에 사용해야 하고 유흥·사행·위생(미용실 제외)·레저·면세점 등은 쓸 수 없어요. 2027-01-21 시행 후에는 생후 2년 미만이고 아직 신청하지 않은 아동도 신청 없이 지급 대상이 되며, 사용기한이 지나면 잔액은 소멸해요. 2027년 출생아는 아이맞이지원금(개편 예정) 대상이에요.",
+      "en": "For children born on or after Jan 1, 2024 (and on or before Dec 31, 2026). Spend within 2 years of birth; entertainment, gambling, certain hygiene, leisure and duty-free businesses are excluded. From Jan 21, 2027, children under 2 who have not yet applied are paid without a separate application. Unused balance expires 2 years after birth. Babies born in 2027 fall under the planned Birth Welcome Grant."
+    },
+    "source": {
+      "ko": "보건복지부 · 정부24",
+      "en": "Ministry of Health and Welfare · Gov24"
+    },
+    "url": "https://www.gov.kr/portal/service/serviceInfo/135200005015"
+  },
+  {
+    "id": "kr-idolbom",
+    "ages": [
+      "baby",
+      "toddler",
+      "kids"
+    ],
+    "status": "confirmed_jan1",
+    "statusNote": {
+      "ko": "2027.01 시행 · 시간제 기본형 13,430원 · 6~12세 지원율 5~10%p 상향 · 소득·재산 조사 전환",
+      "en": "Effective Jan 2027 · ₩13,430/hr · support rate for ages 6–12 up 5–10%p · income/asset assessment"
+    },
+    "title": {
+      "ko": "아이돌봄서비스",
+      "en": "Childcare Helper Service (Idolbom)"
+    },
+    "amount": {
+      "ko": "시간제 기본형 시간당 1만 3,430원 · 정부지원 15~85% (기준 중위소득 250% 이하)",
+      "en": "₩13,430/hour (hourly basic) · 15–85% government support (income ≤ 250% of median)"
+    },
+    "desc": {
+      "ko": "맞벌이·한부모 등 양육 공백이 있는 가정에 아이돌보미가 집으로 찾아와 돌봐요. 2027년 1월부터 6~12세 아동의 정부지원 비율이 5~10%p 올라 미취학 아동과 같은 수준(15~85%)이 되고, 소득 판정도 건강보험료 대신 소득·재산 38개 항목 조사로 바뀌어요. 시간제는 생후 3개월~만 12세, 연 960시간까지예요.",
+      "en": "A trained childcarer comes to the home for families with a care gap (dual-income, single parent, etc.). From January 2027 the support rate for children aged 6–12 rises by 5–10 percentage points to match younger children (15–85%), and income is assessed from 38 income and asset items instead of health insurance premiums. Hourly care covers 3 months–12 years, up to 960 hours a year."
+    },
+    "source": {
+      "ko": "성평등가족부 · 아이돌봄",
+      "en": "Ministry of Gender Equality and Family · Idolbom"
+    },
+    "url": "https://www.idolbom.go.kr"
+  },
+  {
+    "id": "kr-daycare-fee",
+    "ages": [
+      "baby",
+      "toddler",
+      "kids"
+    ],
+    "status": "confirmed_jan1",
+    "statusNote": {
+      "ko": "2027.01/2027학년도 시행 · 0~2세 보육료 6% 인상 · 무상교육·보육 3세반 확대 · 3~5세 급·간식비 신설",
+      "en": "Effective 2027 · ages 0–2 daycare fees +6% · free care extends to age-3 classes · meal support for ages 3–5"
+    },
+    "title": {
+      "ko": "보육료 · 유아학비",
+      "en": "Childcare & Kindergarten Fee Support"
+    },
+    "amount": {
+      "ko": "0~2세 보육료 지원단가 6% 인상 · 3~5세 어린이집 월 최대 35만 원(28만+7만) · 3~5세 급·간식비 국비 지원",
+      "en": "Ages 0–2 daycare fee rates +6% · ages 3–5 daycare up to ₩350,000/mo (₩280,000 + ₩70,000) · meal/snack ingredient support for ages 3–5"
+    },
+    "desc": {
+      "ko": "2027년부터 유아 무상교육·보육이 3세반까지 넓어지고, 어린이집 3~5세 지원액은 월 7만 원이 더해져 월 35만 원 단가가 돼요. 0~2세 영유아보육료 지원단가는 6% 인상되고, 3~5세 어린이집 급·간식 재료비(하루 3,600원의 70%)가 새로 국비 지원돼요. 국민행복카드로 결제하고, 주소지 행정복지센터나 복지로에서 신청해요.",
+      "en": "From 2027, free early-childhood education and care extends to age-3 classes, and daycare support for ages 3–5 adds ₩70,000 to reach ₩350,000 a month. Daycare fee rates for ages 0–2 rise 6%, and meal/snack ingredient support for ages 3–5 (70% of ₩3,600 a day) is newly funded. Pay with the National Happiness Card; apply at the local administrative welfare center or Bokjiro."
+    },
+    "source": {
+      "ko": "교육부 · 아이사랑",
+      "en": "Ministry of Education · Childcare Korea"
+    },
+    "url": "https://www.childcare.go.kr"
+  },
+  {
+    "id": "kr-parental-leave",
+    "ages": [
+      "pregnancy",
+      "baby",
+      "toddler",
+      "kids"
+    ],
+    "status": "ongoing_existing",
+    "statusNote": {
+      "ko": "기존 유지 · 2027.01 기준 변동 없음",
+      "en": "Ongoing — Existing · no change as of Jan 2027"
+    },
+    "title": {
+      "ko": "육아휴직급여",
+      "en": "Parental Leave Benefit (Yukahyu-jik)"
+    },
+    "amount": {
+      "ko": "1~3개월 최대 월 250만 원 · 4~6개월 200만 원 · 7개월 이상 160만 원",
+      "en": "Months 1–3 up to ₩2,500,000 · months 4–6 ₩2,000,000 · month 7+ ₩1,600,000 a month"
+    },
+    "desc": {
+      "ko": "고용보험 가입 근로자가 만 8세 이하 또는 초등 2학년 이하 자녀를 위해 육아휴직을 쓰면 지급돼요. 6+6 부모육아휴직제는 부모가 함께 쓰면 첫 6개월 상한이 250만~450만 원으로 올라가요. 자녀당 최대 1년 6개월(부모 각 3개월 이상 사용 등)까지 쓸 수 있어요. 2027년 1월 기준 지급 기준은 변동이 없어요.",
+      "en": "For insured workers on parental leave for a child aged 8 or under (or in grade 2 or below). Under the 6+6 parental leave scheme, the first 6 months cap rises to ₩2.5M–₩4.5M a month when both parents take leave. Up to 1.5 years per child in certain cases. Benefit rates are unchanged as of January 2027."
+    },
+    "source": {
+      "ko": "고용노동부 · 고용24",
+      "en": "Ministry of Employment and Labor · Work24"
+    },
+    "url": "https://www.work24.go.kr"
+  },
+  {
+    "id": "kr-maternity-leave",
+    "ages": [
+      "pregnancy"
+    ],
+    "status": "ongoing_existing",
+    "statusNote": {
+      "ko": "기존 유지 · 2027.06부터 근로·자녀장려금 가구 무급기간 통상임금 100% 지원 예정",
+      "en": "Ongoing — Existing · from Jun 2027 a full wage top-up is planned for work/child tax credit families"
+    },
+    "title": {
+      "ko": "출산전후휴가급여",
+      "en": "Maternity Leave Benefit"
+    },
+    "amount": {
+      "ko": "90일 휴가 · 급여 월 최대 220만 원",
+      "en": "90 days leave · benefit up to ₩2,200,000/month"
+    },
+    "desc": {
+      "ko": "고용보험에 가입한 여성 근로자가 출산 전후 90일(미숙아 100일 · 다태아 120일) 휴가를 쓰면 급여를 지원해요. 우선지원대상기업은 휴가 기간 전체, 대규모기업은 마지막 30일(미숙아 40일 · 다태아 45일)을 고용보험이 지급해요. 2027년 6월부터는 근로·자녀장려금을 받는 가구라면 무급기간 상한 없이 통상임금 100%까지 보장될 예정이에요.",
+      "en": "For insured female workers taking 90 days of maternity leave (100 days for premature birth · 120 days for twins). For smaller employers the benefit covers the full leave; for large employers it covers the last 30 days (40 premature · 45 twins). From June 2027, families receiving the work or child tax credit are expected to get 100% of ordinary wages with no cap on the unpaid period."
+    },
+    "source": {
+      "ko": "고용노동부 · 고용24",
+      "en": "Ministry of Employment and Labor · Work24"
+    },
+    "url": "https://www.work24.go.kr"
+  },
+  {
+    "id": "kr-home-care-allowance",
+    "ages": [
+      "toddler",
+      "kids"
+    ],
+    "status": "ongoing_existing",
+    "statusNote": {
+      "ko": "기존 유지 · 2027.01 기준 변동 없음 (2027 보육사업 안내 전)",
+      "en": "Ongoing — Existing · no change as of Jan 2027 (2027 childcare guidance pending)"
+    },
+    "title": {
+      "ko": "가정양육수당",
+      "en": "Home Care Allowance"
+    },
+    "amount": {
+      "ko": "월 10만 원 (24~86개월 미만)",
+      "en": "₩100,000/mo (24 to under 86 months)"
+    },
+    "desc": {
+      "ko": "어린이집·유치원·종일제 아이돌봄을 이용하지 않고 가정에서 양육하는 24개월 이상 86개월 미만 아동에게 지급해요. 농어촌·장애아동은 별도 단가가 있어요. 2027년 1월 기준 지급 금액은 변동이 없어요.",
+      "en": "For children aged 24 to under 86 months raised at home without daycare, kindergarten or full-day childminding. Different rates apply in rural areas and for children with disabilities. The amount is unchanged as of January 2027."
+    },
+    "source": {
+      "ko": "보건복지부 · 복지로",
+      "en": "Ministry of Health and Welfare · Bokjiro"
+    },
+    "url": "https://www.bokjiro.go.kr"
+  },
+  {
+    "id": "kr-child-basic-allowance",
+    "ages": [
+      "baby",
+      "toddler",
+      "kids"
+    ],
+    "status": "pending_legislation",
+    "statusNote": {
+      "ko": "국회 계류 · 7월 시행 목표 · 아직 법이 아님(예산만 확정, 정부안 기준)",
+      "en": "Pending Legislation · target Jul 2027 · not law yet (budget passed; government plan figures)"
+    },
+    "title": {
+      "ko": "아동기본수당 (개편 예정)",
+      "en": "Child Basic Allowance (reform · pending)"
+    },
+    "amount": {
+      "ko": "정부안: 기본지역 월 20만 원 · 우대지역 월 30만 원 (0~1세 가정보육 가산금 월 30만 원 추가)",
+      "en": "Government plan: ₩200,000/mo (standard) · ₩300,000/mo (priority regions) + ₩300,000 home-care add-on for ages 0–1"
+    },
+    "desc": {
+      "ko": "아직 법이 아닙니다. 2027년 예산만 확정됐고 근거 법률(아동수당법 개정안)이 국회 본회의를 통과해야 2027년 7월부터 지급돼요(2027-01-01 이후 출생아 대상, 2026.12.31 이전 출생아는 종전 제도 유지). 13세 미만 아동에게 지급하고 절반은 현금·절반은 지역사랑상품권 등으로 줄 예정이며, 금액·우대지역은 시행령으로 달라질 수 있어요. 확정된 지급액으로 안내하지 마세요.",
+      "en": "Not law yet. Only the 2027 budget is set; payments begin only after the bill (Child Allowance Act amendment) passes the National Assembly — target Jul 1, 2027, for babies born on or after Jan 1, 2027 (children born on or before Dec 31, 2026 stay under the current system). Paid for children under 13, half in cash and half in local vouchers. Amounts and priority-region lists are set by decree and may change — do not treat these figures as confirmed entitlements."
+    },
+    "source": {
+      "ko": "보건복지부 · 인구전략위원회(개편안) · 국회 의안 2224172",
+      "en": "Ministry of Health and Welfare · Population Strategy Committee · National Assembly Bill 2224172"
+    },
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977274"
+  },
+  {
+    "id": "kr-birth-welcome-grant",
+    "ages": [
+      "pregnancy",
+      "baby"
+    ],
+    "status": "pending_legislation",
+    "statusNote": {
+      "ko": "국회 계류 · 7월 시행 목표 · 아직 법이 아님(예산만 확정, 정부안 기준)",
+      "en": "Pending Legislation · target Jul 2027 · not law yet (budget passed; government plan figures)"
+    },
+    "title": {
+      "ko": "아이맞이지원금 (개편 예정)",
+      "en": "Birth Welcome Grant (reform · pending)"
+    },
+    "amount": {
+      "ko": "정부안: 첫째 1,000만 · 둘째 1,200만 · 셋째 이상 1,500만 원 (우대지역 +500만 원), 분기 4회 현금",
+      "en": "Government plan: first child ₩10M · second ₩12M · third+ ₩15M (+₩5M in priority regions), paid in 4 quarterly cash instalments"
+    },
+    "desc": {
+      "ko": "아직 지급 근거 법률이 국회 본회의에 계류 중이에요. 2027년 7월부터 태어나는 아이부터 첫만남이용권·부모급여를 대신해 출생 후 1년 동안 지급할 예정이며, 2027년 1~6월 출생아는 상반기 기존 급여를 먼저 받고 7월 이후 차액을 정산할 예정이에요(예산 확정). 금액은 법·시행령에 따라 달라질 수 있어요.",
+      "en": "The bill is still pending in the National Assembly. Planned from July 2027 for babies born from then, paid over the first year of life instead of the First Encounter Voucher and Parental Benefit; babies born Jan–Jun 2027 would receive current benefits first and the difference in a July settlement (budget passed). Amounts may change by law or decree."
+    },
+    "source": {
+      "ko": "보건복지부 · 인구전략위원회(개편안) · 국회 의안 2224172",
+      "en": "Ministry of Health and Welfare · Population Strategy Committee · National Assembly Bill 2224172"
+    },
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977274"
+  },
+  {
+    "id": "kr-child-future-fund",
+    "ages": [
+      "baby"
+    ],
+    "status": "scheduled_2h_2027",
+    "statusNote": {
+      "ko": "2027 하반기 출시 예정 · 아직 출시 전 상품 (금융위 2026-12-09 발표)",
+      "en": "Scheduled 2H 2027 · not yet available (FSC announcement, Dec 9, 2026)"
+    },
+    "title": {
+      "ko": "우리아이자립펀드 (2027 하반기 예정)",
+      "en": "Child Independence Fund (2H 2027 planned)"
+    },
+    "amount": {
+      "ko": "정부지원 연 최대 120만 원 + 이자·배당 비과세 (중위소득 150% 이하 · 2026.9월 이후 출생 지원대상)",
+      "en": "Up to ₩1,200,000/yr government contribution + tax-free interest & dividends (≤150% of median income · born from Sep 2026)"
+    },
+    "desc": {
+      "ko": "아직 출시 전 상품입니다. 가입처·신청 개시일·펀드 구조는 확정되지 않았어요. 중위소득 50% 이하는 연 120만 원 정액, 50~100%는 1:2 매칭, 100~150%는 1:1 매칭으로 정부가 지원하고, 모든 가입자에게 이자·배당소득 비과세가 적용될 예정이에요(만 19세 이전 중도해지 시 추징). 가입 대상(만 18세 미만)과 정부지원 대상(2026.9월 이후 출생·중위 150% 이하)은 서로 다른 요건이에요.",
+      "en": "Not yet available. Distributors, application dates and fund structure are not confirmed. Government contribution: ₩1.2M/yr flat at ≤50% of median income, 1:2 matching at 50–100%, 1:1 at 100–150%; interest and dividends are tax-free for all subscribers (clawed back if canceled before age 19). Eligibility to open an account (under 18) differs from eligibility for the government contribution (born from Sep 2026, ≤150% of median income)."
+    },
+    "source": {
+      "ko": "금융위원회 · 관계부처 합동 지원방안(2026-10-01)",
+      "en": "Financial Services Commission · joint support plan (Oct 1, 2026)"
+    },
+    "url": "https://www.fsc.go.kr/no040101?cnId=3591&curPage=1"
+  }
+];
 
   /* ---------- Korea — regional extra benefits ---------- */
   var KR_REGIONS = {

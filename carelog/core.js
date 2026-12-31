@@ -169,7 +169,8 @@
     var p = APP.prices[I18N.lang] || APP.prices.en;
     var raw = p.amount * (1 - window.INTRO_OFFER.discount);
     var val;
-    if (p.currency === 'KRW' || p.currency === 'VND') val = Math.round(raw / 100) * 100;
+    if (p.currency === 'KRW') val = Math.round(raw);
+    else if (p.currency === 'VND') val = Math.round(raw / 100) * 100;
     else if (p.currency === 'JPY') val = Math.round(raw / 10) * 10;
     else if (p.currency === 'CNY' || p.currency === 'TWD') val = Math.round(raw);
     else val = Math.round(raw * 100) / 100;

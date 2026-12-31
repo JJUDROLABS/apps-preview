@@ -380,3 +380,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .b-status.pending{background:#FFF1D6;color:#9A5B00;border:1px solid rgba(154,91,0,.22)}
 .bc-status-note{font-size:11px;font-weight:700;color:var(--ink-2);margin-top:3px;line-height:1.45}
 .badge.kr{background:#EEF2FF;color:#3B4BB0}
+.b-status.st-ongoing{background:#EEF1F4;color:#4A5B66;border:1px solid rgba(74,91,102,.2)}
+.b-status.st-scheduled{background:#E8F1FF;color:#1F5FBF;border:1px solid rgba(31,95,191,.22)}
+.bc-status-note{white-space:pre-line}

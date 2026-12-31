@@ -660,7 +660,7 @@
     return '<article class="benefit-card' + (fav ? ' is-fav' : '') + '" data-benefit="' + esc(it.id) + '">' +
       '<div class="bc-top">' +
         '<div class="bc-badges">' + benefitAgeBadges(it) +
-          (it.status ? '<span class="b-status ' + esc(it.status) + '">' + esc(t('benefits.status.' + it.status)) + '</span>' : '') +
+          (it.status ? '<span class="b-status st-' + (it.status.indexOf('confirmed') === 0 ? 'confirmed' : it.status === 'pending_legislation' || it.status === 'pending' ? 'pending' : it.status === 'scheduled_2h_2027' ? 'scheduled' : 'ongoing') + '">' + esc(t('benefits.status.' + it.status)) + '</span>' : '') +
           (it.area ? '<span class="b-area">' + esc(bTxt(it.area)) + '</span>' : '') +
           (it.check ? '<span class="b-check">' + esc(t('benefits.checkBadge')) + '</span>' : '') +
         '</div>' +
@@ -728,10 +728,12 @@
         if (regItems.length) groups.push({ title: t('benefits.regional') + ' · ' + bTxt(bRegion(bState.region).name), items: regItems });
       }
       var krCentral = BENEFITS.data.KR.central.filter(benefitPass);
-      var krConfirmed = krCentral.filter(function (it) { return it.status !== 'pending'; });
-      var krPending = krCentral.filter(function (it) { return it.status === 'pending'; });
-      if (krConfirmed.length) groups.push({ title: t('benefits.central') + ' · ' + t('benefits.status.confirmed'), items: krConfirmed });
-      if (krPending.length) groups.push({ title: t('benefits.pendingTitle'), items: krPending });
+      var krConfirmed = krCentral.filter(function (it) { return it.status === 'confirmed_jan1' || it.status === 'confirmed_jan21' || it.status === 'confirmed'; });
+      var krOngoing = krCentral.filter(function (it) { return it.status === 'ongoing_existing'; });
+      var krPending = krCentral.filter(function (it) { return it.status === 'pending_legislation' || it.status === 'scheduled_2h_2027' || it.status === 'pending'; });
+      if (krConfirmed.length) groups.push({ title: t('benefits.group.confirmed'), items: krConfirmed });
+      if (krOngoing.length) groups.push({ title: t('benefits.group.ongoing'), items: krOngoing });
+      if (krPending.length) groups.push({ title: t('benefits.group.pending'), items: krPending });
     } else {
       groups.push({ title: t('benefits.central'), items: (BENEFITS.data[bState.country].items || []).filter(benefitPass) });
     }
