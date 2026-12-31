@@ -41,7 +41,7 @@ button{font-family:inherit}
 .brand-logo{width:40px;height:40px;border-radius:13px;box-shadow:0 4px 12px rgba(47,150,130,.25)}
 .brand-name{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .brand-tag{font-size:11.5px;color:var(--muted);font-weight:700}
-.lang-btn{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 13px;border-radius:99px;background:#fff;border:1.5px solid var(--line);box-shadow:0 4px 12px rgba(47,150,130,.08);font-weight:800;font-size:13px;color:var(--ink-2);cursor:pointer}
+.lang-btn{display:inline-flex;align-items:center;gap:5px;min-height:48px;padding:0 13px;border-radius:99px;background:#fff;border:1.5px solid var(--line);box-shadow:0 4px 12px rgba(47,150,130,.08);font-weight:800;font-size:13px;color:var(--ink-2);cursor:pointer}
 
 /* views */
 .view{animation:fade .28s ease}
@@ -50,7 +50,7 @@ button{font-family:inherit}
 .sec-title{font-size:16px;font-weight:800;margin:20px 2px 10px;color:var(--ink)}
 .sec-head{display:flex;justify-content:space-between;align-items:center}
 .sec-head .sec-title{margin-bottom:10px}
-.link-btn{background:none;border:none;color:var(--mint-d);font-weight:800;font-size:13px;min-height:44px;padding:0 4px;cursor:pointer}
+.link-btn{background:none;border:none;color:var(--mint-d);font-weight:800;font-size:13px;min-height:48px;padding:0 4px;cursor:pointer}
 
 /* bottom nav */
 .bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(448px, calc(100% - 24px));height:var(--nav-h);display:grid;grid-template-columns:repeat(6,1fr);
@@ -70,7 +70,7 @@ button{font-family:inherit}
 .profile-strip::-webkit-scrollbar{display:none}
 .profile-strip.small{padding-bottom:4px}
 .profile-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 15px 0 6px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-weight:800;color:var(--ink-2);font-size:14px;cursor:pointer}
-.profile-strip.small .profile-chip{min-height:44px;padding-right:12px;font-size:13px}
+.profile-strip.small .profile-chip{min-height:48px;padding-right:12px;font-size:13px}
 .profile-chip.active{border-color:var(--mint);background:linear-gradient(180deg,#fff,var(--mint-l));color:var(--mint-d);box-shadow:0 4px 14px rgba(47,191,159,.2)}
 .profile-chip.add{border-style:dashed;border-color:rgba(47,191,159,.5);padding:0 14px 0 6px}
 .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:0 0 auto;line-height:1}
@@ -116,9 +116,9 @@ button{font-family:inherit}
 .rec-memo{font-size:13px;color:var(--ink-2);margin-top:2px;overflow-wrap:anywhere}
 .rec-photo{width:100%;max-height:170px;object-fit:cover;border-radius:14px;margin-top:8px;display:block}
 .rec-actions{display:flex;flex-direction:column;gap:0;flex:0 0 auto}
-.icon-btn{width:44px;height:44px;border:none;background:transparent;border-radius:14px;font-size:17px;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.icon-btn{width:48px;height:48px;border:none;background:transparent;border-radius:14px;font-size:17px;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
 .icon-btn:hover{background:var(--mint-l)}
-.icon-btn.sm{width:44px;height:44px;font-size:15px}
+.icon-btn.sm{width:48px;height:48px;font-size:15px}
 .icon-btn.danger{color:#D2695A}
 
 .badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px;letter-spacing:.02em;white-space:nowrap}
@@ -135,7 +135,7 @@ button{font-family:inherit}
 .type-chip{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;color:var(--ink-2);cursor:pointer;padding:0 4px}
 .type-chip.active{background:var(--tbg);color:var(--tc);border-color:var(--tc);box-shadow:0 4px 12px rgba(31,53,60,.08)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 15px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13.5px;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.chip{min-height:48px;padding:0 15px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13.5px;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .chip.active{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 4px 12px rgba(47,191,159,.3)}
 .chip.sev.active,.chip.temp-chip.active{background:var(--peach);border-color:var(--peach);box-shadow:0 4px 12px rgba(255,142,114,.3)}
 .chip.filter{flex:0 0 auto}
@@ -161,7 +161,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .btn.primary.big{width:100%;margin-top:18px;min-height:56px;font-size:16px}
 .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink-2)}
 .btn.danger{background:linear-gradient(135deg,#FF8E72,#E2694D);color:#fff;box-shadow:0 8px 20px rgba(255,142,114,.3)}
-.btn.sm{min-height:44px;font-size:13.5px;border-radius:14px}
+.btn.sm{min-height:48px;font-size:13.5px;border-radius:14px}
 .btn.wide{width:100%}
 .danger-text{color:#D2695A}
 .btn[disabled]{opacity:.6;pointer-events:none}
@@ -226,7 +226,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .pro-card.is-pro .pro-desc{color:rgba(255,255,255,.9)}
 .pro-card .btn{width:100%}
 .pro-actions{display:flex;gap:8px}
-.switch{width:58px;height:44px;border-radius:99px;border:none;background:transparent;position:relative;cursor:pointer;flex:0 0 auto;padding:0}
+.switch{width:58px;height:48px;border-radius:99px;border:none;background:transparent;position:relative;cursor:pointer;flex:0 0 auto;padding:0}
 .switch::before{content:"";position:absolute;left:3px;top:6px;width:52px;height:32px;border-radius:99px;background:#DCE7EA;transition:background .2s}
 .switch span{position:absolute;top:9px;left:6px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .2s}
 .switch.on::before{background:var(--mint)}
@@ -308,7 +308,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .lock-panel .lock-main{flex:1;min-width:0}
 .lock-panel .lock-t{font-size:13.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .lock-panel .lock-s{font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px;line-height:1.4}
-.lock-panel .btn{flex:0 0 auto;min-height:44px;padding:0 12px;font-size:12.5px}
+.lock-panel .btn{flex:0 0 auto;min-height:48px;padding:0 12px;font-size:12.5px}
 .lock-wrap{position:relative;border-radius:26px;overflow:hidden;margin-top:4px}
 .lock-blur{filter:blur(7px) saturate(.85);opacity:.62;pointer-events:none;user-select:none;max-height:520px;overflow:hidden}
 .lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:22px 18px;background:linear-gradient(180deg,rgba(255,251,248,.55),rgba(255,251,248,.9))}
@@ -327,13 +327,13 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .cmp-headrow .cmp-free,.cmp-headrow .cmp-pro{font-size:11px;background:var(--mint-l);border-radius:8px;padding:3px 4px}
 .cmp-headrow .cmp-free{background:#F1F5F6;color:var(--muted)}
 .seg-toggle{display:inline-flex;flex:0 0 auto;background:#EDF3F2;border-radius:12px;padding:3px;gap:2px}
-.seg-btn{min-height:44px;min-width:52px;border:none;background:transparent;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;padding:0 10px}
+.seg-btn{min-height:48px;min-width:52px;border:none;background:transparent;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted);cursor:pointer;padding:0 10px}
 .seg-btn.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.1)}
 .seg-btn.pro.on{background:linear-gradient(135deg,#3FD0B0,#1FA98C);color:#fff}
 
 /* ---------- Benefits (육아복지 혜택) ---------- */
 .benefit-banner{position:relative;background:linear-gradient(135deg,#FFFFFF 0%,#EAF9F4 100%);border:1.5px solid rgba(47,191,159,.28);border-radius:22px;padding:14px 12px 10px;margin:0 0 12px;box-shadow:0 6px 18px rgba(47,150,130,.08)}
-.banner-close{position:absolute;top:4px;right:4px;width:44px;height:44px;border:none;background:transparent;border-radius:14px;color:var(--muted);font-size:16px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0}
+.banner-close{position:absolute;top:4px;right:4px;width:48px;height:48px;border:none;background:transparent;border-radius:14px;color:var(--muted);font-size:16px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0}
 .banner-close:hover{background:var(--mint-l)}
 .bb-title{font-size:14.5px;font-weight:800;color:var(--ink);padding-right:42px;line-height:1.35}
 .bb-sub{font-size:12px;color:var(--muted);font-weight:700;margin-top:2px;padding-right:42px}
@@ -357,7 +357,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .b-age{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px;background:var(--mint-l);color:var(--mint-d);white-space:nowrap}
 .b-area{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px;background:#EEEFFB;color:#4B58B8;white-space:nowrap}
 .b-check{font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px;background:var(--peach-l);color:var(--peach-d);white-space:nowrap}
-.fav-btn{flex:0 0 auto;width:44px;height:44px;border:none;border-radius:14px;background:transparent;font-size:20px;line-height:1;color:#C2D2D6;cursor:pointer;display:grid;place-items:center;padding:0}
+.fav-btn{flex:0 0 auto;width:48px;height:48px;border:none;border-radius:14px;background:transparent;font-size:20px;line-height:1;color:#C2D2D6;cursor:pointer;display:grid;place-items:center;padding:0}
 .fav-btn.on{color:#E39A1C}
 .fav-btn:hover{background:#FFF6E6}
 .bc-title{font-size:15.5px;font-weight:800;color:var(--ink);margin:0 0 4px;line-height:1.35;overflow-wrap:anywhere}
@@ -365,6 +365,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .bc-desc{font-size:12.5px;color:var(--ink-2);font-weight:700;line-height:1.55;margin:6px 0 0;overflow-wrap:anywhere}
 .bc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .bc-source{font-size:10.5px;color:var(--muted);font-weight:700;min-width:0;overflow-wrap:anywhere}
-.bc-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:6px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--mint-xl);color:var(--mint-d);font-size:12.5px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none}
+.bc-link{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:6px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--mint-xl);color:var(--mint-d);font-size:12.5px;font-weight:800;line-height:1.25;text-align:center;text-decoration:none}
 .bc-link:active{transform:scale(.98)}
 .benefit-foot{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.6;font-weight:700;margin:18px 4px 6px}
+
+/* ---- v1.2 · subscription terms, medical disclaimer, 2027 benefit status ---- */
+.pay-terms{background:var(--mint-xl);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.pt-title{font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:4px}
+.pay-terms ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.pay-terms li{font-size:11.5px;line-height:1.5;color:var(--ink-2);font-weight:600}
+.med-disclaimer{margin:14px 2px 0;padding:10px 12px;border-radius:14px;background:#FFF6EE;border:1px solid rgba(217,95,67,.18);color:var(--ink-2);font-size:11.5px;line-height:1.55;font-weight:600}
+.b-status{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.b-status.confirmed{background:var(--mint-l);color:var(--mint-d);border:1px solid rgba(23,138,114,.25)}
+.b-status.pending{background:#FFF1D6;color:#9A5B00;border:1px solid rgba(154,91,0,.22)}
+.bc-status-note{font-size:11px;font-weight:700;color:var(--ink-2);margin-top:3px;line-height:1.45}
+.badge.kr{background:#EEF2FF;color:#3B4BB0}

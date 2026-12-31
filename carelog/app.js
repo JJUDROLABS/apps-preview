@@ -206,6 +206,10 @@
       '</div></section>';
   }
 
+  function disclaimerHTML() {
+    return '<div class="med-disclaimer" role="note"><span aria-hidden="true">ⓘ</span> ' + esc(t('legal.disclaimer')) + '</div>';
+  }
+
   /* ---------------- HOME ---------------- */
   function viewHome() {
     if (!state.profiles.length) return viewNoProfiles();
@@ -257,6 +261,7 @@
       '<div class="sec-head"><h2 class="sec-title">' + esc(t('home.recent')) + '</h2>' +
         '<button type="button" class="link-btn" data-act="goTab" data-tab="timeline">' + esc(t('home.viewAll')) + ' →</button></div>' +
       (recs.length ? '<div class="rec-list">' + recent + '</div>' : '<div class="empty-card"><div class="empty-emoji">🍃</div><p>' + esc(t('home.noRecords')) + '</p></div>') +
+      disclaimerHTML() +
     '</section>';
   }
 
@@ -541,6 +546,7 @@
           '<button type="button" class="btn ghost" data-act="share">📤 ' + esc(t('report.share')) + ' 🔒</button>' +
         '</div>' +
         '<button type="button" class="btn ghost wide" style="margin-top:8px" data-act="shareText">📋 ' + esc(t('report.shareText')) + ' 🔒</button>' +
+        disclaimerHTML() +
       '</section>';
     }
 
@@ -555,6 +561,7 @@
         '<button type="button" class="btn ghost" data-act="shareText">📋 ' + esc(t('report.shareText')) + '</button>' +
       '</div>' +
       '<button type="button" class="btn ghost wide" style="margin-top:8px" data-act="share">📤 ' + esc(t('report.share')) + '</button>' +
+      disclaimerHTML() +
     '</section>';
   }
 
@@ -653,6 +660,7 @@
     return '<article class="benefit-card' + (fav ? ' is-fav' : '') + '" data-benefit="' + esc(it.id) + '">' +
       '<div class="bc-top">' +
         '<div class="bc-badges">' + benefitAgeBadges(it) +
+          (it.status ? '<span class="b-status ' + esc(it.status) + '">' + esc(t('benefits.status.' + it.status)) + '</span>' : '') +
           (it.area ? '<span class="b-area">' + esc(bTxt(it.area)) + '</span>' : '') +
           (it.check ? '<span class="b-check">' + esc(t('benefits.checkBadge')) + '</span>' : '') +
         '</div>' +
@@ -660,6 +668,7 @@
       '</div>' +
       '<h3 class="bc-title">' + esc(bTxt(it.title)) + '</h3>' +
       '<div class="bc-amount">' + esc(bTxt(it.amount)) + '</div>' +
+      (it.statusNote ? '<div class="bc-status-note">' + esc(bTxt(it.statusNote)) + '</div>' : '') +
       '<p class="bc-desc">' + esc(bTxt(it.desc)) + '</p>' +
       '<div class="bc-foot">' +
         '<span class="bc-source">' + esc(t('benefits.source')) + ': ' + esc(bTxt(it.source)) + '</span>' +
@@ -718,7 +727,11 @@
         var regItems = (BENEFITS.data.KR.regions[bState.region] || []).filter(benefitPass);
         if (regItems.length) groups.push({ title: t('benefits.regional') + ' · ' + bTxt(bRegion(bState.region).name), items: regItems });
       }
-      groups.push({ title: t('benefits.central'), items: BENEFITS.data.KR.central.filter(benefitPass) });
+      var krCentral = BENEFITS.data.KR.central.filter(benefitPass);
+      var krConfirmed = krCentral.filter(function (it) { return it.status !== 'pending'; });
+      var krPending = krCentral.filter(function (it) { return it.status === 'pending'; });
+      if (krConfirmed.length) groups.push({ title: t('benefits.central') + ' · ' + t('benefits.status.confirmed'), items: krConfirmed });
+      if (krPending.length) groups.push({ title: t('benefits.pendingTitle'), items: krPending });
     } else {
       groups.push({ title: t('benefits.central'), items: (BENEFITS.data[bState.country].items || []).filter(benefitPass) });
     }
@@ -742,7 +755,7 @@
       '<div class="benefit-notice" role="note">' +
         '<span class="bn-ico">ⓘ</span>' +
         '<div class="bn-main"><div class="bn-text">' + esc(t('benefits.disclaimer')) + '</div>' +
-          '<div class="bn-meta"><span class="badge sample">' + esc(t('benefits.basisDate')) + '</span></div>' +
+          '<div class="bn-meta"><span class="badge sample">' + esc(t('benefits.basisDate')) + '</span>' + (bState.country === 'KR' ? '<span class="badge kr">' + esc(t('benefits.krTag')) + '</span>' : '') + '</div>' +
           '<a class="bc-link bn-portal" href="' + esc(c.portal.url) + '" target="_blank" rel="noopener noreferrer">↗ ' + esc(t('benefits.portal')) + ': ' + esc(bTxt(c.portal.name)) + '</a>' +
         '</div>' +
       '</div>' +
@@ -1055,11 +1068,17 @@
         '<div class="pay-price"><s class="pay-was">' + esc(reg) + '</s>' + esc(intro) + '<span>' + esc(t('c.perMonth')) + '</span></div>' +
         '<div class="pay-intro-note">' + esc(t('pay.introNote', { intro: intro, regular: reg })) + '</div>' +
         '<p class="pay-sub">' + esc(t('pay.subtitle')) + '</p></div>' +
+      '<div class="pay-terms" role="note"><div class="pt-title">' + esc(t('pay.termsTitle')) + '</div><ul>' +
+        '<li>' + esc(t('pay.terms1', { intro: intro, regular: reg })) + '</li>' +
+        '<li>' + esc(t('pay.terms2')) + '</li>' +
+        '<li>' + esc(t('pay.terms3')) + '</li>' +
+      '</ul></div>' +
       '<ul class="pay-list">' + feats + '</ul>' +
       compareTableHTML() +
       '<button type="button" class="btn primary big" id="pwBuy">' + esc(t('pay.ctaIntro', { price: intro })) + '</button>' +
       (isProdBuild() ? '' : '<button type="button" class="btn ghost" id="pwTestToggle">🧪 ' + esc(t('test.payBtn')) + '</button>') +
       '<button type="button" class="btn ghost" id="pwRestore">' + esc(t('pay.restore')) + '</button>' +
+      '<a class="btn ghost" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">' + esc(t('pay.manageLink')) + ' →</a>' +
       note +
       '<div class="pay-fine">' + esc(t('pay.cancelAnytime')) + '<br>' + esc(t('pay.freeIncludes')) + '</div>';
     openSheet({
@@ -1103,7 +1122,12 @@
         '<div class="pay-price" style="font-size:24px">' + esc(t('meta.proName')) + '</div>' +
         '<p class="pay-sub">' + esc(t('more.proCardDesc')) + '</p></div>' +
       '<ul class="pay-list">' + ['pay.f1', 'pay.f2', 'pay.f3', 'pay.f4', 'pay.f5'].map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') + '</ul>' +
-      (test ? '<div class="note test">🧪 ' + esc(t('pay.testNote')) + '</div><button type="button" class="btn ghost danger-text" id="subCancel">' + esc(t('pay.cancelTest')) + '</button>' : '<div class="note">' + esc(t('pay.cancelAnytime')) + '</div>');
+      (test ? '<div class="note test">🧪 ' + esc(t('pay.testNote')) + '</div><button type="button" class="btn ghost danger-text" id="subCancel">' + esc(t('pay.cancelTest')) + '</button>' : '<div class="note">' + esc(t('pay.cancelAnytime')) + '</div>') +
+      '<div class="pay-terms" role="note"><ul>' +
+        '<li>' + esc(t('pay.terms1', { intro: introPriceText(), regular: priceText() })) + '</li>' +
+        '<li>' + esc(t('pay.terms2')) + '</li>' +
+      '</ul></div>' +
+      '<a class="btn ghost" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">' + esc(t('pay.manageLink')) + ' →</a>';
     openSheet({
       title: t('pay.manage'), html: html,
       onMount: function (body) {
@@ -1126,7 +1150,7 @@
   }
   function openFaq() {
     var html = '';
-    for (var i = 1; i <= 6; i++) {
+    for (var i = 1; i <= 8; i++) {
       html += '<details class="faq-item"><summary>' + esc(t('faq.q' + i)) + '</summary><p>' + esc(t('faq.a' + i)) + '</p></details>';
     }
     openSheet({ title: t('c.faq'), html: html });
@@ -1184,9 +1208,9 @@
         break;
       case 'restoreSample': doRestoreSample(); break;
       case 'clearAll': doClearAll(); break;
-      case 'toggleTest': Billing.setTestMode(!Billing.isTestMode()); render(); break;
-      case 'setPlanPro': setPro(true); toast(t('test.planOn')); break;
-      case 'setPlanFree': setPro(false); toast(t('test.planOff')); break;
+      case 'toggleTest': if (isProdBuild()) break; Billing.setTestMode(!Billing.isTestMode()); render(); break;
+      case 'setPlanPro': if (isProdBuild()) break; setPro(true); toast(t('test.planOn')); break;
+      case 'setPlanFree': if (isProdBuild()) break; setPro(false); toast(t('test.planOff')); break;
       case 'manageSub': openManageSub(); break;
       case 'removeSample': removeSample(); break;
       /* ---- benefits ---- */

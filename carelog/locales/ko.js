@@ -1,7 +1,7 @@
 /* CareLog — 한국어 (master dictionary) */
 I18N.add('ko', {
   'meta.title': 'CareLog — 육아·반려동물 건강 기록',
-  'meta.desc': '아이와 반려동물의 증상·체온·식단·투약을 기록하고, 병원 진료용 1장 요약 리포트를 만들어 주는 건강 기록 앱',
+  'meta.desc': '아이와 반려동물의 증상·체온·식단·투약을 기록하고, 병원 진료용 1장 요약 리포트를 만들어 주는 비의료 자가 기록 보조 앱',
   'meta.proName': 'CareLog Pro',
   'app.tagline': '우리 아이의 건강을 한눈에',
 
@@ -103,7 +103,7 @@ I18N.add('ko', {
 
   'more.title': '더보기', 'more.proCardDesc': '무제한 프로필 · 전체 기간 이력 · 병원 제출용 리포트·PDF · JSON 백업',
   'more.freeCardDesc': '무료 플랜 · 프로필 1개 · 최근 7일 기록', 'more.data': '데이터 관리', 'more.billing': '결제', 'more.about': '앱 정보',
-  'more.aboutText': 'CareLog v1.0.0 · 오프라인 저장 · 데이터는 이 기기에만 저장됩니다', 'more.testBadge': 'TEST',
+  'more.aboutText': 'CareLog v1.2.0 · 오프라인 저장 · 데이터는 이 기기에만 저장됩니다 · 비의료 자가 기록 보조 도구(진단·치료 대체 불가)',
 
   'sample.childName': '하준', 'sample.childNote': '아이 · 5세', 'sample.petName': '보리', 'sample.petNote': '반려동물 · 말티즈 3살',
   'sample.r_child_temp': '아침 컨디션 좋음, 체온 정상 범위',
@@ -173,7 +173,7 @@ I18N.add('ko', {
   'benefits.favOff': '찜한 혜택에서 뺐어요',
   'benefits.official': '공식 포털 바로가기',
   'benefits.disclaimer': '정책·지원 금액은 변동될 수 있으며, 실제 신청 자격·금액은 선택한 국가/지자체 공식 포털에서 확인하세요.',
-  'benefits.basisDate': '데이터 기준일: 2026-12-23',
+  'benefits.basisDate': '2027.01 기준 (확정 시행·예정 구분)',
   'benefits.empty': '조건에 맞는 혜택이 없어요. 다른 나이·지역을 골라 보세요.',
   'benefits.checkBadge': '지자체 확인 필요',
   'benefits.central': '전국 공통 혜택',
@@ -188,4 +188,18 @@ I18N.add('ko', {
   'benefits.pickToast': '{country} 혜택을 보여드려요',
   'benefits.source': '출처',
   'benefits.changed': '국가를 {country}(으)로 바꿨어요',
+  'legal.disclaimer': '비의료 자가 기록 보조 도구입니다. 진단·치료·처방을 대신할 수 없으며, 응급 상황에는 즉시 의료기관에 연락하세요.',
+  'pay.termsTitle': '구독 안내',
+  'pay.terms1': '첫 2개월 {intro}/월 할인 후 3개월째부터 정가 {regular}/월로 자동 전환 · 결제 주기: 월 1회 · 해지 전까지 매월 자동 갱신',
+  'pay.terms2': '해지 경로: Google Play 앱 → 프로필 → 결제 및 구독 → 구독 → CareLog PRO → 구독 해지. 해지해도 결제한 기간이 끝날 때까지 Pro 혜택이 유지됩니다.',
+  'pay.terms3': '결제는 Google Play Billing이 처리하며, 첫 가입 할인은 계정당 1회만 적용됩니다. 할인 기간이 끝나면 별도 동의 없이 정가로 자동 전환됩니다.',
+  'pay.manageLink': 'Google Play 구독 관리 열기',
+  'faq.q7': '이 앱은 누가 쓰나요? 연령 기준이 있나요?',
+  'faq.a7': 'CareLog는 보호자·부모(성인)가 아이·반려동물의 기록을 정리하는 비의료 자가 기록 보조 도구입니다. 진단·치료·처방을 대신하지 않으며, 응급 상황에는 즉시 의료기관에 연락하세요. 만 14세 미만 아동은 법정대리인의 동의 없이 개인정보를 제공할 수 없으며, 이 앱은 계정·서버 수집이 없어 아동의 개인정보를 수집하지 않습니다.',
+  'faq.q8': '구독은 어떻게 결제·갱신·해지되나요?',
+  'faq.a8': '월간 구독으로 매월 자동 갱신됩니다. 첫 2개월 30% 할인 후 3개월째부터 정가로 자동 전환됩니다. 해지: Google Play 앱 → 프로필 → 결제 및 구독 → 구독 → CareLog PRO → 구독 해지. 해지 후에도 결제한 기간이 끝날 때까지 Pro 혜택이 유지됩니다.',
+  'benefits.status.confirmed': '2027.01 확정 시행',
+  'benefits.status.pending': '국회 계류·하반기 예정',
+  'benefits.pendingTitle': '국회 계류 · 하반기 예정 (개편 예정안)',
+  'benefits.krTag': '한국 전용 · 2027.01 기준',
 });

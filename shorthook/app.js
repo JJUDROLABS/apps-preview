@@ -62,6 +62,7 @@
     const seed = opts.seed != null ? opts.seed : 1;
     const hookIndex = opts.hookIndex != null ? opts.hookIndex : 0;
     script = SH.generate({ topic: topic, genre: d.genre, pack: usePack, lang: d.lang, seed: seed, hookIndex: hookIndex, minSec: d.minSec });
+    script.sample = false;
     d.pack = usePack;
     persistCurrent();
     Store.addHistory({ topic: topic, genre: d.genre, pack: usePack, lang: d.lang, seed: seed, hookIndex: hookIndex, minSec: d.minSec, ts: Date.now() });
@@ -81,6 +82,11 @@
 
   function reroll() {
     if (!script) return;
+    if (script.sample && !SH.normalizeTopic(ST.draft.topic)) {
+      ST.draft.topic = script.topic;
+      Store.save();
+      const inp = $('#topicInput'); if (inp) inp.value = ST.draft.topic;
+    }
     const newSeed = script.seed + 1;
     if (doGenerate({ seed: newSeed, hookIndex: 0, pack: script.pack })) {
       render();
@@ -116,8 +122,17 @@
       '</ul>' +
       '<div class="pay-price">' + esc(t('pay.price')) + '</div>' +
       '<div class="pay-trial">' + esc(t('pay.priceTrial')) + '</div>' +
+      '<div class="pay-terms" role="note">' +
+        '<div class="pay-terms-title">' + esc(t('pay.termsTitle')) + '</div>' +
+        '<ul>' +
+          '<li>' + esc(t('pay.terms1')) + '</li>' +
+          '<li>' + esc(t('pay.terms2')) + '</li>' +
+          '<li>' + esc(t('pay.terms3')) + '</li>' +
+        '</ul>' +
+      '</div>' +
       (prod
-        ? '<button type="button" class="btn btn-primary" data-act="upgrade-real">' + esc(t('pay.upgradeReal')) + '</button>'
+        ? '<button type="button" class="btn btn-primary" data-act="upgrade-real">' + esc(t('pay.upgradeReal')) + '</button>' +
+          '<a class="btn btn-ghost" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">' + esc(t('pay.manageLink')) + ' →</a>'
         : '<button type="button" class="btn btn-primary" data-act="upgrade-test">' + esc(t('pay.upgradeTest')) + '</button>') +
       '<button type="button" class="btn btn-ghost" data-act="close-modal">' + esc(t('pay.later')) + '</button>';
     UI.openModal(html);
@@ -203,6 +218,7 @@
             '<div><div class="card-title">' + esc(t('create.hooksTitle')) + '</div><div class="card-sub">' + esc(t('create.hooksSub')) + '</div></div>' +
             '<button type="button" class="btn btn-sm" data-act="reroll">🔄 ' + esc(t('create.reroll')) + '</button>' +
           '</div>' +
+          (script.sample ? '<p class="hint-line sample-note">' + esc(t('create.sampleNote')) + '</p>' : '') +
           '<div class="meta-line"><span>' + esc(SH.CONTENT[script.genre][script.lang].name) + '</span><span>·</span><span>' + Math.round(script.total) + esc(t('common.sec')) + '</span><span>·</span><span>' + (script.lang === 'ko' ? script.charCount + t('common.chars') : script.wordCount + ' ' + t('common.words')) + '</span><span>·</span><span>' + esc(t('hook.' + activeType)) + '</span></div>' +
           '<div class="hook-list">' +
             script.hooks.map(function (h, i) {
@@ -446,10 +462,11 @@
 
       '<section class="card faq-card">' +
         '<div class="card-title">❓ ' + esc(t('more.faqTitle')) + '</div>' +
-        [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) {
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (i) {
           return '<details class="faq"><summary>' + esc(t('faq.q' + i)) + '</summary><p>' + esc(t('faq.a' + i)) + '</p></details>';
         }).join('') +
       '</section>' +
+      '<p class="hint-line legal-note">' + esc(t('more.legalNote')) + '</p>' +
 
       '<p class="foot-note">' + esc(t('app.footer', { G: SH.VERSION })) + '</p>';
     return html;
@@ -511,6 +528,7 @@
       openPaywall(el.dataset.reason || 'locked'); return;
     }
     if (act === 'upgrade-test') {
+      if (Store.isProd()) return;
       Store.setPro(true);
       UI.closeModal();
       UI.toast(t('toast.proOn'));
@@ -577,6 +595,7 @@
       return;
     }
     if (act === 'pro-toggle') {
+      if (Store.isProd()) return;
       const on = el.dataset.on === '1';
       Store.setPro(on);
       if (!on && ST.draft.pack !== 'none' && script && script.pack !== 'none') {
@@ -738,6 +757,18 @@
     UI.applyTheme(ST.theme);
     I18N.applyStatic();
     restoreCurrent();
+    if (!script && !(ST.history && ST.history.length) && !ST.seenSample) {
+      /* first run: show one instant sample script (does not use quota or history) */
+      try {
+        const d = ST.draft;
+        const ex = SH.CONTENT[d.genre][d.lang].examples[0];
+        const s = SH.generate({ topic: ex, genre: d.genre, pack: 'none', lang: d.lang, seed: 1, hookIndex: 0, minSec: d.minSec });
+        s.sample = true;
+        script = s;
+        ST.seenSample = true;
+        Store.save();
+      } catch (e) { /* ignore */ }
+    }
     bind();
     render();
     try {

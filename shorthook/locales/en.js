@@ -6,7 +6,7 @@ window.I18N_DICT.en = {
   'app.brand2': 'Studio',
   'app.tagline': 'Faceless shorts script · hook · caption generator',
   'app.badge': '100% local · zero login',
-  'app.footer': 'ShortHook Studio v{G} · JJUDRO LABS — 100% browser-local. Scripts come from a template engine; always verify facts before posting.',
+  'app.footer': 'ShortHook Studio v{G} · JJUDRO LABS — 100% browser-local. Scripts come from a template engine; always verify facts before posting. Not a watermark-removal or auto-crawling tool.',
 
   'nav.create': 'Create', 'nav.script': 'Script', 'nav.srt': 'SRT', 'nav.kit': 'Kit', 'nav.more': 'More',
 
@@ -44,6 +44,8 @@ window.I18N_DICT.en = {
   'create.step3': 'Edit the script → download .srt',
   'create.step4': 'Copy chapters, tags and pinned comment → post',
   'create.selectedMeta': 'Active script',
+  'create.sampleNote': '✨ Sample preview made from an example topic. Type your own topic above and press [Generate 5 hooks + script] to replace it.',
+  'create.sampleBadge': 'Sample',
 
   'script.title': 'Full script',
   'script.empty': 'Create a script in the [Create] tab first.',
@@ -104,13 +106,14 @@ window.I18N_DICT.en = {
   'more.testSub': 'Hidden in production builds (?mode=production or JJUDRO_BUILD_MODE=production).',
   'more.testFree': 'View as Free', 'more.testPro': 'View as PRO',
   'more.byokTitle': 'Connect your own API key (BYOK · optional)',
-  'more.byokDesc': 'It works at zero cost on the built-in engine without a key. The key is stored only in this browser and is sent to the AI provider only when you press the button below.',
+  'more.byokDesc': 'It works at zero cost on the built-in engine without a key. The key is stored only in this browser (localStorage) and is sent directly from your browser to Google Gemini or OpenAI only when you press the button below — never through a JJUDRO LABS server.',
   'more.provider': 'AI provider',
   'more.provNone': 'None (built-in engine)', 'more.provGemini': 'Google Gemini', 'more.provOpenai': 'OpenAI',
   'more.model': 'Model', 'more.keyLabel': 'API key', 'more.keyPh': 'Paste your key (stored only in this browser)',
   'more.save': 'Save', 'more.clearKey': 'Remove key',
   'more.byokRun': 'Rewrite script with this key',
-  'more.byokHint': 'Rewrites the current topic. If the call fails, the built-in script stays as it is.',
+  'more.byokHint': 'Rewrites the current topic. If the call fails, the built-in script stays as it is. Press Remove key to erase the saved key immediately.',
+  'more.legalNote': 'ⓘ ShortHook Studio has no watermark-removal feature and does not crawl or download videos or content from other platforms. It is a template tool that turns one topic line into hooks, a script and .srt captions.',
   'more.keySaved': 'Key saved · {provider}', 'more.keyNone': 'No key saved',
   'more.history': 'Recent history',
   'more.historyEmpty': 'No history yet.',
@@ -134,6 +137,14 @@ window.I18N_DICT.en = {
   'faq.a7': 'Yes. A Chrome extension preview (MV3 popup) lives in the extension/ folder. It is a pre-release preparation build.',
   'faq.q8': 'Can I use the output commercially?',
   'faq.a8': 'You can freely edit and use the generated scripts. Fact-checking and upload responsibility stay with the creator.',
+  'faq.q9': 'When am I billed for PRO, and how do I cancel?',
+  'faq.a9': 'It is a monthly subscription that renews automatically. After 30% off for the first 2 months (₩4,100/mo · $3.49/mo), it switches automatically to the regular price (₩5,900/mo · $4.99/mo) from month 3. To cancel: Google Play app → Profile → Payments & subscriptions → Subscriptions → ShortHook Studio PRO → Cancel subscription. PRO stays active until the end of the period you paid for.',
+  'faq.q10': 'Does it remove watermarks from other platforms’ videos or crawl them automatically?',
+  'faq.a10': 'No. ShortHook Studio has no watermark-removal feature and does not crawl or download anything from other platforms. It is a template tool that turns one topic line into hooks, a script and .srt captions.',
+  'faq.q11': 'Where is my BYOK API key stored, and where is it sent?',
+  'faq.a11': 'The key is stored only in this browser’s localStorage and never passes through our server. When you press [Rewrite script with this key], it is sent directly from your browser to Google Gemini or OpenAI. Press Remove key to delete it immediately.',
+  'faq.q12': 'How is the one-time Product Hunt kit different from the Google Play monthly subscription?',
+  'faq.a12': 'The overseas one-time kit (Polar.sh · Product Hunt PH20 discount) is a lifetime digital bundle, while Google Play PRO is a monthly subscription (₩5,900/mo · $4.99/mo, 30% off the first 2 months). They are separate products, so you are never charged twice.',
 
   'toast.needTopic': 'Enter a topic first',
   'toast.copied': 'Copied ✓',
@@ -150,7 +161,7 @@ window.I18N_DICT.en = {
   'toast.byokFail': 'BYOK failed: {msg} — keeping the built-in script',
   'toast.hookApplied': 'Hook applied — the first line changed',
   'toast.packLocked': 'This template pack is PRO only',
-  'toast.prodPay': 'Payment is coming soon (Polar.sh launch)',
+  'toast.prodPay': 'Checkout opens with the Google Play launch (Jan 2027) · ₩5,900/mo',
   'toast.nothing': 'No generated script yet',
 
   'pay.quotaTitle': 'You used all 3 free generations today',
@@ -167,6 +178,11 @@ window.I18N_DICT.en = {
   'pay.upgradeReal': 'Start PRO',
   'pay.later': 'Later',
   'pay.proActive': 'PRO is already active ✓',
+  'pay.termsTitle': 'Subscription details',
+  'pay.terms1': 'First 2 months 30% off (₩4,100/mo · $3.49/mo), then it automatically switches to the regular ₩5,900/mo · $4.99/mo from month 3. Billed monthly and auto-renews every month until you cancel.',
+  'pay.terms2': 'To cancel: Google Play app → Profile → Payments & subscriptions → Subscriptions → ShortHook Studio PRO → Cancel subscription. You keep PRO benefits until the end of the paid period.',
+  'pay.terms3': 'Payment is processed by Google Play Billing. The overseas one-time kit (Polar.sh · Product Hunt PH20, one-time payment) is a separate product and is never charged again by the Play monthly subscription.',
+  'pay.manageLink': 'Open Google Play subscriptions',
 
   'hook.question': 'Question', 'hook.shock': 'Twist', 'hook.curiosity': 'Curiosity', 'hook.warning': 'Warning', 'hook.confession': 'Confession'
 };
