@@ -1,5 +1,5 @@
 /* ShortHook Studio service worker — offline-first app shell (scoped to /shorthook/) */
-const CACHE = 'shorthook-v1.0.2';
+const CACHE = 'shorthook-v1.0.3';
 const CACHE_PREFIX = 'shorthook-';
 const SCOPE = new URL('./', self.location.href).pathname; /* /apps-preview/shorthook/ */
 const ASSETS = [

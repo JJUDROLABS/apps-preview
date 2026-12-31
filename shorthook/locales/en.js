@@ -113,7 +113,7 @@ window.I18N_DICT.en = {
   'more.save': 'Save', 'more.clearKey': 'Remove key',
   'more.byokRun': 'Rewrite script with this key',
   'more.byokHint': 'Rewrites the current topic. If the call fails, the built-in script stays as it is. Press Remove key to erase the saved key immediately.',
-  'more.legalNote': 'ⓘ ShortHook Studio has no watermark-removal feature and does not crawl or download videos or content from other platforms. It is a template tool that turns one topic line into hooks, a script and .srt captions.',
+  'more.legalNote': 'ⓘ ShortHook Studio has no watermark-removal feature and does not crawl or download videos or content from other platforms. It is a template tool that turns one topic line into hooks, a script and .srt captions. Intended for users aged 14 and over.',
   'more.keySaved': 'Key saved · {provider}', 'more.keyNone': 'No key saved',
   'more.history': 'Recent history',
   'more.historyEmpty': 'No history yet.',
