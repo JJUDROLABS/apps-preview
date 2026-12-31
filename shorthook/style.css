@@ -104,14 +104,14 @@ button { cursor: pointer; }
 }
 .header-right { display: flex; align-items: center; gap: 7px; flex: none; }
 .icon-btn {
-  width: 44px; height: 44px; min-width: 44px;
+  width: 48px; height: 48px; min-width: 48px;
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
   font-size: 17px; padding: 0;
 }
 .icon-btn:active { transform: scale(.96); }
 .plan-pill {
-  min-height: 44px; padding: 0 12px; border-radius: 99px;
+  min-height: 48px; padding: 0 12px; border-radius: 99px;
   font-size: 11.5px; font-weight: 800; letter-spacing: .06em;
   border: 1px solid var(--line-strong); background: var(--surface); color: var(--muted);
 }
@@ -122,11 +122,11 @@ button { cursor: pointer; }
 .lang-wrap {
   position: relative; display: inline-flex; align-items: center;
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-  height: 44px; padding-left: 8px;
+  height: 48px; padding-left: 8px;
 }
 .lang-ico { color: var(--muted); flex: none; }
 .lang-select {
-  height: 42px; border: 0; background: transparent; padding: 0 6px 0 4px;
+  height: 48px; border: 0; background: transparent; padding: 0 6px 0 4px;
   font-size: 12.5px; font-weight: 700; outline: none; max-width: 82px;
 }
 .lang-select option { color: #111; background: #fff; }
@@ -208,7 +208,7 @@ button { cursor: pointer; }
 .ex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
 .ex-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
 .ex-chip {
-  min-height: 44px; padding: 6px 12px; border-radius: 99px;
+  min-height: 48px; padding: 6px 12px; border-radius: 99px;
   background: var(--surface-2); border: 1px dashed var(--line-strong); color: var(--text-2);
   font-size: 12px; font-weight: 600; text-align: left;
 }
@@ -230,14 +230,14 @@ button { cursor: pointer; }
 
 .seg { display: flex; gap: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
 .seg-btn {
-  flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent;
+  flex: 1; min-height: 48px; border: 0; border-radius: 9px; background: transparent;
   color: var(--muted); font-size: 12px; font-weight: 700; padding: 4px 4px; line-height: 1.2;
 }
 .seg-btn.is-on { background: var(--cyan); color: var(--cyan-ink); box-shadow: 0 2px 10px rgba(34, 211, 238, .3); }
 .seg-wide .seg-btn { font-size: 13px; }
 
 .select {
-  width: 100%; min-height: 46px; padding: 10px 12px;
+  width: 100%; min-height: 48px; padding: 10px 12px;
   background: var(--surface-2); border: 1.5px solid var(--line-strong); border-radius: 12px;
   font-size: 14px; font-weight: 600; outline: none; appearance: none;
   background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
@@ -261,7 +261,7 @@ button { cursor: pointer; }
 .btn-primary { background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 55%, #2dd4bf 100%); color: #04222c; box-shadow: 0 8px 22px rgba(34, 211, 238, .30); }
 .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--line-strong); }
 .btn-ghost { background: transparent; color: var(--muted); border-color: transparent; }
-.btn-sm { width: auto; min-height: 44px; min-width: 44px; padding: 8px 12px; font-size: 12.5px; border-radius: 11px; }
+.btn-sm { width: auto; min-height: 48px; min-width: 48px; padding: 8px 12px; font-size: 12.5px; border-radius: 11px; }
 .btn.is-locked { opacity: .85; border-style: dashed; }
 .btn-generate { margin-top: 16px; min-height: 56px; font-size: 15.5px; }
 .btn:disabled { opacity: .6; }
@@ -436,7 +436,13 @@ button { cursor: pointer; }
 .pay-list li { display: flex; gap: 8px; font-size: 13.5px; font-weight: 600; }
 .pay-list li span { color: var(--cyan); font-weight: 900; }
 .pay-price { font-size: 19px; font-weight: 800; }
-.pay-trial { font-size: 12.5px; color: var(--amber); font-weight: 700; margin: 2px 0 14px; }
+.pay-trial { font-size: 12.5px; color: var(--amber); font-weight: 700; margin: 2px 0 10px; }
+.pay-terms { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
+.pay-terms-title { font-size: 12px; font-weight: 800; color: var(--text-2); margin-bottom: 4px; }
+.pay-terms ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+.pay-terms li { font-size: 12px; line-height: 1.5; color: var(--text-2); }
+.sample-note { color: var(--cyan); font-weight: 600; margin-top: 0; }
+.legal-note { margin-top: 4px; }
 .sheet .btn { margin-top: 8px; }
 
 #toastRoot {

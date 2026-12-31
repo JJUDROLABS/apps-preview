@@ -6,7 +6,7 @@ window.I18N_DICT.ko = {
   'app.brand2': 'Studio',
   'app.tagline': '무얼굴 숏폼 대본 · 훅 · 자막 생성기',
   'app.badge': '100% 로컬 · 로그인 0',
-  'app.footer': 'ShortHook Studio v{G} · JJUDRO LABS — 100% 브라우저 로컬. 대본은 템플릿 엔진으로 생성되며, 방송 전 사실관계는 직접 확인하세요.',
+  'app.footer': 'ShortHook Studio v{G} · JJUDRO LABS — 100% 브라우저 로컬. 대본은 템플릿 엔진으로 생성되며, 방송 전 사실관계는 직접 확인하세요. 타 플랫폼 워터마크 제거·자동 크롤링 도구가 아닙니다.',
 
   'nav.create': '생성', 'nav.script': '대본', 'nav.srt': '자막', 'nav.kit': '키트', 'nav.more': '더보기',
 
@@ -44,6 +44,8 @@ window.I18N_DICT.ko = {
   'create.step3': '대본 수정 → .srt 다운로드',
   'create.step4': '키트의 챕터·태그·고정 댓글 복사 → 업로드',
   'create.selectedMeta': '적용 중인 대본',
+  'create.sampleNote': '✨ 예시 주제로 만든 샘플 미리보기입니다. 위에 내 주제를 입력하고 [3초 훅 5종 + 대본 생성]을 누르면 내 대본으로 바뀝니다.',
+  'create.sampleBadge': '샘플',
 
   'script.title': '완성 대본',
   'script.empty': '먼저 [생성] 탭에서 대본을 만들어 주세요.',
@@ -104,13 +106,14 @@ window.I18N_DICT.ko = {
   'more.testSub': '출시용 빌드(?mode=production 또는 JJUDRO_BUILD_MODE=production)에서는 숨겨집니다.',
   'more.testFree': 'Free로 보기', 'more.testPro': 'PRO로 보기',
   'more.byokTitle': '내 API 키 연결 (BYOK · 선택)',
-  'more.byokDesc': '키가 없어도 내장 엔진으로 0원에 동작합니다. 키는 이 브라우저에만 저장되고, 아래 버튼을 누를 때만 해당 AI 제공자에게 전송됩니다.',
+  'more.byokDesc': '키가 없어도 내장 엔진으로 0원에 동작합니다. 키는 이 브라우저(localStorage)에만 저장되며, 아래 버튼을 누를 때만 브라우저에서 Google Gemini 또는 OpenAI로 직접 전송됩니다 — JJUDRO LABS 서버는 거치지 않습니다.',
   'more.provider': 'AI 제공자',
   'more.provNone': '사용 안 함 (내장 엔진)', 'more.provGemini': 'Google Gemini', 'more.provOpenai': 'OpenAI',
   'more.model': '모델', 'more.keyLabel': 'API 키', 'more.keyPh': '키를 붙여넣으세요 (브라우저에만 저장)',
   'more.save': '저장', 'more.clearKey': '키 삭제',
   'more.byokRun': '이 키로 대본 다시 쓰기',
-  'more.byokHint': '현재 주제로 대본을 다시 씁니다. 실패하면 내장 엔진 대본이 그대로 남습니다.',
+  'more.byokHint': '현재 주제로 대본을 다시 씁니다. 실패하면 내장 엔진 대본이 그대로 남습니다. 키 삭제를 누르면 저장된 키가 즉시 지워집니다.',
+  'more.legalNote': 'ⓘ ShortHook Studio는 워터마크 제거 기능이 없으며, 다른 플랫폼의 영상·콘텐츠를 자동으로 크롤링·다운로드하지 않습니다. 주제 한 줄로 훅·대본·.srt를 만드는 템플릿 기반 도구입니다.',
   'more.keySaved': '키 저장됨 · {provider}', 'more.keyNone': '저장된 키 없음',
   'more.history': '최근 기록',
   'more.historyEmpty': '아직 기록이 없습니다.',
@@ -134,6 +137,14 @@ window.I18N_DICT.ko = {
   'faq.a7': '네. 같은 폴더의 extension/에 크롬 확장 준비본(MV3 팝업)이 들어 있습니다. 출시 전 준비 단계입니다.',
   'faq.q8': '상업적 이용이 가능한가요?',
   'faq.a8': '생성된 대본은 자유롭게 수정·사용할 수 있습니다. 단, 사실 확인과 업로드 책임은 제작자에게 있습니다.',
+  'faq.q9': 'PRO 구독은 언제 결제되고 어떻게 해지하나요?',
+  'faq.a9': '월간 구독으로 매월 자동 갱신됩니다. 첫 2개월 30% 할인(₩4,100/월 · $3.49/월) 후 3개월째부터 정가(₩5,900/월 · $4.99/월)로 자동 전환됩니다. 해지: Google Play 앱 → 프로필 → 결제 및 구독 → 구독 → ShortHook Studio PRO → 구독 해지. 해지 후에도 결제한 기간이 끝날 때까지 PRO가 유지됩니다.',
+  'faq.q10': '타 플랫폼 영상의 워터마크를 지우거나 자동으로 수집(크롤링)해 주나요?',
+  'faq.a10': '아니요. ShortHook Studio는 워터마크 제거 기능이 없고, 다른 플랫폼을 자동으로 크롤링·다운로드하지 않습니다. 주제 한 줄로 훅·대본·.srt를 직접 만드는 템플릿 도구입니다.',
+  'faq.q11': 'BYOK(내 API 키)는 어디에 저장되고 어디로 전송되나요?',
+  'faq.a11': '키는 이 브라우저의 localStorage에만 저장되며 운영자 서버를 거치지 않습니다. [이 키로 대본 다시 쓰기]를 누를 때 브라우저에서 Google Gemini 또는 OpenAI로 직접 전송됩니다. 키 삭제를 누르면 즉시 지워집니다.',
+  'faq.q12': 'Product Hunt 일회성 키트와 Google Play 월 구독은 어떻게 다른가요?',
+  'faq.a12': '해외 1회 결제 키트(Polar.sh · Product Hunt PH20 할인)는 평생 소장용 디지털 번들이고, Google Play PRO는 월 구독(₩5,900/월 · $4.99/월, 첫 2개월 30% 할인)입니다. 서로 별개 상품이라 겹쳐 청구되지 않습니다.',
 
   'toast.needTopic': '주제를 먼저 입력해 주세요',
   'toast.copied': '복사했습니다 ✓',
@@ -150,7 +161,7 @@ window.I18N_DICT.ko = {
   'toast.byokFail': 'BYOK 실패: {msg} — 내장 엔진 대본을 그대로 씁니다',
   'toast.hookApplied': '훅을 적용했습니다 — 대본 첫 문장이 바뀌었어요',
   'toast.packLocked': 'PRO 전용 템플릿 팩입니다',
-  'toast.prodPay': '결제 연결 준비 중입니다 (Polar.sh 출시 예정)',
+  'toast.prodPay': 'Google Play 출시(2027-01)와 함께 결제가 열립니다 · ₩5,900/월',
   'toast.nothing': '생성된 대본이 없습니다',
 
   'pay.quotaTitle': '오늘 무료 3회를 다 썼어요',
@@ -167,6 +178,11 @@ window.I18N_DICT.ko = {
   'pay.upgradeReal': 'PRO 시작하기',
   'pay.later': '나중에',
   'pay.proActive': '이미 PRO를 쓰고 있습니다 ✓',
+  'pay.termsTitle': '구독 안내',
+  'pay.terms1': '첫 2개월 30% 할인(₩4,100/월 · $3.49/월) 후 3개월째부터 정가 ₩5,900/월 · $4.99/월로 자동 전환됩니다. 결제 주기는 월 1회이며, 해지하기 전까지 매월 자동 갱신됩니다.',
+  'pay.terms2': '해지 경로: Google Play 앱 → 프로필 → 결제 및 구독 → 구독 → ShortHook Studio PRO → 구독 해지. 해지해도 이미 결제한 기간이 끝날 때까지 PRO 혜택이 유지됩니다.',
+  'pay.terms3': '결제는 Google Play Billing이 처리합니다. 해외 1회 결제 키트(Polar.sh · Product Hunt PH20, 1회 결제)는 별도 상품이며 Play 월 구독과 중복 청구되지 않습니다.',
+  'pay.manageLink': 'Google Play 구독 관리 열기',
 
   'hook.question': '질문형', 'hook.shock': '반전형', 'hook.curiosity': '호기심형', 'hook.warning': '경고형', 'hook.confession': '고백형'
 };

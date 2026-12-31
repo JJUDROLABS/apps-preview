@@ -1,7 +1,7 @@
 /* CareLog — English */
 I18N.add('en', {
   'meta.title': 'CareLog — Baby & Pet Health Log',
-  'meta.desc': 'Track symptoms, temperature, meals and medication for your child or pet, and create a one-page summary report for the clinic',
+  'meta.desc': 'Track symptoms, temperature, meals and medication for your child or pet, and create a one-page summary report for the clinic. Non-medical self-tracking aid.',
   'meta.proName': 'CareLog Pro',
   'app.tagline': "Your little one's health at a glance",
 
@@ -103,7 +103,7 @@ I18N.add('en', {
 
   'more.title': 'More', 'more.proCardDesc': 'Unlimited profiles · full-period history · clinic report & PDF · JSON backup',
   'more.freeCardDesc': 'Free plan · 1 profile · last 7 days of records', 'more.data': 'Data', 'more.billing': 'Billing', 'more.about': 'About',
-  'more.aboutText': 'CareLog v1.0.0 · Works offline · Data stays on this device only', 'more.testBadge': 'TEST',
+  'more.aboutText': 'CareLog v1.2.0 · Works offline · Data stays on this device only · Non-medical self-tracking aid (not a substitute for diagnosis or treatment)',
 
   'sample.childName': 'Hajun', 'sample.childNote': 'Child · 5 years old', 'sample.petName': 'Bori', 'sample.petNote': 'Pet · Maltese, 3 years old',
   'sample.r_child_temp': 'Good mood in the morning, temperature normal',
@@ -173,7 +173,7 @@ I18N.add('en', {
   'benefits.favOff': 'Removed from saved benefits',
   'benefits.official': 'Open official portal',
   'benefits.disclaimer': 'Policy details and amounts may change. Check the official portal of your country or local government for actual eligibility and amounts.',
-  'benefits.basisDate': 'Data as of 2026-12-23',
+  'benefits.basisDate': 'Data as of Jan 2027 (confirmed vs. pending)',
   'benefits.empty': 'No benefits match these filters. Try another age or region.',
   'benefits.checkBadge': 'Verify with local government',
   'benefits.central': 'Nationwide benefits',
@@ -188,4 +188,18 @@ I18N.add('en', {
   'benefits.pickToast': 'Showing benefits for {country}',
   'benefits.source': 'Source',
   'benefits.changed': 'Country switched to {country}',
+  'legal.disclaimer': 'For personal self-tracking and record organization only. Not a medical device and not intended for diagnosis, treatment, or medical advice.',
+  'pay.termsTitle': 'Subscription details',
+  'pay.terms1': 'First 2 months {intro}/mo, then automatically switches to the regular {regular}/mo from month 3 · billed monthly · auto-renews every month until canceled',
+  'pay.terms2': 'To cancel: Google Play app → Profile → Payments & subscriptions → Subscriptions → CareLog PRO → Cancel subscription. Pro benefits stay until the end of the paid period.',
+  'pay.terms3': 'Payment is processed by Google Play Billing, and the first-subscription discount applies once per account. When the discount ends, the regular price applies automatically.',
+  'pay.manageLink': 'Open Google Play subscriptions',
+  'faq.q7': 'Who is this app for? Is there an age limit?',
+  'faq.a7': 'CareLog is a non-medical self-tracking aid for parents and guardians (adults) to organize a child’s or pet’s records. It does not replace diagnosis, treatment or prescription; in an emergency contact a medical provider immediately. Children under 14 need consent from a legal guardian to provide personal information; this app has no accounts and collects nothing on a server, so it collects no children’s personal data.',
+  'faq.q8': 'How is the subscription billed, renewed and canceled?',
+  'faq.a8': 'It is a monthly subscription that renews automatically every month. After 30% off for the first 2 months, it switches automatically to the regular price from month 3. To cancel: Google Play app → Profile → Payments & subscriptions → Subscriptions → CareLog PRO → Cancel subscription. Pro stays active until the end of the period you paid for.',
+  'benefits.status.confirmed': 'Confirmed · Jan 2027',
+  'benefits.status.pending': 'Pending · H2 2027',
+  'benefits.pendingTitle': 'Pending in the National Assembly · planned for H2 2027',
+  'benefits.krTag': 'Korea only · as of Jan 2027',
 });
