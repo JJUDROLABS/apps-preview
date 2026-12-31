@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "2026-12-30",
-    "updatedAt": "2026-12-30 KST",
+    "version": "2026-12-31",
+    "updatedAt": "2026-12-31 KST",
     "note": "이 파일 하나만 수정하면 링크 허브 전체가 바뀝니다. index.html의 인라인 데이터는 오프라인(file://) 폴백용 스냅샷입니다."
   },
   "brand": {
@@ -278,10 +278,14 @@
   "affiliates": {
     "title": "제휴 쇼핑몰 · 오늘의 특가",
     "eyebrow": "AFFILIATE MALLS",
-    "subtitle": "쿠팡·네이버쇼핑·올리브영·무신사, 더 보기 3곳까지 — 제휴 승인 전에는 링크 없이 준비 중으로만 표시합니다.",
-    "disclosureLabel": "대가성 문구 자리",
-    "disclosure": "제휴 링크 오픈 시 수수료 지급 안내가 표시됩니다.",
-    "disclosureNote": "현재 제휴 링크는 공개 전이라 링크 없이 안내만 표시합니다.",
+    "subtitle": "쿠팡 파트너스(쿠팡 홈·골드박스) 제휴 링크가 열렸습니다. 네이버쇼핑·올리브영·무신사 등 나머지 제휴몰은 승인 전까지 링크 없이 준비 중으로 표시합니다.",
+    "coupangDisclosure": {
+      "label": "쿠팡 파트너스 고지",
+      "text": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+    },
+    "disclosureLabel": "공정거래위원회 대가성 표시",
+    "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "disclosureNote": "쿠팡 홈·골드박스 링크에만 적용되며, 나머지 제휴몰(네이버쇼핑·올리브영·무신사·알리익스프레스·G마켓·11번가)은 승인 전까지 링크 없이 준비 중입니다.",
     "moreLabel": "더 보기",
     "mallsLabel": "제휴 쇼핑몰 바로가기",
     "featuredTitle": "🔥 오늘의 특가·추천 제품",
@@ -291,19 +295,23 @@
       {
         "id": "coupang",
         "name": "쿠팡",
-        "desc": "쿠팡 홈과 골드박스 오늘의 특가 제휴 링크",
+        "desc": "쿠팡 파트너스 제휴 링크 — 아래 버튼으로 쿠팡 홈·골드박스로 바로 이동합니다.",
         "mark": "쿠팡",
-        "status": "coming_soon",
+        "status": "live",
         "url": "",
-        "badge": "준비 중",
+        "badge": "LIVE",
         "subitems": [
           {
             "id": "coupang-home",
-            "label": "쿠팡 홈 바로가기"
+            "label": "쿠팡 홈 바로가기",
+            "url": "https://link.coupang.com/a/jVtFeoooJE",
+            "status": "live"
           },
           {
             "id": "coupang-goldbox",
-            "label": "골드박스 오늘의 특가"
+            "label": "골드박스 오늘의 특가",
+            "url": "https://link.coupang.com/a/jVtC3UMI6C",
+            "status": "live"
           }
         ]
       },

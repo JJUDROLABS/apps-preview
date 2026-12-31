@@ -68,9 +68,11 @@ python3 tools/qa_linkhub.py           # 카드 수·링크 응답·콘솔 에러
 
 ### 그 밖의 슬롯
 - `socials[].url` — 비우면 핸들만 표시(링크 없음)
-- `affiliates.items[]` — **최상단 ① 오늘의 꿀딜 & 제휴 쇼핑몰** 안의 상단 고정 4곳(쿠팡·네이버쇼핑·올리브영·무신사) 슬롯. `subitems[]`는 카드 안 서브 칩(쿠팡: `쿠팡 홈 바로가기`·`골드박스 오늘의 특가`, 네이버쇼핑: `쇼핑 커넥트`).
+- `affiliates.items[]` — **③ 제휴 쇼핑몰 · 오늘의 특가** 안의 상단 고정 4곳(쿠팡·네이버쇼핑·올리브영·무신사) 슬롯. `subitems[]`는 카드 안 서브 칩(쿠팡: `쿠팡 홈 바로가기`·`골드박스 오늘의 특가`, 네이버쇼핑: `쇼핑 커넥트`).
+  - `subitems[].url` + `status: "live"` 를 넣으면 그 칩이 **개별 제휴 링크**(`a.aff-chip-live`, `target="_blank" rel="noopener noreferrer sponsored"`)로 바뀌고, 카드에는 `LIVE` 배지가 붙습니다. 카드 전체를 한 링크로 쓰려면 `items[].url` + `status: "live"` 를 쓰면 됩니다.
+  - `affiliates.coupangDisclosure` — 쿠팡 파트너스 링크 **바로 위**에 뜨는 공정위 대가성 고지 블록(`label`·`text`). 현재 문구: `이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`
 - `affiliates.moreItems[]` — 접이식 `<details>` `더 보기` 3곳(알리익스프레스·G마켓·11번가) 슬롯.
-- `affiliates.items[].url` + `status: "live"` — 제휴 링크가 열리면 `url`을 넣고 `status`를 `live`로. 그 전에는 `준비 중` 배지·비링크 유지. `affiliates.disclosure`가 대가성 문구 자리입니다.
+- `affiliates.items[].url` + `status: "live"` — 제휴 링크가 열리면 `url`을 넣고 `status`를 `live`로. 그 전에는 `준비 중` 배지·비링크 유지. `affiliates.disclosure`는 섹션 하단의 대가성 문구입니다.
 - `affiliates.featuredDeals[]` — **🔥 오늘의 특가·추천 제품** 2×2 슬롯 4칸(아래 표 참고).
 - `affiliates.mallsLabel`·`featuredTitle`·`featuredEmpty`·`featuredNote` — 위 블록의 라벨·빈 카드 문구. 제목 `affiliates.title`은 `오늘의 꿀딜 & 제휴 쇼핑몰`.
 - `youtube.channels[]`의 `id: "kkuldeal"`(`featured: true`) 채널에 `latest[]`(최신 영상: `id`·`kind`·`kindKey`·`when`·`title`·`url`·`thumb`)를 넣으면 유튜브 섹션 상단에 `최신 영상` 목록이 나옵니다. `youtube.latestLabel`·`youtube.othersLabel`은 라벨입니다.
@@ -82,7 +84,7 @@ python3 tools/qa_linkhub.py           # 카드 수·링크 응답·콘솔 에러
 2. 상단 요약 카운트(토스 미니앱 LIVE/심사 중)
 3. **① 토스 대표 무료 미니앱 집중 3종** — `오늘의꿀딜마감판` · `오늘의일진한줄` · `지원금마감판` 검색어 복사 카드 → `배달수수료마진계산기` 공식 링크 바로 열기 카드 → 접이식 `더 보기`(나머지 LIVE 8종 + 심사 중 1종 `월급저축순위`)
 4. **② 유튜브 채널** — 꿀딜연구소(최신 12/30 롱폼 `jb20oYYlyYA` · 쇼츠 `JZ2-USCXysg` · 번외 쇼츠 `CWROB2EdO6o`) → 함께 운영하는 채널 5개(키즈 채널 제외)
-5. **③ 제휴 쇼핑몰 · 오늘의 특가** — 제휴 쇼핑몰 4곳 + 더 보기 3곳 → 🔥 오늘의 특가·추천 제품 2×2 → 대가성 문구
+5. **③ 제휴 쇼핑몰 · 오늘의 특가** — 쿠팡 파트너스 고지(대가성 문구) → 제휴 쇼핑몰 4곳 + 더 보기 3곳 → 🔥 오늘의 특가·추천 제품 2×2 → 하단 대가성 문구
 6. **④ 무료 웹툴 3종** → 판매 상품(크몽 8+3 · 해외 Polar.sh · AutoFlow Kit)
 7. 동네 매장 제휴 · 협업 배너/문의 → 푸터
 
@@ -113,11 +115,11 @@ python3 tools/render_infographic.py   # tools/infographic_source.html → jjudro
 - 1080×1350(4:5), RGB. 문구·수치는 `tools/infographic_source.html`에서 직접 수정합니다.
 - 한글은 정적 Regular 폰트(Noto Sans CJK KR)만 사용하고 굵기 합성(faux bold)을 쓰지 않아 자간이 뭉개지지 않습니다. 숫자·영문만 실제 Bold.
 
-## 5. 현재 반영된 상태 (2026-12-30 12:20 KST)
+## 5. 현재 반영된 상태 (2026-12-31 KST)
 
 - **최상단 ① 토스 대표 무료 미니앱 집중 3종**: `오늘의꿀딜마감판` · `오늘의일진한줄` · `지원금마감판`(검색어 복사 버튼) → `배달수수료마진계산기` 공식 링크(`https://minion.toss.im/Xhk4kjzd`) → 접이식 `더 보기`(나머지 LIVE 8종 + 심사 중 1종 `월급저축순위`)
 - **② 유튜브 채널**(키즈 채널 제외): 꿀딜연구소 최신 영상 3개(`12/30` 롱폼 `jb20oYYlyYA` · 쇼츠 `JZ2-USCXysg` · 번외 쇼츠 `CWROB2EdO6o`) + 함께 운영하는 채널 5개(Velmora · OddlyTrue Lab · 그시절뒷이야기 · 기록되지않는밤 · 에러666)
-- **③ 제휴 쇼핑몰 · 오늘의 특가**: 제휴 슬롯 **4+3**(`쿠팡`·`네이버쇼핑`·`올리브영`·`무신사` + 접이식 `알리익스프레스`·`G마켓`·`11번가` — 7곳 모두 비링크 `준비 중`) + 🔥 특가·추천 제품 슬롯 4칸(현재 0/4, 빈 카드) + 대가성 문구
+- **③ 제휴 쇼핑몰 · 오늘의 특가**: **쿠팡 파트너스 연결 1곳** — `쿠팡` 카드의 `쿠팡 홈 바로가기`(`https://link.coupang.com/a/jVtFeoooJE` · ctag `HOME`)·`골드박스 오늘의 특가`(`https://link.coupang.com/a/jVtC3UMI6C` · ctag `GOLDBOX`) 두 버튼이 `rel="noopener noreferrer sponsored"` 링크로 열립니다. 나머지 6곳(`네이버쇼핑`·`올리브영`·`무신사` + 접이식 `알리익스프레스`·`G마켓`·`11번가`)은 비링크 `준비 중` + 🔥 특가·추천 제품 슬롯 4칸(현재 0/4, 빈 카드). 쿠팡 링크 바로 위에 공정위 대가성 문구(`이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 고정 노출하고, 섹션 하단에도 같은 문구를 둡니다.
 - **④ 무료 웹툴 3종** · 크몽 **8종 판매 중**(심사 중 3종은 상단 표기만) · Polar 디지털 키트 4종 · Founder's Bundle(8종, `$107.92 → $70.15`, `FOUNDER20`) · 글로벌 앱 8종(링크 확인 4 / 준비 중 4) · AutoFlow Kit · RapidAPI(공개 목록 미확인 → `확인 전`)
 - 헤더 칩: `AI 1인 자동화 창업 11일차` · `현재 누적 수익 0원` (`"매일 투명 공개"`·`Tiny Wonder World` 미포함)
 - 무료 웹툴 3종: 모두 실제 배포 URL 연결(netlify)
