@@ -104,6 +104,7 @@ I18N.add('ko', {
   'more.title': '더보기', 'more.proCardDesc': '무제한 프로필 · 전체 기간 이력 · 병원 제출용 리포트·PDF · JSON 백업',
   'more.freeCardDesc': '무료 플랜 · 프로필 1개 · 최근 7일 기록', 'more.data': '데이터 관리', 'more.billing': '결제', 'more.about': '앱 정보',
   'more.aboutText': 'CareLog v1.2.0 · 오프라인 저장 · 데이터는 이 기기에만 저장됩니다 · 비의료 자가 기록 보조 도구(진단·치료 대체 불가)',
+  'more.testBadge': 'TEST',
 
   'sample.childName': '하준', 'sample.childNote': '아이 · 5세', 'sample.petName': '보리', 'sample.petNote': '반려동물 · 말티즈 3살',
   'sample.r_child_temp': '아침 컨디션 좋음, 체온 정상 범위',

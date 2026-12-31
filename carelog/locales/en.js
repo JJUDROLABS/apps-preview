@@ -104,6 +104,7 @@ I18N.add('en', {
   'more.title': 'More', 'more.proCardDesc': 'Unlimited profiles · full-period history · clinic report & PDF · JSON backup',
   'more.freeCardDesc': 'Free plan · 1 profile · last 7 days of records', 'more.data': 'Data', 'more.billing': 'Billing', 'more.about': 'About',
   'more.aboutText': 'CareLog v1.2.0 · Works offline · Data stays on this device only · Non-medical self-tracking aid (not a substitute for diagnosis or treatment)',
+  'more.testBadge': 'TEST',
 
   'sample.childName': 'Hajun', 'sample.childNote': 'Child · 5 years old', 'sample.petName': 'Bori', 'sample.petNote': 'Pet · Maltese, 3 years old',
   'sample.r_child_temp': 'Good mood in the morning, temperature normal',
