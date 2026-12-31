@@ -278,18 +278,18 @@
   "affiliates": {
     "title": "제휴 쇼핑몰 · 오늘의 특가",
     "eyebrow": "AFFILIATE MALLS",
-    "subtitle": "쿠팡 파트너스(쿠팡 홈·골드박스) 제휴 링크가 열렸습니다. 네이버쇼핑·올리브영·무신사 등 나머지 제휴몰은 승인 전까지 링크 없이 준비 중으로 표시합니다.",
+    "subtitle": "쿠팡 파트너스(쿠팡 홈·골드박스·오늘의 특가 4종) 제휴 링크가 열렸습니다. 네이버쇼핑·올리브영·무신사 등 나머지 제휴몰은 승인 전까지 링크 없이 준비 중으로 표시합니다.",
     "coupangDisclosure": {
       "label": "쿠팡 파트너스 고지",
       "text": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
     },
     "disclosureLabel": "공정거래위원회 대가성 표시",
     "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-    "disclosureNote": "쿠팡 홈·골드박스 링크에만 적용되며, 나머지 제휴몰(네이버쇼핑·올리브영·무신사·알리익스프레스·G마켓·11번가)은 승인 전까지 링크 없이 준비 중입니다.",
+    "disclosureNote": "쿠팡 파트너스 링크(쿠팡 홈·골드박스·오늘의 특가 4종)에 적용되며, 나머지 제휴몰(네이버쇼핑·올리브영·무신사·알리익스프레스·G마켓·11번가)은 승인 전까지 링크 없이 준비 중입니다.",
     "moreLabel": "더 보기",
     "mallsLabel": "제휴 쇼핑몰 바로가기",
     "featuredTitle": "🔥 오늘의 특가·추천 제품",
-    "featuredNote": "제휴 승인 후 실제 특가 상품이 표시되며, 가격·혜택은 시점에 따라 달라질 수 있습니다.",
+    "featuredNote": "쿠팡 파트너스 오늘의 특가 4종입니다. 가격·재고·혜택은 실시간으로 변동될 수 있으니 카드를 눌러 쿠팡에서 오늘 가격을 확인하세요.",
     "featuredEmpty": "특가 제품 준비 중 · 승인 후 자동 반영",
     "items": [
       {
@@ -381,51 +381,63 @@
     "featuredDeals": [
       {
         "id": "featured-1",
-        "status": "empty",
-        "name": "",
-        "mall": "",
+        "status": "live",
+        "name": "아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트",
+        "mall": "쿠팡",
         "price": "",
         "originalPrice": "",
         "discount": "",
         "image": "",
-        "url": "",
-        "badge": ""
+        "url": "https://link.coupang.com/a/jVt4TOAgAm",
+        "badge": "오늘의 특가",
+        "cta": "실시간 특가 보기",
+        "coupangProductId": "8939019740",
+        "coupangItemId": "28983228069"
       },
       {
         "id": "featured-2",
-        "status": "empty",
-        "name": "",
-        "mall": "",
+        "status": "live",
+        "name": "Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰",
+        "mall": "쿠팡",
         "price": "",
         "originalPrice": "",
         "discount": "",
         "image": "",
-        "url": "",
-        "badge": ""
+        "url": "https://link.coupang.com/a/jVtW00bSX6",
+        "badge": "오늘의 특가",
+        "cta": "실시간 특가 보기",
+        "coupangProductId": "9729244277",
+        "coupangItemId": "29114723176"
       },
       {
         "id": "featured-3",
-        "status": "empty",
-        "name": "",
-        "mall": "",
+        "status": "live",
+        "name": "닌텐도 스위치2 본체 Select One 세트",
+        "mall": "쿠팡",
         "price": "",
         "originalPrice": "",
         "discount": "",
         "image": "",
-        "url": "",
-        "badge": ""
+        "url": "https://link.coupang.com/a/jVt2fIJuvY",
+        "badge": "오늘의 특가",
+        "cta": "실시간 특가 보기",
+        "coupangProductId": "9841996983",
+        "coupangItemId": "29481006695"
       },
       {
         "id": "featured-4",
-        "status": "empty",
-        "name": "",
-        "mall": "",
+        "status": "live",
+        "name": "레고 원피스 75639 고잉 메리호 해적선",
+        "mall": "쿠팡",
         "price": "",
         "originalPrice": "",
         "discount": "",
         "image": "",
-        "url": "",
-        "badge": ""
+        "url": "https://link.coupang.com/a/jVtUlQVTsO",
+        "badge": "오늘의 특가",
+        "cta": "실시간 특가 보기",
+        "coupangProductId": "8898728502",
+        "coupangItemId": "25983239714"
       }
     ]
   },

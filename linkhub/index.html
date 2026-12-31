@@ -576,6 +576,9 @@ a.deal-card:active{transform:scale(.985)}
 }
 .deal-thumb img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
 .deal-thumb-fallback{font-size:26px;line-height:1}
+.deal-card.no-img{min-height:0}
+.deal-card.no-img .deal-thumb{aspect-ratio:auto;height:46px}
+.deal-card.no-img .deal-thumb-fallback{font-size:21px}
 .deal-discount{
   position:absolute;left:8px;top:8px;z-index:2;
   font-size:10.5px;font-weight:900;letter-spacing:-.01em;
@@ -596,6 +599,8 @@ a.deal-card:active{transform:scale(.985)}
 .deal-prices{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:1px}
 .deal-price{font-size:14px;font-weight:900;letter-spacing:-.02em;color:var(--rose)}
 .deal-old{font-size:10.5px;font-weight:700;color:var(--faint);text-decoration:line-through}
+.deal-cta{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:900;letter-spacing:-.01em;color:var(--rose)}
+.deal-cta .ic{width:12px;height:12px}
 .deal-badge{
   position:absolute;right:8px;top:8px;z-index:2;
   font-size:10px;font-weight:800;color:#fff;background:var(--navy);
@@ -1184,18 +1189,18 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
   "affiliates": {
     "title": "제휴 쇼핑몰 · 오늘의 특가",
     "eyebrow": "AFFILIATE MALLS",
-    "subtitle": "쿠팡 파트너스(쿠팡 홈·골드박스) 제휴 링크가 열렸습니다. 네이버쇼핑·올리브영·무신사 등 나머지 제휴몰은 승인 전까지 링크 없이 준비 중으로 표시합니다.",
+    "subtitle": "쿠팡 파트너스(쿠팡 홈·골드박스·오늘의 특가 4종) 제휴 링크가 열렸습니다. 네이버쇼핑·올리브영·무신사 등 나머지 제휴몰은 승인 전까지 링크 없이 준비 중으로 표시합니다.",
     "coupangDisclosure": {
       "label": "쿠팡 파트너스 고지",
       "text": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
     },
     "disclosureLabel": "공정거래위원회 대가성 표시",
     "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-    "disclosureNote": "쿠팡 홈·골드박스 링크에만 적용되며, 나머지 제휴몰(네이버쇼핑·올리브영·무신사·알리익스프레스·G마켓·11번가)은 승인 전까지 링크 없이 준비 중입니다.",
+    "disclosureNote": "쿠팡 파트너스 링크(쿠팡 홈·골드박스·오늘의 특가 4종)에 적용되며, 나머지 제휴몰(네이버쇼핑·올리브영·무신사·알리익스프레스·G마켓·11번가)은 승인 전까지 링크 없이 준비 중입니다.",
     "moreLabel": "더 보기",
     "mallsLabel": "제휴 쇼핑몰 바로가기",
     "featuredTitle": "🔥 오늘의 특가·추천 제품",
-    "featuredNote": "제휴 승인 후 실제 특가 상품이 표시되며, 가격·혜택은 시점에 따라 달라질 수 있습니다.",
+    "featuredNote": "쿠팡 파트너스 오늘의 특가 4종입니다. 가격·재고·혜택은 실시간으로 변동될 수 있으니 카드를 눌러 쿠팡에서 오늘 가격을 확인하세요.",
     "featuredEmpty": "특가 제품 준비 중 · 승인 후 자동 반영",
     "items": [
       {
@@ -1287,51 +1292,63 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     "featuredDeals": [
       {
         "id": "featured-1",
-        "status": "empty",
-        "name": "",
-        "mall": "",
+        "status": "live",
+        "name": "아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트",
+        "mall": "쿠팡",
         "price": "",
         "originalPrice": "",
         "discount": "",
         "image": "",
-        "url": "",
-        "badge": ""
+        "url": "https://link.coupang.com/a/jVt4TOAgAm",
+        "badge": "오늘의 특가",
+        "cta": "실시간 특가 보기",
+        "coupangProductId": "8939019740",
+        "coupangItemId": "28983228069"
       },
       {
         "id": "featured-2",
-        "status": "empty",
-        "name": "",
-        "mall": "",
+        "status": "live",
+        "name": "Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰",
+        "mall": "쿠팡",
         "price": "",
         "originalPrice": "",
         "discount": "",
         "image": "",
-        "url": "",
-        "badge": ""
+        "url": "https://link.coupang.com/a/jVtW00bSX6",
+        "badge": "오늘의 특가",
+        "cta": "실시간 특가 보기",
+        "coupangProductId": "9729244277",
+        "coupangItemId": "29114723176"
       },
       {
         "id": "featured-3",
-        "status": "empty",
-        "name": "",
-        "mall": "",
+        "status": "live",
+        "name": "닌텐도 스위치2 본체 Select One 세트",
+        "mall": "쿠팡",
         "price": "",
         "originalPrice": "",
         "discount": "",
         "image": "",
-        "url": "",
-        "badge": ""
+        "url": "https://link.coupang.com/a/jVt2fIJuvY",
+        "badge": "오늘의 특가",
+        "cta": "실시간 특가 보기",
+        "coupangProductId": "9841996983",
+        "coupangItemId": "29481006695"
       },
       {
         "id": "featured-4",
-        "status": "empty",
-        "name": "",
-        "mall": "",
+        "status": "live",
+        "name": "레고 원피스 75639 고잉 메리호 해적선",
+        "mall": "쿠팡",
         "price": "",
         "originalPrice": "",
         "discount": "",
         "image": "",
-        "url": "",
-        "badge": ""
+        "url": "https://link.coupang.com/a/jVtUlQVTsO",
+        "badge": "오늘의 특가",
+        "cta": "실시간 특가 보기",
+        "coupangProductId": "8898728502",
+        "coupangItemId": "25983239714"
       }
     ]
   },
@@ -1887,10 +1904,11 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         '<span class="deal-prices">' +
           (d.price ? '<span class="deal-price">' + esc(d.price) + '</span>' : '') +
           (d.originalPrice ? '<span class="deal-old">' + esc(d.originalPrice) + '</span>' : '') +
+          (!d.price && d.cta ? '<span class="deal-cta">' + esc(d.cta) + svg('chevron') + '</span>' : '') +
         '</span>' +
       '</span>' +
       (d.badge ? '<span class="deal-badge">' + esc(d.badge) + '</span>' : '');
-    return '<a class="deal-card is-live" data-deal="' + esc(slotId) + '" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+    return '<a class="deal-card is-live' + (d.image ? '' : ' no-img') + '" data-deal="' + esc(slotId) + '" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer sponsored">' + inner + '</a>';
   }
 
   function renderAffiliates(data) {
