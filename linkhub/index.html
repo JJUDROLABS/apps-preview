@@ -373,6 +373,7 @@ a.row-card:active{transform:scale(.99)}
 .row-card.is-soon{background:#FAFBFC}
 .row-card.is-soon .row-lead{opacity:.62}
 .row-card.is-soon .row-name{color:#475569}
+.row-card.is-live{background:linear-gradient(180deg,#FFFFFF 0%,#F5F9FF 100%);border-color:var(--blue-line)}
 .id-chip{
   display:inline-block;font-size:10px;font-weight:800;color:var(--blue-ink);
   background:var(--blue-soft);border:1px solid var(--blue-line);
@@ -390,6 +391,14 @@ a.row-card:active{transform:scale(.99)}
   padding:3px 8px;border-radius:999px;white-space:nowrap;
 }
 .aff-chip::before{content:"";width:5px;height:5px;border-radius:50%;background:#CBD5E1;flex:none}
+a.aff-chip.aff-chip-live{
+  color:var(--blue-ink);background:var(--blue-soft);border:1px solid var(--blue-line);
+  text-decoration:none;cursor:pointer;padding:6px 11px;font-size:11.5px;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+a.aff-chip.aff-chip-live::before{background:var(--blue)}
+a.aff-chip.aff-chip-live::after{content:"↗";font-size:10px;font-weight:900;line-height:1;margin-left:1px}
+a.aff-chip.aff-chip-live:hover{border-color:var(--blue);box-shadow:0 6px 14px -10px rgba(37,99,235,.55)}
 .aff-more{margin-top:8px}
 .aff-more>summary{
   list-style:none;cursor:pointer;
@@ -416,6 +425,7 @@ a.row-card:active{transform:scale(.99)}
   border:1px solid var(--amber-line);
   border-radius:14px;
 }
+.disclosure.disclosure-top{margin:0 0 8px}
 .disc-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--amber)}
 .disc-text{margin:4px 0 0;font-size:12.5px;line-height:1.5;font-weight:700;color:#78350F;word-break:keep-all}
 .disc-note{margin:3px 0 0;font-size:11px;line-height:1.5;color:#92400E;opacity:.85;word-break:keep-all}
@@ -811,6 +821,9 @@ a.video-row:active{transform:scale(.99)}
     </div>
     <p class="sec-sub" id="affSub"></p>
 
+    <!-- 공정위 대가성 문구 — 쿠팡 파트너스 링크 바로 위 (data.json affiliates.coupangDisclosure) -->
+    <div class="disclosure disclosure-top" id="affCoupangDisclosure" role="note" hidden></div>
+
     <!-- 상단 고정 쇼핑몰 4곳 -->
     <div class="group-label"><span id="affMallsLabel">제휴 쇼핑몰 바로가기</span><span class="group-count" id="affItemsCount"></span></div>
     <div class="list" id="affList"></div>
@@ -893,8 +906,8 @@ a.video-row:active{transform:scale(.99)}
 window.__HUB_DATA__ = /* HUB_DATA_START */
 {
   "meta": {
-    "version": "2026-12-30",
-    "updatedAt": "2026-12-30 KST",
+    "version": "2026-12-31",
+    "updatedAt": "2026-12-31 KST",
     "note": "이 파일 하나만 수정하면 링크 허브 전체가 바뀝니다. index.html의 인라인 데이터는 오프라인(file://) 폴백용 스냅샷입니다."
   },
   "brand": {
@@ -1171,10 +1184,14 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
   "affiliates": {
     "title": "제휴 쇼핑몰 · 오늘의 특가",
     "eyebrow": "AFFILIATE MALLS",
-    "subtitle": "쿠팡·네이버쇼핑·올리브영·무신사, 더 보기 3곳까지 — 제휴 승인 전에는 링크 없이 준비 중으로만 표시합니다.",
-    "disclosureLabel": "대가성 문구 자리",
-    "disclosure": "제휴 링크 오픈 시 수수료 지급 안내가 표시됩니다.",
-    "disclosureNote": "현재 제휴 링크는 공개 전이라 링크 없이 안내만 표시합니다.",
+    "subtitle": "쿠팡 파트너스(쿠팡 홈·골드박스) 제휴 링크가 열렸습니다. 네이버쇼핑·올리브영·무신사 등 나머지 제휴몰은 승인 전까지 링크 없이 준비 중으로 표시합니다.",
+    "coupangDisclosure": {
+      "label": "쿠팡 파트너스 고지",
+      "text": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+    },
+    "disclosureLabel": "공정거래위원회 대가성 표시",
+    "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+    "disclosureNote": "쿠팡 홈·골드박스 링크에만 적용되며, 나머지 제휴몰(네이버쇼핑·올리브영·무신사·알리익스프레스·G마켓·11번가)은 승인 전까지 링크 없이 준비 중입니다.",
     "moreLabel": "더 보기",
     "mallsLabel": "제휴 쇼핑몰 바로가기",
     "featuredTitle": "🔥 오늘의 특가·추천 제품",
@@ -1184,19 +1201,23 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
       {
         "id": "coupang",
         "name": "쿠팡",
-        "desc": "쿠팡 홈과 골드박스 오늘의 특가 제휴 링크",
+        "desc": "쿠팡 파트너스 제휴 링크 — 아래 버튼으로 쿠팡 홈·골드박스로 바로 이동합니다.",
         "mark": "쿠팡",
-        "status": "coming_soon",
+        "status": "live",
         "url": "",
-        "badge": "준비 중",
+        "badge": "LIVE",
         "subitems": [
           {
             "id": "coupang-home",
-            "label": "쿠팡 홈 바로가기"
+            "label": "쿠팡 홈 바로가기",
+            "url": "https://link.coupang.com/a/jVtFeoooJE",
+            "status": "live"
           },
           {
             "id": "coupang-goldbox",
-            "label": "골드박스 오늘의 특가"
+            "label": "골드박스 오늘의 특가",
+            "url": "https://link.coupang.com/a/jVtC3UMI6C",
+            "status": "live"
           }
         ]
       },
@@ -1812,8 +1833,10 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
 
   /* ---------- AFFILIATES (최상단: 꿀딜연구소·제휴 쇼핑몰·특가 슬롯) ---------- */
   function affRowHtml(it) {
-    var linked = !!it.url && it.status === 'live';
     var subs = it.subitems || [];
+    var linked = !!it.url && it.status === 'live';
+    var liveSubs = subs.filter(function (s) { return s && s.url && s.status === 'live'; });
+    var hasSubLinks = !linked && liveSubs.length > 0;
     var inner =
       '<div class="row-lead mark-lead">' + esc(it.mark || it.name.slice(0, 2)) + '</div>' +
       '<div class="row-main">' +
@@ -1821,16 +1844,22 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         '<div class="row-desc">' + esc(it.desc) + '</div>' +
         (subs.length
           ? '<div class="aff-chips">' + subs.map(function (s) {
+              if (s && s.url && s.status === 'live') {
+                return '<a class="aff-chip aff-chip-live" data-sub="' + esc(s.id) + '" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer sponsored">' + esc(s.label) + '</a>';
+              }
               return '<span class="aff-chip" data-sub="' + esc(s.id) + '">' + esc(s.label) + '</span>';
             }).join('') + '</div>'
           : '') +
       '</div>' +
       '<div class="row-right">' +
-        (linked ? '' : '<span class="badge badge-pending">' + esc(it.badge || '준비 중') + '</span>') +
+        (linked ? '' : '<span class="badge ' + (hasSubLinks ? 'badge-live' : 'badge-pending') + '">' + esc(it.badge || (hasSubLinks ? 'LIVE' : '준비 중')) + '</span>') +
         (linked ? '<span class="row-arrow">' + svg('chevron') + '</span>' : '') +
       '</div>';
     if (linked) {
-      return '<a class="row-card row-link" data-aff="' + esc(it.id) + '" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+      return '<a class="row-card row-link" data-aff="' + esc(it.id) + '" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer sponsored">' + inner + '</a>';
+    }
+    if (hasSubLinks) {
+      return '<div class="row-card is-live" data-aff="' + esc(it.id) + '">' + inner + '</div>';
     }
     return '<div class="row-card is-soon" data-aff="' + esc(it.id) + '">' + inner + '</div>';
   }
@@ -1874,6 +1903,20 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     var more = aff.moreItems || [];
     var deals = aff.featuredDeals || [];
     var dealsLive = deals.filter(function (d) { return d && d.status === 'live' && d.url && d.name; }).length;
+
+    // 공정위 대가성 문구 — 쿠팡 파트너스 링크 바로 위에 선명하게 노출
+    var cpd = aff.coupangDisclosure;
+    var cpdEl = $('#affCoupangDisclosure');
+    if (cpd && cpd.text) {
+      cpdEl.innerHTML =
+        '<div class="disc-label">' + esc(cpd.label || '쿠팡 파트너스 고지') + '</div>' +
+        '<p class="disc-text">' + esc(cpd.text) + '</p>' +
+        (cpd.note ? '<p class="disc-note">' + esc(cpd.note) + '</p>' : '');
+      cpdEl.hidden = false;
+    } else {
+      cpdEl.innerHTML = '';
+      cpdEl.hidden = true;
+    }
 
     if (aff.mallsLabel) $('#affMallsLabel').textContent = aff.mallsLabel;
     $('#affItemsCount').textContent = items.length + (more.length ? '+' + more.length : '') + '곳';
