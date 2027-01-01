@@ -133,3 +133,4 @@ python3 tools/render_infographic.py   # tools/infographic_source.html → jjudro
 - 무료 웹툴 3종: 모두 실제 배포 URL 연결(netlify)
 - 크몽 **8종 판매 중**(심사 중 3종은 상단 표기만) · Polar 디지털 키트 4종 · Founder's Bundle(8종, `$107.92 → $70.15`, `FOUNDER20`) · 글로벌 앱 8종(링크 확인 4 / 준비 중 4) · AutoFlow Kit · RapidAPI(공개 목록 미확인 → `확인 전`)
 - 외부 링크 26개 HTTP 확인 완료(200). Instagram만 서버가 curl을 429로 제한하며, 브라우저 접속은 정상입니다. 쿠팡 특가 단축 링크 4개(`jVt4TOAgAm`·`jVtW00bSX6`·`jVt2fIJuvY`·`jVtUlQVTsO`)도 단발 요청 HTTP 200 및 리다이렉트 대상(위 productId·itemId) 확인 완료.
+- 2027-01-02 추가: `에러666 기록실` 공식 링크 `https://tossminiapp.com/s/3cwTIPM4` → `302` `https://minion.toss.im/3cwTIPM4` → `302` `https://tossminiapp.com/d/error666-archive/launch?referrer=appsintoss.common_module_share` → 최종 `200`(페이지 제목 `에러666 기록실 - 토스 미니앱`, GET 기준).
