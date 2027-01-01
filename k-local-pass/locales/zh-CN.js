@@ -194,10 +194,10 @@ I18N.add('zh-CN', {
   'faq.q6': '我的数据存在哪里？',
   'faq.a6': '贴士和通票状态只保存在本机（localStorage），不会发送到服务器。可在「交通便民」标签底部的 JSON 备份迁移到其他设备。',
 
-  'data.t': '数据·备份', 'data.backup': '保存JSON备份', 'data.backupDesc': '把贴士、反应、收藏和通票状态存成一个文件',
+  'data.t': '数据·备份', 'data.backup': '保存JSON备份', 'data.backupDesc': '把贴士、反应、收藏、评分等数据存成一个文件',
   'data.restore': '恢复JSON', 'data.restoreDesc': '选择备份文件恢复数据', 'data.restoreSample': '重置示例贴士',
   'data.clearAll': '删除所有数据', 'data.clearAllConfirm': '删除我的贴士、反应、收藏和通票状态吗？无法撤销。',
-  'data.restored': '备份已恢复', 'data.importError': '无法读取该备份文件', 'data.cleared': '所有数据已删除',
+  'data.restored': '备份已恢复。出于安全考虑，购买与通票信息不会从备份恢复（请使用“恢复购买”按钮）', 'data.importError': '无法读取该备份文件', 'data.cleared': '所有数据已删除',
   'data.restoredSample': '示例贴士已重置', 'data.backupDone': '备份文件已保存', 'data.note': '所有数据只保存在这台设备上。',
 
   'toast.locked': '开启通票即可解锁', 'toast.bookmarked': '已收藏', 'toast.unbookmarked': '已取消收藏',

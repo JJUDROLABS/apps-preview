@@ -194,10 +194,10 @@ I18N.add('ja', {
   'faq.q6': 'データはどこに保存されますか？',
   'faq.a6': 'ヒントとパスの状態はこの端末（localStorage）にだけ保存され、サーバーには送りません。交通・便利タブ下のJSONバックアップで別の端末に移せます。',
 
-  'data.t': 'データ・バックアップ', 'data.backup': 'JSONバックアップを保存', 'data.backupDesc': 'ヒント・リアクション・保存・パス状態を1つのファイルに保存',
+  'data.t': 'データ・バックアップ', 'data.backup': 'JSONバックアップを保存', 'data.backupDesc': 'ヒント・リアクション・保存・評価などを1つのファイルに保存',
   'data.restore': 'JSONを復元', 'data.restoreDesc': 'バックアップファイルを選んでデータを戻す', 'data.restoreSample': 'サンプル投稿に戻す',
   'data.clearAll': 'すべてのデータを削除', 'data.clearAllConfirm': '自分のヒント、リアクション、保存、パス状態をすべて削除しますか？元に戻せません。',
-  'data.restored': 'バックアップを復元しました', 'data.importError': 'バックアップファイルを読み込めませんでした', 'data.cleared': 'すべてのデータを削除しました',
+  'data.restored': 'バックアップを復元しました。購入・パス情報はセキュリティのためバックアップから復元されません（購入の復元ボタンをご利用ください）', 'data.importError': 'バックアップファイルを読み込めませんでした', 'data.cleared': 'すべてのデータを削除しました',
   'data.restoredSample': 'サンプル投稿を戻しました', 'data.backupDone': 'バックアップファイルを保存しました', 'data.note': 'すべてのデータはこの端末にだけ保存されます。',
 
   'toast.locked': 'パスを有効にすると開きます', 'toast.bookmarked': '保存しました', 'toast.unbookmarked': '保存を解除しました',

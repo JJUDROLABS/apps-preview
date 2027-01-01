@@ -194,10 +194,10 @@ I18N.add('vi', {
   'faq.q6': 'Dữ liệu của tôi lưu ở đâu?',
   'faq.a6': 'Mẹo và trạng thái vé chỉ lưu trên thiết bị này (localStorage), không gửi lên máy chủ. Có thể chuyển sang thiết bị khác bằng bản sao lưu JSON ở cuối tab Giao thông.',
 
-  'data.t': 'Dữ liệu & sao lưu', 'data.backup': 'Lưu bản sao lưu JSON', 'data.backupDesc': 'Lưu mẹo, phản ứng, bài đã lưu và trạng thái vé vào một tệp',
+  'data.t': 'Dữ liệu & sao lưu', 'data.backup': 'Lưu bản sao lưu JSON', 'data.backupDesc': 'Lưu mẹo, phản ứng, bài đã lưu và đánh giá vào một tệp',
   'data.restore': 'Khôi phục JSON', 'data.restoreDesc': 'Chọn tệp sao lưu để khôi phục dữ liệu', 'data.restoreSample': 'Đặt lại mẹo mẫu',
   'data.clearAll': 'Xóa toàn bộ dữ liệu', 'data.clearAllConfirm': 'Xóa mẹo, phản ứng, bài đã lưu và trạng thái vé? Không thể hoàn tác.',
-  'data.restored': 'Đã khôi phục bản sao lưu', 'data.importError': 'Không đọc được tệp sao lưu', 'data.cleared': 'Đã xóa toàn bộ dữ liệu',
+  'data.restored': 'Đã khôi phục bản sao lưu. Vì lý do bảo mật, thông tin mua hàng và vé không được khôi phục từ bản sao lưu (hãy dùng nút Khôi phục mua hàng)', 'data.importError': 'Không đọc được tệp sao lưu', 'data.cleared': 'Đã xóa toàn bộ dữ liệu',
   'data.restoredSample': 'Đã đặt lại mẹo mẫu', 'data.backupDone': 'Đã lưu tệp sao lưu', 'data.note': 'Mọi dữ liệu chỉ lưu trên thiết bị này.',
 
   'toast.locked': 'Bật vé để mở khóa', 'toast.bookmarked': 'Đã lưu', 'toast.unbookmarked': 'Đã bỏ lưu',

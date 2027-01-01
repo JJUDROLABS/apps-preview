@@ -194,10 +194,10 @@ I18N.add('es', {
   'faq.q6': '¿Dónde se guardan mis datos?',
   'faq.a6': 'Los consejos y el estado del pase se guardan solo en este dispositivo (localStorage). Nada se envía a un servidor y puedes llevarlos a otro dispositivo con la copia JSON del final de la pestaña Transporte.',
 
-  'data.t': 'Datos y copia de seguridad', 'data.backup': 'Guardar copia JSON', 'data.backupDesc': 'Guarda tus consejos, reacciones, guardados y pase en un archivo',
+  'data.t': 'Datos y copia de seguridad', 'data.backup': 'Guardar copia JSON', 'data.backupDesc': 'Guarda tus consejos, reacciones, guardados y valoraciones en un archivo',
   'data.restore': 'Restaurar JSON', 'data.restoreDesc': 'Elige un archivo de copia para recuperar tus datos', 'data.restoreSample': 'Restablecer ejemplos',
   'data.clearAll': 'Eliminar todos los datos', 'data.clearAllConfirm': '¿Eliminar tus consejos, reacciones, guardados y pase? No se puede deshacer.',
-  'data.restored': 'Copia restaurada', 'data.importError': 'No se pudo leer ese archivo', 'data.cleared': 'Todos los datos eliminados',
+  'data.restored': 'Copia restaurada. Por seguridad, los datos de compra o pase no se restauran desde la copia (usa el botón Restaurar compra)', 'data.importError': 'No se pudo leer ese archivo', 'data.cleared': 'Todos los datos eliminados',
   'data.restoredSample': 'Ejemplos restablecidos', 'data.backupDone': 'Copia guardada', 'data.note': 'Todos los datos se guardan solo en este dispositivo.',
 
   'toast.locked': 'Activa un pase para desbloquear', 'toast.bookmarked': 'Guardado', 'toast.unbookmarked': 'Guardado eliminado',

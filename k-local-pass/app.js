@@ -261,6 +261,56 @@
     });
     return out;
   }
+  /* ---- backup JSON restore: whitelist of pure user data only ----
+     A backup file must never be able to grant (or clear) a pass. Payment / entitlement
+     fields (pass, billingTest, isPro, admin, playManaged, subscription …) are never read
+     from the file; only the whitelisted user fields below are copied. */
+  var BAD_KEYS = ['__proto__', 'constructor', 'prototype'];
+  function cleanTips(arr) {
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    arr.forEach(function (x) {
+      if (!x || typeof x !== 'object' || typeof x.text !== 'string') return;
+      out.push({
+        id: (typeof x.id === 'string' && x.id) ? x.id.slice(0, 64) : uid(),
+        city: typeof x.city === 'string' ? x.city.slice(0, 32) : 'busan',
+        text: x.text.slice(0, 280),
+        author: typeof x.author === 'string' ? x.author.slice(0, 24) : '',
+        lang: typeof x.lang === 'string' ? x.lang.slice(0, 10) : 'en',
+        status: STATUSES.indexOf(x.status) >= 0 ? x.status : 'normal',
+        ts: (typeof x.ts === 'number' && isFinite(x.ts)) ? x.ts : Date.now()
+      });
+    });
+    return out;
+  }
+  function cleanMeta(obj) {
+    var out = {};
+    if (!obj || typeof obj !== 'object') return out;
+    Object.keys(obj).forEach(function (id) {
+      if (BAD_KEYS.indexOf(id) >= 0 || id.length > 64) return;
+      var m = obj[id];
+      if (!m || typeof m !== 'object') return;
+      var c = {};
+      ['likes', 'helpful', 'meToo'].forEach(function (k) {
+        if (typeof m[k] === 'number' && isFinite(m[k]) && m[k] >= 0) c[k] = Math.floor(m[k]);
+      });
+      ['saved', 'bookmarked', 'help', 'me'].forEach(function (k) {
+        if (typeof m[k] === 'boolean') c[k] = m[k];
+      });
+      if (Object.keys(c).length) out[id] = c;
+    });
+    return out;
+  }
+  function cleanFriends(arr) {
+    if (!Array.isArray(arr)) return [];
+    var out = [];
+    arr.forEach(function (x) {
+      if (typeof x !== 'string') return;
+      var v = x.trim().slice(0, 64);
+      if (v && out.indexOf(v) < 0 && out.length < 500) out.push(v);
+    });
+    return out;
+  }
 
   function load() {
     var s = store.get('state', null);
@@ -1777,7 +1827,10 @@
   }
 
   function doBackup() {
-    var payload = { app: 'klocalpass', version: 1, exportedAt: new Date().toISOString(), state: state };
+    /* pass is left out of the backup file: a backup holds user data only */
+    var safe = {};
+    Object.keys(state).forEach(function (k) { if (k !== 'pass') safe[k] = state[k]; });
+    var payload = { app: 'klocalpass', version: 2, exportedAt: new Date().toISOString(), state: safe };
     var d = new Date();
     function p(n) { return (n < 10 ? '0' : '') + n; }
     var name = 'klocal-pass-backup-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.json';
@@ -1793,21 +1846,26 @@
         var data = JSON.parse(String(fr.result || ''));
         var s = data && (data.state || data);
         if (!s || typeof s !== 'object' || !Array.isArray(s.tips)) throw new Error('bad');
-        state = defaultState();
-        if (s.pass && typeof s.pass === 'object') state.pass = s.pass;
-        state.tips = s.tips.filter(function (x) { return x && typeof x.text === 'string'; });
-        if (s.meta && typeof s.meta === 'object') state.meta = s.meta;
-        if (Array.isArray(s.friends)) state.friends = s.friends.filter(function (x) { return typeof x === 'string'; });
-        state.myRatings = cleanRatings(s.myRatings);
+        /* whitelist-only restore: a fresh state gets ONLY pure user data from the file.
+           s.pass / billingTest / isPro / admin / playManaged / subscription are never read —
+           the device's existing pass stays untouched and passes come only from purchase. */
+        var next = defaultState();
+        next.pass = state.pass;
+        next.tips = cleanTips(s.tips);
+        next.meta = cleanMeta(s.meta);
+        next.friends = cleanFriends(s.friends);
+        next.myRatings = cleanRatings(s.myRatings);
         if (s.prefs && typeof s.prefs === 'object') {
-          if (s.prefs.city && (s.prefs.city === 'all' || CITIES.some(function (c) { return c.id === s.prefs.city; }))) state.prefs.city = s.prefs.city;
-          if (s.prefs.theme && THEMES.indexOf(s.prefs.theme) >= 0) state.prefs.theme = s.prefs.theme;
-          if (s.prefs.autoTranslate === false) state.prefs.autoTranslate = false;
-          state.prefs.interests = cleanInterests(s.prefs.interests);
-          if (s.prefs.interestsOnboarded === true) state.prefs.interestsOnboarded = true;
-          if (s.prefs.prov !== undefined) { state.prefs.prov = s.prefs.prov; state.prefs.sub = s.prefs.sub !== undefined ? s.prefs.sub : 'all'; }
-          else { var rfr = regionFromCity(state.prefs.city); state.prefs.prov = rfr.prov; state.prefs.sub = rfr.sub; }
+          var sp = s.prefs;
+          if (sp.city && (sp.city === 'all' || CITIES.some(function (c) { return c.id === sp.city; }))) next.prefs.city = sp.city;
+          if (sp.theme && THEMES.indexOf(sp.theme) >= 0) next.prefs.theme = sp.theme;
+          if (sp.autoTranslate === false) next.prefs.autoTranslate = false;
+          next.prefs.interests = cleanInterests(sp.interests);
+          if (sp.interestsOnboarded === true) next.prefs.interestsOnboarded = true;
+          if (sp.prov !== undefined) { next.prefs.prov = sp.prov; next.prefs.sub = sp.sub !== undefined ? sp.sub : 'all'; }
+          else { var rfr = regionFromCity(next.prefs.city); next.prefs.prov = rfr.prov; next.prefs.sub = rfr.sub; }
         }
+        state = next;
         normalizeRegionPrefs(state.prefs, false);
         syncCityFromRegion();
         ui.formCity = state.prefs.city;

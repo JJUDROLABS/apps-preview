@@ -338,7 +338,8 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); setTimeout(function () { if (!el.classList.contains('show')) el.textContent = ''; }, 300); }, 2400);
+    var dur = String(msg || '').length > 36 ? 4600 : 2400; /* longer notices (e.g. restore security note) stay readable */
+    toastTimer = setTimeout(function () { el.classList.remove('show'); setTimeout(function () { if (!el.classList.contains('show')) el.textContent = ''; }, 300); }, dur);
   };
 
   var sheetEl = null;

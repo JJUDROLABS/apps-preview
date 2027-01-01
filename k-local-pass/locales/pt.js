@@ -194,10 +194,10 @@ I18N.add('pt', {
   'faq.q6': 'Onde ficam meus dados?',
   'faq.a6': 'Dicas e status do passe ficam salvos só neste aparelho (localStorage). Nada é enviado a um servidor, e o backup JSON no fim da aba Transporte transfere tudo para outro aparelho.',
 
-  'data.t': 'Dados e backup', 'data.backup': 'Salvar backup JSON', 'data.backupDesc': 'Salva dicas, reações, salvos e passe em um arquivo',
+  'data.t': 'Dados e backup', 'data.backup': 'Salvar backup JSON', 'data.backupDesc': 'Salva dicas, reações, salvos e avaliações em um arquivo',
   'data.restore': 'Restaurar JSON', 'data.restoreDesc': 'Escolha um arquivo de backup para recuperar os dados', 'data.restoreSample': 'Redefinir exemplos',
   'data.clearAll': 'Excluir todos os dados', 'data.clearAllConfirm': 'Excluir suas dicas, reações, salvos e passe? Não dá para desfazer.',
-  'data.restored': 'Backup restaurado', 'data.importError': 'Não foi possível ler esse arquivo', 'data.cleared': 'Todos os dados excluídos',
+  'data.restored': 'Backup restaurado. Por segurança, dados de compra ou passe não são restaurados do backup (use o botão Restaurar compra)', 'data.importError': 'Não foi possível ler esse arquivo', 'data.cleared': 'Todos os dados excluídos',
   'data.restoredSample': 'Exemplos redefinidos', 'data.backupDone': 'Backup salvo', 'data.note': 'Todos os dados ficam salvos só neste aparelho.',
 
   'toast.locked': 'Ative um passe para desbloquear', 'toast.bookmarked': 'Salvo', 'toast.unbookmarked': 'Removido dos salvos',

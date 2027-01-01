@@ -194,10 +194,10 @@ I18N.add('fr', {
   'faq.q6': 'Où sont stockées mes données ?',
   'faq.a6': 'Conseils et état du pass sont stockés uniquement sur cet appareil (localStorage). Rien n’est envoyé à un serveur ; la sauvegarde JSON en bas de l’onglet Transport permet de tout transférer.',
 
-  'data.t': 'Données et sauvegarde', 'data.backup': 'Enregistrer une sauvegarde JSON', 'data.backupDesc': 'Conseils, réactions, enregistrements et pass dans un seul fichier',
+  'data.t': 'Données et sauvegarde', 'data.backup': 'Enregistrer une sauvegarde JSON', 'data.backupDesc': 'Conseils, réactions, enregistrements et notes dans un seul fichier',
   'data.restore': 'Restaurer le JSON', 'data.restoreDesc': 'Choisir un fichier de sauvegarde pour récupérer vos données', 'data.restoreSample': 'Réinitialiser les exemples',
   'data.clearAll': 'Supprimer toutes les données', 'data.clearAllConfirm': 'Supprimer vos conseils, réactions, enregistrements et pass ? Irréversible.',
-  'data.restored': 'Sauvegarde restaurée', 'data.importError': 'Impossible de lire ce fichier', 'data.cleared': 'Toutes les données supprimées',
+  'data.restored': 'Sauvegarde restaurée. Par sécurité, les infos d’achat et de pass ne sont pas restaurées depuis une sauvegarde (utilisez le bouton Restaurer l’achat)', 'data.importError': 'Impossible de lire ce fichier', 'data.cleared': 'Toutes les données supprimées',
   'data.restoredSample': 'Exemples réinitialisés', 'data.backupDone': 'Sauvegarde enregistrée', 'data.note': 'Toutes les données sont stockées uniquement sur cet appareil.',
 
   'toast.locked': 'Activez un pass pour débloquer', 'toast.bookmarked': 'Enregistré', 'toast.unbookmarked': 'Retiré des enregistrements',
