@@ -670,6 +670,7 @@ a.focus-card:active{transform:scale(.99)}
 .toss-more-body{margin-top:2px}
 .toss-more-body .group-label:first-child{margin-top:12px}
 .feature-live.feature-direct{margin-top:0}
+#tossFeatured{display:grid;gap:10px}
 #toss .sec-head{display:block}
 #toss .count-chips{justify-content:flex-start;margin-top:6px}
 
@@ -911,8 +912,8 @@ a.video-row:active{transform:scale(.99)}
 window.__HUB_DATA__ = /* HUB_DATA_START */
 {
   "meta": {
-    "version": "2026-12-31",
-    "updatedAt": "2026-12-31 KST",
+    "version": "2027-01-02",
+    "updatedAt": "2027-01-02 KST",
     "note": "이 파일 하나만 수정하면 링크 허브 전체가 바뀝니다. index.html의 인라인 데이터는 오프라인(file://) 폴백용 스냅샷입니다."
   },
   "brand": {
@@ -952,7 +953,7 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
   "toss": {
     "title": "토스 대표 무료 미니앱 집중 3종",
     "eyebrow": "TOSS MINI APPS · TOP 3",
-    "subtitle": "토스 앱 검색창에 앱 이름을 붙여넣으면 바로 열려요. 대표 3종부터 확인하고, 배달수수료마진계산기는 공식 링크로 바로 여세요.",
+    "subtitle": "토스 앱 검색창에 앱 이름을 붙여넣으면 바로 열려요. 대표 3종부터 확인하고, 공식 링크가 열린 미니앱은 아래에서 바로 여세요.",
     "searchHint": "토스 앱 → 검색창에 앱 이름을 붙여넣으면 바로 열려요. 이름을 몰라도 아래 8종은 토스 앱 검색으로 찾을 수 있습니다.",
     "apps": [
       {
@@ -962,6 +963,16 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "tag": "자영업·배달",
         "status": "live",
         "url": "https://minion.toss.im/Xhk4kjzd",
+        "badge": "LIVE · 바로 열기",
+        "featured": true
+      },
+      {
+        "id": "error666-archive",
+        "name": "에러666 기록실",
+        "desc": "90년대 VHS·CRT 심리 공포 라디오 + 단편소설 10편 (앱 설치 없이 토스에서 바로)",
+        "tag": "공포·라디오",
+        "status": "live",
+        "url": "https://tossminiapp.com/s/3cwTIPM4",
         "badge": "LIVE · 바로 열기",
         "featured": true
       },
@@ -1702,8 +1713,8 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     var review = apps.filter(function (a) { return a.status === 'review' || a.status === 'pending'; });
     var focus = live.filter(function (a) { return a.focus; }).sort(function (x, y) { return (x.rank || 99) - (y.rank || 99); });
     var remaining = live.filter(function (a) { return focus.indexOf(a) === -1; });
-    var direct = remaining.filter(isTossLink).sort(function (x, y) { return (y.featured ? 1 : 0) - (x.featured ? 1 : 0); })[0] || null;
-    var rest = remaining.filter(function (a) { return a !== direct; });
+    var directs = remaining.filter(isTossLink).sort(function (x, y) { return (y.featured ? 1 : 0) - (x.featured ? 1 : 0); });
+    var rest = remaining.filter(function (a) { return directs.indexOf(a) === -1; });
 
     if (toss.eyebrow) $('#tossEyebrow').textContent = toss.eyebrow;
     if (toss.title) $('#tossTitle').textContent = toss.title;
@@ -1721,12 +1732,11 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
     $('#tossFocus').hidden = focus.length === 0;
     $('#tossFocusLabel').parentNode.hidden = focus.length === 0;
 
-    // 2) 공식 링크 바로 열기 (배달수수료마진계산기)
+    // 2) 공식 링크 바로 열기 (배달수수료마진계산기 · 에러666 기록실)
     if (toss.directLabel) $('#tossDirectLabel').textContent = toss.directLabel;
-    $('#tossDirectCount').textContent = direct ? 'LIVE 1종' : '';
-    $('#tossDirectLabel').parentNode.hidden = !direct;
-    var fh = '';
-    if (direct) {
+    $('#tossDirectCount').textContent = directs.length ? 'LIVE ' + directs.length + '종' : '';
+    $('#tossDirectLabel').parentNode.hidden = directs.length === 0;
+    var fh = directs.map(function (direct) {
       var finner =
         '<div class="feature-glow" aria-hidden="true"></div>' +
         '<div class="feature-kicker">DIRECT LINK · TOSS MINI APP</div>' +
@@ -1737,8 +1747,8 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         '<div class="feature-name">' + esc(direct.name) + '</div>' +
         '<div class="feature-desc">' + esc(direct.desc) + '</div>' +
         '<div class="feature-cta"><span>토스에서 바로 열기</span><span class="cta-arrow">' + svg('arrow') + '</span></div>';
-      fh = '<a class="feature-live feature-direct" data-app="' + esc(direct.id) + '" href="' + esc(direct.url) + '" target="_blank" rel="noopener noreferrer">' + finner + '</a>';
-    }
+      return '<a class="feature-live feature-direct" data-app="' + esc(direct.id) + '" href="' + esc(direct.url) + '" target="_blank" rel="noopener noreferrer">' + finner + '</a>';
+    }).join('');
     $('#tossFeatured').innerHTML = fh;
 
     // 3) 접이식: 나머지 LIVE 8종 + 심사 중 1종

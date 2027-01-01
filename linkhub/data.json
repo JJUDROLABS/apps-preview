@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "2026-12-31",
-    "updatedAt": "2026-12-31 KST",
+    "version": "2027-01-02",
+    "updatedAt": "2027-01-02 KST",
     "note": "이 파일 하나만 수정하면 링크 허브 전체가 바뀝니다. index.html의 인라인 데이터는 오프라인(file://) 폴백용 스냅샷입니다."
   },
   "brand": {
@@ -41,7 +41,7 @@
   "toss": {
     "title": "토스 대표 무료 미니앱 집중 3종",
     "eyebrow": "TOSS MINI APPS · TOP 3",
-    "subtitle": "토스 앱 검색창에 앱 이름을 붙여넣으면 바로 열려요. 대표 3종부터 확인하고, 배달수수료마진계산기는 공식 링크로 바로 여세요.",
+    "subtitle": "토스 앱 검색창에 앱 이름을 붙여넣으면 바로 열려요. 대표 3종부터 확인하고, 공식 링크가 열린 미니앱은 아래에서 바로 여세요.",
     "searchHint": "토스 앱 → 검색창에 앱 이름을 붙여넣으면 바로 열려요. 이름을 몰라도 아래 8종은 토스 앱 검색으로 찾을 수 있습니다.",
     "apps": [
       {
@@ -51,6 +51,16 @@
         "tag": "자영업·배달",
         "status": "live",
         "url": "https://minion.toss.im/Xhk4kjzd",
+        "badge": "LIVE · 바로 열기",
+        "featured": true
+      },
+      {
+        "id": "error666-archive",
+        "name": "에러666 기록실",
+        "desc": "90년대 VHS·CRT 심리 공포 라디오 + 단편소설 10편 (앱 설치 없이 토스에서 바로)",
+        "tag": "공포·라디오",
+        "status": "live",
+        "url": "https://tossminiapp.com/s/3cwTIPM4",
         "badge": "LIVE · 바로 열기",
         "featured": true
       },
