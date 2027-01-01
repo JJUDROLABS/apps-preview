@@ -347,19 +347,29 @@
   function cityImg(cityId) { return './assets/cities/' + cityId + '.jpg'; }
 
   /* ---------------- pass helpers ---------------- */
-  function passActive() { return !!(state.pass && state.pass.expiresAt > Date.now()); }
+  /* playManaged (monthly subscription confirmed by Google Play) has no client-side expiry — Play manages renewal. */
+  function passActive() { return !!(state.pass && (state.pass.playManaged || state.pass.expiresAt > Date.now())); }
   function passLeftDays() {
     if (!passActive()) return 0;
+    if (state.pass.playManaged || !state.pass.expiresAt) return 0;
     return Math.max(1, Math.ceil((state.pass.expiresAt - Date.now()) / DAY));
   }
   function canOpenItem(it) { return it.free || passActive(); }
   function canOpenCard(c) { return c.free || passActive(); }
 
-  function activatePass(productId, source) {
+  function activatePass(productId, source, info) {
     var p = productById(productId);
     if (!p) return;
     var now = Date.now();
-    state.pass = { productId: p.id, key: p.key, startedAt: now, expiresAt: now + p.days * DAY, test: source === 'test' };
+    var expires = null;
+    if (info && info.expiresAt != null) expires = +info.expiresAt;
+    else if (p.type === 'sub' && source === 'play') expires = null; /* Play owns renewal — never fabricate an expiry */
+    else expires = now + p.days * DAY;
+    state.pass = { productId: p.id, key: p.key, startedAt: now, expiresAt: expires,
+      playManaged: p.type === 'sub' && expires === null,
+      autoRenew: info && info.autoRenew !== undefined ? !!info.autoRenew : true,
+      purchaseToken: (info && info.purchaseToken) || null, orderId: (info && info.orderId) || null,
+      test: source === 'test' };
     save();
   }
 
@@ -1005,13 +1015,20 @@
   function openManageSheet() {
     var p = state.pass;
     var prod = p ? productById(p.productId) : null;
+    var line = prod ? t('pass.plan' + prod.key) + (p.expiresAt ? ' · ' + fmt.dateLong(p.expiresAt) : '') : '';
+    var canManage = !!(p && p.productId === 'kpass_monthly');
     openSheet({
       title: t('pass.manage'),
       html: '<p class="sheet-msg">' + esc(t('pass.renewNote')) + '</p>' +
         '<p class="sheet-msg">' + esc(t('pass.expiryNote')) + '</p>' +
-        (prod ? '<p class="sheet-msg">' + esc(prod ? t('pass.plan' + prod.key) : '') + ' · ' + esc(fmt.dateLong(p.expiresAt)) + '</p>' : '') +
-        '<div class="sheet-actions"><button type="button" class="btn primary" id="mgClose">' + esc(t('c.ok')) + '</button></div>',
+        (p && p.playManaged ? '<p class="sheet-msg">' + esc(t('pass.manageInPlay')) + '</p>' : '') +
+        (line ? '<p class="sheet-msg">' + esc(line) + '</p>' : '') +
+        '<div class="sheet-actions">' +
+          (canManage ? '<button type="button" class="btn ghost" id="mgOpen">' + esc(t('pass.openManageBtn')) + ' ↗</button>' : '') +
+          '<button type="button" class="btn primary" id="mgClose">' + esc(t('c.ok')) + '</button></div>',
       onMount: function (body) {
+        var mo = body.querySelector('#mgOpen');
+        if (mo) mo.addEventListener('click', function () { Billing.openManage(); });
         body.querySelector('#mgClose').addEventListener('click', closeSheet);
       }
     });
@@ -1465,8 +1482,10 @@
         '<div class="ac-top"><span class="ac-badge">✓ ' + esc(t('pass.active')) + '</span>' +
         (!isProdBuild() && state.pass.test ? '<span class="tag sample-tag">TEST</span>' : '') + '</div>' +
         '<div class="ac-name">' + esc(productById_ ? t('pass.plan' + productById_.key) : t('pass.heading')) + '</div>' +
-        '<div class="ac-until">' + esc(t('pass.until', { date: fmt.dateLong(state.pass.expiresAt) })) + '</div>' +
-        '<div class="ac-left">' + esc(left <= 1 ? t('pass.leftToday') : t('pass.left', { n: left })) + '</div>' +
+        (state.pass.playManaged
+          ? '<div class="ac-until">' + esc(t('pass.manageInPlay')) + '</div>'
+          : '<div class="ac-until">' + esc(t('pass.until', { date: fmt.dateLong(state.pass.expiresAt) })) + '</div>' +
+            '<div class="ac-left">' + esc(left <= 1 ? t('pass.leftToday') : t('pass.left', { n: left })) + '</div>') +
         '<div class="ac-actions">' +
         (!isProdBuild() && state.pass.test
           ? '<button type="button" class="btn ghost sm" data-act="cancelPass">' + esc(t('pass.cancelTest')) + '</button>'
@@ -1701,12 +1720,17 @@
     Billing.purchase(productId).then(function (res) {
       ui.buying = null;
       if (res && res.ok) {
-        activatePass(productId, res.source);
+        activatePass(productId, res.source, res);
         toast(t('pass.success'));
         render({ keepScroll: true });
+      } else if (res && res.pending) {
+        render({ keepScroll: true });
+        toast(t('pass.pending'));
       } else {
         render({ keepScroll: true });
         if (res && res.reason === 'unavailable') openUnavailableSheet();
+        else if (res && res.reason === 'canceled') toast(t('pass.canceled'));
+        else if (res && res.reason === 'offer_not_found') toast(t('pass.offerMissing'));
         else toast(t('pass.unavailable'));
       }
     });
@@ -1715,9 +1739,11 @@
   function doRestore() {
     Billing.restore().then(function (res) {
       if (res && res.ok && res.owned && res.productIds && res.productIds.length) {
-        activatePass(res.productIds[0], res.source);
+        activatePass(res.productIds[0], res.source, res);
         toast(t('pass.restored'));
         render({ keepScroll: true });
+      } else if (res && res.pending) {
+        toast(t('pass.pending'));
       } else if (res && res.reason === 'unavailable') {
         openUnavailableSheet();
       } else {
@@ -1818,7 +1844,10 @@
     });
     var pill = document.getElementById('passPill');
     if (pill) {
-      if (passActive()) { pill.hidden = false; pill.textContent = '✓ ' + t('pass.left', { n: passLeftDays() }); }
+      if (passActive()) {
+        pill.hidden = false;
+        pill.textContent = state.pass.playManaged ? '✓ ' + t('pass.active') : '✓ ' + t('pass.left', { n: passLeftDays() });
+      }
       else { pill.hidden = true; pill.textContent = ''; }
     }
     window.scrollTo(0, y);
@@ -2043,6 +2072,23 @@
     I18N.setLang(I18N.detect());
     render();
     registerSW();
+    /* Billing: preview test flag (stored) → shared bridge; then refresh the Play-managed monthly subscription. */
+    if (!isProdBuild() && store.get('billingTest', false) === true && window.PlayBillingBridge) {
+      try { window.PlayBillingBridge.setTestMode(true); } catch (e) {}
+    }
+    Billing.refresh().then(function (res) {
+      if (!res) return;
+      if (res.owned) {
+        if (!passActive() || !state.pass.playManaged) { activatePass(res.productId || 'kpass_monthly', res.source, res); render({ keepScroll: true }); }
+      } else if (res.status === 'none' && state.pass && state.pass.playManaged) {
+        /* The monthly subscription is no longer active in Google Play — stop showing the pass. */
+        state.pass = null; save(); render({ keepScroll: true });
+      }
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="play.google.com/store/account/subscriptions"]') : null;
+      if (a && Billing.isNativeAvailable() && Billing.openManage()) e.preventDefault();
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

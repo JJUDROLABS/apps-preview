@@ -694,5 +694,10 @@ I18N.add('ko', {
   "pass.renewNote": "월간 구독은 30일마다 자동 갱신되며, 해지하기 전까지 매월 결제됩니다.",
   "tips.note": "팁은 이 기기에만 저장돼요. 앱을 삭제하거나 기기를 바꾸면 기록이 복구되지 않아요. 교통·편의 탭에서 JSON으로 백업할 수 있어요.",
   "comm.localBadge": "기기 로컬 저장 · 서버 동기화 없음 · 커뮤니티 새 글 자동번역 미지원(외부 번역 링크 제공)",
-  "about.mapCredit": "지도 경계: Natural Earth (퍼블릭 도메인 · CC0) 단순화 · 도시 커버: AI 생성 일러스트"
+  "about.mapCredit": "지도 경계: Natural Earth (퍼블릭 도메인 · CC0) 단순화 · 도시 커버: AI 생성 일러스트",
+  "pass.pending": "결제가 아직 승인 대기 중이에요. Google Play에서 승인되면 패스가 자동으로 켜져요.",
+  "pass.canceled": "결제를 취소했어요.",
+  "pass.offerMissing": "지금은 할인 상품을 찾을 수 없어요. 잠시 후 다시 시도해 주세요.",
+  "pass.manageInPlay": "Google Play 구독 관리에서 갱신·해지·다음 결제일을 확인하세요.",
+  "pass.openManageBtn": "Google Play 구독 관리 열기"
 });

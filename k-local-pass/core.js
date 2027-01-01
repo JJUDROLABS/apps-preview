@@ -181,69 +181,133 @@
   };
   window.store = store;
 
-  /* ---------------- Google Play Billing Bridge (stub) ----------------
-     Contract for the native side (see BUILD_ANDROID.md):
-       window.Capacitor.Plugins.Billing  (or window.NativeBilling)
-         .getProducts()                -> [{ id, title, price }]
-         .purchase({ productId })      -> { ok: true, owned: true } | { ok: false }
-         .restore()                    -> { ok: true, owned: true|false, productIds: [] }
-     When no native bridge exists, the in-app "Test mode" simulates the
-     purchase flow so the paywall can be exercised end-to-end.            */
+  /* ---------------- Google Play Billing — shared bridge adapter ----------------
+     All billing goes through window.PlayBillingBridge (www/billing-bridge.js), the shared
+     JJUDROLABS bridge that wraps the shared Capacitor plugin "PlayBilling"
+     (android-plugin/PlayBillingPlugin.java, package com.jjudrolabs.billing):
+       · 3 / 7 / 14-day passes  -> INAPP one-time products, consumable:true
+         (PlayBillingBridge.purchaseOneTime(id, { consumable:true }) → consumePurchase → 재구매 가능)
+       · Monthly Explorer       -> SUBS auto-renewing subscription
+         (PlayBillingBridge.purchaseSubscription(id, { offerId, basePlanId, offerToken }))
+       · restorePurchases() / getSubscription() / openSubscriptionManagement()
+     Result: { ok, pending, status:'active'|'pending'|'canceled'|'error'|'unavailable', reason, source, ... }
+     Test mode (preview builds only) lives in the shared bridge; production builds ignore it. */
+  function billingBridge() { return window.PlayBillingBridge || null; }
   var Billing = {
-    isTestMode: function () { return String(window.JJUDRO_BUILD_MODE || '').toLowerCase() !== 'production' && store.get('billingTest', false) === true; },
-    setTestMode: function (on) { store.set('billingTest', !!on); },
+    isTestMode: function () {
+      return String(window.JJUDRO_BUILD_MODE || '').toLowerCase() !== 'production' &&
+        !!(billingBridge() && billingBridge().isTestMode && billingBridge().isTestMode());
+    },
+    setTestMode: function (on) {
+      store.set('billingTest', !!on);
+      var b = billingBridge();
+      if (b && b.setTestMode) b.setTestMode(!!on);
+    },
     native: function () {
-      try {
-        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Billing) return window.Capacitor.Plugins.Billing;
-      } catch (e) {}
-      return window.NativeBilling || null;
+      var b = billingBridge();
+      return (b && b.isNative && b.isNative()) ? b : null;
     },
     isNativeAvailable: function () { return !!this.native(); },
     products: function () {
       return APP.products.map(function (p) {
-        return { id: p.id, title: I18N.t('pass.plan' + p.key), price: usdText(p.usd) };
+        return { id: p.id, title: I18N.t('pass.plan' + p.key), price: usdText(p.usd), type: p.type };
       });
+    },
+    _wrap: function (res, productId, fallbackSource) {
+      var src = (res && res.source) || fallbackSource || 'play';
+      if (!res) return { ok: false, pending: false, reason: 'error', status: 'error', productId: productId, source: src };
+      if (res.pending || res.status === 'pending') return { ok: false, pending: true, reason: 'pending', status: 'pending', productId: productId, source: src };
+      if (res.ok || res.status === 'active' || res.status === 'purchased' || res.status === 'consumed') {
+        return { ok: true, pending: false, status: res.status || 'active', productId: productId, source: src,
+          expiresAt: res.expiresAt == null ? null : res.expiresAt, purchaseToken: res.purchaseToken || null,
+          orderId: res.orderId || null, autoRenew: res.autoRenew !== undefined ? !!res.autoRenew : res.isAutoRenewing !== false };
+      }
+      if (res.status === 'canceled') return { ok: false, pending: false, reason: 'canceled', status: 'canceled', productId: productId, source: src };
+      if (res.code === 'offer_not_found') return { ok: false, pending: false, reason: 'offer_not_found', status: 'error', productId: productId, source: src };
+      if (res.status === 'unavailable') return { ok: false, pending: false, reason: 'unavailable', status: 'unavailable', productId: productId, source: src };
+      return { ok: false, pending: false, reason: 'error', status: 'error', productId: productId, source: src };
+    },
+    productInfo: function (productId) {
+      var list = APP.products;
+      for (var i = 0; i < list.length; i++) if (list[i].id === productId) return list[i];
+      return null;
     },
     purchase: function (productId) {
       var self = this;
-      var n = this.native();
-      if (n && typeof n.purchase === 'function') {
+      var b = billingBridge();
+      var info = this.productInfo(productId);
+      if (!info) return Promise.resolve({ ok: false, pending: false, reason: 'error', status: 'error', productId: productId, source: 'none' });
+      var isInapp = info.type === 'pass';
+      if (b && b.isNative && b.isNative()) {
         return Promise.resolve()
-          .then(function () { return n.purchase({ productId: productId }); })
-          .then(function (res) {
-            var ok = !!(res && (res.ok || res.owned || res.purchased || res.state === 'purchased'));
-            return { ok: ok, productId: productId, source: 'play' };
+          .then(function () {
+            if (isInapp && b.purchaseOneTime) return b.purchaseOneTime(productId, { consumable: true });
+            var cfg = (b.product && b.product(productId)) || {};
+            if (b.purchaseSubscription) return b.purchaseSubscription(productId, { offerId: cfg.offerId || undefined, basePlanId: cfg.basePlanId || undefined });
+            return { ok: false, status: 'error', code: 'unsupported' };
           })
-          .catch(function () { return { ok: false, reason: 'error', source: 'play' }; });
+          .then(function (res) { return self._wrap(res, productId, 'play'); })
+          .catch(function () { return { ok: false, pending: false, reason: 'error', status: 'error', productId: productId, source: 'play' }; });
       }
-      if (self.isTestMode()) {
-        return new Promise(function (resolve) {
-          setTimeout(function () { resolve({ ok: true, productId: productId, source: 'test' }); }, 300);
-        });
+      if (this.isTestMode() && b) {
+        return Promise.resolve()
+          .then(function () {
+            if (isInapp && b.purchaseOneTime) return b.purchaseOneTime(productId, { consumable: true });
+            var cfg = (b.product && b.product(productId)) || {};
+            if (b.purchaseSubscription) return b.purchaseSubscription(productId, { offerId: cfg.offerId || undefined, basePlanId: cfg.basePlanId || undefined });
+            return { ok: false, status: 'error', code: 'unsupported' };
+          })
+          .then(function (res) { return self._wrap(res, productId, 'test'); })
+          .catch(function () { return { ok: false, pending: false, reason: 'error', status: 'error', productId: productId, source: 'test' }; });
       }
-      return Promise.resolve({ ok: false, reason: 'unavailable', source: 'none' });
+      return Promise.resolve({ ok: false, pending: false, reason: 'unavailable', status: 'unavailable', productId: productId, source: 'none' });
+    },
+    /* Consume a one-time pass purchase token (native auto-consumes on purchase; kept for retry/manual use). */
+    consume: function (purchaseToken) {
+      var b = billingBridge();
+      if (b && b.consumePurchase) return b.consumePurchase(purchaseToken);
+      return Promise.resolve({ ok: false, status: 'unavailable', consumed: false });
     },
     restore: function () {
       var self = this;
-      var n = this.native();
-      if (n && typeof n.restore === 'function') {
-        return Promise.resolve()
-          .then(function () { return n.restore(); })
-          .then(function (res) {
-            var ids = (res && res.productIds) || [];
-            return { ok: !!(res && res.ok), owned: !!(res && res.owned), productIds: ids, source: 'play' };
-          })
-          .catch(function () { return { ok: false, reason: 'error', source: 'play' }; });
+      var b = billingBridge();
+      var own = function (res, source) {
+        var sub = res && res.subscription;
+        if (sub && sub.status === 'pending') return { ok: false, owned: false, pending: true, reason: 'pending', status: 'pending', productIds: [], source: source };
+        var active = !!(res && res.ok && sub && sub.status === 'active');
+        return { ok: !!(res && res.ok), owned: active, pending: false, status: active ? 'active' : 'none',
+          productIds: active ? [sub.productId || 'kpass_monthly'] : [], expiresAt: active ? (sub.expiresAt == null ? null : sub.expiresAt) : null,
+          autoRenew: active ? (sub.autoRenew !== undefined ? !!sub.autoRenew : sub.isAutoRenewing !== false) : false,
+          purchaseToken: active ? (sub.purchaseToken || null) : null, orderId: active ? (sub.orderId || null) : null, source: source };
+      };
+      if (b && ((b.isNative && b.isNative()) || this.isTestMode()) && b.restorePurchases) {
+        var src = (b.isNative && b.isNative()) ? 'play' : 'test';
+        return Promise.resolve().then(function () { return b.restorePurchases('kpass_monthly'); })
+          .then(function (res) { return own(res, src); })
+          .catch(function () { return { ok: false, owned: false, reason: 'error', source: src }; });
       }
-      if (self.isTestMode()) {
-        return new Promise(function (resolve) {
-          setTimeout(function () {
-            var pass = store.get('pass', null);
-            resolve({ ok: true, owned: !!(pass && pass.expiresAt > Date.now()), productIds: pass ? [pass.productId] : [], source: 'test' });
-          }, 200);
-        });
+      return Promise.resolve({ ok: false, owned: false, reason: 'unavailable', source: 'none' });
+    },
+    /* Startup refresh for the auto-renewing monthly subscription (Play-managed). */
+    refresh: function () {
+      var b = billingBridge();
+      if (!b || !b.getSubscription) return Promise.resolve(null);
+      if (!(b.isNative && b.isNative()) && !this.isTestMode()) return Promise.resolve(null);
+      var src = (b.isNative && b.isNative()) ? 'play' : 'test';
+      return Promise.resolve().then(function () { return b.getSubscription('kpass_monthly'); })
+        .then(function (res) {
+          if (res && res.status === 'active') return { ok: true, owned: true, status: 'active', source: src, productId: res.productId || 'kpass_monthly', expiresAt: res.expiresAt == null ? null : res.expiresAt, autoRenew: res.autoRenew !== undefined ? !!res.autoRenew : res.isAutoRenewing !== false, purchaseToken: res.purchaseToken || null, orderId: res.orderId || null };
+          if (res && res.status === 'pending') return { ok: false, owned: false, pending: true, status: 'pending', source: src };
+          return { ok: true, owned: false, status: 'none', source: src };
+        })
+        .catch(function () { return null; });
+    },
+    openManage: function () {
+      var b = billingBridge();
+      if (b && b.openSubscriptionManagement) {
+        try { b.openSubscriptionManagement({ productId: 'kpass_monthly' }); return true; } catch (e) {}
       }
-      return Promise.resolve({ ok: false, reason: 'unavailable', source: 'none' });
+      return false;
     }
   };
   window.Billing = Billing;

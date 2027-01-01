@@ -618,5 +618,10 @@ I18N.add('en', {
   "pass.renewNote": "The monthly subscription auto-renews every 30 days and is billed monthly until you cancel.",
   "tips.note": "Tips are stored only on this device — they cannot be recovered after deleting the app or changing devices. Back up as JSON from the Transit tab.",
   "comm.localBadge": "Stored on this device · no server sync · new community posts are not auto-translated (external translation links provided)",
-  "about.mapCredit": "Map boundaries: Natural Earth (public domain · CC0), simplified · City covers: AI-generated illustrations"
+  "about.mapCredit": "Map boundaries: Natural Earth (public domain · CC0), simplified · City covers: AI-generated illustrations",
+  "pass.pending": "Your payment is pending. The pass turns on automatically once Google Play approves it.",
+  "pass.canceled": "Purchase canceled.",
+  "pass.offerMissing": "The discounted offer could not be found right now. Please try again shortly.",
+  "pass.manageInPlay": "Check renewal, cancellation and the next billing date in Google Play subscriptions.",
+  "pass.openManageBtn": "Open Google Play subscriptions"
 });
