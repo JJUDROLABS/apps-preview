@@ -1,7 +1,7 @@
 /* K-Local Pass service worker — offline-first app shell */
-const CACHE = 'klocalpass-v1.3.1';
+const CACHE = 'klocalpass-v1.4.0';
 const ASSETS = [
-  './', './index.html', './style.css', './core.js', './app.js', './manifest.webmanifest',
+  './', './index.html', './style.css', './core.js', './housead.js', './app.js', './manifest.webmanifest',
   './locales/ko.js', './locales/en.js', './locales/ja.js', './locales/zh-CN.js', './locales/zh-TW.js',
   './locales/es.js', './locales/de.js', './locales/fr.js', './locales/pt.js', './locales/vi.js',
   './assets/cities/busan.jpg', './assets/cities/seoul.jpg', './assets/cities/jeju.jpg',

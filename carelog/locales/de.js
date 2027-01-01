@@ -211,3 +211,24 @@ I18N.add('de', {
   'benefits.status.pending_legislation': 'Pending Legislation',
   'benefits.status.scheduled_2h_2027': 'Scheduled 2H 2027',
 });
+/* v1.4: events (공연·이벤트) + billing & local-storage notice */
+I18N.add('de', {
+  "benefits.kindAria": "Zwischen Vorteilen und Events wechseln",
+  "benefits.kindBenefits": "Kinderbetreuungs-Vorteile",
+  "events.tab": "Shows & Events",
+  "events.title": "Kindershows & Familien-Events",
+  "events.subtitle": "Kindershows, Ausstellungen und Familienprogramme für Januar 2027",
+  "events.kindBadge": "Show · Ausstellung · Kurs",
+  "events.when": "Wann",
+  "events.place": "Wo",
+  "events.cost": "Kosten",
+  "events.source": "Quelle",
+  "events.official": "Offizielle Seite",
+  "events.reserve": "Buchungsseite",
+  "events.group": "Shows & Events",
+  "events.empty": "Keine bestätigten Shows in dieser Region. Wähle eine andere.",
+  "events.disclaimer": "Nur zur Information – Termine und Preise können sich ändern oder ausverkauft sein. Buche auf der jeweiligen offiziellen Seite; CareLog vermittelt keine Buchungen und verkauft keine Tickets.",
+  "more.restoreHint": "Kauf wiederherstellen: Tippe im Pro-Bildschirm auf „Kauf wiederherstellen“, um das mit deinem Google-Play-Konto verknüpfte Abo wiederherzustellen.",
+  "more.appDeleteNote": "App löschen ≠ kündigen – das Löschen kündigt das Abo nicht; kündige direkt in den Google-Play-Abos.",
+  "more.localStoreNote": "Auf diesem Gerät gespeichert (beim Löschen der App gehen Einträge verloren): Einträge, Profile und Fotos liegen nur hier. JSON-Backup empfohlen."
+});

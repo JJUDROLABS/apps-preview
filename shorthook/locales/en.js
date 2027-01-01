@@ -189,3 +189,14 @@ window.I18N_DICT.en = {
   'byok.consentAgree': 'Agree and continue',
   'byok.consentCancel': 'Cancel',
 };
+/* v1.1: restore purchase + billing & local-storage notice */
+Object.assign(window.I18N_DICT.en, {
+  "pay.restore": "Restore purchase",
+  "pay.restored": "Purchase restored",
+  "pay.none": "No purchase to restore",
+  "pay.localNote": "Records and settings are stored only on this device (localStorage) and cannot be recovered after deleting the app.",
+  "more.billingTitle": "Payment, subscription & data notice",
+  "more.restoreHint": "Restore purchase: tap \"Restore purchase\" on the PRO screen to restore the subscription linked to your Google Play account.",
+  "more.appDeleteNote": "Deleting the app ≠ cancelling — removing the app does not cancel the subscription; cancel it in Google Play subscriptions.",
+  "more.localStoreNote": "Stored on this device (records are lost if you delete the app) — history, settings and your BYOK key live only in this browser."
+});

@@ -279,7 +279,7 @@ body.fc-open{overflow:hidden}
 .about{text-align:center;font-size:10.5px;color:#A39C8B;font-weight:700;margin:16px 0 4px;letter-spacing:.04em}
 
 /* ---------------- bottom nav ---------------- */
-.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(448px, calc(100% - 24px));height:var(--nav-h);display:grid;grid-template-columns:repeat(5,1fr);
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(448px, calc(100% - 24px));height:var(--nav-h);display:grid;grid-template-columns:repeat(6,1fr);
   background:rgba(255,253,249,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border:1px solid var(--line-2);border-radius:22px;box-shadow:0 14px 34px rgba(27,42,74,.18);z-index:40;padding:6px;gap:2px}
 .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;color:#9C9585;font-size:10px;font-weight:800;border-radius:15px;min-height:52px;cursor:pointer;position:relative;padding:0;white-space:nowrap}
@@ -583,3 +583,46 @@ html[lang="ko"] body{word-break:keep-all}
 @media (min-width:640px){
   .app-shell{background:rgba(255,255,255,.5);box-shadow:0 0 0 1px rgba(27,42,74,.06), 0 26px 60px rgba(27,42,74,.12)}
 }
+
+
+/* ================= v1.4 additions ================= */
+/* honest local-only rating state */
+.rate-empty{font-size:12.5px;font-weight:800;color:var(--muted)}
+.rec-star.none{font-size:10.5px;color:var(--muted);font-weight:700}
+/* one-time pass vs monthly subscription labels */
+.plan-type{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.35;border:1px solid}
+.plan-type.pt-once{background:#EAF6EF;color:#1E6B45;border-color:rgba(30,107,69,.3)}
+.plan-type.pt-sub{background:#EEF1FA;color:#1B2A4A;border-color:rgba(27,42,74,.3)}
+.plan-card.is-sub{border-style:dashed}
+/* payment & data disclosure box */
+.pass-disclosure{margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.pass-disclosure b{display:block;font-size:12.5px;font-weight:800;color:var(--indigo);margin-bottom:6px}
+.pass-disclosure ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.pass-disclosure li{font-size:11px;line-height:1.5;color:var(--muted);font-weight:600}
+/* travel events & benefits tab */
+.ev-notice{margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:var(--gold-l);border:1px solid #E6D3A8;color:#6F5318;font-size:11.5px;font-weight:700;line-height:1.5}
+.ev-regions{margin-bottom:10px}
+.ev-list{display:flex;flex-direction:column;gap:12px}
+.ev-card{padding:14px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow-s)}
+.ev-card.benefit{border-color:#E6D3A8;background:linear-gradient(180deg,#FFFDF7,#FFF9EC)}
+.ev-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ev-kind{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800}
+.ev-kind.event{background:var(--coral-l);color:var(--coral-d)}
+.ev-kind.benefit{background:#EAF6EF;color:#1E6B45}
+.ev-dates{font-size:11px;font-weight:800;color:var(--indigo)}
+.ev-title{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--indigo);line-height:1.35;font-family:var(--serif)}
+.ev-desc{margin:0 0 10px;font-size:12px;line-height:1.6;color:var(--text);font-weight:600}
+.ev-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ev-org{font-size:10.5px;color:var(--muted);font-weight:700}
+.ev-link{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;background:var(--indigo);color:#FAF7F2;font-size:12px;font-weight:800;text-decoration:none}
+/* JJUDRO LABS free-tier house banner (no ad SDK, no tracking) */
+.house-ad{position:sticky;bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));z-index:12;display:flex;align-items:stretch;margin:16px 0 2px;border-radius:16px;background:#FFFDF9;border:1px solid var(--line-2);box-shadow:0 8px 22px rgba(27,42,74,.14);overflow:hidden}
+.house-ad .ha-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 6px 7px 12px;text-decoration:none;color:var(--indigo)}
+.house-ad .ha-ico{font-size:21px;line-height:1;flex:none}
+.house-ad .ha-txt{display:flex;flex-direction:column;min-width:0;gap:1px}
+.house-ad .ha-label{font-size:9.5px;font-weight:800;letter-spacing:.03em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.house-ad .ha-title{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.house-ad .ha-desc{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.house-ad .ha-go{font-size:14px;color:var(--muted);flex:none;padding-left:2px}
+.house-ad .ha-close{flex:none;width:48px;min-width:48px;min-height:48px;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.house-ad .ha-close:active{background:var(--paper)}

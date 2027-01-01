@@ -131,9 +131,11 @@
         '</ul>' +
       '</div>' +
       (prod
-        ? '<button type="button" class="btn btn-primary" data-act="upgrade-real">' + esc(t('pay.upgradeReal')) + '</button>' +
-          '<a class="btn btn-ghost" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">' + esc(t('pay.manageLink')) + ' →</a>'
+        ? '<button type="button" class="btn btn-primary" data-act="upgrade-real">' + esc(t('pay.upgradeReal')) + '</button>'
         : '<button type="button" class="btn btn-primary" data-act="upgrade-test">' + esc(t('pay.upgradeTest')) + '</button>') +
+      '<button type="button" class="btn btn-ghost" data-act="restore-purchase">↻ ' + esc(t('pay.restore')) + '</button>' +
+      '<a class="btn btn-ghost" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">' + esc(t('pay.manageLink')) + ' →</a>' +
+      '<p class="pay-local-note">💾 ' + esc(t('pay.localNote')) + '</p>' +
       '<button type="button" class="btn btn-ghost" data-act="close-modal">' + esc(t('pay.later')) + '</button>';
     UI.openModal(html);
   }
@@ -409,6 +411,14 @@
         '</table></div>' +
       '</section>' +
 
+      '<section class="card notice-card" id="billingNotice" role="note">' +
+        '<div class="card-title">ⓘ ' + esc(t('more.billingTitle')) + '</div>' +
+        '<p class="hint-line">↻ ' + esc(t('more.restoreHint')) + '</p>' +
+        '<p class="hint-line">🗑 ' + esc(t('more.appDeleteNote')) + '</p>' +
+        '<p class="hint-line">💾 ' + esc(t('more.localStoreNote')) + '</p>' +
+        '<a class="btn btn-ghost btn-sm" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">' + esc(t('pay.manageLink')) + ' →</a>' +
+      '</section>' +
+
       (prod ? '' :
         '<section class="card test-card" id="testPlanRow">' +
           '<div class="card-title">🧪 ' + esc(t('more.testTitle')) + '</div>' +
@@ -482,7 +492,8 @@
     else if (tab === 'srt') html = renderSrt();
     else if (tab === 'kit') html = renderKit();
     else html = renderMore();
-    main.innerHTML = '<div class="view view-' + tab + '">' + html + '</div>';
+    main.innerHTML = '<div class="view view-' + tab + '">' + html + '</div>' +
+      (window.HouseAd ? HouseAd.html({ free: !ST.pro, lang: I18N.lang }) : '');
     main.scrollTop = 0;
 
     if (tab === 'script') {
@@ -538,6 +549,20 @@
     if (act === 'upgrade-real') {
       UI.closeModal();
       UI.toast(t('toast.prodPay'));
+      return;
+    }
+    if (act === 'restore-purchase') {
+      /* Native bridge (Google Play Billing) if present; otherwise report the locally stored plan honestly. */
+      const pb = (window.PlayBillingBridge && typeof window.PlayBillingBridge.restorePurchases === 'function') ? window.PlayBillingBridge : null;
+      if (pb) {
+        Promise.resolve(pb.restorePurchases()).then(function (res) {
+          const owned = !!(res && (res.owned || res.status === 'active' || res.status === 'canceled'));
+          if (owned) { Store.setPro(true); UI.toast(t('pay.restored')); render(); }
+          else UI.toast(t('pay.none'));
+        }).catch(function () { UI.toast(t('pay.none')); });
+        return;
+      }
+      UI.toast(ST.pro ? t('pay.restored') : t('pay.none'));
       return;
     }
     if (act === 'ex') {

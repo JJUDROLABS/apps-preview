@@ -212,3 +212,24 @@ I18N.add('ko', {
   'benefits.status.pending_legislation': '국회 계류 · 7월 목표',
   'benefits.status.scheduled_2h_2027': '2027 하반기 예정',
 });
+/* v1.4: events (공연·이벤트) + billing & local-storage notice */
+I18N.add('ko', {
+  "benefits.kindAria": "혜택·이벤트 보기 전환",
+  "benefits.kindBenefits": "육아 혜택",
+  "events.tab": "공연·이벤트",
+  "events.title": "공연·이벤트",
+  "events.subtitle": "공식 포털에서 확인한 2027년 1월 어린이 공연·전시·체험 프로그램",
+  "events.kindBadge": "공연·전시·체험",
+  "events.when": "일시",
+  "events.place": "장소",
+  "events.cost": "요금",
+  "events.source": "출처",
+  "events.official": "공식 페이지",
+  "events.reserve": "예약 페이지",
+  "events.group": "공연·이벤트 목록",
+  "events.empty": "이 지역에 확인된 공연·이벤트가 없어요. 다른 지역을 골라 보세요.",
+  "events.disclaimer": "공연·이벤트 정보는 참고용이며 주최 측 사정으로 일정·요금이 바뀌거나 조기 마감될 수 있어요. 예약·결제는 각 공식 페이지에서 진행하세요. CareLog는 예약 대행이나 판매를 하지 않습니다.",
+  "more.restoreHint": "구매 내역 복원: Pro 화면의 '구매 복원' 버튼을 누르면 Google Play 계정에 연결된 구독을 되살립니다.",
+  "more.appDeleteNote": "앱 삭제 ≠ 구독 해지 — 앱을 지워도 구독은 해지되지 않으며, Google Play 구독 관리에서 직접 해지해야 합니다.",
+  "more.localStoreNote": "기기 로컬 저장(앱 삭제 시 기록 미복구) — 기록·프로필·사진은 이 기기에만 저장되며, 앱을 삭제하면 복구되지 않습니다. JSON 백업을 권장합니다."
+});
