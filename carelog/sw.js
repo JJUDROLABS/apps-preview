@@ -1,7 +1,7 @@
 /* CareLog service worker — offline-first app shell */
-const CACHE = 'carelog-v1.3.2';
+const CACHE = 'carelog-v1.4.0';
 const ASSETS = [
-  './', './index.html', './style.css', './core.js', './benefits-data.js', './app.js', './manifest.webmanifest',
+  './', './index.html', './style.css', './core.js', './benefits-data.js', './events-data.js', './housead.js', './app.js', './manifest.webmanifest',
   './locales/ko.js', './locales/en.js', './locales/ja.js', './locales/zh-CN.js', './locales/zh-TW.js',
   './locales/es.js', './locales/de.js', './locales/fr.js', './locales/pt.js', './locales/vi.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',

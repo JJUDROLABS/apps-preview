@@ -211,3 +211,24 @@ I18N.add('vi', {
   'benefits.status.pending_legislation': 'Pending Legislation',
   'benefits.status.scheduled_2h_2027': 'Scheduled 2H 2027',
 });
+/* v1.4: events (공연·이벤트) + billing & local-storage notice */
+I18N.add('vi', {
+  "benefits.kindAria": "Chuyển giữa ưu đãi và sự kiện",
+  "benefits.kindBenefits": "Ưu đãi nuôi con",
+  "events.tab": "Biểu diễn & sự kiện",
+  "events.title": "Biểu diễn thiếu nhi & sự kiện gia đình",
+  "events.subtitle": "Biểu diễn, triển lãm và chương trình gia đình tháng 1/2027 đã được xác nhận",
+  "events.kindBadge": "Biểu diễn · Triển lãm · Lớp học",
+  "events.when": "Thời gian",
+  "events.place": "Địa điểm",
+  "events.cost": "Chi phí",
+  "events.source": "Nguồn",
+  "events.official": "Trang chính thức",
+  "events.reserve": "Trang đặt chỗ",
+  "events.group": "Danh sách biểu diễn & sự kiện",
+  "events.empty": "Chưa có buổi diễn nào được xác nhận ở khu vực này. Hãy chọn khu vực khác.",
+  "events.disclaimer": "Chỉ mang tính tham khảo — lịch và giá có thể thay đổi hoặc hết chỗ. Hãy đặt trên từng trang chính thức; CareLog không đặt chỗ hay bán vé.",
+  "more.restoreHint": "Khôi phục giao dịch mua: nhấn \"Khôi phục giao dịch mua\" ở màn hình Pro để khôi phục gói đăng ký gắn với tài khoản Google Play.",
+  "more.appDeleteNote": "Xóa ứng dụng ≠ hủy gói — xóa ứng dụng không hủy gói; hãy hủy trực tiếp trong mục Đăng ký của Google Play.",
+  "more.localStoreNote": "Lưu trên thiết bị (xóa ứng dụng sẽ mất dữ liệu) — ghi chép, hồ sơ và ảnh chỉ nằm trên thiết bị này. Nên sao lưu JSON."
+});

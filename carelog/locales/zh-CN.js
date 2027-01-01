@@ -211,3 +211,24 @@ I18N.add('zh-CN', {
   'benefits.status.pending_legislation': 'Pending Legislation',
   'benefits.status.scheduled_2h_2027': 'Scheduled 2H 2027',
 });
+/* v1.4: events (공연·이벤트) + billing & local-storage notice */
+I18N.add('zh-CN', {
+  "benefits.kindAria": "切换优惠与活动",
+  "benefits.kindBenefits": "育儿优惠",
+  "events.tab": "演出·活动",
+  "events.title": "儿童演出·家庭活动",
+  "events.subtitle": "官方门户确认的2027年1月儿童演出·展览·体验活动",
+  "events.kindBadge": "演出·展览·体验",
+  "events.when": "时间",
+  "events.place": "地点",
+  "events.cost": "费用",
+  "events.source": "来源",
+  "events.official": "官方页面",
+  "events.reserve": "预约页面",
+  "events.group": "演出·活动列表",
+  "events.empty": "该地区暂无已确认的演出或活动，请选择其他地区。",
+  "events.disclaimer": "演出·活动信息仅供参考，日程和费用可能因主办方原因变更或提前截止。预约和支付请在各自官方页面进行。CareLog 不提供预约代理或售票服务。",
+  "more.restoreHint": "恢复购买：在 Pro 页面点击“恢复购买”，即可恢复绑定 Google Play 账号的订阅。",
+  "more.appDeleteNote": "删除应用 ≠ 取消订阅 — 删除应用不会取消订阅，请在 Google Play 订阅管理中取消。",
+  "more.localStoreNote": "保存在本设备（删除应用后记录无法恢复）— 记录、档案和照片仅存在本设备，删除应用后无法恢复，建议做 JSON 备份。"
+});

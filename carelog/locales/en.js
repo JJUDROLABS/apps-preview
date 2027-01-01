@@ -212,3 +212,24 @@ I18N.add('en', {
   'benefits.status.pending_legislation': 'Pending Legislation',
   'benefits.status.scheduled_2h_2027': 'Scheduled 2H 2027',
 });
+/* v1.4: events (공연·이벤트) + billing & local-storage notice */
+I18N.add('en', {
+  "benefits.kindAria": "Switch between benefits and events",
+  "benefits.kindBenefits": "Childcare benefits",
+  "events.tab": "Shows & events",
+  "events.title": "Kids' shows & family events",
+  "events.subtitle": "Children's shows, exhibitions and family programmes verified for January 2027",
+  "events.kindBadge": "Show · Exhibition · Class",
+  "events.when": "When",
+  "events.place": "Where",
+  "events.cost": "Cost",
+  "events.source": "Source",
+  "events.official": "Official page",
+  "events.reserve": "Booking page",
+  "events.group": "Shows & events",
+  "events.empty": "No verified shows or events for this region. Try another region.",
+  "events.disclaimer": "For reference only — schedules, prices and availability can change or sell out. Book on each official page; CareLog does not take bookings or sell tickets.",
+  "more.restoreHint": "Restore purchase: tap \"Restore purchase\" on the Pro screen to restore the subscription linked to your Google Play account.",
+  "more.appDeleteNote": "Deleting the app ≠ cancelling — removing the app does not cancel the subscription; cancel it in Google Play subscriptions.",
+  "more.localStoreNote": "Stored on this device (records are lost if you delete the app) — records, profiles and photos live only on this device and cannot be recovered after deleting the app. Back up as JSON."
+});

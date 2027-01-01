@@ -211,3 +211,24 @@ I18N.add('fr', {
   'benefits.status.pending_legislation': 'Pending Legislation',
   'benefits.status.scheduled_2h_2027': 'Scheduled 2H 2027',
 });
+/* v1.4: events (공연·이벤트) + billing & local-storage notice */
+I18N.add('fr', {
+  "benefits.kindAria": "Basculer entre avantages et événements",
+  "benefits.kindBenefits": "Avantages garde d’enfants",
+  "events.tab": "Spectacles et événements",
+  "events.title": "Spectacles enfants et événements famille",
+  "events.subtitle": "Spectacles, expositions et ateliers enfants vérifiés pour janvier 2027",
+  "events.kindBadge": "Spectacle · Expo · Atelier",
+  "events.when": "Quand",
+  "events.place": "Où",
+  "events.cost": "Tarif",
+  "events.source": "Source",
+  "events.official": "Page officielle",
+  "events.reserve": "Page de réservation",
+  "events.group": "Spectacles et événements",
+  "events.empty": "Aucun spectacle vérifié dans cette région. Essayez-en une autre.",
+  "events.disclaimer": "À titre indicatif — horaires et tarifs peuvent changer ou être complets. Réservez sur chaque page officielle ; CareLog ne gère pas de réservations et ne vend pas de billets.",
+  "more.restoreHint": "Restaurer l’achat : touchez « Restaurer l’achat » sur l’écran Pro pour récupérer l’abonnement lié à votre compte Google Play.",
+  "more.appDeleteNote": "Supprimer l’appli ≠ résilier — supprimer l’appli ne résilie pas l’abonnement ; résiliez-le dans Abonnements Google Play.",
+  "more.localStoreNote": "Enregistré sur cet appareil (les données sont perdues si vous supprimez l’appli) : notes, profils et photos restent ici. Sauvegarde JSON recommandée."
+});

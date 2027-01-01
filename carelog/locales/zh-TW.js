@@ -211,3 +211,24 @@ I18N.add('zh-TW', {
   'benefits.status.pending_legislation': 'Pending Legislation',
   'benefits.status.scheduled_2h_2027': 'Scheduled 2H 2027',
 });
+/* v1.4: events (공연·이벤트) + billing & local-storage notice */
+I18N.add('zh-TW', {
+  "benefits.kindAria": "切換優惠與活動",
+  "benefits.kindBenefits": "育兒優惠",
+  "events.tab": "演出·活動",
+  "events.title": "兒童演出·家庭活動",
+  "events.subtitle": "官方入口確認的2027年1月兒童演出·展覽·體驗活動",
+  "events.kindBadge": "演出·展覽·體驗",
+  "events.when": "時間",
+  "events.place": "地點",
+  "events.cost": "費用",
+  "events.source": "來源",
+  "events.official": "官方頁面",
+  "events.reserve": "預約頁面",
+  "events.group": "演出·活動列表",
+  "events.empty": "該地區暫無已確認的演出或活動，請選擇其他地區。",
+  "events.disclaimer": "演出·活動資訊僅供參考，日程與費用可能因主辦方因素變更或提前截止。預約與付款請在各官方頁面進行。CareLog 不提供預約代辦或售票服務。",
+  "more.restoreHint": "恢復購買：在 Pro 頁面點「恢復購買」，即可復原綁定 Google Play 帳號的訂閱。",
+  "more.appDeleteNote": "刪除應用程式 ≠ 取消訂閱 — 刪除應用程式不會取消訂閱，請在 Google Play 訂閱管理中取消。",
+  "more.localStoreNote": "儲存在本裝置（刪除應用程式後記錄無法復原）— 記錄、檔案和照片僅存在本裝置，刪除應用程式後無法復原，建議做 JSON 備份。"
+});

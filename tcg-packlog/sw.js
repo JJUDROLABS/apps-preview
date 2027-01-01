@@ -1,5 +1,5 @@
-const CACHE = "tcg-packlog-v4";
-const ASSETS = ["./", "index.html", "billing-bridge.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
+const CACHE = "tcg-packlog-v5";
+const ASSETS = ["./", "index.html", "billing-bridge.js", "housead.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-180.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

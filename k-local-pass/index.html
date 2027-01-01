@@ -15,9 +15,14 @@
 <link rel="stylesheet" href="./style.css">
 <script src="./config.js"></script>
 <script src="../store-assets/build-mode.js"></script>
-<script>/* build-mode fallback — store-assets/build-mode.js 를 불러오지 못한 패키징(Capacitor www 등) 환경용: config.js 한 줄/?mode= 만으로도 동작 */
+<script>/* build-mode fallback — config.js / store-assets/build-mode.js 를 불러오지 못한 패키징(Capacitor www 등) 환경용.
+   기본값: 웹 미리보기(GitHub Pages·로컬 브라우저) = preview / 앱 패키지(네이티브) = production 자동 잠금.
+   ?mode=production|preview 로 즉시 전환, window.JJUDRO_BUILD_FORCE="production" 으로 강제 잠금. */
 (function(){if(window.JJUDRO_BUILD)return;var q="";try{var m=/[?&]mode=([^&#]*)/.exec(location.search||"");q=m?decodeURIComponent(m[1]).toLowerCase():"";}catch(e){}
-var c=String(window.JJUDRO_BUILD_MODE||"").trim().toLowerCase();var mode=(q==="production"||q==="prod"||q==="release")?"production":(q==="preview"||q==="dev"||q==="test"||q==="beta")?"preview":(c==="production"?"production":"preview");
+var c=String(window.JJUDRO_BUILD_MODE||"").trim().toLowerCase(),f=String(window.JJUDRO_BUILD_FORCE||"").trim().toLowerCase();
+var cap=false;try{cap=!!(window.Capacitor&&(window.Capacitor.isNativePlatform?window.Capacitor.isNativePlatform():true));}catch(e){}
+var h=String(location.hostname||"").toLowerCase();var web=/(^|\.)github\.io$/.test(h)||(!cap&&(h==="localhost"||h==="127.0.0.1"||location.protocol==="file:"));
+var mode=(q==="production"||q==="prod"||q==="release"||q==="live"||f==="production"||f==="prod"||c==="production")?"production":(q==="preview"||q==="dev"||q==="test"||q==="beta"||f==="preview"||c==="preview")?"preview":(web?"preview":"production");
 window.JJUDRO_BUILD_MODE=mode;window.JJUDRO_BUILD={mode:mode,isProduction:function(){return mode==="production";},isPreview:function(){return mode!=="production";}};
 document.documentElement.setAttribute("data-build-mode",mode);var s=document.createElement("style");s.textContent='html[data-build-mode="production"] [data-build-preview-only]{display:none!important}html[data-build-mode="preview"] [data-build-production-only]{display:none!important}';document.head.appendChild(s);})();
 </script>
@@ -64,6 +69,10 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M9 21l3-3 3 3"/><circle cx="9" cy="7.5" r=".9" fill="currentColor"/><circle cx="15" cy="7.5" r=".9" fill="currentColor"/></svg>
       <span data-i18n="tab.guide"></span>
     </button>
+    <button type="button" class="nav-item" data-tab="events">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.2a1.8 1.8 0 0 0 0 3.6V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14 7v10" stroke-dasharray="2 3"/><path d="M7 10.5h3M7 13.5h2.5"/></svg>
+      <span data-i18n="tab.events"></span>
+    </button>
   </nav>
 </div>
 
@@ -78,6 +87,7 @@ document.documentElement.setAttribute("data-build-mode",mode);var s=document.cre
 <script src="./locales/fr.js"></script>
 <script src="./locales/pt.js"></script>
 <script src="./locales/vi.js"></script>
+<script src="./housead.js"></script>
 <script src="./app.js"></script>
 </body>
 </html>

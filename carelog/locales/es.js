@@ -211,3 +211,24 @@ I18N.add('es', {
   'benefits.status.pending_legislation': 'Pending Legislation',
   'benefits.status.scheduled_2h_2027': 'Scheduled 2H 2027',
 });
+/* v1.4: events (공연·이벤트) + billing & local-storage notice */
+I18N.add('es', {
+  "benefits.kindAria": "Cambiar entre beneficios y eventos",
+  "benefits.kindBenefits": "Ventajas de crianza",
+  "events.tab": "Espectáculos y eventos",
+  "events.title": "Espectáculos infantiles y eventos familiares",
+  "events.subtitle": "Obras, exposiciones y talleres infantiles verificados para enero de 2027",
+  "events.kindBadge": "Show · Exposición · Taller",
+  "events.when": "Cuándo",
+  "events.place": "Dónde",
+  "events.cost": "Precio",
+  "events.source": "Fuente",
+  "events.official": "Página oficial",
+  "events.reserve": "Página de reserva",
+  "events.group": "Espectáculos y eventos",
+  "events.empty": "No hay espectáculos verificados en esta región. Prueba otra.",
+  "events.disclaimer": "Información de referencia: horarios y precios pueden cambiar o agotarse. Reserva en cada página oficial; CareLog no gestiona reservas ni vende entradas.",
+  "more.restoreHint": "Restaurar compra: pulsa «Restaurar compra» en la pantalla Pro para recuperar la suscripción de tu cuenta de Google Play.",
+  "more.appDeleteNote": "Borrar la app ≠ cancelar: eliminar la app no cancela la suscripción; cancélala en Suscripciones de Google Play.",
+  "more.localStoreNote": "Guardado en este dispositivo (los registros se pierden al borrar la app): registros, perfiles y fotos solo están aquí y no se recuperan. Haz una copia JSON."
+});

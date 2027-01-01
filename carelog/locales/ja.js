@@ -211,3 +211,24 @@ I18N.add('ja', {
   'benefits.status.pending_legislation': 'Pending Legislation',
   'benefits.status.scheduled_2h_2027': 'Scheduled 2H 2027',
 });
+/* v1.4: events (공연·이벤트) + billing & local-storage notice */
+I18N.add('ja', {
+  "benefits.kindAria": "特典・イベントの切り替え",
+  "benefits.kindBenefits": "育児特典",
+  "events.tab": "公演・イベント",
+  "events.title": "子ども向け公演・ファミリーイベント",
+  "events.subtitle": "公式ポータルで確認した2027年1月の子ども向け公演・展示・体験",
+  "events.kindBadge": "公演・展示・体験",
+  "events.when": "日時",
+  "events.place": "場所",
+  "events.cost": "料金",
+  "events.source": "出典",
+  "events.official": "公式ページ",
+  "events.reserve": "予約ページ",
+  "events.group": "公演・イベント一覧",
+  "events.empty": "この地域の確認済み公演・イベントはありません。別の地域を選んでください。",
+  "events.disclaimer": "公演・イベント情報は参考用です。主催者の事情により日程・料金が変更されたり早期に締め切られる場合があります。予約・決済は各公式ページで行ってください。CareLogは予約代行や販売を行いません。",
+  "more.restoreHint": "購入を復元：Pro画面の「購入を復元」ボタンでGoogle Playアカウントの定期購入を復元できます。",
+  "more.appDeleteNote": "アプリ削除≠解約 — アプリを消しても解約されません。Google Playの定期購入から直接解約してください。",
+  "more.localStoreNote": "端末内に保存（アプリ削除で記録は復元不可）— 記録・プロフィール・写真はこの端末にのみ保存され、アプリを削除すると復元できません。JSONバックアップを推奨します。"
+});

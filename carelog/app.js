@@ -30,7 +30,8 @@
   /* ---------------- benefits (육아복지 혜택) state ---------------- */
   var BENEFITS = window.CARELOG_BENEFITS || null;
   var B_DEFAULT_COUNTRY = { ko: 'KR', ja: 'JP', de: 'DE', fr: 'FR' };
-  var bState = { country: 'KR', region: 'all', age: 'all', favOnly: false, fav: [], onboarded: false, dismissed: false };
+  var bState = { country: 'KR', region: 'all', age: 'all', favOnly: false, fav: [], onboarded: false, dismissed: false, kind: 'benefits', evRegion: 'all' };
+  var EVENTS = window.CARELOG_EVENTS || null;
   function loadBenefits() {
     if (!BENEFITS) return;
     var savedCountry = store.get('benefitsCountry', null);
@@ -45,6 +46,9 @@
     bState.fav = Array.isArray(f) ? f : [];
     bState.onboarded = store.get('benefitsOnboarded', false) === true;
     bState.dismissed = store.get('benefitsDismissed', false) === true;
+    bState.kind = store.get('benefitsKind', 'benefits') === 'events' ? 'events' : 'benefits';
+    var er = store.get('eventsRegion', 'all');
+    bState.evRegion = (EVENTS && EVENTS.regions.some(function (x) { return x.code === er; })) ? er : 'all';
   }
   function saveBenefits() {
     store.set('benefitsCountry', bState.country);
@@ -54,6 +58,8 @@
     store.set('benefitsFav', bState.fav);
     store.set('benefitsOnboarded', bState.onboarded);
     store.set('benefitsDismissed', bState.dismissed);
+    store.set('benefitsKind', bState.kind);
+    store.set('eventsRegion', bState.evRegion);
   }
   function bTxt(o) { return o ? (o[I18N.lang] || o.en || o.ko || '') : ''; }
   function bCountry(code) {
@@ -634,6 +640,12 @@
         listRow('clearAll', '🗑️', t('c.clearAll'), '', 'danger') +
       '</div>' +
       '<h2 class="sec-title">' + esc(t('more.billing')) + '</h2>' +
+      '<div class="notice-card" id="billingNotice" role="note">' +
+        '<p>↻ ' + esc(t('more.restoreHint')) + '</p>' +
+        '<p>🗑 ' + esc(t('more.appDeleteNote')) + '</p>' +
+        '<p>💾 ' + esc(t('more.localStoreNote')) + '</p>' +
+        '<a class="bc-link" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">↗ ' + esc(t('pay.manageLink')) + '</a>' +
+      '</div>' +
       '<div class="list-card">' +
         (isProdBuild() ? '' :
         testPlanRow() +
@@ -699,6 +711,17 @@
 
   function viewBenefits() {
     if (!BENEFITS) return '<section class="view" id="view-benefits"></section>';
+    var kind = bState.kind === 'events' ? 'events' : 'benefits';
+    var kindSwitch = '<div class="b-kind" role="tablist" aria-label="' + esc(t('benefits.kindAria')) + '">' +
+      '<button type="button" class="b-kind-btn' + (kind === 'benefits' ? ' active' : '') + '" role="tab" aria-selected="' + (kind === 'benefits') + '" data-act="setBenefitKind" data-kind="benefits">🎁 ' + esc(t('benefits.kindBenefits')) + '</button>' +
+      '<button type="button" class="b-kind-btn' + (kind === 'events' ? ' active' : '') + '" role="tab" aria-selected="' + (kind === 'events') + '" data-act="setBenefitKind" data-kind="events">🎭 ' + esc(t('events.tab')) + '</button>' +
+      '</div>';
+    if (kind === 'events') {
+      return '<section class="view" id="view-benefits">' +
+        '<h1 class="view-title">🎭 ' + esc(t('events.title')) + '</h1>' +
+        '<p class="report-sub">' + esc(t('events.subtitle')) + '</p>' +
+        kindSwitch + viewEventsC() + '</section>';
+    }
     var c = bCountry(bState.country);
     var countryChips = BENEFITS.countries.map(function (x) {
       var on = x.code === bState.country;
@@ -749,6 +772,7 @@
     return '<section class="view" id="view-benefits">' +
       '<h1 class="view-title">🌍 ' + esc(t('benefits.title')) + ' <span class="count-pill">' + esc(t('benefits.count', { n: total })) + '</span></h1>' +
       '<p class="report-sub">' + esc(t('benefits.subtitle')) + '</p>' +
+      kindSwitch +
       '<div class="field-label">' + esc(t('benefits.countryLabel')) + '</div>' +
       '<div class="chip-scroll" id="bCountryRow">' + countryChips + '</div>' +
       regionBlock +
@@ -766,6 +790,49 @@
     '</section>';
   }
 
+
+  /* ---------------- 공연·이벤트 (kids' performances & family programmes) ---------------- */
+  function eventAgeBadges(it) {
+    return (it.ages || []).map(function (a) { return '<span class="b-age">' + esc(t('benefits.age.' + a)) + '</span>'; }).join('');
+  }
+  function eventCardHTML(it) {
+    var reg = EVENTS.regions.filter(function (r) { return r.code === it.region; })[0];
+    return '<article class="event-card" data-event="' + esc(it.id) + '">' +
+      '<div class="ev-badges"><span class="ev-kind">🎭 ' + esc(t('events.kindBadge')) + '</span><span class="b-age">' + esc(bTxt(reg ? reg.name : { ko: it.region, en: it.region })) + '</span>' + eventAgeBadges(it) + '</div>' +
+      '<h3 class="ev-title">' + esc(bTxt(it.title)) + '</h3>' +
+      '<div class="ev-row"><span class="ev-k">🗓 ' + esc(t('events.when')) + '</span><span>' + esc(bTxt(it.when)) + '</span></div>' +
+      '<div class="ev-row"><span class="ev-k">📍 ' + esc(t('events.place')) + '</span><span>' + esc(bTxt(it.place)) + '</span></div>' +
+      '<div class="ev-row"><span class="ev-k">🎟 ' + esc(t('events.cost')) + '</span><span>' + esc(bTxt(it.cost)) + '</span></div>' +
+      '<p class="ev-desc">' + esc(bTxt(it.desc)) + '</p>' +
+      '<div class="ev-foot"><span class="ev-src">' + esc(t('events.source')) + ': ' + esc(bTxt(it.source)) + '</span>' +
+      '<span class="ev-links"><a class="bc-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">↗ ' + esc(t('events.official')) + '</a>' +
+      (it.extraUrl ? '<a class="bc-link" href="' + esc(it.extraUrl) + '" target="_blank" rel="noopener noreferrer">↗ ' + esc(t('events.reserve')) + '</a>' : '') +
+      '</span></div>' +
+      '</article>';
+  }
+  function viewEventsC() {
+    if (!EVENTS) return '<div class="empty-card">' + esc(t('events.empty')) + '</div>';
+    var reg = bState.evRegion || 'all';
+    var list = EVENTS.items.filter(function (e) { return reg === 'all' || e.region === reg; });
+    var h = '<div class="benefit-notice" role="note">' +
+      '<span class="bn-ico">ⓘ</span>' +
+      '<div class="bn-main"><div class="bn-text">' + esc(t('events.disclaimer')) + '</div>' +
+      '<div class="bn-meta"><span class="badge sample">' + esc(bTxt(EVENTS.notice)) + '</span></div></div>' +
+      '</div>' +
+      '<div class="chip-scroll" id="evRegionRow">' + EVENTS.regions.map(function (r) {
+        var on = r.code === reg;
+        return '<button type="button" class="chip b-region' + (on ? ' active' : '') + '" data-act="setEventRegion" data-code="' + r.code + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(bTxt(r.name)) + '</button>';
+      }).join('') + '</div>';
+    if (!list.length) {
+      h += '<div class="empty-card"><div class="empty-emoji">🔎</div><p>' + esc(t('events.empty')) + '</p></div>';
+    } else {
+      h += '<h2 class="sec-title b-group-title">' + esc(t('events.group')) + ' <span class="count-pill">' + list.length + '</span></h2>' +
+        '<div class="ev-list">' + list.map(eventCardHTML).join('') + '</div>';
+    }
+    h += '<div class="benefit-foot">' + esc(t('events.disclaimer')) + '<br>' + esc(bTxt(EVENTS.notice)) + '</div>';
+    return h;
+  }
+
   /* ---------------- render ---------------- */
   function render(opts) {
     opts = opts || {};
@@ -779,7 +846,8 @@
     else if (ui.tab === 'report') v = viewReport();
     else if (ui.tab === 'benefits') v = viewBenefits();
     else v = viewMore();
-    main.innerHTML = v;
+    /* free-tier-only JJUDRO LABS house banner (auto-hidden while Pro is active) */
+    main.innerHTML = v + (window.HouseAd ? HouseAd.html({ free: !state.pro, lang: I18N.lang }) : '');
     document.querySelectorAll('.nav-item').forEach(function (b) {
       var on = b.getAttribute('data-tab') === ui.tab;
       b.classList.toggle('active', on);
@@ -1234,6 +1302,12 @@
       }
       case 'setBenefitRegion':
         bState.region = btn.getAttribute('data-code'); saveBenefits(); render({ keepScroll: true });
+        break;
+      case 'setBenefitKind':
+        bState.kind = btn.getAttribute('data-kind') === 'events' ? 'events' : 'benefits'; saveBenefits(); render();
+        break;
+      case 'setEventRegion':
+        bState.evRegion = btn.getAttribute('data-code'); saveBenefits(); render({ keepScroll: true });
         break;
       case 'setBenefitAge':
         bState.age = btn.getAttribute('data-code'); saveBenefits(); render({ keepScroll: true });

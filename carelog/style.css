@@ -383,3 +383,34 @@ input:focus,textarea:focus{outline:none;border-color:var(--mint);box-shadow:0 0 
 .b-status.st-ongoing{background:#EEF1F4;color:#4A5B66;border:1px solid rgba(74,91,102,.2)}
 .b-status.st-scheduled{background:#E8F1FF;color:#1F5FBF;border:1px solid rgba(31,95,191,.22)}
 .bc-status-note{white-space:pre-line}
+
+
+/* ================= v1.4: 공연·이벤트 sub-tab, billing notice, house banner ================= */
+.b-kind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px;padding:4px;border-radius:16px;background:var(--mint-xl);border:1.5px solid var(--line)}
+.b-kind-btn{min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--ink-2);font-size:13.5px;font-weight:800;cursor:pointer}
+.b-kind-btn.active{background:#fff;color:var(--mint-d);box-shadow:0 4px 12px rgba(47,150,130,.14)}
+.ev-list{display:flex;flex-direction:column;gap:12px}
+.event-card{padding:14px 14px 12px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.ev-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.ev-kind{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--peach-l);color:var(--peach-d);font-size:10.5px;font-weight:800}
+.ev-title{margin:2px 0 8px;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.38}
+.ev-row{display:flex;gap:6px;font-size:11.5px;line-height:1.5;color:var(--ink-2);font-weight:600;margin-bottom:3px}
+.ev-k{flex:none;min-width:64px;font-weight:800;color:var(--muted)}
+.ev-desc{margin:8px 0 8px;font-size:12.5px;line-height:1.62;color:var(--ink-2);font-weight:600}
+.ev-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:8px}
+.ev-src{font-size:10.5px;color:var(--muted);font-weight:700}
+.ev-links{display:flex;gap:6px;flex-wrap:wrap}
+.notice-card{margin:8px 0 10px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.notice-card p{margin:0 0 8px;font-size:11.5px;line-height:1.55;color:var(--ink-2);font-weight:600}
+.notice-card .bc-link{display:inline-flex;align-items:center;min-height:48px;padding:0 4px}
+/* JJUDRO LABS free-tier house banner (no ad SDK, no tracking) */
+.house-ad{position:sticky;bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));z-index:12;display:flex;align-items:stretch;margin:16px 0 2px;border-radius:16px;background:#fff;border:1.5px solid var(--line);box-shadow:0 10px 24px rgba(47,150,130,.16);overflow:hidden}
+.house-ad .ha-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 6px 7px 12px;text-decoration:none;color:var(--ink)}
+.house-ad .ha-ico{font-size:21px;line-height:1;flex:none}
+.house-ad .ha-txt{display:flex;flex-direction:column;min-width:0;gap:1px}
+.house-ad .ha-label{font-size:9.5px;font-weight:800;letter-spacing:.03em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.house-ad .ha-title{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.house-ad .ha-desc{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.house-ad .ha-go{font-size:14px;color:var(--muted);flex:none;padding-left:2px}
+.house-ad .ha-close{flex:none;width:48px;min-width:48px;min-height:48px;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.house-ad .ha-close:active{background:var(--mint-xl)}
