@@ -22,6 +22,7 @@ I18N.add('ja', {
   'c.clearAllConfirm': 'すべてのプロフィールと記録を削除しますか？元に戻せません。',
   'c.saved': '保存しました', 'c.deleted': '削除しました', 'c.copied': 'コピーしました', 'c.imported': 'バックアップを復元しました',
   'c.importError': 'バックアップファイルを読み込めません', 'c.restoredSample': 'サンプルデータを戻しました', 'c.cleared': 'すべてのデータを削除しました',
+  'c.saveFailed': '保存できませんでした — 端末の空き容量が不足しています。不要な記録を削除してからもう一度お試しください',
   'c.sample': 'サンプル', 'c.optional': '任意', 'c.change': '変更', 'c.count': '{n}件', 'c.perMonth': '/月',
   'c.backupDone': 'バックアップファイルを保存しました', 'c.removeSample': 'サンプルを削除', 'c.settings': '設定',
 

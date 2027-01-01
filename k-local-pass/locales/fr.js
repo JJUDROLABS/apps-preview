@@ -199,6 +199,7 @@ I18N.add('fr', {
   'data.clearAll': 'Supprimer toutes les données', 'data.clearAllConfirm': 'Supprimer vos conseils, réactions, enregistrements et pass ? Irréversible.',
   'data.restored': 'Sauvegarde restaurée. Par sécurité, les infos d’achat et de pass ne sont pas restaurées depuis une sauvegarde (utilisez le bouton Restaurer l’achat)', 'data.importError': 'Impossible de lire ce fichier', 'data.cleared': 'Toutes les données supprimées',
   'data.restoredSample': 'Exemples réinitialisés', 'data.backupDone': 'Sauvegarde enregistrée', 'data.note': 'Toutes les données sont stockées uniquement sur cet appareil.',
+  'data.saveFailed': 'Enregistrement impossible : l’espace de stockage de l’appareil est plein. Libérez de l’espace ou supprimez d’anciennes entrées, puis réessayez',
 
   'toast.locked': 'Activez un pass pour débloquer', 'toast.bookmarked': 'Enregistré', 'toast.unbookmarked': 'Retiré des enregistrements',
   'toast.liked': 'J’aime', 'toast.unliked': 'J’aime retiré',

@@ -199,6 +199,7 @@ I18N.add('pt', {
   'data.clearAll': 'Excluir todos os dados', 'data.clearAllConfirm': 'Excluir suas dicas, reações, salvos e passe? Não dá para desfazer.',
   'data.restored': 'Backup restaurado. Por segurança, dados de compra ou passe não são restaurados do backup (use o botão Restaurar compra)', 'data.importError': 'Não foi possível ler esse arquivo', 'data.cleared': 'Todos os dados excluídos',
   'data.restoredSample': 'Exemplos redefinidos', 'data.backupDone': 'Backup salvo', 'data.note': 'Todos os dados ficam salvos só neste aparelho.',
+  'data.saveFailed': 'Não foi possível salvar: o armazenamento do dispositivo está cheio. Libere espaço ou exclua registros antigos e tente novamente',
 
   'toast.locked': 'Ative um passe para desbloquear', 'toast.bookmarked': 'Salvo', 'toast.unbookmarked': 'Removido dos salvos',
   'toast.liked': 'Curtido', 'toast.unliked': 'Curtida removida',

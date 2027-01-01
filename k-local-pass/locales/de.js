@@ -199,6 +199,7 @@ I18N.add('de', {
   'data.clearAll': 'Alle Daten löschen', 'data.clearAllConfirm': 'Eigene Tipps, Reaktionen, Gemerktes und Pass-Status löschen? Nicht umkehrbar.',
   'data.restored': 'Backup wiederhergestellt. Kauf- und Pass-Daten werden aus Sicherheitsgründen nicht aus Backups wiederhergestellt (bitte Kauf wiederherstellen nutzen)', 'data.importError': 'Backup-Datei nicht lesbar', 'data.cleared': 'Alle Daten gelöscht',
   'data.restoredSample': 'Beispiel-Tipps zurückgesetzt', 'data.backupDone': 'Backup-Datei gespeichert', 'data.note': 'Alle Daten werden nur auf diesem Gerät gespeichert.',
+  'data.saveFailed': 'Speichern fehlgeschlagen – der Gerätespeicher ist voll. Speicherplatz freigeben oder alte Einträge löschen und erneut versuchen',
 
   'toast.locked': 'Mit Pass freischalten', 'toast.bookmarked': 'Gemerkt', 'toast.unbookmarked': 'Nicht mehr gemerkt',
   'toast.liked': 'Gefällt mir', 'toast.unliked': 'Gefällt mir zurückgenommen',

@@ -199,6 +199,7 @@ I18N.add('ja', {
   'data.clearAll': 'すべてのデータを削除', 'data.clearAllConfirm': '自分のヒント、リアクション、保存、パス状態をすべて削除しますか？元に戻せません。',
   'data.restored': 'バックアップを復元しました。購入・パス情報はセキュリティのためバックアップから復元されません（購入の復元ボタンをご利用ください）', 'data.importError': 'バックアップファイルを読み込めませんでした', 'data.cleared': 'すべてのデータを削除しました',
   'data.restoredSample': 'サンプル投稿を戻しました', 'data.backupDone': 'バックアップファイルを保存しました', 'data.note': 'すべてのデータはこの端末にだけ保存されます。',
+  'data.saveFailed': '保存できませんでした — 端末の空き容量が不足しています。不要な記録を削除してからもう一度お試しください',
 
   'toast.locked': 'パスを有効にすると開きます', 'toast.bookmarked': '保存しました', 'toast.unbookmarked': '保存を解除しました',
   'toast.liked': 'いいねしました', 'toast.unliked': 'いいねを取り消しました',

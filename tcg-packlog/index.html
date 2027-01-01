@@ -484,13 +484,14 @@ header.hero h1.wm{margin:0;padding:0;font-size:26px;line-height:1.02;white-space
 <script src="./config.js"></script>
 <script src="../store-assets/build-mode.js"></script>
 <script>/* build-mode fallback — config.js / store-assets/build-mode.js 를 불러오지 못한 패키징(Capacitor www 등) 환경용.
-   기본값: 웹 미리보기(GitHub Pages·로컬 브라우저) = preview / 앱 패키지(네이티브) = production 자동 잠금.
-   ?mode=production|preview 로 즉시 전환, window.JJUDRO_BUILD_FORCE="production" 으로 강제 잠금. */
+   기본값: 웹 미리보기(GitHub Pages·로컬 브라우저) = preview / 앱 패키지(네이티브) = production 자동 잠금 (네이티브에서는 ?mode= 쿼리 무시).
+   ?mode=production|preview 는 웹에서만 전환, window.JJUDRO_BUILD_FORCE="production" 으로 강제 잠금. */
 (function(){if(window.JJUDRO_BUILD)return;var q="";try{var m=/[?&]mode=([^&#]*)/.exec(location.search||"");q=m?decodeURIComponent(m[1]).toLowerCase():"";}catch(e){}
 var c=String(window.JJUDRO_BUILD_MODE||"").trim().toLowerCase(),f=String(window.JJUDRO_BUILD_FORCE||"").trim().toLowerCase();
 var cap=false;try{cap=!!(window.Capacitor&&(window.Capacitor.isNativePlatform?window.Capacitor.isNativePlatform():true));}catch(e){}
 var h=String(location.hostname||"").toLowerCase();var web=/(^|\.)github\.io$/.test(h)||(!cap&&(h==="localhost"||h==="127.0.0.1"||location.protocol==="file:"));
-var mode=(q==="production"||q==="prod"||q==="release"||q==="live"||f==="production"||f==="prod"||c==="production")?"production":(q==="preview"||q==="dev"||q==="test"||q==="beta"||f==="preview"||c==="preview")?"preview":(web?"preview":"production");
+var fp=(f==="production"||f==="prod"||f==="release"||f==="live");
+var mode=(fp||cap)?"production":(q==="production"||q==="prod"||q==="release"||q==="live"||c==="production")?"production":(q==="preview"||q==="dev"||q==="test"||q==="beta"||f==="preview"||c==="preview")?"preview":(web?"preview":"production");
 window.JJUDRO_BUILD_MODE=mode;window.JJUDRO_BUILD={mode:mode,isProduction:function(){return mode==="production";},isPreview:function(){return mode!=="production";}};
 document.documentElement.setAttribute("data-build-mode",mode);var s=document.createElement("style");s.textContent='html[data-build-mode="production"] [data-build-preview-only]{display:none!important}html[data-build-mode="preview"] [data-build-production-only]{display:none!important}';document.head.appendChild(s);})();
 </script>
@@ -3728,7 +3729,15 @@ function isRarePlus(c){return (RARE_PLUS[c.game]||[]).includes(c.rarity)}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const won=n=>"₩"+Number(n||0).toLocaleString("ko-KR");
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+/* Expected shape per storage key: a hand-edited / corrupted value ("str", 123, null…) is repaired to the default instead of crashing boot (red-team audit §6-1). */
+const STORE_SHAPE={collection:"arr",packs:"arr",tracked:"arr",gradeHistory:"arr",recentSearches:"strs",seriesUsed:"obj",imgCache:"obj",refCache:"obj",settings:"obj"};
+function storeShapeFix(k,v,d){
+ const shape=STORE_SHAPE[k];if(!shape)return v;
+ if(shape==="arr"){const a=Array.isArray(v)?v:(Array.isArray(d)?d:[]);return a.filter(x=>x&&typeof x==="object"&&!Array.isArray(x))}
+ if(shape==="strs"){const a=Array.isArray(v)?v:(Array.isArray(d)?d:[]);return a.filter(x=>typeof x==="string").slice(0,20)}
+ if(shape==="obj"){return (v&&typeof v==="object"&&!Array.isArray(v))?v:((d&&typeof d==="object"&&!Array.isArray(d))?d:{})}
+ return v}
+const store={get(k,d){try{return storeShapeFix(k,JSON.parse(localStorage.getItem(k))??d,d)}catch(e){return storeShapeFix(k,null,d)}},
  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast(t("Storage is full. Delete some old records."));return false}}};
 let settings=Object.assign({lang:"ko",theme:"pastel",admin:false,adCount:0,billingTest:false,sub:null},store.get("settings",{}));
 try{const qp=new URLSearchParams(location.search);if(qp.get("billing_test")==="1")settings.billingTest=true;const ql=qp.get("lang");if(ql&&LANGS.some(([id])=>id===ql))settings.lang=ql}catch(e){}
@@ -4095,7 +4104,7 @@ function confirmAdd(){const c=CATALOG[addIdx];if(!c)return;
  col.unshift({name:c.names[ed]||displayName(c),game:c.game,edition:editionLabel(ed),editionLang:ed,
   rarity:c.rarity,set:c.setName,num:c.cardNumber,catalogIdx:c.idx,
   price:Math.max(0,+$("addPrice").value||0),current:Math.max(0,+$("addCurrent").value||0),img:"",at:Date.now()});
- store.set("collection",col);closeSheet();renderCollection();renderDex();renderHome();buzz();
+ if(!store.set("collection",col))return;closeSheet();renderCollection();renderDex();renderHome();buzz();
  toast(displayName(c)+" ⭐");}
 
 // Selectable rarities per game (shown as filter chips in the collection)
@@ -4128,7 +4137,7 @@ function rarityLabel(r){const m=RARITY_WORDS[r];if(!m)return r;return m[settings
 // full rarity list; "all" shows owned rarities plus one representative per game.
 const REPRESENTATIVE_RARITIES=["FUR","SAR","SEC","쿼터센추리","LR","Epic","Mythic","SCR"];
 function raritiesForGame(game,owned){
- const extra=[...new Set((owned||[]).filter(Boolean))];
+ const extra=[...new Set((owned||[]).filter(r=>typeof r==="string"&&r.length>0&&r.length<=32))];
  if(game&&game!=="all"&&RARITIES_BY_GAME[game]){
   const list=[...RARITIES_BY_GAME[game]];
   for(const r of extra)if(!list.includes(r))list.push(r);
@@ -4155,6 +4164,10 @@ function summaryHtml(col){const{buy,cur}=collectionTotals(col);if(!col.length)re
    <div><div class="k">${esc(t("Total current"))}</div><b>${won(cur)}</b></div>
   </div></div>`}
 let collGame="all",collRarity="",collSortEstimate=false,collGamesExpanded=false;
+/* Rarity filter chips: data-rarity + one delegated listener (no inline onclick string building → safe against stored-XSS, red-team audit §3-2). */
+(function(){const box=document.getElementById("collRarityChips");if(!box||!box.addEventListener)return;
+ box.addEventListener("click",e=>{const b=e.target&&e.target.closest?e.target.closest("button[data-rarity]"):null;if(!b)return;
+  const r=b.getAttribute("data-rarity")||"";collRarity=(collRarity===r)?"":r;renderCollection()})})();
 function toggleCollSort(){collSortEstimate=!collSortEstimate;renderCollection()}
 function setCollGame(g){if(g!=="all"&&!gameAllowed(g)){openGameLock(g);return}
  collGame=g;
@@ -4183,7 +4196,7 @@ function renderCollection(){const col=store.get("collection",[]);
  const rarities=raritiesForGame(collGame,ownedRarities);
  if(collRarity&&!rarities.includes(collRarity))collRarity="";
  $("collRarityChips").innerHTML=`<span class="filterlab">${esc(rarityFilterLabel(collGame))}</span>`
-  +rarities.map(r=>`<button class="chip ${collRarity===r?'on':''}" onclick="collRarity=collRarity==='${esc(r)}'?'':'${esc(r)}';renderCollection()">${esc(rarityLabel(r))}</button>`).join("");
+  +rarities.map(r=>`<button class="chip ${collRarity===r?'on':''}" data-rarity="${esc(r)}">${esc(rarityLabel(r))}</button>`).join("");
  const sortBtn=$("collSortBtn");
  sortBtn.textContent=t("Sort by estimate");
  sortBtn.classList.toggle("on",collSortEstimate);
@@ -4211,9 +4224,9 @@ function renderCollection(){const col=store.get("collection",[]);
    <button class="btn ghost small" style="margin-top:6px" onclick="delCard(${i})">${esc(t("Delete"))}</button></div>`}).join("");
  watchImages($("collectionGrid"))}
 function saveCurrent(i){const col=store.get("collection",[]);if(!col[i])return;
- col[i].current=Math.max(0,+$("cur-"+i).value||0);store.set("collection",col);renderCollection();toast("⭐")}
+ col[i].current=Math.max(0,+$("cur-"+i).value||0);if(!store.set("collection",col))return;renderCollection();toast("⭐")}
 function delCard(i){const col=store.get("collection",[]);const[gone]=col.splice(i,1);
- store.set("collection",col);renderCollection();toast((gone?gone.name:"")+" "+t("Delete"))}
+ if(!store.set("collection",col))return;renderCollection();toast((gone?gone.name:"")+" "+t("Delete"))}
 // ===== Add from within the collection (catalog search / manual) =====
 let collAddGame="all";
 function toggleCollAdd(open){const p=$("collAddPanel");
@@ -4253,7 +4266,9 @@ function saveManual(){const name=$("manualName").value.trim();
  col.unshift({name,game:$("manualGame").value,edition:editionLabel(ed),editionLang:ed,
   rarity:$("manualRarity").value,set:"",num:"",
   price:Math.max(0,+$("manualPrice").value||0),current:0,img:"",at:Date.now()});
- store.set("collection",col);$("manualName").value="";$("manualPrice").value="";
+  /* store.set already toasts the storage-full warning and returns false — never show the success toast then. */
+ if(!store.set("collection",col))return;
+ $("manualName").value="";$("manualPrice").value="";
  renderCollection();buzz();toast(name+" ⭐")}
 let photoData="";
 function photoPicked(e){const f=e.target.files[0];if(!f)return;photoData="";const r=new FileReader();
@@ -4291,13 +4306,13 @@ function savePhoto(){const name=$("photoName").value.trim();
 // ===== Price tracking =====
 function addTracked(idx){const c=CATALOG[idx],ed=edOf(c),list=trackedList();
  if(isTracked(idx,ed)){toast("⭐ "+t("Tracking"));return}
- list.unshift({idx,edition:ed,prices:[],at:Date.now()});store.set("tracked",list);
+ list.unshift({idx,edition:ed,prices:[],at:Date.now()});if(!store.set("tracked",list))return;
  toast(displayName(c)+" ⭐ "+t("Tracking"));renderSearch();renderPrices();renderTracked();renderDex()}
 function removeTracked(i){const list=trackedList();list.splice(i,1);store.set("tracked",list);renderTracked();renderPrices()}
 function logTradePrice(i){const list=trackedList();const v=Math.max(0,+$("tp-"+i).value||0);
  if(!v||!list[i])return;list[i].prices=list[i].prices||[];
  list[i].prices.unshift({price:v,at:Date.now()});
- store.set("tracked",list);renderPrices();updateAlertBadge();
+ if(!store.set("tracked",list))return;renderPrices();updateAlertBadge();
  const hit=alertHits().find(h=>h.i===i);
  if(hit){buzz([80,40,80]);toast("🔔 "+t("{name} reached your target {price}.",{name:hit.c.names[hit.x.edition]||displayName(hit.c),price:won(hit.target)}))}
  else{buzz();toast("⭐ "+won(v))}}
@@ -4305,12 +4320,12 @@ function savePriceAlert(i){if(!isPremium()){show('more');return}
  const list=trackedList();if(!list[i])return;
  const v=Math.max(0,+$("pa-"+i).value||0);
  if(!v){toast(t("Enter a target price."));return}
- list[i].target=v;store.set("tracked",list);renderPrices();updateAlertBadge();
+ list[i].target=v;if(!store.set("tracked",list))return;renderPrices();updateAlertBadge();
  const hit=alertHits().find(h=>h.i===i);
  if(hit){buzz([80,40,80]);toast("🔔 "+t("{name} reached your target {price}.",{name:hit.c.names[hit.x.edition]||displayName(hit.c),price:won(hit.target)}))}
  else toast(t("Price alert saved."))}
 function clearPriceAlert(i){const list=trackedList();if(!list[i])return;
- delete list[i].target;store.set("tracked",list);renderPrices();updateAlertBadge();toast(t("Price alert cleared."))}
+ delete list[i].target;if(!store.set("tracked",list))return;renderPrices();updateAlertBadge();toast(t("Price alert cleared."))}
 function median(nums){if(!nums.length)return 0;const s=[...nums].sort((a,b)=>a-b);
  return s.length%2?s[(s.length-1)/2]:Math.round((s[s.length/2-1]+s[s.length/2])/2)}
 function renderTracked(){const list=trackedList();
@@ -4383,7 +4398,7 @@ function savePack(){const name=$("packName").value.trim()||t("Pack log");
   store:$("packStore").value.trim(),hitName:$("packHitName").value.trim(),
   hitRarity:$("packRarity").value,
   hitValue:Math.max(0,+$("packHitValue").value||0)});
- store.set("packs",packs);
+ if(!store.set("packs",packs))return;
  $("packName").value="";$("packPrice").value="";$("packCount").value=1;
  $("packStore").value="";$("packHitName").value="";$("packRarity").value="";$("packHitValue").value="";
  $("packHit").classList.remove("on");$("packHit").textContent=t("No hit");
@@ -4432,7 +4447,7 @@ function renderPacks(){const all=store.get("packs",[]).map(normPack);
      +(p.game&&GAME_LABEL[p.game]?ALL8.map(l=>GAME_LABEL[p.game][l]).join(" "):"")).includes(q)));
  $("packList").innerHTML=packs.length?packs.map(({p,i})=>packRow(p,i,true)).join("")
   :`<p class="muted">${esc(t(all.length?"No records match your filters.":"No pack records yet."))}</p>`}
-function delPack(i){const packs=store.get("packs",[]);packs.splice(i,1);store.set("packs",packs);renderPacks();toast(t("Delete"))}
+function delPack(i){const packs=store.get("packs",[]);packs.splice(i,1);if(!store.set("packs",packs))return;renderPacks();toast(t("Delete"))}
 
 // ===== Home =====
 function renderHome(){const packs=store.get("packs",[]).map(normPack),now=new Date();
@@ -5020,7 +5035,7 @@ function watchAd(){
    btn.textContent=t("Claim +10 record slots");buzz()}
   else btn.textContent=t("Reward in {n} seconds",{n:left})},1000)}
 function claimAdReward(){settings.adCount=(settings.adCount||0)+1;
- store.set("settings",settings);closeSheet();renderMore();buzz([60,40,60]);
+ if(!store.set("settings",settings))return;closeSheet();renderMore();buzz([60,40,60]);
  toast(t("+10 record slots unlocked. Total unlocked: +{slots}.",{slots:settings.adCount*10}))}
 function backupData(){return{app:"TCG PackLog",version:1,exportedAt:new Date().toISOString(),settings,
   packs:store.get("packs",[]),collection:store.get("collection",[]),
@@ -5065,20 +5080,42 @@ function sanitizeImportedSettings(raw){
  if(raw.theme==="pastel"||raw.theme==="navy")out.theme=raw.theme;
  if(typeof raw.freeGame==="string"&&GAME_LABEL[raw.freeGame])out.freeGame=raw.freeGame;
  return out}
+function cleanImportedCollection(arr){
+ /* Backup collection entries: whitelist fields + type/length limits. rarity is a plain string (≤ 32 chars) only; img must be a real base64 image data URL. */
+ return (Array.isArray(arr)?arr:[]).filter(c=>c&&typeof c==="object"&&!Array.isArray(c)).map(c=>{
+  const o=Object.assign({},c);
+  o.name=typeof o.name==="string"?o.name.slice(0,120):"";
+  o.game=typeof o.game==="string"?o.game.slice(0,20):"";
+  o.rarity=typeof o.rarity==="string"?o.rarity.slice(0,32):"";
+  o.set=typeof o.set==="string"?o.set.slice(0,80):"";
+  o.num=typeof o.num==="string"?o.num.slice(0,24):"";
+  o.edition=typeof o.edition==="string"?o.edition.slice(0,40):"";
+  o.editionLang=typeof o.editionLang==="string"?o.editionLang.slice(0,8):"";
+  o.img=(typeof o.img==="string"&&/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(o.img))?o.img:"";
+  o.price=Math.max(0,+o.price||0);o.current=Math.max(0,+o.current||0);
+  return o})}
+function cleanImportedPacks(arr){
+ return (Array.isArray(arr)?arr:[]).filter(p=>p&&typeof p==="object"&&!Array.isArray(p)).map(p=>{
+  const o=Object.assign({},p);
+  o.name=typeof o.name==="string"?o.name.slice(0,120):"";
+  o.at=(typeof o.at==="number"&&isFinite(o.at))?o.at:Date.now();
+  o.count=Math.max(1,+o.count||1);o.price=Math.max(0,+o.price||0);
+  return o})}
 function confirmImport(){const data=pendingImport;if(!data)return;pendingImport=null;
- if(Array.isArray(data.packs))store.set("packs",data.packs);
- if(Array.isArray(data.collection))store.set("collection",data.collection);
- if(Array.isArray(data.tracked))store.set("tracked",data.tracked);
- if(Array.isArray(data.gradeHistory))store.set("gradeHistory",data.gradeHistory);
- if(data.seriesUsed&&typeof data.seriesUsed==="object")store.set("seriesUsed",data.seriesUsed);
- if(Array.isArray(data.recentSearches))store.set("recentSearches",data.recentSearches);
+ let ok=true;
+ if(Array.isArray(data.packs)){if(!store.set("packs",cleanImportedPacks(data.packs)))ok=false}
+ if(Array.isArray(data.collection)){if(!store.set("collection",cleanImportedCollection(data.collection)))ok=false}
+ if(Array.isArray(data.tracked)){if(!store.set("tracked",data.tracked.filter(x=>x&&typeof x==="object"&&!Array.isArray(x))))ok=false}
+ if(Array.isArray(data.gradeHistory)){if(!store.set("gradeHistory",data.gradeHistory.filter(x=>x&&typeof x==="object"&&!Array.isArray(x))))ok=false}
+ if(data.seriesUsed&&typeof data.seriesUsed==="object"&&!Array.isArray(data.seriesUsed)){if(!store.set("seriesUsed",data.seriesUsed))ok=false}
+ if(Array.isArray(data.recentSearches)){if(!store.set("recentSearches",data.recentSearches.filter(x=>typeof x==="string").slice(0,20)))ok=false}
  const safe=sanitizeImportedSettings(data.settings);
  if(safe.lang)settings.lang=safe.lang;
  if(safe.theme)settings.theme=safe.theme;
  if(safe.freeGame)settings.freeGame=safe.freeGame;
- store.set("settings",settings);
+ if(!store.set("settings",settings))ok=false;
  closeSheet();applyTheme();applyLang();updateAlertBadge();buzz([60,40,60]);
- toast(t("Backup restored."))}
+ if(ok)toast(t("Backup restored."))}
 function setLang(lang){if(lang==="zh")lang="zh-CN";if(!LANGS.some(([id])=>id===lang))return;const changed=settings.lang!==lang;settings.lang=lang;store.set("settings",settings);for(const k in selEdition)delete selEdition[k];applyLang();if($("sheetWrap").innerHTML)closeSheet();buzz()}
 function setTheme(theme){settings.theme=theme;store.set("settings",settings);applyTheme();renderMore()}
 function applyTheme(){document.documentElement.dataset.theme=settings.theme;
@@ -5193,7 +5230,12 @@ function openManage(){
 
 // ----- Backup helpers: quick jump + CSV export of the collection -----
 function scrollToBackup(){const el=document.getElementById("backupSection");if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"})}
-function csvCell(v){const s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function csvCell(v){
+ /* CSV formula injection defense: any STRING cell starting with = + - @ tab or CR is prefixed with an apostrophe so spreadsheets keep it as text.
+    Real numbers (e.g. a negative gain/loss like -1200) stay numeric. */
+ let s=String(v==null?"":v);
+ if(typeof v==="string"&&/^(\s*[=+\-@]|[\t\r])/.test(s))s="'"+s;
+ return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
 function exportCollectionCSV(){
  if(!isPremium()){openPremiumSheet();return}
  const col=store.get("collection",[]);
@@ -5400,6 +5442,10 @@ window.addEventListener("popstate",e=>{
  show(TABS.includes(state.tab)?state.tab:"home",{restore:true})});
 setTimeout(()=>{const sp=$("splash");if(sp){sp.classList.add("gone");
  setTimeout(()=>sp.remove(),450)}},650);
+/* PWA offline shell: register sw.js (scoped to this app folder). Offline cold start was FAIL because TCG never registered it (audit §5-2). */
+if("serviceWorker" in navigator&&location.protocol!=="file:"){
+try{navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(function(){})}catch(e){}
+}
 </script>
 </body>
 </html>

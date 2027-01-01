@@ -90,11 +90,13 @@
     }
   }
   function save() {
-    store.set('state', {
+    /* returns true only when BOTH writes really landed (storage full → false) */
+    var okState = store.set('state', {
       profiles: state.profiles, records: state.records, activeProfileId: state.activeProfileId,
       pro: state.pro, seeded: state.seeded, reportRange: state.reportRange
     });
-    store.set('pro', !!state.pro);
+    var okPro = store.set('pro', !!state.pro);
+    return okState && okPro;
   }
   function setPro(on) {
     state.pro = !!on;
@@ -168,7 +170,8 @@
     if (r.type === 'symptom' && r.severity) parts.push(t('sev.' + r.severity));
     return parts.join(' · ');
   }
-  function safePhoto(src) { return (typeof src === 'string' && src.indexOf('data:image/') === 0) ? src : ''; }
+  /* Only a real base64 image data URL is allowed — nothing else can reach a src attribute. */
+  function safePhoto(src) { return (typeof src === 'string' && /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(src)) ? src : ''; }
 
   /* ---------------- shared partials ---------------- */
   function profileStripSmall() {
@@ -193,7 +196,7 @@
           '<span class="rec-time">' + (compact ? dayHeader(r.ts) + ' · ' : '') + fmt.time(r.ts) + '</span></div>' +
         (val ? '<div class="rec-val">' + esc(val) + '</div>' : '') +
         (r.memo ? '<div class="rec-memo">' + esc(loc(r.memo)) + '</div>' : '') +
-        (photo ? '<img class="rec-photo" src="' + photo + '" alt="">' : '') +
+        (photo ? '<img class="rec-photo" src="' + esc(photo) + '" alt="">' : '') +
       '</div>' +
       '<div class="rec-actions">' +
         '<button type="button" class="icon-btn sm" data-act="editRecord" data-id="' + r.id + '" aria-label="' + esc(t('c.edit')) + '">✎</button>' +
@@ -332,7 +335,7 @@
         '<textarea id="fMemo" rows="2" maxlength="200" placeholder="' + esc(t('record.memoPh')) + '">' + esc(f.memo ? loc(f.memo) : '') + '</textarea>' +
         '<div class="field-label">' + esc(t('record.photo')) + ' <span class="opt">(' + esc(t('c.optional')) + ')</span></div>' +
         (photo
-          ? '<div class="photo-preview"><img src="' + photo + '" alt=""><button type="button" class="btn ghost sm" data-act="removePhoto">' + esc(t('record.photoRemove')) + '</button></div>'
+          ? '<div class="photo-preview"><img src="' + esc(photo) + '" alt=""><button type="button" class="btn ghost sm" data-act="removePhoto">' + esc(t('record.photoRemove')) + '</button></div>'
           : '<label class="photo-drop"><input id="fPhoto" type="file" accept="image/*" hidden><span>📷 ' + esc(t('record.photoAdd')) + '</span></label><p class="hint">' + esc(t('record.photoHint')) + '</p>') +
         '<div class="save-dock"><button type="button" class="btn primary big" data-act="saveRecord">' + esc(t(f.editingId ? 'record.update' : 'record.save')) + '</button></div>' +
       '</div>' +
@@ -886,7 +889,7 @@
       title: t('c.delete'), message: t('timeline.deleteConfirm'), confirmLabel: t('c.delete'), danger: true,
       onConfirm: function () {
         state.records = state.records.filter(function (r) { return r.id !== id; });
-        save(); toast(t('c.deleted')); render();
+        toast(t(save() ? 'c.deleted' : 'c.saveFailed')); render();
       }
     });
   }
@@ -911,6 +914,7 @@
       memo: f.memo || '', photo: f.photo || null, sample: false
     };
     var wasEdit = !!f.editingId;
+    var beforeRecords = state.records.slice(), beforeActive = state.activeProfileId;
     if (wasEdit) {
       var idx = state.records.findIndex(function (r) { return r.id === f.editingId; });
       if (idx >= 0) state.records[idx] = Object.assign({}, state.records[idx], data);
@@ -919,7 +923,12 @@
       state.records.push(data);
     }
     state.activeProfileId = p.id;
-    save();
+    /* Storage full / write failed: roll the memory change back, keep the form open and say so — never show a success toast. */
+    if (!save()) {
+      state.records = beforeRecords; state.activeProfileId = beforeActive;
+      toast(t('c.saveFailed'));
+      return;
+    }
     ui.form = newForm(f.type);
     ui.timelineFilter = 'all';
     toast(t(wasEdit ? 'record.updated' : 'record.saved'));
@@ -985,7 +994,8 @@
             state.profiles.push(np);
             state.activeProfileId = np.id;
           }
-          save(); closeSheet(); toast(t('profile.saved'));
+          if (!save()) { toast(t('c.saveFailed')); return; }
+          closeSheet(); toast(t('profile.saved'));
           ui.form = null; state.reportRange = '7d';
           render();
         });
@@ -1007,7 +1017,7 @@
     state.records = state.records.filter(function (r) { return r.profileId !== id; });
     if (state.activeProfileId === id) state.activeProfileId = state.profiles.length ? state.profiles[0].id : null;
     ui.form = null;
-    save(); toast(t('c.deleted')); render();
+    toast(t(save() ? 'c.deleted' : 'c.saveFailed')); render();
   }
 
   function removeSample() {
@@ -1017,7 +1027,7 @@
       state.activeProfileId = state.profiles.length ? state.profiles[0].id : null;
     }
     ui.form = null;
-    save(); toast(t('c.deleted')); render();
+    toast(t(save() ? 'c.deleted' : 'c.saveFailed')); render();
   }
 
   function doRestoreSample() {
@@ -1035,7 +1045,7 @@
       onConfirm: function () {
         state.profiles = []; state.records = []; state.activeProfileId = null;
         ui.form = null; state.reportRange = '7d';
-        save(); toast(t('c.cleared')); render();
+        toast(t(save() ? 'c.cleared' : 'c.saveFailed')); render();
       }
     });
   }
@@ -1062,20 +1072,44 @@
 
   function handleRestoreFile(file) {
     if (!file) return;
+    /* Pro-only feature: the UI button alone was bypassable through the hidden #restoreFile input — guard the handler too. */
+    if (!state.pro) { openPaywall(); return; }
     var reader = new FileReader();
     reader.onload = function () {
       try {
         var data = JSON.parse(String(reader.result));
         var st = data && data.state ? data.state : data;
         if (!st || !Array.isArray(st.profiles) || !Array.isArray(st.records)) throw new Error('bad');
-        state.profiles = st.profiles.map(function (p) { return Object.assign({}, p); });
-        state.records = st.records.map(function (r) { return Object.assign({}, r); });
+        /* Only whitelisted, type-checked fields are kept from a backup file (photo must be a real base64 image). */
+        state.profiles = st.profiles.filter(function (p) { return p && typeof p === 'object' && !Array.isArray(p); }).map(function (p) {
+          return {
+            id: (typeof p.id === 'string' && p.id) ? p.id.slice(0, 40) : uid(),
+            name: typeof p.name === 'string' ? p.name.slice(0, 40) : '',
+            note: typeof p.note === 'string' ? p.note.slice(0, 120) : '',
+            type: p.type === 'pet' ? 'pet' : 'child',
+            sample: !!p.sample
+          };
+        });
+        state.records = st.records.filter(function (r) { return r && typeof r === 'object' && !Array.isArray(r); }).map(function (r) {
+          return {
+            id: (typeof r.id === 'string' && r.id) ? r.id.slice(0, 40) : uid(),
+            profileId: typeof r.profileId === 'string' ? r.profileId.slice(0, 40) : null,
+            type: TYPES[r.type] ? r.type : 'symptom',
+            ts: (typeof r.ts === 'number' && isFinite(r.ts)) ? r.ts : Date.now(),
+            tags: Array.isArray(r.tags) ? r.tags.filter(function (k) { return typeof k === 'string'; }).slice(0, 20) : [],
+            value: (typeof r.value === 'number' && isFinite(r.value)) ? r.value : null,
+            severity: SEVERITIES.indexOf(r.severity) >= 0 ? r.severity : null,
+            memo: typeof r.memo === 'string' ? r.memo.slice(0, 400) : '',
+            photo: safePhoto(r.photo) || null,
+            sample: !!r.sample
+          };
+        });
         state.activeProfileId = st.activeProfileId || (state.profiles[0] && state.profiles[0].id) || null;
         if (!state.profiles.some(function (p) { return p.id === state.activeProfileId; })) {
           state.activeProfileId = state.profiles.length ? state.profiles[0].id : null;
         }
         ui.form = null; state.reportRange = '7d';
-        save(); toast(t('c.imported')); render();
+        toast(t(save() ? 'c.imported' : 'c.saveFailed')); render();
       } catch (e) { toast(t('c.importError')); }
     };
     reader.onerror = function () { toast(t('c.importError')); };

@@ -162,6 +162,7 @@ window.I18N_DICT.en = {
   'toast.packLocked': 'This template pack is PRO only',
   'toast.prodPay': 'Checkout opens with the Google Play launch (Jan 2027) · ₩5,900/mo',
   'toast.nothing': 'No generated script yet',
+  'toast.saveFailed': 'Not enough device storage — this script is only on screen and will be gone after a reload. Free up space or delete old records, then try again.',
 
   'pay.quotaTitle': 'You used all 3 free generations today',
   'pay.quotaBody': 'PRO unlocks unlimited generations, dual-language .srt export and all 4 template packs.',

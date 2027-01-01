@@ -22,6 +22,7 @@ I18N.add('en', {
   'c.clearAllConfirm': 'Delete all profiles and records? This cannot be undone.',
   'c.saved': 'Saved', 'c.deleted': 'Deleted', 'c.copied': 'Copied', 'c.imported': 'Backup restored',
   'c.importError': 'Could not read that backup file', 'c.restoredSample': 'Sample data restored', 'c.cleared': 'All data deleted',
+  'c.saveFailed': 'Could not save — device storage is full. Free up space or delete old records, then try again',
   'c.sample': 'Sample', 'c.optional': 'Optional', 'c.change': 'Change', 'c.count': '{n} entries', 'c.perMonth': '/mo',
   'c.backupDone': 'Backup file saved', 'c.removeSample': 'Remove samples', 'c.settings': 'Settings',
 

@@ -22,6 +22,7 @@ I18N.add('fr', {
   'c.clearAllConfirm': 'Supprimer tous les profils et notes ? Action irréversible.',
   'c.saved': 'Enregistré', 'c.deleted': 'Supprimé', 'c.copied': 'Copié', 'c.imported': 'Sauvegarde restaurée',
   'c.importError': 'Impossible de lire ce fichier de sauvegarde', 'c.restoredSample': 'Exemples restaurés', 'c.cleared': 'Toutes les données supprimées',
+  'c.saveFailed': 'Enregistrement impossible : l’espace de stockage de l’appareil est plein. Libérez de l’espace ou supprimez d’anciennes entrées, puis réessayez',
   'c.sample': 'Exemple', 'c.optional': 'Facultatif', 'c.change': 'Modifier', 'c.count': '{n} entrées', 'c.perMonth': '/mois',
   'c.backupDone': 'Fichier de sauvegarde enregistré', 'c.removeSample': 'Retirer les exemples', 'c.settings': 'Réglages',
 

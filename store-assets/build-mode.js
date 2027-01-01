@@ -7,7 +7,9 @@
  * 2) 각 앱 config.js    :  window.JJUDRO_BUILD_MODE = "preview";  →  "production";
  * 3) 이 파일 기본값      :  REPO_DEFAULT_MODE = "preview"  (저장소 전체 기본값)
  *
- * 우선순위: URL ?mode=  >  config.js(window.JJUDRO_BUILD_MODE)  >  REPO_DEFAULT_MODE
+ * 우선순위: FORCE(production)  >  네이티브(Capacitor) = production  >  URL ?mode=  >  config.js  >  REPO_DEFAULT_MODE
+ *   · window.JJUDRO_BUILD_FORCE = "production" 이면 어떤 URL ?mode= 값도 무시하고 production (배포 잠금)
+ *   · Capacitor 네이티브 앱에서는 ?mode=preview 쿼리가 붙어도 항상 production (잠금 우회 차단)
  *
  * 제공 값
  *   window.JJUDRO_BUILD_MODE = "preview" | "production"
@@ -44,8 +46,15 @@
     urlMode = normalize(m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '');
   } catch (e) { urlMode = ''; }
 
+  var forceMode = normalize(window.JJUDRO_BUILD_FORCE);
+  var nativeApp = false;
+  try { nativeApp = !!(window.Capacitor && (window.Capacitor.isNativePlatform ? window.Capacitor.isNativePlatform() : true)); } catch (e) { nativeApp = false; }
+
   var cfgMode = normalize(window.JJUDRO_BUILD_MODE) || normalize(window.JJUDRO_BUILD_MODE_DEFAULT);
-  var mode = urlMode || cfgMode || normalize(REPO_DEFAULT_MODE) || 'preview';
+  var mode;
+  if (forceMode === 'production') mode = 'production';   /* 배포 잠금 — 최우선, URL 무시 */
+  else if (nativeApp) mode = 'production';                /* 네이티브 앱 — URL ?mode=preview 무시 */
+  else mode = urlMode || cfgMode || normalize(REPO_DEFAULT_MODE) || 'preview';
 
   window.JJUDRO_BUILD_MODE = mode;
   window.JJUDRO_BUILD = {

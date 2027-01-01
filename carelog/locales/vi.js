@@ -22,6 +22,7 @@ I18N.add('vi', {
   'c.clearAllConfirm': 'Xóa tất cả hồ sơ và bản ghi? Không thể hoàn tác.',
   'c.saved': 'Đã lưu', 'c.deleted': 'Đã xóa', 'c.copied': 'Đã sao chép', 'c.imported': 'Đã khôi phục sao lưu',
   'c.importError': 'Không đọc được tệp sao lưu này', 'c.restoredSample': 'Đã khôi phục dữ liệu mẫu', 'c.cleared': 'Đã xóa toàn bộ dữ liệu',
+  'c.saveFailed': 'Không thể lưu — bộ nhớ thiết bị đã đầy. Hãy giải phóng dung lượng hoặc xóa bản ghi cũ rồi thử lại',
   'c.sample': 'Mẫu', 'c.optional': 'Tùy chọn', 'c.change': 'Đổi', 'c.count': '{n} bản ghi', 'c.perMonth': '/tháng',
   'c.backupDone': 'Đã lưu tệp sao lưu', 'c.removeSample': 'Xóa dữ liệu mẫu', 'c.settings': 'Cài đặt',
 

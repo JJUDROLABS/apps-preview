@@ -243,6 +243,7 @@ I18N.add('en', {
   'data.clearAllConfirm': 'Delete your tips, likes, bookmarks and pass status? This cannot be undone.',
   'data.restored': 'Backup restored. For security, purchase/pass info is not restored from backups (use the Restore purchase button)',
   'data.importError': 'Could not read that backup file',
+  'data.saveFailed': 'Could not save — device storage is full. Free up space or delete old records, then try again',
   'data.cleared': 'All data deleted',
   'data.restoredSample': 'Sample tips reset',
   'data.backupDone': 'Backup file saved',

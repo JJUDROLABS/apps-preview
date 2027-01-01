@@ -22,6 +22,7 @@ I18N.add('pt', {
   'c.clearAllConfirm': 'Apagar todos os perfis e registros? Não é possível desfazer.',
   'c.saved': 'Salvo', 'c.deleted': 'Excluído', 'c.copied': 'Copiado', 'c.imported': 'Backup restaurado',
   'c.importError': 'Não foi possível ler esse arquivo de backup', 'c.restoredSample': 'Dados de exemplo restaurados', 'c.cleared': 'Todos os dados apagados',
+  'c.saveFailed': 'Não foi possível salvar: o armazenamento do dispositivo está cheio. Libere espaço ou exclua registros antigos e tente novamente',
   'c.sample': 'Exemplo', 'c.optional': 'Opcional', 'c.change': 'Alterar', 'c.count': '{n} registros', 'c.perMonth': '/mês',
   'c.backupDone': 'Arquivo de backup salvo', 'c.removeSample': 'Remover exemplos', 'c.settings': 'Configurações',
 

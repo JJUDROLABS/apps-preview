@@ -1,9 +1,9 @@
 /* ShortHook Studio service worker — offline-first app shell (scoped to /shorthook/) */
-const CACHE = 'shorthook-v1.1.1';
+const CACHE = 'shorthook-v1.1.2';
 const CACHE_PREFIX = 'shorthook-';
 const SCOPE = new URL('./', self.location.href).pathname; /* /apps-preview/shorthook/ */
 const ASSETS = [
-  './', './index.html', './style.css', './engine.js', './core.js', './housead.js', './app.js', './manifest.webmanifest',
+  './', './index.html', './style.css', './engine.js', './core.js', './config.js', './billing-bridge.js', './housead.js', './app.js', './manifest.webmanifest',
   './locales/ko.js', './locales/en.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png', './icon.svg'
