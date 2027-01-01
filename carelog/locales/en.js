@@ -231,5 +231,8 @@ I18N.add('en', {
   "events.disclaimer": "For reference only — schedules, prices and availability can change or sell out. Book on each official page; CareLog does not take bookings or sell tickets.",
   "more.restoreHint": "Restore purchase: tap \"Restore purchase\" on the Pro screen to restore the subscription linked to your Google Play account.",
   "more.appDeleteNote": "Deleting the app ≠ cancelling — removing the app does not cancel the subscription; cancel it in Google Play subscriptions.",
-  "more.localStoreNote": "Stored on this device (records are lost if you delete the app) — records, profiles and photos live only on this device and cannot be recovered after deleting the app. Back up as JSON."
+  "more.localStoreNote": "Stored on this device (records are lost if you delete the app) — records, profiles and photos live only on this device and cannot be recovered after deleting the app. Back up as JSON.",
+  "pay.pending": "Your payment is pending. Pro turns on automatically once Google Play approves it.",
+  "pay.canceled": "Purchase canceled.",
+  "pay.offerMissing": "The introductory offer could not be found right now. Please try again shortly."
 });

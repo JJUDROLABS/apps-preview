@@ -1163,12 +1163,16 @@
           Billing.purchase().then(function (res) {
             buyBtn.disabled = false; buyBtn.textContent = old;
             if (res.ok) { setPro(true); closeSheet(); toast(t('pay.success')); }
+            else if (res.pending) { toast(t('pay.pending')); }
+            else if (res.reason === 'canceled') { toast(t('pay.canceled')); }
+            else if (res.reason === 'offer_not_found') { toast(t('pay.offerMissing')); }
             else { toast(t('pay.unavailable')); }
           });
         });
         body.querySelector('#pwRestore').addEventListener('click', function () {
           Billing.restore().then(function (res) {
             if (res.ok && res.owned) { setPro(true); closeSheet(); toast(t('pay.restored')); }
+            else if (res.pending) { toast(t('pay.pending')); }
             else if (res.ok) { toast(t('pay.none')); }
             else { toast(t('pay.unavailable')); }
           });
@@ -1197,10 +1201,14 @@
         '<li>' + esc(t('pay.terms1', { intro: introPriceText(), regular: priceText() })) + '</li>' +
         '<li>' + esc(t('pay.terms2')) + '</li>' +
       '</ul></div>' +
-      '<a class="btn ghost" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">' + esc(t('pay.manageLink')) + ' →</a>';
+      (Billing.isNativeAvailable()
+        ? '<button type="button" class="btn primary" id="subManage">' + esc(t('pay.manageLink')) + ' →</button>'
+        : '<a class="btn ghost" href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">' + esc(t('pay.manageLink')) + ' →</a>');
     openSheet({
       title: t('pay.manage'), html: html,
       onMount: function (body) {
+        var sm = body.querySelector('#subManage');
+        if (sm) sm.addEventListener('click', function () { Billing.openManage(); });
         var cb = body.querySelector('#subCancel');
         if (cb) cb.addEventListener('click', function () {
           state.pro = false; save(); closeSheet(); toast(t('pay.cancelled')); render();
@@ -1354,6 +1362,17 @@
     loadBenefits();
     render();
     registerSW();
+    /* Billing: preview test flag (stored) → shared bridge; then refresh the real Play subscription state. */
+    if (!isProdBuild() && store.get('billingTest', false) === true && window.PlayBillingBridge) {
+      try { window.PlayBillingBridge.setTestMode(true); } catch (e) {}
+    }
+    Billing.refresh().then(function (res) {
+      if (res && res.owned && !state.pro) { setPro(true); }
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href*="play.google.com/store/account/subscriptions"]') : null;
+      if (a && Billing.isNativeAvailable() && Billing.openManage()) e.preventDefault();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

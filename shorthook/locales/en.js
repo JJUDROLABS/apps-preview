@@ -198,5 +198,9 @@ Object.assign(window.I18N_DICT.en, {
   "more.billingTitle": "Payment, subscription & data notice",
   "more.restoreHint": "Restore purchase: tap \"Restore purchase\" on the PRO screen to restore the subscription linked to your Google Play account.",
   "more.appDeleteNote": "Deleting the app ≠ cancelling — removing the app does not cancel the subscription; cancel it in Google Play subscriptions.",
-  "more.localStoreNote": "Stored on this device (records are lost if you delete the app) — history, settings and your BYOK key live only in this browser."
+  "more.localStoreNote": "Stored on this device (records are lost if you delete the app) — history, settings and your BYOK key live only in this browser.",
+  "pay.pending": "Your payment is pending. PRO turns on automatically once Google Play approves it.",
+  "pay.canceled": "Purchase canceled.",
+  "pay.offerMissing": "The introductory offer could not be found right now. Please try again shortly.",
+  "pay.failed": "Could not start the purchase. Please try again."
 });

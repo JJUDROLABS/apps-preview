@@ -198,5 +198,9 @@ Object.assign(window.I18N_DICT.ko, {
   "more.billingTitle": "결제·구독·데이터 안내",
   "more.restoreHint": "구매 내역 복원: PRO 화면의 '구매 내역 복원' 버튼으로 Google Play 계정에 연결된 구독을 되살릴 수 있어요.",
   "more.appDeleteNote": "앱 삭제 ≠ 구독 해지 — 앱을 지워도 구독은 해지되지 않으며, Google Play 구독 관리에서 직접 해지해야 합니다.",
-  "more.localStoreNote": "기기 로컬 저장(앱 삭제 시 기록 미복구) — 생성 기록·설정·BYOK 키는 이 브라우저에만 저장되고 앱 삭제 시 복구되지 않습니다."
+  "more.localStoreNote": "기기 로컬 저장(앱 삭제 시 기록 미복구) — 생성 기록·설정·BYOK 키는 이 브라우저에만 저장되고 앱 삭제 시 복구되지 않습니다.",
+  "pay.pending": "결제가 아직 승인 대기 중이에요. Google Play에서 승인되면 PRO가 자동으로 켜져요.",
+  "pay.canceled": "결제를 취소했어요.",
+  "pay.offerMissing": "지금은 첫 가입 할인 상품을 찾을 수 없어요. 잠시 후 다시 시도해 주세요.",
+  "pay.failed": "결제를 시작하지 못했어요. 잠시 후 다시 시도해 주세요."
 });

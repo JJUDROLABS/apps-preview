@@ -103,6 +103,53 @@
     }
   }
 
+  /* ------------------------------------------------------------ billing (shared PlayBilling bridge)
+     window.PlayBillingBridge (www/billing-bridge.js) wraps the shared Capacitor plugin "PlayBilling"
+     (android-plugin/PlayBillingPlugin.java, package com.jjudrolabs.billing).
+     Production: real purchaseSubscription({ offerId, basePlanId, offerToken }) / restorePurchases().
+     Web (no native bridge, no test mode): the existing notice toast stays. */
+  const SUB_ID = 'shorthook_pro_monthly';
+  function PB() { return window.PlayBillingBridge || null; }
+  function billNative() { const b = PB(); return !!(b && b.isNative && b.isNative()); }
+  function billAvailable() { const b = PB(); return !!(b && b.isAvailable && b.isAvailable()); }
+  async function buyPro() {
+    const b = PB();
+    if (!b || !b.purchaseSubscription || !billAvailable()) { UI.toast(t('toast.prodPay')); return false; }
+    const cfg = (b.product && b.product(SUB_ID)) || {};
+    try {
+      const res = await b.purchaseSubscription(SUB_ID, { offerId: cfg.offerId || undefined, basePlanId: cfg.basePlanId || undefined });
+      if (res && res.ok) { Store.setPro(true); UI.closeModal(); UI.toast(t('toast.proOn')); render(); return true; }
+      if (res && res.pending) { UI.toast(t('pay.pending')); return false; }
+      if (res && res.status === 'canceled') { UI.toast(t('pay.canceled')); return false; }
+      if (res && res.code === 'offer_not_found') { UI.toast(t('pay.offerMissing')); return false; }
+      UI.toast(t('pay.failed')); return false;
+    } catch (e) { UI.toast(t('pay.failed')); return false; }
+  }
+  async function restorePro() {
+    const b = PB();
+    if (b && b.restorePurchases && (billNative() || (b.isTestMode && b.isTestMode()))) {
+      try {
+        const res = await b.restorePurchases(SUB_ID);
+        const sub = res && res.subscription;
+        if (sub && sub.status === 'pending') { UI.toast(t('pay.pending')); return; }
+        if (res && res.ok && sub && sub.status === 'active') { Store.setPro(true); UI.closeModal(); UI.toast(t('pay.restored')); render(); return; }
+        UI.toast(t('pay.none')); return;
+      } catch (e) { UI.toast(t('pay.none')); return; }
+    }
+    UI.toast(ST.pro ? t('pay.restored') : t('pay.none'));
+  }
+  async function refreshPro() {
+    const b = PB();
+    if (!b || !b.getSubscription) return;
+    if (!billNative() && !(b.isTestMode && b.isTestMode())) return;
+    try {
+      const res = await b.getSubscription(SUB_ID);
+      if (!res) return;
+      if (res.status === 'active' && !ST.pro) { Store.setPro(true); render(); }
+      else if (res.status === 'none' && ST.pro && billNative()) { Store.setPro(false); render(); }
+    } catch (e) { /* ignore */ }
+  }
+
   /* ------------------------------------------------------------ paywall */
   function openPaywall(reason) {
     const isQuota = reason === 'quota';
@@ -547,22 +594,11 @@
       return;
     }
     if (act === 'upgrade-real') {
-      UI.closeModal();
-      UI.toast(t('toast.prodPay'));
+      await buyPro();
       return;
     }
     if (act === 'restore-purchase') {
-      /* Native bridge (Google Play Billing) if present; otherwise report the locally stored plan honestly. */
-      const pb = (window.PlayBillingBridge && typeof window.PlayBillingBridge.restorePurchases === 'function') ? window.PlayBillingBridge : null;
-      if (pb) {
-        Promise.resolve(pb.restorePurchases()).then(function (res) {
-          const owned = !!(res && (res.owned || res.status === 'active' || res.status === 'canceled'));
-          if (owned) { Store.setPro(true); UI.toast(t('pay.restored')); render(); }
-          else UI.toast(t('pay.none'));
-        }).catch(function () { UI.toast(t('pay.none')); });
-        return;
-      }
-      UI.toast(ST.pro ? t('pay.restored') : t('pay.none'));
+      await restorePro();
       return;
     }
     if (act === 'ex') {
@@ -819,6 +855,14 @@
     }
     bind();
     render();
+    refreshPro();
+    document.addEventListener('click', function (e) {
+      const a = e.target && e.target.closest ? e.target.closest('a[href*="play.google.com/store/account/subscriptions"]') : null;
+      if (a && billNative()) {
+        const b = PB();
+        if (b && b.openSubscriptionManagement) { e.preventDefault(); b.openSubscriptionManagement({ productId: SUB_ID }); }
+      }
+    });
     try {
       if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
         navigator.serviceWorker.register('./sw.js').catch(function () {});
