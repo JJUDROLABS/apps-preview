@@ -22,6 +22,7 @@ I18N.add('zh-CN', {
   'c.clearAllConfirm': '删除所有档案和记录？此操作无法撤销。',
   'c.saved': '已保存', 'c.deleted': '已删除', 'c.copied': '已复制', 'c.imported': '已恢复备份',
   'c.importError': '无法读取该备份文件', 'c.restoredSample': '已恢复示例数据', 'c.cleared': '已删除所有数据',
+  'c.saveFailed': '无法保存 — 设备存储空间不足。请删除旧记录或释放空间后重试',
   'c.sample': '示例', 'c.optional': '可选', 'c.change': '更改', 'c.count': '{n} 条', 'c.perMonth': '/月',
   'c.backupDone': '已保存备份文件', 'c.removeSample': '删除示例', 'c.settings': '设置',
 

@@ -16,13 +16,14 @@
 <script src="./config.js"></script>
 <script src="../store-assets/build-mode.js"></script>
 <script>/* build-mode fallback — config.js / store-assets/build-mode.js 를 불러오지 못한 패키징(Capacitor www 등) 환경용.
-   기본값: 웹 미리보기(GitHub Pages·로컬 브라우저) = preview / 앱 패키지(네이티브) = production 자동 잠금.
-   ?mode=production|preview 로 즉시 전환, window.JJUDRO_BUILD_FORCE="production" 으로 강제 잠금. */
+   기본값: 웹 미리보기(GitHub Pages·로컬 브라우저) = preview / 앱 패키지(네이티브) = production 자동 잠금 (네이티브에서는 ?mode= 쿼리 무시).
+   ?mode=production|preview 는 웹에서만 전환, window.JJUDRO_BUILD_FORCE="production" 으로 강제 잠금. */
 (function(){if(window.JJUDRO_BUILD)return;var q="";try{var m=/[?&]mode=([^&#]*)/.exec(location.search||"");q=m?decodeURIComponent(m[1]).toLowerCase():"";}catch(e){}
 var c=String(window.JJUDRO_BUILD_MODE||"").trim().toLowerCase(),f=String(window.JJUDRO_BUILD_FORCE||"").trim().toLowerCase();
 var cap=false;try{cap=!!(window.Capacitor&&(window.Capacitor.isNativePlatform?window.Capacitor.isNativePlatform():true));}catch(e){}
 var h=String(location.hostname||"").toLowerCase();var web=/(^|\.)github\.io$/.test(h)||(!cap&&(h==="localhost"||h==="127.0.0.1"||location.protocol==="file:"));
-var mode=(q==="production"||q==="prod"||q==="release"||q==="live"||f==="production"||f==="prod"||c==="production")?"production":(q==="preview"||q==="dev"||q==="test"||q==="beta"||f==="preview"||c==="preview")?"preview":(web?"preview":"production");
+var fp=(f==="production"||f==="prod"||f==="release"||f==="live");
+var mode=(fp||cap)?"production":(q==="production"||q==="prod"||q==="release"||q==="live"||c==="production")?"production":(q==="preview"||q==="dev"||q==="test"||q==="beta"||f==="preview"||c==="preview")?"preview":(web?"preview":"production");
 window.JJUDRO_BUILD_MODE=mode;window.JJUDRO_BUILD={mode:mode,isProduction:function(){return mode==="production";},isPreview:function(){return mode!=="production";}};
 document.documentElement.setAttribute("data-build-mode",mode);var s=document.createElement("style");s.textContent='html[data-build-mode="production"] [data-build-preview-only]{display:none!important}html[data-build-mode="preview"] [data-build-production-only]{display:none!important}';document.head.appendChild(s);})();
 </script>

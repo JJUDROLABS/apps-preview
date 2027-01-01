@@ -199,6 +199,7 @@ I18N.add('zh-CN', {
   'data.clearAll': '删除所有数据', 'data.clearAllConfirm': '删除我的贴士、反应、收藏和通票状态吗？无法撤销。',
   'data.restored': '备份已恢复。出于安全考虑，购买与通票信息不会从备份恢复（请使用“恢复购买”按钮）', 'data.importError': '无法读取该备份文件', 'data.cleared': '所有数据已删除',
   'data.restoredSample': '示例贴士已重置', 'data.backupDone': '备份文件已保存', 'data.note': '所有数据只保存在这台设备上。',
+  'data.saveFailed': '无法保存 — 设备存储空间不足。请删除旧记录或释放空间后重试',
 
   'toast.locked': '开启通票即可解锁', 'toast.bookmarked': '已收藏', 'toast.unbookmarked': '已取消收藏',
   'toast.liked': '已点赞', 'toast.unliked': '已取消点赞',

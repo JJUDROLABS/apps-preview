@@ -199,6 +199,7 @@ I18N.add('vi', {
   'data.clearAll': 'Xóa toàn bộ dữ liệu', 'data.clearAllConfirm': 'Xóa mẹo, phản ứng, bài đã lưu và trạng thái vé? Không thể hoàn tác.',
   'data.restored': 'Đã khôi phục bản sao lưu. Vì lý do bảo mật, thông tin mua hàng và vé không được khôi phục từ bản sao lưu (hãy dùng nút Khôi phục mua hàng)', 'data.importError': 'Không đọc được tệp sao lưu', 'data.cleared': 'Đã xóa toàn bộ dữ liệu',
   'data.restoredSample': 'Đã đặt lại mẹo mẫu', 'data.backupDone': 'Đã lưu tệp sao lưu', 'data.note': 'Mọi dữ liệu chỉ lưu trên thiết bị này.',
+  'data.saveFailed': 'Không thể lưu — bộ nhớ thiết bị đã đầy. Hãy giải phóng dung lượng hoặc xóa bản ghi cũ rồi thử lại',
 
   'toast.locked': 'Bật vé để mở khóa', 'toast.bookmarked': 'Đã lưu', 'toast.unbookmarked': 'Đã bỏ lưu',
   'toast.liked': 'Đã thích', 'toast.unliked': 'Đã bỏ thích',

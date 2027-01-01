@@ -22,6 +22,7 @@ I18N.add('de', {
   'c.clearAllConfirm': 'Alle Profile und Einträge löschen? Das kann nicht rückgängig gemacht werden.',
   'c.saved': 'Gespeichert', 'c.deleted': 'Gelöscht', 'c.copied': 'Kopiert', 'c.imported': 'Backup wiederhergestellt',
   'c.importError': 'Diese Backup-Datei konnte nicht gelesen werden', 'c.restoredSample': 'Beispieldaten wiederhergestellt', 'c.cleared': 'Alle Daten gelöscht',
+  'c.saveFailed': 'Speichern fehlgeschlagen – der Gerätespeicher ist voll. Speicherplatz freigeben oder alte Einträge löschen und erneut versuchen',
   'c.sample': 'Beispiel', 'c.optional': 'Optional', 'c.change': 'Ändern', 'c.count': '{n} Einträge', 'c.perMonth': '/Monat',
   'c.backupDone': 'Backup-Datei gespeichert', 'c.removeSample': 'Beispiele entfernen', 'c.settings': 'Einstellungen',
 

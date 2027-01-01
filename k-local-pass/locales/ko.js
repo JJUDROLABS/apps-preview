@@ -242,6 +242,7 @@ I18N.add('ko', {
   'data.clearAllConfirm': '내 팁, 좋아요·북마크, 패스 상태를 모두 삭제할까요? 되돌릴 수 없어요.',
   'data.restored': '백업을 복원했어요. 구매·패스 정보는 보안상 백업에서 복원되지 않아요 (구매 복원 버튼 이용)',
   'data.importError': '백업 파일을 읽을 수 없어요',
+  'data.saveFailed': '기기 저장 공간이 부족해 저장하지 못했어요 — 기록을 지우거나 공간을 비운 뒤 다시 시도해 주세요',
   'data.cleared': '모든 데이터를 삭제했어요',
   'data.restoredSample': '샘플 팁을 되돌렸어요',
   'data.backupDone': '백업 파일을 저장했어요',

@@ -14,8 +14,12 @@
 
   const isProd = (function () {
     try {
+      /* config.js / store-assets 가 정한 최종 모드가 우선(네이티브·FORCE=production 이면 URL ?mode=preview 도 무시) */
+      const m = String(root.JJUDRO_BUILD_MODE || '').toLowerCase();
+      if (m === 'production') return true;
+      if (m === 'preview') return false;
       const q = new URLSearchParams(location.search).get('mode');
-      return q === 'production' || String(root.JJUDRO_BUILD_MODE || '').toLowerCase() === 'production';
+      return q === 'production' || q === 'prod' || q === 'release' || q === 'live';
     } catch (e) { return false; }
   })();
 
@@ -55,7 +59,8 @@
   let state = loadState();
 
   function saveState() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* quota full etc. */ }
+    /* returns true only when the write really landed in localStorage (QuotaExceeded → false) */
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; } catch (e) { return false; }
   }
 
   saveState(); /* persist defaults (e.g. daily quota date) on first load */
@@ -77,17 +82,22 @@
       if (state.pro) return true;
       if (state.quota.count >= DAILY_FREE) return false;
       state.quota.count += 1;
-      saveState();
+      /* storage full: the in-session count still holds; the caller shows an honest save-failed notice */
+      if (!saveState()) { Store._lastSaveOk = false; }
       return true;
     },
-    setPro: function (on) { state.pro = !!on; saveState(); },
+    setPro: function (on) { state.pro = !!on; return saveState(); },
     addHistory: function (entry) {
       state.history = [entry].concat(state.history.filter(function (h) { return !(h.topic === entry.topic && h.genre === entry.genre && h.seed === entry.seed && h.lang === entry.lang && h.pack === entry.pack && h.hookIndex === entry.hookIndex && h.minSec === entry.minSec); }));
       const cap = state.pro ? 30 : 5;
       if (state.history.length > 30) state.history = state.history.slice(0, 30);
-      saveState();
-      return cap;
-    }
+      const ok = saveState();
+      Store._lastSaveOk = ok;
+      this._lastCap = cap;
+      return ok;
+    },
+    _lastSaveOk: true,
+    lastSaveOk: function () { return Store._lastSaveOk !== false; }
   };
 
   /* BYOK config (key kept in a separate localStorage entry) */

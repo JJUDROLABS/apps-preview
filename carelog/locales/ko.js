@@ -22,6 +22,7 @@ I18N.add('ko', {
   'c.clearAllConfirm': '모든 프로필과 기록을 삭제할까요? 되돌릴 수 없어요.',
   'c.saved': '저장했어요', 'c.deleted': '삭제했어요', 'c.copied': '복사했어요', 'c.imported': '백업을 복원했어요',
   'c.importError': '백업 파일을 읽을 수 없어요', 'c.restoredSample': '샘플 데이터를 되돌렸어요', 'c.cleared': '모든 데이터를 삭제했어요',
+  'c.saveFailed': '기기 저장 공간이 부족해 저장하지 못했어요 — 기록을 지우거나 공간을 비운 뒤 다시 시도해 주세요',
   'c.sample': '샘플', 'c.optional': '선택', 'c.change': '변경', 'c.count': '{n}건', 'c.perMonth': '/월',
   'c.backupDone': '백업 파일을 저장했어요', 'c.removeSample': '샘플 삭제', 'c.settings': '설정',
 

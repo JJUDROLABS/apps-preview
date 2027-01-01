@@ -22,6 +22,7 @@ I18N.add('zh-TW', {
   'c.clearAllConfirm': '刪除所有檔案與記錄？此操作無法復原。',
   'c.saved': '已儲存', 'c.deleted': '已刪除', 'c.copied': '已複製', 'c.imported': '已還原備份',
   'c.importError': '無法讀取該備份檔案', 'c.restoredSample': '已還原範例資料', 'c.cleared': '已刪除所有資料',
+  'c.saveFailed': '無法儲存 — 裝置儲存空間不足。請刪除舊記錄或釋放空間後重試',
   'c.sample': '範例', 'c.optional': '選填', 'c.change': '變更', 'c.count': '{n} 筆', 'c.perMonth': '/月',
   'c.backupDone': '已儲存備份檔案', 'c.removeSample': '刪除範例', 'c.settings': '設定',
 

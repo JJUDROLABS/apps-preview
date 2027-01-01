@@ -22,14 +22,14 @@
 
   /* ------------------------------------------------------------ persistence of current */
   function persistCurrent() {
-    if (!script) { ST.current = null; Store.save(); return; }
+    if (!script) { ST.current = null; return Store.save(); }
     ST.current = {
       topic: script.topic, genre: script.genre, pack: script.pack, lang: script.lang,
       seed: script.seed, hookIndex: script.hookIndex, minSec: script.minSec,
       beatsNarr: script.beats.map(function (b) { return b.narration; }),
       byok: !!script.byok
     };
-    Store.save();
+    return Store.save();
   }
 
   function restoreCurrent() {
@@ -64,8 +64,10 @@
     script = SH.generate({ topic: topic, genre: d.genre, pack: usePack, lang: d.lang, seed: seed, hookIndex: hookIndex, minSec: d.minSec });
     script.sample = false;
     d.pack = usePack;
-    persistCurrent();
-    Store.addHistory({ topic: topic, genre: d.genre, pack: usePack, lang: d.lang, seed: seed, hookIndex: hookIndex, minSec: d.minSec, ts: Date.now() });
+    const okCurrent = persistCurrent();
+    const okHistory = Store.addHistory({ topic: topic, genre: d.genre, pack: usePack, lang: d.lang, seed: seed, hookIndex: hookIndex, minSec: d.minSec, ts: Date.now() });
+    /* QuotaExceeded: the script is shown (in memory) but nothing was saved — say so instead of pretending. */
+    if (!okCurrent || !okHistory) { UI.toast(t('toast.saveFailed')); }
     return true;
   }
 
@@ -673,8 +675,7 @@
       const key = $('#byokKey') ? $('#byokKey').value.trim() : '';
       ST.byok = { provider: prov, model: model };
       if (key) UI.saveByokKey(key);
-      Store.save();
-      UI.toast(t('toast.saved'));
+      UI.toast(Store.save() ? t('toast.saved') : t('toast.saveFailed'));
       render();
       return;
     }

@@ -199,6 +199,7 @@ I18N.add('es', {
   'data.clearAll': 'Eliminar todos los datos', 'data.clearAllConfirm': '¿Eliminar tus consejos, reacciones, guardados y pase? No se puede deshacer.',
   'data.restored': 'Copia restaurada. Por seguridad, los datos de compra o pase no se restauran desde la copia (usa el botón Restaurar compra)', 'data.importError': 'No se pudo leer ese archivo', 'data.cleared': 'Todos los datos eliminados',
   'data.restoredSample': 'Ejemplos restablecidos', 'data.backupDone': 'Copia guardada', 'data.note': 'Todos los datos se guardan solo en este dispositivo.',
+  'data.saveFailed': 'No se pudo guardar: el almacenamiento del dispositivo está lleno. Libera espacio o borra registros antiguos e inténtalo de nuevo',
 
   'toast.locked': 'Activa un pase para desbloquear', 'toast.bookmarked': 'Guardado', 'toast.unbookmarked': 'Guardado eliminado',
   'toast.liked': 'Me gusta', 'toast.unliked': 'Me gusta retirado',

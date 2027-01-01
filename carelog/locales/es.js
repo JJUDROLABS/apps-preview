@@ -22,6 +22,7 @@ I18N.add('es', {
   'c.clearAllConfirm': '¿Borrar todos los perfiles y registros? No se puede deshacer.',
   'c.saved': 'Guardado', 'c.deleted': 'Eliminado', 'c.copied': 'Copiado', 'c.imported': 'Copia restaurada',
   'c.importError': 'No se pudo leer ese archivo de copia', 'c.restoredSample': 'Datos de ejemplo restaurados', 'c.cleared': 'Todos los datos borrados',
+  'c.saveFailed': 'No se pudo guardar: el almacenamiento del dispositivo está lleno. Libera espacio o borra registros antiguos e inténtalo de nuevo',
   'c.sample': 'Ejemplo', 'c.optional': 'Opcional', 'c.change': 'Cambiar', 'c.count': '{n} registros', 'c.perMonth': '/mes',
   'c.backupDone': 'Archivo de copia guardado', 'c.removeSample': 'Quitar ejemplos', 'c.settings': 'Ajustes',
 

@@ -162,6 +162,7 @@ window.I18N_DICT.ko = {
   'toast.packLocked': 'PRO 전용 템플릿 팩입니다',
   'toast.prodPay': 'Google Play 출시(2027-01)와 함께 결제가 열립니다 · ₩5,900/월',
   'toast.nothing': '생성된 대본이 없습니다',
+  'toast.saveFailed': '기기 저장 공간이 부족해 저장하지 못했어요 — 지금 대본은 화면에만 있고, 새로고침하면 사라집니다. 기록을 지우거나 공간을 비운 뒤 다시 시도해 주세요.',
 
   'pay.quotaTitle': '오늘 무료 3회를 다 썼어요',
   'pay.quotaBody': 'PRO는 무제한 생성에 한·영 .srt 동시 출력, 템플릿 팩 4종이 열립니다.',

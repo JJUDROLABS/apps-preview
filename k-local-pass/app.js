@@ -266,13 +266,15 @@
      fields (pass, billingTest, isPro, admin, playManaged, subscription …) are never read
      from the file; only the whitelisted user fields below are copied. */
   var BAD_KEYS = ['__proto__', 'constructor', 'prototype'];
+  var TIP_ID_RE = /^[A-Za-z0-9_-]{1,40}$/; /* safe id shape: letters, digits, _ and - only */
+  function cleanTipId(v) { return (typeof v === 'string' && TIP_ID_RE.test(v)) ? v : uid(); }
   function cleanTips(arr) {
     if (!Array.isArray(arr)) return [];
     var out = [];
     arr.forEach(function (x) {
       if (!x || typeof x !== 'object' || typeof x.text !== 'string') return;
       out.push({
-        id: (typeof x.id === 'string' && x.id) ? x.id.slice(0, 64) : uid(),
+        id: cleanTipId(x.id),
         city: typeof x.city === 'string' ? x.city.slice(0, 32) : 'busan',
         text: x.text.slice(0, 280),
         author: typeof x.author === 'string' ? x.author.slice(0, 24) : '',
@@ -317,9 +319,10 @@
     state = defaultState();
     if (s && typeof s === 'object') {
       if (s.pass && typeof s.pass === 'object') state.pass = s.pass;
-      if (Array.isArray(s.tips)) state.tips = s.tips.filter(function (x) { return x && typeof x.text === 'string'; });
-      if (s.meta && typeof s.meta === 'object') state.meta = s.meta;
-      if (Array.isArray(s.friends)) state.friends = s.friends.filter(function (x) { return typeof x === 'string'; });
+      /* every tips / meta / friends value read from storage is cleaned: bad id shapes are re-issued (data-tip/data-id escape + id allowlist) */
+      if (Array.isArray(s.tips)) state.tips = cleanTips(s.tips);
+      if (s.meta && typeof s.meta === 'object') state.meta = cleanMeta(s.meta);
+      if (Array.isArray(s.friends)) state.friends = cleanFriends(s.friends);
       state.myRatings = cleanRatings(s.myRatings);
       var hasProv = false;
       if (s.prefs && typeof s.prefs === 'object') {
@@ -342,7 +345,7 @@
     syncCityFromRegion();
     ui.formCity = state.prefs.city;
   }
-  function save() { store.set('state', state); }
+  function save() { return store.set('state', state); } /* false when the write failed (storage full) */
 
   /* ---------------- v1.2 ratings · ranking · interests helpers ---------------- */
   function myRatingOf(id) {
@@ -1345,7 +1348,8 @@
   function tipCard(x) {
     var auto = state.prefs.autoTranslate !== false;
     var isFriend = state.friends.indexOf(x.id) >= 0;
-    var h = '<article class="tip-card' + (x.sample ? ' sample' : '') + '" data-tip="' + x.id + '">';
+    var tid = esc(x.id);
+    var h = '<article class="tip-card' + (x.sample ? ' sample' : '') + '" data-tip="' + tid + '">';
     h += '<div class="tip-head">' +
       '<span class="tag city-tag">' + esc(cityName(x.city)) + '</span>' +
       '<span class="tip-author">' + esc(x.author) + '</span>' +
@@ -1353,12 +1357,12 @@
       '<span class="tip-time">' + esc(relTime(x.ts)) + '</span>' +
       '</div>';
     h += '<div class="tip-langrow">' +
-      '<span class="tag st-tag st-' + x.status + '">' + esc(t('comm.st.' + x.status)) + '</span>' +
+      '<span class="tag st-tag st-' + esc(x.status) + '">' + esc(t('comm.st.' + x.status)) + '</span>' +
       (x.sample && auto
         ? '<span class="tag auto-tag">✨ ' + esc(t('comm.autoBadge')) + ' · ' + esc(t('comm.origTag', { lang: LANG_TAG[x.lang] || x.lang })) + '</span>'
         : '<span class="tag orig-tag">' + esc(t('comm.origTag', { lang: LANG_TAG[x.lang] || x.lang })) + '</span>');
     if (x.sample) {
-      h += '<button type="button" class="friend-btn' + (isFriend ? ' on' : '') + '" data-act="toggleFriend" data-id="' + x.id + '" aria-pressed="' + (isFriend ? 'true' : 'false') + '">' +
+      h += '<button type="button" class="friend-btn' + (isFriend ? ' on' : '') + '" data-act="toggleFriend" data-id="' + tid + '" aria-pressed="' + (isFriend ? 'true' : 'false') + '">' +
         (isFriend ? '✓ ' + esc(t('comm.friendAdded')) : '＋ ' + esc(t('comm.friendAdd'))) + '</button>';
     }
     h += '</div>';
@@ -1379,10 +1383,10 @@
         '</div></div>';
     }
     h += '<div class="react-row">' +
-      '<button type="button" class="react-btn help' + (x.helped ? ' on' : '') + '" data-act="reactHelp" data-id="' + x.id + '" aria-pressed="' + (x.helped ? 'true' : 'false') + '">' + esc(t('comm.reactHelp', { n: x.helpful })) + '</button>' +
-      '<button type="button" class="react-btn me' + (x.metoo ? ' on' : '') + '" data-act="reactMe" data-id="' + x.id + '" aria-pressed="' + (x.metoo ? 'true' : 'false') + '">' + esc(t('comm.reactMe', { n: x.meToo })) + '</button>' +
-      '<button type="button" class="react-btn save' + (x.saved ? ' on' : '') + '" data-act="reactSave" data-id="' + x.id + '" aria-pressed="' + (x.saved ? 'true' : 'false') + '">' + esc(x.saved ? t('comm.reactSaved') : t('comm.reactSave')) + '</button>' +
-      (x.mine ? '<button type="button" class="tip-btn del" data-act="delTip" data-id="' + x.id + '">🗑</button>' : '') +
+      '<button type="button" class="react-btn help' + (x.helped ? ' on' : '') + '" data-act="reactHelp" data-id="' + tid + '" aria-pressed="' + (x.helped ? 'true' : 'false') + '">' + esc(t('comm.reactHelp', { n: x.helpful })) + '</button>' +
+      '<button type="button" class="react-btn me' + (x.metoo ? ' on' : '') + '" data-act="reactMe" data-id="' + tid + '" aria-pressed="' + (x.metoo ? 'true' : 'false') + '">' + esc(t('comm.reactMe', { n: x.meToo })) + '</button>' +
+      '<button type="button" class="react-btn save' + (x.saved ? ' on' : '') + '" data-act="reactSave" data-id="' + tid + '" aria-pressed="' + (x.saved ? 'true' : 'false') + '">' + esc(x.saved ? t('comm.reactSaved') : t('comm.reactSave')) + '</button>' +
+      (x.mine ? '<button type="button" class="tip-btn del" data-act="delTip" data-id="' + tid + '">🗑</button>' : '') +
       '</div></article>';
     return h;
   }
@@ -1399,7 +1403,7 @@
         var a = t('tp.' + fid + '.a');
         html += '<div class="friend-row"><span class="fr-ava" aria-hidden="true">' + esc(a.slice(0, 4)) + '</span>' +
           '<span class="fr-txt"><b>' + esc(a) + '</b><span>' + esc(cityName(s.city)) + ' · ' + LANG_TAG[s.lang] + '</span></span>' +
-          '<button type="button" class="btn ghost sm" data-act="toggleFriend" data-id="' + fid + '">' + esc(t('comm.friendRemove')) + '</button></div>';
+          '<button type="button" class="btn ghost sm" data-act="toggleFriend" data-id="' + esc(fid) + '">' + esc(t('comm.friendRemove')) + '</button></div>';
       });
       html += '</div>';
     }
@@ -1809,7 +1813,12 @@
     if (!text) { toast(t('tips.needText')); if (ta) ta.focus(); return; }
     var author = (nm && String(nm.value || '').trim()) || t('tips.you');
     state.tips.push({ id: uid(), city: ui.formCity, text: text, author: author, lang: I18N.lang, status: ui.formStatus, ts: Date.now() });
-    save();
+    /* QuotaExceeded: roll the tip back, keep the form open and say so — never toast "posted" when it was not saved. */
+    if (!save()) {
+      state.tips.pop();
+      toast(t('data.saveFailed'));
+      return;
+    }
     ui.tipOpen = false;
     toast(t('tips.saved'));
     render({ keepScroll: true });
@@ -1869,8 +1878,7 @@
         normalizeRegionPrefs(state.prefs, false);
         syncCityFromRegion();
         ui.formCity = state.prefs.city;
-        save();
-        toast(t('data.restored'));
+        toast(t(save() ? 'data.restored' : 'data.saveFailed'));
         render({ keepScroll: true });
       } catch (e) {
         toast(t('data.importError'));
@@ -1936,8 +1944,8 @@
       case 'intSave':
         state.prefs.interests = cleanInterests(tmpInterests);
         state.prefs.interestsOnboarded = true;
-        save(); closeSheet(); ui.homeMode = 'explore';
-        toast(t('int.savedToast')); render();
+        var okInt = save(); closeSheet(); ui.homeMode = 'explore';
+        toast(t(okInt ? 'int.savedToast' : 'data.saveFailed')); render();
         break;
       case 'intSkip':
         state.prefs.interestsOnboarded = true; save(); closeSheet(); render({ keepScroll: true });
@@ -2065,7 +2073,7 @@
           title: t('c.delete'), message: t('tips.deleteConfirm'), danger: true, confirmLabel: t('c.delete'),
           onConfirm: function () {
             state.tips = state.tips.filter(function (x) { return x.id !== delId; });
-            save(); toast(t('c.deleted')); render({ keepScroll: true });
+            toast(t(save() ? 'c.deleted' : 'data.saveFailed')); render({ keepScroll: true });
           }
         });
         break;
@@ -2074,20 +2082,20 @@
       case 'restore': doRestore(); break;
       case 'toggleTest': if (isProdBuild()) break; Billing.setTestMode(!Billing.isTestMode()); render({ keepScroll: true }); break;
       case 'cancelPass':
-        state.pass = null; save(); toast(t('pass.cancelled')); render({ keepScroll: true }); break;
+        state.pass = null; toast(t(save() ? 'pass.cancelled' : 'data.saveFailed')); render({ keepScroll: true }); break;
       case 'managePass': openManageSheet(); break;
       case 'backup': doBackup(); break;
       case 'restorePick': (function () { var f = document.getElementById('restoreFile'); if (f) f.click(); })(); break;
       case 'restoreSample':
         SAMPLE_TIPS.forEach(function (s) { delete state.meta[s.id]; });
-        save(); toast(t('data.restoredSample')); render({ keepScroll: true }); break;
+        toast(t(save() ? 'data.restoredSample' : 'data.saveFailed')); render({ keepScroll: true }); break;
       case 'clearAll':
         confirmSheet({
           title: t('data.clearAll'), message: t('data.clearAllConfirm'), danger: true, confirmLabel: t('c.delete'),
           onConfirm: function () {
             state = defaultState(); ui.q = ''; ui.tipOpen = false; ui.formCity = 'busan';
             ui.homeMode = 'explore'; ui.rankCat = 'all'; ui.eventRegion = 'all';
-            save(); toast(t('data.cleared')); render();
+            toast(t(save() ? 'data.cleared' : 'data.saveFailed')); render();
           }
         });
         break;
