@@ -194,10 +194,10 @@ I18N.add('zh-TW', {
   'faq.q6': '我的資料存在哪裡？',
   'faq.a6': '小撇步和通行證狀態只存在本機（localStorage），不會傳送到伺服器。可在「交通便利」分頁底部的 JSON 備份搬到其他裝置。',
 
-  'data.t': '資料·備份', 'data.backup': '儲存JSON備份', 'data.backupDesc': '把小撇步、反應、收藏與通行證狀態存成一個檔案',
+  'data.t': '資料·備份', 'data.backup': '儲存JSON備份', 'data.backupDesc': '把小撇步、反應、收藏、評分等資料存成一個檔案',
   'data.restore': '恢復JSON', 'data.restoreDesc': '選擇備份檔案恢復資料', 'data.restoreSample': '重設範例小撇步',
   'data.clearAll': '刪除所有資料', 'data.clearAllConfirm': '要刪除我的小撇步、反應、收藏與通行證狀態嗎？無法復原。',
-  'data.restored': '備份已恢復', 'data.importError': '無法讀取該備份檔案', 'data.cleared': '所有資料已刪除',
+  'data.restored': '備份已恢復。基於安全考量，購買與通行證資訊不會從備份還原（請使用「恢復購買」按鈕）', 'data.importError': '無法讀取該備份檔案', 'data.cleared': '所有資料已刪除',
   'data.restoredSample': '範例小撇步已重設', 'data.backupDone': '備份檔案已儲存', 'data.note': '所有資料只存在這台裝置。',
 
   'toast.locked': '開啟通行證即可解鎖', 'toast.bookmarked': '已收藏', 'toast.unbookmarked': '已取消收藏',

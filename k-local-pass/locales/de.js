@@ -194,10 +194,10 @@ I18N.add('de', {
   'faq.q6': 'Wo werden meine Daten gespeichert?',
   'faq.a6': 'Tipps und Pass-Status werden nur auf diesem Gerät gespeichert (localStorage). Nichts geht an einen Server; per JSON-Backup unten im Verkehrs-Tab auf ein anderes Gerät übertragen.',
 
-  'data.t': 'Daten & Backup', 'data.backup': 'JSON-Backup speichern', 'data.backupDesc': 'Tipps, Reaktionen, Gemerktes und Pass-Status in einer Datei sichern',
+  'data.t': 'Daten & Backup', 'data.backup': 'JSON-Backup speichern', 'data.backupDesc': 'Tipps, Reaktionen, Gemerktes und Bewertungen in einer Datei sichern',
   'data.restore': 'JSON wiederherstellen', 'data.restoreDesc': 'Backup-Datei wählen und Daten zurückholen', 'data.restoreSample': 'Beispiel-Tipps zurücksetzen',
   'data.clearAll': 'Alle Daten löschen', 'data.clearAllConfirm': 'Eigene Tipps, Reaktionen, Gemerktes und Pass-Status löschen? Nicht umkehrbar.',
-  'data.restored': 'Backup wiederhergestellt', 'data.importError': 'Backup-Datei nicht lesbar', 'data.cleared': 'Alle Daten gelöscht',
+  'data.restored': 'Backup wiederhergestellt. Kauf- und Pass-Daten werden aus Sicherheitsgründen nicht aus Backups wiederhergestellt (bitte Kauf wiederherstellen nutzen)', 'data.importError': 'Backup-Datei nicht lesbar', 'data.cleared': 'Alle Daten gelöscht',
   'data.restoredSample': 'Beispiel-Tipps zurückgesetzt', 'data.backupDone': 'Backup-Datei gespeichert', 'data.note': 'Alle Daten werden nur auf diesem Gerät gespeichert.',
 
   'toast.locked': 'Mit Pass freischalten', 'toast.bookmarked': 'Gemerkt', 'toast.unbookmarked': 'Nicht mehr gemerkt',
