@@ -1,6 +1,6 @@
 /* TCG PackLog Pro service worker — offline app shell (scoped to /tcg-packlog/)
    Registered from index.html (navigator.serviceWorker.register('./sw.js', {scope:'./'})). */
-const CACHE = 'tcg-packlog-v7';
+const CACHE = 'tcg-packlog-v8';
 const CACHE_PREFIX = 'tcg-packlog-';
 const SCOPE = new URL('./', self.location.href).pathname; /* /apps-preview/tcg-packlog/ (or / in the packaged app) */
 const ASSETS = [
