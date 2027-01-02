@@ -572,19 +572,21 @@ a.deal-card:active{transform:scale(.985)}
 .deal-thumb{
   position:relative;display:grid;place-items:center;overflow:hidden;
   width:100%;aspect-ratio:1/1;
-  background:linear-gradient(140deg,#FFF7ED 0%,#FFEDD5 100%);
+  background:#fff;border-bottom:1px solid var(--line2);
 }
-.deal-thumb img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.deal-thumb img{position:absolute;inset:0;z-index:1;box-sizing:border-box;width:100%;height:100%;padding:10px;object-fit:contain;display:block}
 .deal-thumb-fallback{font-size:26px;line-height:1}
+.deal-card:not(.no-img) .deal-thumb-fallback{display:none}
 .deal-card.no-img{min-height:0}
-.deal-card.no-img .deal-thumb{aspect-ratio:auto;height:46px}
-.deal-card.no-img .deal-thumb-fallback{font-size:21px}
+.deal-card.no-img .deal-thumb{aspect-ratio:auto;height:46px;background:linear-gradient(140deg,#FFF7ED 0%,#FFEDD5 100%);border-bottom:0}
+.deal-card.no-img .deal-thumb-fallback{display:inline;font-size:21px}
 .deal-discount{
   position:absolute;left:8px;top:8px;z-index:2;
   font-size:10.5px;font-weight:900;letter-spacing:-.01em;
   background:var(--rose);color:#fff;padding:2px 6px;border-radius:8px;
 }
 .deal-body{display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px 10px 11px}
+.deal-tags{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .deal-mall{
   align-self:flex-start;
   font-size:10px;font-weight:800;color:var(--blue-ink);
@@ -602,9 +604,9 @@ a.deal-card:active{transform:scale(.985)}
 .deal-cta{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:900;letter-spacing:-.01em;color:var(--rose)}
 .deal-cta .ic{width:12px;height:12px}
 .deal-badge{
-  position:absolute;right:8px;top:8px;z-index:2;
-  font-size:10px;font-weight:800;color:#fff;background:var(--navy);
-  padding:2px 6px;border-radius:8px;
+  font-size:10px;font-weight:800;color:#B45309;
+  background:var(--amber-soft);border:1px solid var(--amber-line);
+  padding:1px 6px;border-radius:999px;white-space:nowrap;
 }
 .deal-note{margin:8px 4px 0;font-size:10.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
 
@@ -1309,7 +1311,7 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "price": "",
         "originalPrice": "",
         "discount": "",
-        "image": "",
+        "image": "assets/deal-iriver-charger.webp",
         "url": "https://link.coupang.com/a/jVt4TOAgAm",
         "badge": "오늘의 특가",
         "cta": "실시간 특가 보기",
@@ -1324,7 +1326,7 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "price": "",
         "originalPrice": "",
         "discount": "",
-        "image": "",
+        "image": "assets/deal-airpods5.webp",
         "url": "https://link.coupang.com/a/jVtW00bSX6",
         "badge": "오늘의 특가",
         "cta": "실시간 특가 보기",
@@ -1339,7 +1341,7 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "price": "",
         "originalPrice": "",
         "discount": "",
-        "image": "",
+        "image": "assets/deal-switch2-select-one.webp",
         "url": "https://link.coupang.com/a/jVt2fIJuvY",
         "badge": "오늘의 특가",
         "cta": "실시간 특가 보기",
@@ -1354,7 +1356,7 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
         "price": "",
         "originalPrice": "",
         "discount": "",
-        "image": "",
+        "image": "assets/deal-lego-75639.webp",
         "url": "https://link.coupang.com/a/jVtUlQVTsO",
         "badge": "오늘의 특가",
         "cta": "실시간 특가 보기",
@@ -1902,22 +1904,28 @@ window.__HUB_DATA__ = /* HUB_DATA_START */
       '</div>';
     }
     var thumb =
-      (d.image ? '<img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" loading="lazy" onerror="this.remove()">' : '') +
+      (d.image ? '<img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" loading="lazy" decoding="async" onerror="this.closest(\'.deal-card\').classList.add(\'no-img\');this.remove()">' : '') +
       '<span class="deal-thumb-fallback" aria-hidden="true">🔥</span>';
+    var tags =
+      (d.mall || d.badge)
+        ? '<span class="deal-tags">' +
+            (d.mall ? '<span class="deal-mall">' + esc(d.mall) + '</span>' : '') +
+            (d.badge ? '<span class="deal-badge">' + esc(d.badge) + '</span>' : '') +
+          '</span>'
+        : '';
     var inner =
       '<span class="deal-thumb">' + thumb +
         (d.discount ? '<span class="deal-discount">' + esc(d.discount) + '</span>' : '') +
       '</span>' +
       '<span class="deal-body">' +
-        (d.mall ? '<span class="deal-mall">' + esc(d.mall) + '</span>' : '') +
+        tags +
         '<span class="deal-name">' + esc(d.name) + '</span>' +
         '<span class="deal-prices">' +
           (d.price ? '<span class="deal-price">' + esc(d.price) + '</span>' : '') +
           (d.originalPrice ? '<span class="deal-old">' + esc(d.originalPrice) + '</span>' : '') +
           (!d.price && d.cta ? '<span class="deal-cta">' + esc(d.cta) + svg('chevron') + '</span>' : '') +
         '</span>' +
-      '</span>' +
-      (d.badge ? '<span class="deal-badge">' + esc(d.badge) + '</span>' : '');
+      '</span>';
     return '<a class="deal-card is-live' + (d.image ? '' : ' no-img') + '" data-deal="' + esc(slotId) + '" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer sponsored">' + inner + '</a>';
   }
 
