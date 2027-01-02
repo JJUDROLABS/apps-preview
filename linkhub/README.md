@@ -10,6 +10,11 @@ jjudro_linkhub_20261230/
 ├── index.html                        # 링크 허브 (모바일 390 기준, 데스크톱은 중앙 448px 카드)
 ├── data.json                         # ★ 링크·문구·상태를 모두 이 파일 하나에서 관리
 ├── README.md                         # 이 문서
+├── assets/                           # 특가 카드 상품 썸네일(로컬 WebP 512~520px, 흰 배경)
+│   ├── deal-iriver-charger.webp      # featured-1 아이리버 25W 2포트 충전기
+│   ├── deal-airpods5.webp            # featured-2 Apple 2026 에어팟 5
+│   ├── deal-switch2-select-one.webp  # featured-3 닌텐도 스위치2 Select One 세트
+│   └── deal-lego-75639.webp          # featured-4 레고 원피스 75639 고잉 메리호
 ├── jjudro_lineup_summary_1080x1350.png  # SNS 첨부용 4:5 인포그래픽 (1080×1350)
 ├── hub_top_toss3.png                 # 390×844 모바일 상단 캡처(헤더 → ① 토스 대표 3종 최상단)
 ├── hub_top_reordered.png             # (이전 배치) 제휴 쇼핑몰 최상단 캡처
@@ -91,7 +96,8 @@ python3 tools/qa_linkhub.py           # 카드 수·링크 응답·콘솔 에러
 ### 🔥 오늘의 특가·추천 제품 슬롯 (`affiliates.featuredDeals[]`)
 - 빈 칸은 `status: "empty"` — 화면에 `특가 제품 준비 중 · 승인 후 자동 반영`만 표시하며 가짜 상품·가격·깨진 링크는 넣지 않습니다.
 - 2026-12-31 현재 **4칸 모두 쿠팡 파트너스 특가 상품(`status: "live"`)** 으로 연결되어 있습니다(아래 표·섹션 5 참고). 상품 교체 시엔 해당 칸의 `name`·`url`만 바꾸면 됩니다.
-- 상품명은 `link.coupang.com` 단축 링크의 `redirectWebUrl`에서 읽은 `productId`·`itemId`를 공개 가격추적 페이지에서 대조해 확인했습니다. **가격·이미지는 확인 전이라 비워 두었고, `price`가 비면 `cta`(실시간 특가 보기)가 대신 표시됩니다.**
+- 상품명은 `link.coupang.com` 단축 링크의 `redirectWebUrl`에서 읽은 `productId`·`itemId`를 공개 가격추적 페이지에서 대조해 확인했습니다. **가격은 변동되므로 비워 두었고, `price`가 비면 `cta`(실시간 특가 보기)가 대신 표시됩니다.**
+- **상품 이미지(2027-01-02 추가)**: 각 카드 상단 1:1 썸네일 영역에 쿠팡 상품 대표 이미지를 로컬 WebP(`assets/deal-*.webp`, 512~520px)로 저장해 상대 경로로 연결했습니다(외부 핫링크 없음). 흰 배경·`object-fit: contain`·안쪽 패딩 10px이라 잘림 없이 들어가고, 이미지가 없거나 실패하면 기존 🔥 대체 표시(`no-img`)로 돌아갑니다. `오늘의 특가` 배지는 이미지 위가 아니라 본문 태그 행(`쿠팡` 몰 배지 옆)에 표시해 상품 사진을 가리지 않습니다.
 
 | 필드 | 설명 |
 |---|---|
@@ -100,9 +106,9 @@ python3 tools/qa_linkhub.py           # 카드 수·링크 응답·콘솔 에러
 | `name` | 상품명 (2줄 말줄임) |
 | `mall` | 쇼핑몰 배지 (예: `쿠팡`, `네이버쇼핑`) |
 | `price` / `originalPrice` / `discount` | 판매가 / 정가(취소선) / 할인율 배지 (예: `32%`) |
-| `image` | 상품 이미지 URL (없거나 실패하면 🔥 대체 표시) |
+| `image` | 상품 이미지 경로(로컬 `assets/deal-*.webp` 또는 https URL). 없거나 로드 실패하면 🔥 대체 표시로 전환 |
 | `url` | 제휴 링크(https) — `status: "live"`일 때만 카드가 링크로 동작 |
-| `badge` | 선택 배지 (예: `오늘의 특가`) |
+| `badge` | 선택 배지 (예: `오늘의 특가`) — 카드 본문의 몰 배지 옆 태그 행에 표시 |
 | `cta` | `price`가 비었을 때 가격 자리에 대신 보일 문구 (예: `실시간 특가 보기`, `rel="noopener noreferrer sponsored"` 링크) |
 | `coupangProductId` / `coupangItemId` | 단축 링크가 가리키는 쿠팡 상품번호·옵션번호(기록용, 화면 미표시) |
 
@@ -122,11 +128,12 @@ python3 tools/render_infographic.py   # tools/infographic_source.html → jjudro
 
 - **최상단 ① 토스 대표 무료 미니앱 집중 3종**: `오늘의꿀딜마감판` · `오늘의일진한줄` · `지원금마감판`(검색어 복사 버튼) → 공식 링크 바로 열기 **2종**: `배달수수료마진계산기`(`https://minion.toss.im/Xhk4kjzd`) · **`에러666 기록실`**(`https://tossminiapp.com/s/3cwTIPM4`, 2027-01-02 신규 출시 — 90년대 VHS·CRT 심리 공포 라디오 + 단편소설 10편) → 접이식 `더 보기`(나머지 LIVE 8종 + 심사 중 1종 `월급저축순위`) · 토스 미니앱 LIVE 13종
 - **② 유튜브 채널**(키즈 채널 제외): 꿀딜연구소 최신 영상 3개(`12/30` 롱폼 `jb20oYYlyYA` · 쇼츠 `JZ2-USCXysg` · 번외 쇼츠 `CWROB2EdO6o`) + 함께 운영하는 채널 5개(Velmora · OddlyTrue Lab · 그시절뒷이야기 · 기록되지않는밤 · 에러666)
-- **③ 제휴 쇼핑몰 · 오늘의 특가**: **쿠팡 파트너스 연결 1곳** — `쿠팡` 카드의 `쿠팡 홈 바로가기`(`https://link.coupang.com/a/jVtFeoooJE` · ctag `HOME`)·`골드박스 오늘의 특가`(`https://link.coupang.com/a/jVtC3UMI6C` · ctag `GOLDBOX`) 두 버튼이 `rel="noopener noreferrer sponsored"` 링크로 열립니다. 나머지 6곳(`네이버쇼핑`·`올리브영`·`무신사` + 접이식 `알리익스프레스`·`G마켓`·`11번가`)은 비링크 `준비 중`. 🔥 특가·추천 제품 슬롯 4칸은 **현재 4/4 LIVE**(빈 카드 0)로, 모두 쿠팡 파트너스 특가 단축 링크(`rel="noopener noreferrer sponsored"`)이며 가격·이미지 없이 상품명 + `실시간 특가 보기`만 표시합니다.
+- **③ 제휴 쇼핑몰 · 오늘의 특가**: **쿠팡 파트너스 연결 1곳** — `쿠팡` 카드의 `쿠팡 홈 바로가기`(`https://link.coupang.com/a/jVtFeoooJE` · ctag `HOME`)·`골드박스 오늘의 특가`(`https://link.coupang.com/a/jVtC3UMI6C` · ctag `GOLDBOX`) 두 버튼이 `rel="noopener noreferrer sponsored"` 링크로 열립니다. 나머지 6곳(`네이버쇼핑`·`올리브영`·`무신사` + 접이식 `알리익스프레스`·`G마켓`·`11번가`)은 비링크 `준비 중`. 🔥 특가·추천 제품 슬롯 4칸은 **현재 4/4 LIVE**(빈 카드 0)로, 모두 쿠팡 파트너스 특가 단축 링크(`rel="noopener noreferrer sponsored"`)이며 **상품 대표 이미지(로컬 WebP 4장) + 상품명 + `실시간 특가 보기`**를 표시합니다(가격은 변동되어 미표기).
   - `featured-1` `아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트` — `https://link.coupang.com/a/jVt4TOAgAm` (productId `8939019740` · itemId `28983228069`)
   - `featured-2` `Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰` — `https://link.coupang.com/a/jVtW00bSX6` (productId `9729244277` · itemId `29114723176`)
   - `featured-3` `닌텐도 스위치2 본체 Select One 세트` — `https://link.coupang.com/a/jVt2fIJuvY` (productId `9841996983` · itemId `29481006695`)
   - `featured-4` `레고 원피스 75639 고잉 메리호 해적선` — `https://link.coupang.com/a/jVtUlQVTsO` (productId `8898728502` · itemId `25983239714`)
+  - 이미지 출처(2027-01-02, 모두 쿠팡 CDN이 제공하는 해당 상품 대표 이미지): `featured-1` `static.coupangcdn.com/image/retail/images/2026/09/11/12/8/3526ad43-2de9-46e9-8406-d31fe29b1d95.jpg`(주황·1000×1000) · `featured-2` `image11.coupangcdn.com/image/retail/images/2026/09/10/7/7/ce512298-9be6-447c-ab11-3cbcd8c346d2.jpg`(4000×4000) · `featured-3` `image6.coupangcdn.com/image/vendor_inventory/image_audit/prod/2e5c3603e24ec2dfe24fef713110c7ae_1796196221916.png`(1024×1024, 쿠팡 파트너스 상품 이미지 리다이렉트) · `featured-4` `img1a.coupangcdn.com/image/retail/images/2025/07/07/15/2/d9900ecc-8e76-4e2c-84ff-71215d8df49d.png`(900×900). 각 512~520px WebP로 리사이즈해 `assets/`에 저장했습니다.
   - 4개 링크 모두 `lptag=AF7759269` 확인, 상품명은 공개 가격추적 페이지 대조로 확인(쿠팡 상품 페이지는 자동화 접근이 403으로 막혀 직접 읽지 못함). 가격은 변동되므로 표기하지 않습니다. 쿠팡 링크 바로 위에 공정위 대가성 문구(`이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`)를 고정 노출하고, 섹션 하단에도 같은 문구를 둡니다.
 - **④ 무료 웹툴 3종** · 크몽 **8종 판매 중**(심사 중 3종은 상단 표기만) · Polar 디지털 키트 4종 · Founder's Bundle(8종, `$107.92 → $70.15`, `FOUNDER20`) · 글로벌 앱 8종(링크 확인 4 / 준비 중 4) · AutoFlow Kit · RapidAPI(공개 목록 미확인 → `확인 전`)
 - 헤더 칩: `AI 1인 자동화 창업 11일차` · `현재 누적 수익 0원` (`"매일 투명 공개"`·`Tiny Wonder World` 미포함)
